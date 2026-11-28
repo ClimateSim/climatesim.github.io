@@ -9,21 +9,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="copyright" content="© 2026 Earth Energy Balance Simulator Project. Licensed under CC BY-SA 4.0.">
   <meta name="authorship-verification" content="sha256:2308c58eff8d7bacfcbfcb553eb4985f25abf8dc1a55234c163a31a5b243d02f">
-  <title>Earth Energy Imbalance & Radiative Transfer Simulator</title>
-  <meta name="description" content="Interactive warming simulator exploring physical reality: greenhouse gas heat trapping, atmospheric escape levels, carbon budgets, and ocean thermal equilibrium.">
+  <title>ClimateSim — Interactive Climate &amp; Energy Explorer</title>
+  <meta name="description" content="Explore how Earth's climate works, real temperature records, clean energy solutions, and practical actions you can take.">
 
-  <!-- OpenGraph / Social Sharing Meta (LinkedIn, X, Facebook) -->
+  <!-- OpenGraph / Social Sharing Meta (LinkedIn, X, Facebook, WhatsApp) -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://climatesim.org/">
-  <meta property="og:title" content="Earth Energy Imbalance & Radiative Transfer Simulator">
-  <meta property="og:description" content="Interactive warming simulator exploring physical reality: greenhouse gas heat trapping, atmospheric escape levels, carbon budgets, and ocean thermal equilibrium.">
-  <meta property="og:image" content="https://climatesim.org/icon-512.png">
+  <meta property="og:title" content="ClimateSim — Interactive Climate &amp; Energy Explorer">
+  <meta property="og:description" content="Explore how Earth's climate works, real temperature records, clean energy solutions, and practical actions you can take.">
+  <meta property="og:image" content="https://climatesim.org/og-climatesim.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Earth Energy Imbalance & Radiative Transfer Simulator">
-  <meta name="twitter:description" content="Interactive warming simulator exploring physical reality: greenhouse gas heat trapping, atmospheric escape levels, carbon budgets, and ocean thermal equilibrium.">
-  <meta name="twitter:image" content="https://climatesim.org/icon-512.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ClimateSim — Interactive Climate &amp; Energy Explorer">
+  <meta name="twitter:description" content="Explore how Earth's climate works, real temperature records, clean energy solutions, and practical actions you can take.">
+  <meta name="twitter:image" content="https://climatesim.org/og-climatesim.png">
 
   <!-- Progressive Web App (PWA) Meta & Manifest -->
   <link rel="manifest" href="manifest.webmanifest">
@@ -2903,7 +2905,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.9.16</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.9.17</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4678,7 +4680,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.9.16</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.9.17</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5152,7 +5154,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.9.16</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.9.17</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -17742,6 +17744,7 @@
             "drawdown": "solutions",
             "simple": "simple",
             "intro": "simple",
+            "global-temperature-record": "simple",
             "warmingsim": "advanced",
             "advanced": "advanced",
             "simulator": "advanced",
@@ -17811,6 +17814,16 @@
                   setTimeout(() => { el.style.boxShadow = ""; }, 2600);
                 }
               }, 150);
+            }
+            if (raw === "global-temperature-record") {
+              setTimeout(() => {
+                const el = document.getElementById("global-temperature-record");
+                if (el) {
+                  el.scrollIntoView({ behavior: "smooth", block: "center" });
+                  el.style.boxShadow = "0 0 0 2px #38bdf8, 0 0 24px rgba(56, 189, 248, 0.35)";
+                  setTimeout(() => { el.style.boxShadow = ""; }, 2600);
+                }
+              }, 180);
             }
             if (raw === "gb-supply-demand-price" || raw === "gbsupplydemandprice") {
               setTimeout(() => {
@@ -18315,7 +18328,7 @@
         if (modeBtn && BTN_HASH_MAP[modeBtn.id]) {
           return { hash: BTN_HASH_MAP[modeBtn.id], label: modeBtn.textContent.trim() };
         }
-        const anchored = el.closest("[id='sector-emissions'], [id='country-emissions'], [id='fossil-breakdown'], [id='llewellyn-smith'], [id='gb-supply-demand-price'], #gbSupplyDemandHeading, .card-title[id], h1[id], h2[id], h3[id]");
+        const anchored = el.closest("[id='sector-emissions'], [id='country-emissions'], [id='fossil-breakdown'], [id='llewellyn-smith'], [id='global-temperature-record'], [id='gb-supply-demand-price'], #gbSupplyDemandHeading, .card-title[id], h1[id], h2[id], h3[id]");
         if (anchored) {
           const id = anchored.id === "gbSupplyDemandHeading" ? "gb-supply-demand-price" : anchored.id;
           if (id) {
@@ -18326,10 +18339,24 @@
         return null;
       }
 
+      const SHARE_CARD_MAP = {
+        "#global-temperature-record": "share/global-temperature-record.html",
+        "#gb-supply-demand-price": "share/gb-supply-demand-price.html",
+        "#Dunkelflaute": "share/uk-dunkelflaute.html",
+        "#CarbonBudgets": "share/carbon-budgets.html",
+        "#GHGSources": "share/ghg-sources.html",
+        "#EnergySolutions": "share/energy-solutions.html",
+        "#1-million-year": "share/1-million-year.html",
+        "#WarmingSim": "share/warming-simulator.html"
+      };
+
       function showPwaAnchorPopover(info) {
         if (!pwaPop || !info) return;
-        const base = window.location.origin + window.location.pathname;
-        currentPwaUrl = base + info.hash;
+        const baseDir = window.location.origin + window.location.pathname.replace(/[^/]*$/, "");
+        const sharePath = SHARE_CARD_MAP[info.hash];
+        currentPwaUrl = (sharePath && window.location.protocol.startsWith("http"))
+          ? (baseDir + sharePath)
+          : (window.location.origin + window.location.pathname + info.hash);
         if (pwaTitle) pwaTitle.textContent = "🔗 Direct Link: " + info.label;
         if (pwaUrlEl) pwaUrlEl.textContent = currentPwaUrl;
         if (btnCopyPwa) btnCopyPwa.textContent = "📋 Copy URL";
