@@ -727,7 +727,7 @@
     .intro-noaa-canvas-wrap {
       position: relative;
       width: 100%;
-      height: 250px;
+      height: 330px;
     }
     .intro-noaa-canvas-wrap canvas {
       width: 100%;
@@ -3159,8 +3159,8 @@
     <section class="intro-noaa-panel" id="introNoaaPanel" aria-label="NOAA NCEI Global Land and Ocean Annual Temperature Anomalies (1880–2024)">
       <div class="intro-noaa-header">
         <div>
-          <h2 class="intro-noaa-title" id="global-temperature-record">🌡️ Global Land &amp; Ocean Annual Temperature Anomalies (1880–2024)</h2>
-          <div class="intro-noaa-sub">Base period: 1901–2000 (0.00 °C) · Raw annual departures from NOAA NCEI</div>
+          <h2 class="intro-noaa-title" id="global-temperature-record">Global annual temperature anomalies (1880–2024)</h2>
+          <div class="intro-noaa-sub">Difference from the 20th-century average (1901–2000)</div>
         </div>
         <div class="intro-noaa-actions">
           <span class="intro-noaa-readout" id="introNoaaReadout">2024: +1.26 °C (record high)</span>
@@ -3171,7 +3171,7 @@
         <canvas id="introNoaaCanvas"></canvas>
       </div>
       <div class="intro-noaa-footer">
-        <span>Hover or tap any year to inspect its anomaly relative to the 1901–2000 average.</span>
+        <span>Data source: NOAA National Centers for Environmental Information (2025) · Hover or tap any bar to inspect.</span>
         <span>1880: <strong style="color: #60a5fa;">−0.19 °C</strong> · 2024: <strong style="color: #fb7185;">+1.26 °C</strong></span>
       </div>
     </section>
@@ -18438,44 +18438,47 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, w, h);
 
-        const padL = 46;
-        const padR = 14;
-        const padT = 12;
-        const padB = 26;
+        const padL = 44;
+        const padR = 16;
+        const padT = 22;
+        const padB = 28;
         const plotW = w - padL - padR;
         const plotH = h - padT - padB;
 
-        const yMin = -0.5;
-        const yMax = 1.4;
+        const yMin = -1.2;
+        const yMax = 1.35;
         const yToPx = (val) => padT + ((yMax - val) / (yMax - yMin)) * plotH;
         const zeroY = yToPx(0);
 
-        // Horizontal grid lines & Y-axis labels
-        const yTicks = [-0.5, 0.0, 0.5, 1.0];
+        // Y-axis unit label at top
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "600 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+        ctx.textAlign = "right";
+        ctx.textBaseline = "bottom";
+        ctx.fillText("°C", padL - 6, padT - 2);
+
+        // Horizontal grid lines & Y-axis labels (-1.2 to +1.2 in 0.4 steps)
+        const yTicks = [-1.2, -0.8, -0.4, 0.0, 0.4, 0.8, 1.2];
         ctx.font = "11px ui-monospace, SFMono-Regular, Menlo, monospace";
         ctx.textAlign = "right";
         ctx.textBaseline = "middle";
         yTicks.forEach((t) => {
           const y = yToPx(t);
           ctx.beginPath();
-          ctx.strokeStyle = t === 0 ? "rgba(226, 232, 240, 0.45)" : "rgba(148, 163, 184, 0.14)";
-          ctx.lineWidth = t === 0 ? 1.25 : 1;
-          if (t === 0) ctx.setLineDash([4, 3]);
-          else ctx.setLineDash([]);
+          ctx.strokeStyle = t === 0 ? "rgba(226, 232, 240, 0.7)" : "rgba(148, 163, 184, 0.14)";
+          ctx.lineWidth = t === 0 ? 1.5 : 1;
           ctx.moveTo(padL, y);
           ctx.lineTo(w - padR, y);
           ctx.stroke();
-          ctx.setLineDash([]);
 
           ctx.fillStyle = t === 0 ? "#e2e8f0" : "#94a3b8";
-          const label = (t > 0 ? "+" : "") + t.toFixed(1) + "°";
-          ctx.fillText(label, padL - 6, y);
+          ctx.fillText(t.toFixed(1), padL - 7, y);
         });
 
         // Bars
         const n = NOAA_ANNUAL_1880_2024.length;
         const step = plotW / n;
-        const barW = Math.max(1.5, step - 1);
+        const barW = Math.max(1.8, step - 1);
 
         NOAA_ANNUAL_1880_2024.forEach(([yr, val], i) => {
           const x = padL + i * step;
@@ -18485,9 +18488,9 @@
           const barH = Math.max(1, Math.abs(y - zeroY));
 
           if (val >= 0) {
-            ctx.fillStyle = isHover ? "#fda4af" : (val >= 0.8 ? "#f43f5e" : "#fb923c");
+            ctx.fillStyle = isHover ? "#fda4af" : (val >= 0.4 ? "#dc2626" : "#b91c1c");
           } else {
-            ctx.fillStyle = isHover ? "#93c5fd" : "#38bdf8";
+            ctx.fillStyle = isHover ? "#93c5fd" : (val <= -0.3 ? "#1d4ed8" : "#3b82f6");
           }
           ctx.fillRect(x, barTop, barW, barH);
 
@@ -18498,8 +18501,71 @@
           }
         });
 
+        // Helper to draw rounded callout box + arrows
+        function drawBox(cx, cy, text, strokeColor, textColor, fillBg) {
+          ctx.font = "700 11px system-ui, -apple-system, sans-serif";
+          const tw = ctx.measureText(text).width;
+          const bw = tw + 18;
+          const bh = 24;
+          const bx = Math.max(padL + 4, Math.min(w - padR - bw - 4, cx - bw / 2));
+          const by = cy - bh / 2;
+          ctx.fillStyle = fillBg;
+          ctx.strokeStyle = strokeColor;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, bw, bh, 5);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = textColor;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(text, bx + bw / 2, by + bh / 2 + 0.5);
+          return { x: bx, y: by, w: bw, h: bh };
+        }
+
+        function drawArrow(x1, y1, x2, y2, color) {
+          const angle = Math.atan2(y2 - y1, x2 - x1);
+          const headLen = 6;
+          ctx.beginPath();
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.5;
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.fillStyle = color;
+          ctx.moveTo(x2, y2);
+          ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 6), y2 - headLen * Math.sin(angle - Math.PI / 6));
+          ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 6), y2 - headLen * Math.sin(angle + Math.PI / 6));
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Callout 1: THESE WERE HOT SUMMERS (pointing to pre-1980 warm spikes: 1941/1944, 1958, 1969, 1973)
+        if (plotW >= 320) {
+          const hotCenterX = padL + (1948 - 1880) * step;
+          const hotBox = drawBox(hotCenterX, yToPx(0.88), "THESE WERE HOT SUMMERS", "#60a5fa", "#e2e8f0", "rgba(15, 23, 42, 0.92)");
+          const spikeYears = [1941, 1958, 1969, 1973];
+          spikeYears.forEach((sy, idx) => {
+            const sIdx = sy - 1880;
+            const sx = padL + sIdx * step + barW / 2;
+            const syVal = NOAA_ANNUAL_1880_2024[sIdx][1];
+            const tipY = yToPx(syVal) - 8;
+            const startX = hotBox.x + hotBox.w * (0.2 + idx * 0.2);
+            drawArrow(startX, hotBox.y + hotBox.h + 2, sx, tipY, "#60a5fa");
+          });
+
+          // Callout 2: THIS IS CLIMATE BREAKDOWN (pointing to 2000-2024 surge)
+          const cbCenterX = padL + (2006 - 1880) * step;
+          const cbBox = drawBox(cbCenterX, yToPx(1.16), "THIS IS CLIMATE BREAKDOWN", "#f43f5e", "#fda4af", "rgba(30, 11, 20, 0.92)");
+          const targetIdx = 2006 - 1880;
+          const tx = padL + targetIdx * step + barW / 2;
+          const ty = yToPx(NOAA_ANNUAL_1880_2024[targetIdx][1]) - 10;
+          drawArrow(cbBox.x + cbBox.w / 2, cbBox.y + cbBox.h + 2, tx, ty, "#f43f5e");
+        }
+
         // X-axis year ticks
-        const xYears = [1880, 1900, 1920, 1940, 1960, 1980, 2000, 2020, 2024];
+        const xYears = [1880, 1900, 1920, 1940, 1960, 1980, 2000, 2024];
         ctx.fillStyle = "#94a3b8";
         ctx.font = "11px ui-monospace, SFMono-Regular, Menlo, monospace";
         ctx.textAlign = "center";
@@ -18507,7 +18573,7 @@
         xYears.forEach((yr) => {
           const idx = yr - 1880;
           const x = padL + idx * step + barW / 2;
-          ctx.fillText(String(yr), Math.min(w - padR - 14, Math.max(padL + 14, x)), h - padB + 6);
+          ctx.fillText(String(yr), Math.min(w - padR - 14, Math.max(padL + 14, x)), h - padB + 7);
         });
 
         // Hover crosshair & readout update
