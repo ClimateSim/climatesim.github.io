@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.9.25</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.9.26</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4271,6 +4271,7 @@
               </select>
             </label>
             <span id="agileHoverReadout" style="font-size: 0.76rem; font-family: ui-monospace, monospace; color: #7dd3fc;">Hover or tap any day (2018–2026)</span>
+            <span id="agileLiveStatus" style="font-size: 0.69rem; font-family: ui-monospace, monospace; color: #94a3b8;">Baseline: Nov 2026</span>
             <a href="https://agilebuddy.uk/historic/agile/2026" target="_blank" rel="noopener noreferrer" class="badge badge-cyan" style="text-decoration: none;">Source: AgileBuddy (2018–2026) ↗</a>
           </div>
         </div>
@@ -4762,7 +4763,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.9.25</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.9.26</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5236,7 +5237,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.9.25</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.9.26</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -16049,6 +16050,123 @@
       window.openGasSapModal = openGasSapModal;
       window.closeGasSapModal = closeGasSapModal;
 
+      let agileLiveFetched = false;
+      async function refreshLiveEnergyData() {
+        if (agileLiveFetched) return;
+        agileLiveFetched = true;
+        const statusEl = document.getElementById("agileLiveStatus");
+        if (statusEl) statusEl.textContent = "⏳ Checking live Octopus & Elexon...";
+        let updatedAgile = false;
+        let updatedSupply = false;
+
+        try {
+          const lastEntry = AGILE_HEATMAP_DATA[AGILE_HEATMAP_DATA.length - 1];
+          const lastYm = lastEntry ? lastEntry[0].replace(".", "-") : "2026-11";
+          const lastDay = lastEntry ? lastEntry[1].length : 27;
+          const fromStr = lastYm + "-" + String(Math.max(1, lastDay)).padStart(2, "0") + "T00:00Z";
+          const octUrl = "https://api.octopus.energy/v1/products/AGILE-24-10-01/electricity-tariffs/E-1R-AGILE-24-10-01-C/standard-unit-rates/?period_from=" + encodeURIComponent(fromStr) + "&page_size=1500";
+          const res = await fetch(octUrl);
+          if (res.ok) {
+            const json = await res.json();
+            if (json && Array.isArray(json.results) && json.results.length) {
+              const byDay = {};
+              json.results.forEach((r) => {
+                if (!r.valid_from || r.value_inc_vat === undefined) return;
+                const dt = r.valid_from.slice(0, 10);
+                if (!byDay[dt]) byDay[dt] = [];
+                byDay[dt].push(r.value_inc_vat);
+              });
+              Object.keys(byDay).sort().forEach((dt) => {
+                const vals = byDay[dt];
+                if (vals.length < 12) return;
+                const avg = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+                const ymDot = dt.slice(0, 4) + "." + dt.slice(5, 7);
+                const dIdx = parseInt(dt.slice(8, 10), 10) - 1;
+                let entry = AGILE_HEATMAP_DATA.find((e) => e[0] === ymDot);
+                if (!entry) {
+                  entry = [ymDot, []];
+                  AGILE_HEATMAP_DATA.push(entry);
+                }
+                while (entry[1].length < dIdx) entry[1].push(null);
+                entry[1][dIdx] = avg;
+                updatedAgile = true;
+              });
+            }
+          }
+        } catch (_) {}
+
+        try {
+          const lastWk = UK_SUPPLY_DEMAND_WEEKLY[UK_SUPPLY_DEMAND_WEEKLY.length - 1];
+          const fromDate = lastWk ? lastWk[0] : "2026-11-23";
+          const nowIso = new Date().toISOString().slice(0, 19) + "Z";
+          const midUrl = "https://data.elexon.co.uk/bmrs/api/v1/balancing/pricing/market-index?from=" + encodeURIComponent(fromDate + "T00:00Z") + "&to=" + encodeURIComponent(nowIso) + "&format=json";
+          const fuelUrl = "https://data.elexon.co.uk/bmrs/api/v1/datasets/FUELHH/stream?publishDateTimeFrom=" + encodeURIComponent(fromDate + "T00:00Z") + "&publishDateTimeTo=" + encodeURIComponent(nowIso);
+          const [midRes, fuelRes] = await Promise.all([fetch(midUrl), fetch(fuelUrl)]);
+
+          const priceByWk = {};
+          if (midRes.ok) {
+            const mj = await midRes.json();
+            (mj.data || []).forEach((r) => {
+              if (r.dataProvider !== "APXMIDP" || !r.settlementDate || typeof r.price !== "number") return;
+              const d = new Date(r.settlementDate + "T00:00:00Z");
+              const day = (d.getUTCDay() + 6) % 7;
+              d.setUTCDate(d.getUTCDate() - day);
+              const wk = d.toISOString().slice(0, 10);
+              if (!priceByWk[wk]) priceByWk[wk] = [];
+              priceByWk[wk].push(r.price);
+            });
+          }
+
+          const fuelByWk = {};
+          if (fuelRes.ok) {
+            const fj = await fuelRes.json();
+            const rows = Array.isArray(fj) ? fj : (fj.data || []);
+            rows.forEach((r) => {
+              if (!r.settlementDate || !r.fuelType || typeof r.generation !== "number") return;
+              const d = new Date(r.settlementDate + "T00:00:00Z");
+              const day = (d.getUTCDay() + 6) % 7;
+              d.setUTCDate(d.getUTCDate() - day);
+              const wk = d.toISOString().slice(0, 10);
+              const spKey = r.settlementDate + "#" + r.settlementPeriod;
+              if (!fuelByWk[wk]) fuelByWk[wk] = {};
+              if (!fuelByWk[wk][spKey]) fuelByWk[wk][spKey] = { wind: 0, solar: 0, nuc: 0, bio: 0, imp: 0, gas: 0, coal: 0 };
+              const b = fuelByWk[wk][spKey];
+              const gw = r.generation / 1000.0;
+              const ft = r.fuelType;
+              if (ft === "WIND") b.wind += gw;
+              else if (ft === "NUCLEAR") b.nuc += gw;
+              else if (ft === "BIOMASS" || ft === "NPSHYD" || ft === "PS") b.bio += gw;
+              else if (ft.startsWith("INT")) b.imp += Math.max(0, gw);
+              else if (ft === "CCGT" || ft === "OCGT") b.gas += gw;
+              else b.coal += Math.max(0, gw);
+            });
+          }
+
+          Object.keys(fuelByWk).sort().forEach((wk) => {
+            if (wk <= fromDate) return;
+            const sps = Object.values(fuelByWk[wk]);
+            if (sps.length < 20) return;
+            const avg = (k) => +(sps.reduce((s, x) => s + x[k], 0) / sps.length).toFixed(2);
+            const wind = avg("wind"), nuc = avg("nuc"), bio = avg("bio"), imp = avg("imp"), gas = avg("gas"), coal = avg("coal");
+            const dem = +(wind + nuc + bio + imp + gas + coal).toFixed(2);
+            const pArr = priceByWk[wk];
+            const pr = (pArr && pArr.length) ? +(pArr.reduce((a, b) => a + b, 0) / pArr.length).toFixed(1) : null;
+            UK_SUPPLY_DEMAND_WEEKLY.push([wk, wind, 0, nuc, bio, imp, gas, coal, dem, pr, null]);
+            updatedSupply = true;
+          });
+        } catch (_) {}
+
+        if (updatedAgile && typeof renderAgileHeatmap === "function") renderAgileHeatmap();
+        if (updatedSupply && typeof renderSupplyDemandChart === "function") renderSupplyDemandChart();
+        if (statusEl) {
+          const latest = AGILE_HEATMAP_DATA[AGILE_HEATMAP_DATA.length - 1];
+          const latestStr = latest ? (latest[0].replace(".", "-") + "-" + String(latest[1].length).padStart(2, "0")) : "Nov 2026";
+          statusEl.textContent = (updatedAgile || updatedSupply)
+            ? ("🟢 Live synced (" + latestStr + ")")
+            : ("⚪ Cached baseline (" + latestStr + ")");
+        }
+      }
+
       function toggleAgileHeatmapPanel(ev, forceOpen) {
         const body = document.getElementById("agileHeatmapBody");
         const hint = document.getElementById("agileHeatmapToggleHint");
@@ -16060,6 +16178,7 @@
           setTimeout(() => {
             if (typeof renderAgileHeatmap === "function") renderAgileHeatmap();
             if (typeof renderSupplyDemandChart === "function") renderSupplyDemandChart();
+            refreshLiveEnergyData();
           }, 20);
         }
       }
