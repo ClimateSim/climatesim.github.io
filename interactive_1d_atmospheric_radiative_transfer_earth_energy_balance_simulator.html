@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.8</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.9</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -3946,14 +3946,12 @@
         </div>
       </div>
 
-      <!-- Main Solutions Layout Grid -->
-      <div class="solutions-grid">
-
-        <!-- Left Column: Interactive Clean Generation & Storage Sliders -->
-        <div class="card" style="margin-bottom: 0;">
+      <!-- Top Scenarios Card -->
+<!-- Top Scenarios Card -->
+      <div class="card" style="margin-bottom: 0;">
           <div class="card-title-row">
             <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
-              <span>⚡</span> Clean Energy Generation Mix
+              <span>⚡</span> Clean Energy Transition Scenarios
             </div>
             <span class="badge badge-cyan" id="solLeftGoalBadge" onclick="openWhy75kModal()" style="cursor: pointer;" title="Click to explain why the goal is 75,000 TWh">Useful TWh Goal: 75,000 ⓘ</span>
           </div>
@@ -3972,6 +3970,42 @@
             <button class="budget-preset-btn" id="presetSolBalanced" title="Combines cheap wind & solar with 24/7 firm clean baseload (nuclear, hydro, geothermal) to cut required storage in half.">Balanced (Solar/Wind + Baseload)</button>
           </div>
 
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 2px;">
+            <button type="button" id="btnToggleSolSliders" class="btn btn-secondary" onclick="toggleSolSlidersPanel()" style="font-size: 0.76rem; padding: 5px 12px; color: #38bdf8; border-color: rgba(56, 189, 248, 0.4);">
+              🎛️ Customize Individual Generation &amp; Storage Sliders ▸
+            </button>
+            <button type="button" id="btnToggleSolStorageTech" class="btn btn-secondary" onclick="toggleSolStorageTechPanel()" style="font-size: 0.76rem; padding: 5px 12px; color: #34d399; border-color: rgba(52, 211, 153, 0.4);">
+              🔋 Storage Technology Physical Reality &amp; Costs ▸
+            </button>
+          </div>
+      </div>
+
+      <!-- Bar Chart Panel -->
+      <div class="card" id="solMixBarCard" style="margin-bottom: 0;">
+            <div class="card-title-row">
+              <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
+                <span>📊</span> Clean Energy &amp; Storage Mix
+              </div>
+              <span class="badge badge-cyan" id="solMixBarBadge">11,650 TWh/yr · 10.6 TWh storage</span>
+            </div>
+            <div style="position: relative; background: #070c16; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;">
+              <canvas id="solMixBarCanvas" style="position: relative; inset: auto; width: 100%; height: 255px; display: block; cursor: pointer;"></canvas>
+              <div id="solMixBarTooltip" style="display: none; position: absolute; z-index: 15; pointer-events: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(56, 189, 248, 0.6); border-radius: 6px; padding: 5px 9px; font-size: 0.72rem; font-family: ui-monospace, monospace; color: #f8fafc; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,0.55); transform: translate(-50%, -100%);"></div>
+            </div>
+            <div style="font-size: 0.69rem; color: #94a3b8; margin-top: 6px; line-height: 1.4;">
+              <strong>Sources:</strong> Generation &amp; GW (<a href="https://ember-climate.org/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">Ember</a>, <a href="https://www.iea.org/energy-system/electricity" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IEA</a>, <a href="https://www.gov.uk/government/collections/energy-trends" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">DESNZ UK Energy Trends</a>) · LCOE (<a href="https://www.irena.org/Publications/2024/Sep/Renewable-Power-Generation-Costs-in-2023" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IRENA</a> / Lazard) · Storage (<a href="https://royalsociety.org/news-resources/projects/low-carbon-energy-programme/large-scale-electricity-storage/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">Royal Society 2023</a>, <a href="https://www.hydropower.org/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IHA</a>, <a href="https://www.neso.energy/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">NESO</a>).
+            </div>
+          </div>
+
+      <!-- Collapsible Panel: Individual Generation & Storage Sliders (Hidden by Default) -->
+      <div class="card" id="solSlidersPanel" style="display: none; margin-bottom: 0;">
+        <div class="card-title-row">
+          <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
+            <span>🎛️</span> Individual Generation &amp; Storage Sliders
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="toggleSolSlidersPanel(false)" style="font-size: 0.72rem; padding: 2px 9px;">▴ Hide Sliders</button>
+        </div>
           <!-- Section A: Generation Sliders -->
           <div style="font-size: 0.8rem; font-weight: 700; color: #fff; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 4px;">
             1. Clean Electricity Generation (TWh / yr):
@@ -4069,27 +4103,11 @@
             </div>
             <input type="range" id="sliderSolH2" min="0" max="50" step="0.5" value="0.5">
           </div>
-        </div>
+      </div>
 
-        <!-- Right Column: Mix Bar Chart Panel + Trajectory Chart & Storage Comparison -->
-        <div style="display: flex; flex-direction: column; gap: 16px;">
-          <div class="card" id="solMixBarCard" style="margin-bottom: 0;">
-            <div class="card-title-row">
-              <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
-                <span>📊</span> Clean Energy &amp; Storage Mix
-              </div>
-              <span class="badge badge-cyan" id="solMixBarBadge">11,650 TWh/yr · 10.6 TWh storage</span>
-            </div>
-            <div style="position: relative; background: #070c16; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;">
-              <canvas id="solMixBarCanvas" style="position: relative; inset: auto; width: 100%; height: 255px; display: block; cursor: pointer;"></canvas>
-              <div id="solMixBarTooltip" style="display: none; position: absolute; z-index: 15; pointer-events: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(56, 189, 248, 0.6); border-radius: 6px; padding: 5px 9px; font-size: 0.72rem; font-family: ui-monospace, monospace; color: #f8fafc; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,0.55); transform: translate(-50%, -100%);"></div>
-            </div>
-            <div style="font-size: 0.69rem; color: #94a3b8; margin-top: 6px; line-height: 1.4;">
-              <strong>Sources:</strong> Generation &amp; GW (<a href="https://ember-climate.org/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">Ember</a>, <a href="https://www.iea.org/energy-system/electricity" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IEA</a>, <a href="https://www.gov.uk/government/collections/energy-trends" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">DESNZ UK Energy Trends</a>) · LCOE (<a href="https://www.irena.org/Publications/2024/Sep/Renewable-Power-Generation-Costs-in-2023" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IRENA</a> / Lazard) · Storage (<a href="https://royalsociety.org/news-resources/projects/low-carbon-energy-programme/large-scale-electricity-storage/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">Royal Society 2023</a>, <a href="https://www.hydropower.org/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IHA</a>, <a href="https://www.neso.energy/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">NESO</a>).
-            </div>
-          </div>
+      <!-- Separate Panel: 2026-2100 Warming Trajectory Under Clean Solutions -->
+      <div class="card" id="solTrajectoryCard" style="margin-bottom: 0;">
 
-          <div class="card" style="margin-bottom: 0;">
           <div class="card-title-row">
             <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
               <span>📈</span> 2026–2100 Warming Trajectory Under Clean Solutions
@@ -4122,6 +4140,17 @@
             </div>
           </div>
 
+
+      </div>
+
+      <!-- Collapsible Panel: Storage Technology Physical Reality, Costs & Global Capacities (Hidden by Default) -->
+      <div class="card" id="solStorageTechCard" style="display: none; margin-bottom: 0;">
+        <div class="card-title-row">
+          <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
+            <span>🔋</span> Storage Technology Physical Reality, Costs &amp; Global Capacities
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="toggleSolStorageTechPanel(false)" style="font-size: 0.72rem; padding: 2px 9px;">▴ Hide</button>
+        </div>
           <!-- Energy Storage Technology Comparison Matrix -->
           <div style="margin-top: 16px;">
             <div style="font-size: 0.8rem; font-weight: 700; color: #fff; margin-bottom: 8px;">Storage Technology Physical Reality, Costs & Global Capacities:</div>
@@ -4164,7 +4193,10 @@
               </div>
             </div>
           </div>
+      </div>
 
+      <!-- Separate Panel: Live Grid Links & Academic References -->
+      <div class="card" id="solRefsCard" style="margin-bottom: 0;">
           <!-- LIVE BRITISH GRID MONITORING CALLOUT -->
           <div style="margin-top: 14px; background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 8px; padding: 12px 16px; font-size: 0.82rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 8px;">
             <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
@@ -4249,10 +4281,6 @@
               </a>
             </div>
           </div>
-
-        </div>
-
-      </div>
       </div>
 
     </div>
@@ -4785,7 +4813,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.8</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.9</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5259,7 +5287,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.8</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.9</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -13800,6 +13828,28 @@
         });
       })();
       window.drawSolutionsMixBarChart = drawSolutionsMixBarChart;
+      function toggleSolSlidersPanel(forceOpen) {
+        const panel = document.getElementById("solSlidersPanel");
+        const btn = document.getElementById("btnToggleSolSliders");
+        if (!panel) return;
+        const willOpen = (typeof forceOpen === "boolean") ? forceOpen : (panel.style.display === "none");
+        panel.style.display = willOpen ? "block" : "none";
+        if (btn) btn.innerHTML = willOpen
+          ? "🎛️ Customize Individual Generation &amp; Storage Sliders ▾"
+          : "🎛️ Customize Individual Generation &amp; Storage Sliders ▸";
+      }
+      function toggleSolStorageTechPanel(forceOpen) {
+        const panel = document.getElementById("solStorageTechCard");
+        const btn = document.getElementById("btnToggleSolStorageTech");
+        if (!panel) return;
+        const willOpen = (typeof forceOpen === "boolean") ? forceOpen : (panel.style.display === "none");
+        panel.style.display = willOpen ? "block" : "none";
+        if (btn) btn.innerHTML = willOpen
+          ? "🔋 Storage Technology Physical Reality &amp; Costs ▾"
+          : "🔋 Storage Technology Physical Reality &amp; Costs ▸";
+      }
+      window.toggleSolSlidersPanel = toggleSolSlidersPanel;
+      window.toggleSolStorageTechPanel = toggleSolStorageTechPanel;
 
       function drawSolutionsChart() {
         if (!solutionsChart || !solCtx) return;
