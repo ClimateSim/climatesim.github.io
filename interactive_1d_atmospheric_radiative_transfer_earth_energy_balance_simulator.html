@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.13</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.14</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -3971,7 +3971,7 @@
             </div>
             <div style="position: relative; background: #070c16; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;">
               <canvas id="solMixBarCanvas" style="position: relative; inset: auto; width: 100%; height: 255px; display: block; cursor: pointer;"></canvas>
-              <div id="solMixBarTooltip" style="display: none; position: absolute; z-index: 15; pointer-events: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(56, 189, 248, 0.6); border-radius: 6px; padding: 5px 9px; font-size: 0.72rem; font-family: ui-monospace, monospace; color: #f8fafc; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,0.55); transform: translate(-50%, -100%);"></div>
+              <div id="solMixBarTooltip" style="display: none; position: absolute; z-index: 15; pointer-events: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(56, 189, 248, 0.6); border-radius: 6px; padding: 6px 10px; font-size: 0.71rem; font-family: ui-monospace, monospace; color: #f8fafc; max-width: 250px; white-space: normal; line-height: 1.38; box-shadow: 0 6px 18px rgba(0,0,0,0.6);"></div>
             </div>
             <div style="font-size: 0.69rem; color: #94a3b8; margin-top: 6px; line-height: 1.4;">
               <strong>Sources:</strong> Generation &amp; GW (<a href="https://ember-climate.org/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">Ember</a>, <a href="https://www.iea.org/energy-system/electricity" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IEA</a>, <a href="https://www.gov.uk/government/collections/energy-trends" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">DESNZ UK Energy Trends</a>) · LCOE (<a href="https://www.irena.org/Publications/2024/Sep/Renewable-Power-Generation-Costs-in-2023" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IRENA</a> / Lazard) · Storage (<a href="https://royalsociety.org/news-resources/projects/low-carbon-energy-programme/large-scale-electricity-storage/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">Royal Society 2023</a>, <a href="https://www.hydropower.org/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IHA</a>, <a href="https://www.neso.energy/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">NESO</a>).
@@ -4384,7 +4384,7 @@
           <div style="display: flex; gap: 12px; align-items: stretch; flex-wrap: wrap;">
             <div style="flex: 1 1 520px; min-width: 280px; position: relative;">
               <canvas id="supplyDemandCanvas" tabindex="0" aria-label="GB Electricity Supply by Source, Demand, Wholesale Electricity Price and Wholesale Gas SAP Price chart. Use Left and Right arrow keys to step weeks." style="position: relative; inset: auto; width: 100%; height: 215px; display: block; cursor: crosshair; outline: none;"></canvas>
-              <div id="spikeCanvasTooltip" style="display: none; position: absolute; z-index: 15; pointer-events: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(251, 113, 133, 0.65); border-radius: 6px; padding: 4px 8px; font-size: 0.70rem; color: #f8fafc; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,0.55); transform: translate(-50%, -100%);"></div>
+              <div id="spikeCanvasTooltip" style="display: none; position: absolute; z-index: 15; pointer-events: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(251, 113, 133, 0.65); border-radius: 6px; padding: 5px 9px; font-size: 0.70rem; color: #f8fafc; max-width: 260px; white-space: normal; line-height: 1.35; box-shadow: 0 6px 18px rgba(0,0,0,0.55);"></div>
             </div>
             <div id="supplyMixPieWrap" style="flex: 0 0 192px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 8px 10px;">
               <div id="supplyPieTitle" style="font-size: 0.70rem; font-family: ui-monospace, monospace; color: #e2e8f0; font-weight: 700; margin-bottom: 2px;">Mix: Latest Week</div>
@@ -4817,7 +4817,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.13</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.14</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5291,7 +5291,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.13</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.14</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -13765,15 +13765,15 @@
           const pctNow = totalNowGen > 0 ? ((it.now / totalNowGen) * 100).toFixed(0) : "0";
           const multStr = it.now > 0 ? `${(it.val / it.now).toFixed(1)}×` : "—";
 
-          // Separate hitboxes for Selected bar and Now (2026) bar
+          // Separate hitboxes for Selected bar and Now (2026) bar (multi-line HTML)
           solGenHitBoxes.push({
-            text: `${it.label} (Selected): ${it.val.toLocaleString()} TWh/yr · ${pctSel}% · ${multStr} Now · Est. ${fmtCost(it.costB)}`,
+            html: `<strong style="color:${it.color};">${it.label} (Selected)</strong><br>${it.val.toLocaleString()} TWh/yr · ${pctSel}% of mix<br>${multStr} Now · Est. ${fmtCost(it.costB)}`,
             x0: padX + i * colW, x1: nowX - 1,
             y0: 22, y1: plotBottom + 18,
             cx: selX + selW / 2, topY: Math.max(26, plotBottom - selH - 12)
           });
           solGenHitBoxes.push({
-            text: `${it.label} (Now 2026): ${(it.now || 0).toLocaleString()} TWh/yr (${it.nowGw.toLocaleString()} GW) · ${pctNow}% of Now · Est. ${fmtCost(it.nowCostB)}`,
+            html: `<strong style="color:#cbd5e1;">${it.label} (Now 2026)</strong><br>${(it.now || 0).toLocaleString()} TWh/yr (${it.nowGw.toLocaleString()} GW)<br>${pctNow}% of Now · Est. ${fmtCost(it.nowCostB)}`,
             x0: nowX - 1, x1: padX + (i + 1) * colW,
             y0: 22, y1: plotBottom + 18,
             cx: nowX + nowW / 2, topY: Math.max(26, plotBottom - nowH - 12)
@@ -13822,20 +13822,20 @@
           .filter(s => s.val > 0)
           .map(s => `${s.label} ${totalStor > 0 ? Math.round((s.val / totalStor) * 100) : 0}%`);
         solGenHitBoxes.push({
-          text: `Selected Storage (${fmtStor(totalStor)}): ` + (selStorParts.length ? selStorParts.join(" · ") : "None"),
+          html: `<strong style="color:#34d399;">Selected Storage (${fmtStor(totalStor)})</strong><br>` + (selStorParts.length ? selStorParts.join(" · ") : "None"),
           x0: sbX, x1: sbX + sbW,
           y0: storY - 12, y1: sbY + sbH + 1,
-          cx: Math.min(w - 140, Math.max(140, w / 2)), topY: sbY - 2
+          cx: w / 2, topY: sbY - 2
         });
 
         const storNote = (cfg.key === "uk")
-          ? "UK Now (40 GWh): ~30 GWh pumped hydro (Dinorwig, Ffestiniog, Cruachan & Foyers) + ~10 GWh grid batteries"
-          : `Global Now (${fmtStor(baseStor)}): ~9.0 TWh pumped hydro + ~0.8 TWh batteries + ~0.5 TWh H₂ + CAES/gravity/flywheels`;
+          ? `<strong style="color:#cbd5e1;">UK Now (40 GWh)</strong><br>~30 GWh pumped hydro (Dinorwig, Ffestiniog, Cruachan &amp; Foyers)<br>+ ~10 GWh grid batteries`
+          : `<strong style="color:#cbd5e1;">Global Now (${fmtStor(baseStor)})</strong><br>~9.0 TWh pumped hydro + ~0.8 TWh batteries<br>+ ~0.5 TWh H₂ + CAES/gravity/flywheels`;
         solGenHitBoxes.push({
-          text: storNote,
+          html: storNote,
           x0: sbX, x1: sbX + sbW,
           y0: sbY + sbH + 1, y1: nbY + 14,
-          cx: Math.min(w - 140, Math.max(140, w / 2)), topY: nbY - 2
+          cx: w / 2, topY: nbY - 2
         });
 
         // Storage legend row
@@ -13865,10 +13865,14 @@
           const y = clientY - rect.top;
           const hit = solGenHitBoxes.find(b => x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1);
           if (!hit) { tip.style.display = "none"; return; }
-          tip.textContent = hit.text;
-          tip.style.left = Math.min(rect.width - 130, Math.max(130, hit.cx)) + "px";
-          tip.style.top = Math.max(26, hit.topY) + "px";
+          tip.innerHTML = hit.html || hit.text || "";
           tip.style.display = "block";
+          const tw = tip.offsetWidth || 200;
+          const th = tip.offsetHeight || 48;
+          const leftPx = Math.min(rect.width - tw - 6, Math.max(6, hit.cx - tw / 2));
+          const topPx = (hit.topY - th - 6 >= 4) ? (hit.topY - th - 6) : Math.min(rect.height - th - 4, hit.topY + 18);
+          tip.style.left = Math.round(leftPx) + "px";
+          tip.style.top = Math.round(topPx) + "px";
         }
         let lpTimer = null;
         canvas.addEventListener("mousemove", (e) => showTip(e.clientX, e.clientY));
@@ -17135,9 +17139,11 @@
             canvas.style.cursor = "pointer";
             if (spikeTip) {
               spikeTip.textContent = hit.title + " · Click to expand";
-              spikeTip.style.left = Math.min(rect.width - 140, Math.max(140, hit.x)) + "px";
-              spikeTip.style.top = Math.max(24, hit.y - 10) + "px";
               spikeTip.style.display = "block";
+              const sw = spikeTip.offsetWidth || 220;
+              const sh = spikeTip.offsetHeight || 36;
+              spikeTip.style.left = Math.round(Math.min(rect.width - sw - 6, Math.max(6, hit.x - sw / 2))) + "px";
+              spikeTip.style.top = Math.round(Math.max(4, hit.y - sh - 8)) + "px";
             }
           } else {
             hoveredSpikeId = null;
