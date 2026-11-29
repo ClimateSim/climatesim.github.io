@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.9.23</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.9.24</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4263,7 +4263,7 @@
           <div style="margin-bottom: 6px;">
             <strong id="octopus-agile-heatmap" tabindex="0" class="dunkel-hash-anchor" title="Hover or long-click for preview-ready share URL (#octopus-agile-heatmap)" style="font-size: 0.78rem; color: #f8fafc; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;">📊 Octopus Agile UK Retail Price Heatmap (2018–2026) <span class="dunkel-hash-label">🔗 #octopus-agile-heatmap</span></strong>
           </div>
-          <canvas id="agileHeatmapCanvas" style="position: relative; inset: auto; width: 100%; height: 155px; display: block; cursor: crosshair;"></canvas>
+          <canvas id="agileHeatmapCanvas" tabindex="0" aria-label="Octopus Agile UK Retail Price Heatmap. Use Arrow keys to move day and month." style="position: relative; inset: auto; width: 100%; height: 155px; display: block; cursor: crosshair; outline: none;"></canvas>
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 0.71rem; color: #94a3b8; font-family: ui-monospace, monospace;">
             <span id="agileRangeLabel">2018 &rarr; 2026 (Left to Right: 107 Months &times; 31 Days)</span>
             <span style="display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;">
@@ -4744,7 +4744,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.9.23</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.9.24</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5218,7 +5218,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.9.23</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.9.24</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -15954,6 +15954,16 @@
       function getFilteredSupplyData() {
         return UK_SUPPLY_DEMAND_WEEKLY.filter((e) => parseInt(e[0].slice(0, 4), 10) >= agileChartStartYear);
       }
+      let agileCursor = null;
+      function updateAgileReadout(data, mIdx, dIdx) {
+        const readout = document.getElementById("agileHoverReadout");
+        if (!readout || !data.length) return;
+        const [ym, days] = data[mIdx];
+        const val = dIdx < days.length ? days[dIdx] : null;
+        if (val !== null && val !== undefined) {
+          readout.textContent = ym.replace(".", "-") + "-" + String(dIdx + 1).padStart(2, "0") + ": " + val + "p/kWh";
+        }
+      }
       function renderAgileHeatmap() {
         const canvas = document.getElementById("agileHeatmapCanvas");
         if (!canvas) return;
@@ -16003,12 +16013,23 @@
             ctx.fillRect(x + 0.3, padTop + d * rowH + 0.3, Math.max(1, colW - 0.8), Math.max(1, rowH - 0.8));
           }
         });
+
+        if (agileCursor && agileCursor.mIdx >= 0 && agileCursor.mIdx < months) {
+          const { mIdx, dIdx } = agileCursor;
+          const days = data[mIdx][1];
+          if (dIdx >= 0 && dIdx < days.length) {
+            const cx = padLeft + mIdx * colW;
+            const cy = padTop + dIdx * rowH;
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 1.6;
+            ctx.strokeRect(cx - 0.5, cy - 0.5, Math.max(3, colW + 0.5), Math.max(3, rowH + 0.5));
+          }
+        }
       }
       (function initAgileHover() {
         const canvas = document.getElementById("agileHeatmapCanvas");
-        const readout = document.getElementById("agileHoverReadout");
-        if (!canvas || !readout) return;
-        function handleMove(clientX, clientY) {
+        if (!canvas) return;
+        function handleMove(clientX, clientY, focusCanvas) {
           const data = getFilteredAgileData();
           if (!data.length) return;
           const rect = canvas.getBoundingClientRect();
@@ -16019,15 +16040,59 @@
           const y = clientY - rect.top - padTop;
           if (x < 0 || x > plotW || y < 0 || y > plotH) return;
           const mIdx = Math.min(data.length - 1, Math.max(0, Math.floor((x / plotW) * data.length)));
-          const dIdx = Math.min(30, Math.max(0, Math.floor((y / plotH) * 31)));
-          const [ym, days] = data[mIdx];
-          const val = dIdx < days.length ? days[dIdx] : null;
-          if (val !== null && val !== undefined) {
-            readout.textContent = ym.replace(".", "-") + "-" + String(dIdx + 1).padStart(2, "0") + ": " + val + "p/kWh";
+          const dIdx = Math.min(data[mIdx][1].length - 1, Math.max(0, Math.floor((y / plotH) * 31)));
+          agileCursor = { mIdx, dIdx };
+          updateAgileReadout(data, mIdx, dIdx);
+          renderAgileHeatmap();
+          if (focusCanvas) {
+            try { canvas.focus({ preventScroll: true }); } catch (_) {}
           }
         }
-        canvas.addEventListener("mousemove", (e) => handleMove(e.clientX, e.clientY));
-        canvas.addEventListener("click", (e) => handleMove(e.clientX, e.clientY));
+        canvas.addEventListener("mousemove", (e) => handleMove(e.clientX, e.clientY, false));
+        canvas.addEventListener("click", (e) => handleMove(e.clientX, e.clientY, true));
+        canvas.addEventListener("keydown", (e) => {
+          const data = getFilteredAgileData();
+          if (!data.length) return;
+          if (!agileCursor) {
+            agileCursor = (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "End")
+              ? { mIdx: data.length - 1, dIdx: data[data.length - 1][1].length - 1 }
+              : { mIdx: 0, dIdx: 0 };
+          }
+          let { mIdx, dIdx } = agileCursor;
+          const mStep = e.shiftKey ? 12 : 1;
+          if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            mIdx = Math.max(0, mIdx - mStep);
+            dIdx = Math.min(dIdx, data[mIdx][1].length - 1);
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            mIdx = Math.min(data.length - 1, mIdx + mStep);
+            dIdx = Math.min(dIdx, data[mIdx][1].length - 1);
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            if (dIdx > 0) dIdx--;
+            else if (mIdx > 0) { mIdx--; dIdx = data[mIdx][1].length - 1; }
+          } else if (e.key === "ArrowDown") {
+            e.preventDefault();
+            if (dIdx < data[mIdx][1].length - 1) dIdx++;
+            else if (mIdx < data.length - 1) { mIdx++; dIdx = 0; }
+          } else if (e.key === "Home") {
+            e.preventDefault();
+            mIdx = 0; dIdx = 0;
+          } else if (e.key === "End") {
+            e.preventDefault();
+            mIdx = data.length - 1; dIdx = data[mIdx][1].length - 1;
+          } else if (e.key === "Escape") {
+            agileCursor = null;
+            renderAgileHeatmap();
+            return;
+          } else {
+            return;
+          }
+          agileCursor = { mIdx, dIdx };
+          updateAgileReadout(data, mIdx, dIdx);
+          renderAgileHeatmap();
+        });
         window.addEventListener("resize", () => {
           if (document.getElementById("appWrapper").classList.contains("dunkel-mode")) renderAgileHeatmap();
         });
@@ -16345,6 +16410,7 @@
             const data = getFilteredSupplyData();
             if (data.length) { supplyCursorIdx = data.length - 1; updateSupplyReadout(data, supplyCursorIdx); renderSupplyDemandChart(supplyCursorIdx); }
           } else if (e.key === "Escape") {
+            agileCursor = null;
             supplyCursorIdx = null;
             renderSupplyDemandChart();
           }
