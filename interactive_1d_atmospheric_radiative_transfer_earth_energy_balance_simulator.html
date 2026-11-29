@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.9.28</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.9.29</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4780,7 +4780,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.9.28</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.9.29</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5254,7 +5254,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.9.28</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.9.29</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -16366,33 +16366,33 @@
       const PRICE_SPIKES_EXPLAINER = [
         {
           id: "sep21", num: "1", week: "2021-09-13",
-          title: "① Sep 2021 (£268/MWh) — Post-COVID LNG Crunch, Calm Wind & IFA1 Cable Fire",
-          body: "As global economies reopened in autumn 2021, Asian and European LNG demand surged while EU gas storage sat at multi-year lows. A calm North Sea week dropped UK wind to 2.4 GW just as a fire at Sellindge (15 Sep 2021) knocked out half of the UK–France IFA1 interconnector (1 GW), forcing 14.2 GW of gas onto the margin."
+          title: "① Sep 2021 (£268/MWh) — Post-COVID LNG Squeeze, Gazprom Storage Drawdown & IFA1 Fire",
+          body: "Geopolitics: As economies reopened, Asia and Europe competed fiercely for LNG while Russia's Gazprom left its European storage unusually empty and withheld spot pipeline sales. Local UK amplifier: a calm North Sea week (2.4 GW wind) plus the 15 Sep Sellindge fire knocking out 1 GW of the UK–France IFA1 interconnector."
         },
         {
           id: "dec21", num: "2", week: "2021-12-13",
-          title: "② Dec 2021 (£307/MWh) — Russian Pipeline Squeeze & French Nuclear Outages",
-          body: "Gazprom curtailed spot gas flows to Europe ahead of 2022, lifting UK Gas SAP to £111/MWh (11.1p/kWh). At the same time, EDF discovered stress-corrosion cracks across French reactors, turning France from a net exporter into an importer during a low-wind (4.3 GW) December week (16.9 GW UK gas)."
+          title: "② Dec 2021 (£307/MWh) — Pre-Invasion Russian Pipeline Squeeze & French Nuclear Outages",
+          body: "Geopolitics: Russia curtailed spot pipeline flows (including Yamal–Europe reverse flows) to pressure Europe over Nord Stream 2 certification ahead of 2022, lifting UK Gas SAP to £111/MWh. Compounded by EDF nuclear stress-corrosion outages turning France into an importer during a low-wind (4.3 GW) week."
         },
         {
           id: "mar22", num: "3", week: "2022-03-07",
-          title: "③ Mar 2022 (£310/MWh) — Ukraine Invasion & Gas Supply Panic",
-          body: "Immediately after Russia's full-scale invasion of Ukraine (24 Feb 2022), European wholesale gas markets spiked on fears of sanctions and sudden pipeline cut-offs. UK Gas SAP surged to £126/MWh, pushing wholesale electricity to £310/MWh even though UK wind was healthy (11.1 GW)."
+          title: "③ Mar 2022 (£310/MWh) — Russia's Invasion of Ukraine & Sanctions Panic",
+          body: "Geopolitics: Following Russia's full-scale invasion of Ukraine (24 Feb 2022), European gas markets panicked over potential sanctions and abrupt pipeline cut-offs. UK Gas SAP jumped to £126/MWh, driving wholesale electricity to £310/MWh even with healthy UK wind (11.1 GW)."
         },
         {
           id: "aug22", num: "4", week: "2022-08-22",
-          title: "④ Aug 2022 (£515/MWh) — Nord Stream 1 Shut-Off & European Summer Drought",
-          body: "Russia cut Nord Stream 1 flows to 20% and then zero while EU countries raced to fill winter gas storage at any price. Simultaneously, a severe European heatwave/drought cut hydro and river-cooled nuclear output, and UK wind fell to 2.3 GW—sending Gas SAP to £172/MWh and wholesale electricity to an all-time weekly peak of £515/MWh (51.5p/kWh)."
+          title: "④ Aug 2022 (£515/MWh) — Nord Stream 1 Shut-Off & EU Storage Mandate Panic",
+          body: "Geopolitics: Gazprom throttled Nord Stream 1 to 20% and then zero while EU nations scrambled to refill winter gas storage at any price, outbidding global LNG buyers. Compounded by European summer drought cutting hydro/nuclear and calm UK wind (2.3 GW), sending Gas SAP to £172/MWh and wholesale electricity to £515/MWh."
         },
         {
           id: "dec22", num: "5", week: "2022-12-12",
-          title: "⑤ Dec 2022 (£358/MWh) — Arctic Freeze & French Nuclear Curtailments",
-          body: "A prolonged December cold snap lifted GB electricity demand to 39.9 GW while North Sea wind averaged 6.7 GW and France's nuclear fleet remained constrained, forcing 18.2 GW of gas CCGTs onto the margin (this peak drove the UK's Energy Price Guarantee bill intervention)."
+          title: "⑤ Dec 2022 (£358/MWh) — First Winter After Nord Stream Loss & Arctic Freeze",
+          body: "Geopolitics: With Russian pipeline flows largely severed (and Nord Stream sabotaged in Sep 2022), Europe entered winter reliant on global LNG and Norwegian gas. A severe December freeze lifted GB demand to 39.9 GW alongside French nuclear constraints, forcing 18.2 GW of UK gas onto the margin."
         },
         {
           id: "nov26", num: "6", week: "2026-11-02",
-          title: "⑥ Nov 2026 (£215/MWh) — Autumn Wind Drought & High Winter Gas",
-          body: "Calm early-November anticyclones dropped UK wind output to 5.7 GW as winter demand climbed toward 36–41 GW, forcing 14–17 GW of gas onto the margin while Gas SAP held around £76–85/MWh—driving Octopus Agile retail bills to 42.7p/kWh monthly average (56p daily peak)."
+          title: "⑥ Nov 2026 (£215/MWh) — Strait of Hormuz / Qatari LNG Shock & Autumn Wind Drought",
+          body: "Geopolitics: Middle East hostilities involving Iran, Israel, and the US disrupted Strait of Hormuz shipping and curtailed Qatari LNG exports (including strikes near Ras Laffan), sparking a Europe–Asia bidding war for US LNG against tight EU storage. Gas SAP doubled back to £75–85/MWh, amplifying Oct–Nov 2026 low-wind weeks (5.7 GW wind) into £215/MWh wholesale electricity and 42.7p/kWh Octopus Agile bills."
         }
       ];
       let activeSpikeId = null;
