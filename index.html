@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.4</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.5</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4782,7 +4782,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.4</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.5</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5256,7 +5256,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.4</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.5</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -13583,20 +13583,38 @@
           ? getSolutionsRegionConfig()
           : { goalTwh: 75000, baseStor: 10.57, baseMap: { solar: 1600, wind: 2300, nuclear: 2650, hydro: 4300, biogeo: 800, batt: 0.8, pumped: 9.0, caes: 0.2, grav: 0.05, fly: 0.02, h2: 0.5 } };
         const bm = cfg.baseMap || { solar: 1600, wind: 2300, nuclear: 2650, hydro: 4300, biogeo: 800, batt: 0.8, pumped: 9.0, caes: 0.2, grav: 0.05, fly: 0.02, h2: 0.5 };
-        const maxGen = Math.max(genSolar, genWind, genNuclear, genHydro, genBioGeo, bm.solar, bm.wind, bm.nuclear, bm.hydro, bm.biogeo, 1) * 1.18;
+        const totalNowGen = (bm.solar || 0) + (bm.wind || 0) + (bm.nuclear || 0) + (bm.hydro || 0) + (bm.biogeo || 0);
+
+        const toGw = (twh, cf) => Math.round((twh * 1000) / (8760 * cf));
+        const fmtCost = (bYr) => bYr >= 1000 ? `$${(bYr / 1000).toFixed(2)}T/yr` : `$${Math.round(bYr).toLocaleString()}B/yr`;
 
         const genItems = [
-          { label: "Solar PV", val: genSolar, now: bm.solar, color: "#facc15" },
-          { label: "Wind", val: genWind, now: bm.wind, color: "#38bdf8" },
-          { label: "Nuclear", val: genNuclear, now: bm.nuclear, color: "#a855f7" },
-          { label: "Hydro", val: genHydro, now: bm.hydro, color: "#10b981" },
-          { label: "Geo/Bio", val: genBioGeo, now: bm.biogeo, color: "#34d399" }
-        ];
+          { label: "Solar PV", val: genSolar, now: bm.solar, cf: 0.18, lcoe: 0.04, color: "#facc15" },
+          { label: "Wind", val: genWind, now: bm.wind, cf: 0.38, lcoe: 0.05, color: "#38bdf8" },
+          { label: "Nuclear", val: genNuclear, now: bm.nuclear, cf: 0.85, lcoe: 0.10, color: "#a855f7" },
+          { label: "Hydro", val: genHydro, now: bm.hydro, cf: 0.40, lcoe: 0.06, color: "#10b981" },
+          { label: "Geo/Bio", val: genBioGeo, now: bm.biogeo, cf: 0.75, lcoe: 0.075, color: "#34d399" }
+        ].map((it) => ({
+          ...it,
+          gw: toGw(it.val, it.cf),
+          nowGw: toGw(it.now || 0, it.cf),
+          costB: it.val * it.lcoe,
+          nowCostB: (it.now || 0) * it.lcoe
+        }));
+
+        const totalSolCostB = genItems.reduce((s, x) => s + x.costB, 0);
+        const totalNowCostB = genItems.reduce((s, x) => s + x.nowCostB, 0);
+
+        if (badge) {
+          badge.textContent = `Est. ${fmtCost(totalSolCostB)} (Now: ${fmtCost(totalNowCostB)}) · ${totalStor.toFixed(1)} TWh storage`;
+        }
+
+        const maxGw = Math.max(...genItems.map(x => Math.max(x.gw, x.nowGw)), 1) * 1.22;
 
         ctx.font = "bold 11px system-ui, sans-serif";
         ctx.fillStyle = "#94a3b8";
         ctx.textAlign = "left";
-        ctx.fillText("Clean Generation Mix (TWh/yr · hover/long-click bar for % & ×)", 4, 14);
+        ctx.fillText("Installed Capacity (GW) · hover/long-click bar for TWh, % & cost", 4, 14);
         ctx.font = "10px system-ui, sans-serif";
         const nowLblW = ctx.measureText("Now (2026)").width;
         const selLblW = ctx.measureText("Selected").width;
@@ -13617,8 +13635,8 @@
         const plotH = plotBottom - plotTop;
         const padX = 14;
         const colW = (w - padX * 2) / genItems.length;
-        const selW = Math.min(34, colW * 0.42);
-        const nowW = Math.min(18, colW * 0.22);
+        const selW = Math.min(34, colW * 0.40);
+        const nowW = Math.min(22, colW * 0.26);
 
         ctx.strokeStyle = "rgba(255,255,255,0.12)";
         ctx.lineWidth = 1;
@@ -13630,39 +13648,48 @@
         solGenHitBoxes = [];
         genItems.forEach((it, i) => {
           const cx = padX + i * colW + colW / 2;
-          const totalPairW = selW + 3 + nowW;
+          const totalPairW = selW + 4 + nowW;
           const selX = cx - totalPairW / 2;
-          const nowX = selX + selW + 3;
+          const nowX = selX + selW + 4;
 
-          const selH = Math.min(plotH, Math.max(it.val > 0 ? 3 : 0, (it.val / maxGen) * plotH));
-          const nowH = Math.min(plotH, Math.max((it.now || 0) > 0 ? 3 : 0, ((it.now || 0) / maxGen) * plotH));
+          const selH = Math.min(plotH, Math.max(it.gw > 0 ? 3 : 0, (it.gw / maxGw) * plotH));
+          const nowH = Math.min(plotH, Math.max(it.nowGw > 0 ? 3 : 0, (it.nowGw / maxGw) * plotH));
 
           // Selected vertical bar
           ctx.fillStyle = it.color;
           ctx.fillRect(selX, plotBottom - selH, selW, selH);
 
           // Now (2026) vertical bar
-          ctx.fillStyle = "rgba(148, 163, 184, 0.55)";
+          ctx.fillStyle = "rgba(148, 163, 184, 0.58)";
           ctx.fillRect(nowX, plotBottom - nowH, nowW, nowH);
 
-          // TWh number above Selected bar
+          // GW number above Selected bar
           ctx.fillStyle = "#f8fafc";
           ctx.font = "bold 10px ui-monospace, monospace";
           ctx.textAlign = "center";
-          ctx.fillText(it.val.toLocaleString(), cx, Math.max(28, plotBottom - selH - 5));
+          ctx.fillText(it.gw.toLocaleString() + " GW", cx, Math.max(28, plotBottom - selH - 5));
 
           // Label below baseline
           ctx.fillStyle = "#cbd5e1";
           ctx.font = "11px system-ui, sans-serif";
           ctx.fillText(it.label, cx, plotBottom + 14);
 
-          const pct = totalGen > 0 ? ((it.val / totalGen) * 100).toFixed(0) : "0";
+          const pctSel = totalGen > 0 ? ((it.val / totalGen) * 100).toFixed(0) : "0";
+          const pctNow = totalNowGen > 0 ? ((it.now / totalNowGen) * 100).toFixed(0) : "0";
           const multStr = it.now > 0 ? `${(it.val / it.now).toFixed(1)}×` : "—";
+
+          // Separate hitboxes for Selected bar and Now (2026) bar
           solGenHitBoxes.push({
-            label: it.label, val: it.val, pct, multStr,
-            x0: padX + i * colW, x1: padX + (i + 1) * colW,
+            text: `${it.label} (Selected): ${it.val.toLocaleString()} TWh/yr · ${pctSel}% · ${multStr} Now · Est. ${fmtCost(it.costB)}`,
+            x0: padX + i * colW, x1: nowX - 1,
             y0: 22, y1: plotBottom + 18,
-            cx, topY: Math.max(26, plotBottom - selH - 12)
+            cx: selX + selW / 2, topY: Math.max(26, plotBottom - selH - 12)
+          });
+          solGenHitBoxes.push({
+            text: `${it.label} (Now 2026): ${(it.now || 0).toLocaleString()} TWh/yr (${it.nowGw.toLocaleString()} GW) · ${pctNow}% of Now · Est. ${fmtCost(it.nowCostB)}`,
+            x0: nowX - 1, x1: padX + (i + 1) * colW,
+            y0: 22, y1: plotBottom + 18,
+            cx: nowX + nowW / 2, topY: Math.max(26, plotBottom - nowH - 12)
           });
         });
 
@@ -13731,7 +13758,7 @@
           const y = clientY - rect.top;
           const hit = solGenHitBoxes.find(b => x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1);
           if (!hit) { tip.style.display = "none"; return; }
-          tip.textContent = `${hit.label}: ${hit.val.toLocaleString()} TWh/yr · ${hit.pct}% of mix · ${hit.multStr} Now (2026)`;
+          tip.textContent = hit.text;
           tip.style.left = Math.min(rect.width - 130, Math.max(130, hit.cx)) + "px";
           tip.style.top = Math.max(26, hit.topY) + "px";
           tip.style.display = "block";
