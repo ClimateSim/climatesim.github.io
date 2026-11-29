@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.9.24</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.9.25</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -3903,7 +3903,25 @@
 
     <!-- DEDICATED INTERACTIVE PAGE: POSSIBLE SOLUTIONS & GRID STORAGE (REPLACING 41 GT/YR FOSSIL ENERGY) -->
     <div class="solutions-view" id="solutionsView">
-      
+
+      <!-- Scope Checkboxes: UK & Rest of World -->
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 10px; padding: 8px 14px;">
+        <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 0.82rem; font-weight: 700; color: #f8fafc;">
+          <span style="color: var(--cyan);">Scope:</span>
+          <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+            <input type="checkbox" id="chkSolUK" checked style="accent-color: #38bdf8; width: 15px; height: 15px; cursor: pointer;">
+            <span>🇬🇧 UK</span>
+          </label>
+          <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+            <input type="checkbox" id="chkSolRoW" checked style="accent-color: #10b981; width: 15px; height: 15px; cursor: pointer;">
+            <span>🌍 Rest of World</span>
+          </label>
+        </div>
+        <div id="solScopeSummary" style="font-size: 0.74rem; color: #94a3b8; font-family: ui-monospace, monospace;">
+          Global (UK + Rest of World) · Goal: 75,000 TWh/yr · Baseline: 41.0 Gt CO₂/yr
+        </div>
+      </div>
+
       <!-- Top Real-Time Metrics Strip -->
       <div class="top-stats-strip" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 0;">
         <div class="stat-card">
@@ -3937,7 +3955,7 @@
             <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
               <span>⚡</span> Clean Energy Generation Mix
             </div>
-            <span class="badge badge-cyan" onclick="openWhy75kModal()" style="cursor: pointer;" title="Click to explain why the goal is 75,000 TWh">Useful TWh Goal: 75,000 ⓘ</span>
+            <span class="badge badge-cyan" id="solLeftGoalBadge" onclick="openWhy75kModal()" style="cursor: pointer;" title="Click to explain why the goal is 75,000 TWh">Useful TWh Goal: 75,000 ⓘ</span>
           </div>
 
           <p style="font-size: 0.77rem; color: var(--text-muted); line-height: 1.4; margin-top: 2px; margin-bottom: 12px;">
@@ -4744,7 +4762,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.9.24</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.9.25</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5218,7 +5236,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.9.24</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.9.25</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -13443,21 +13461,25 @@
           }
         }
 
-        document.getElementById("lblSolSolar").innerHTML = formatBuildBadge(genSolar, 1600, "TWh/yr");
-        document.getElementById("lblSolWind").innerHTML = formatBuildBadge(genWind, 2300, "TWh/yr");
-        document.getElementById("lblSolNuclear").innerHTML = formatBuildBadge(genNuclear, 2650, "TWh/yr");
-        document.getElementById("lblSolHydro").innerHTML = formatBuildBadge(genHydro, 4300, "TWh/yr");
-        document.getElementById("lblSolBioGeo").innerHTML = formatBuildBadge(genBioGeo, 800, "TWh/yr");
+        const cfg = (typeof getSolutionsRegionConfig === "function")
+          ? getSolutionsRegionConfig()
+          : { goalTwh: 75000.0, fossilGt: 41.0, baseGen: 11650, baseStor: 10.57, storReq: 30.0, baseMap: { solar: 1600, wind: 2300, nuclear: 2650, hydro: 4300, biogeo: 800, batt: 0.8, pumped: 9.0, caes: 0.2, grav: 0.05, fly: 0.02, h2: 0.5 } };
+        const bm = cfg.baseMap;
+        document.getElementById("lblSolSolar").innerHTML = formatBuildBadge(genSolar, bm.solar, "TWh/yr");
+        document.getElementById("lblSolWind").innerHTML = formatBuildBadge(genWind, bm.wind, "TWh/yr");
+        document.getElementById("lblSolNuclear").innerHTML = formatBuildBadge(genNuclear, bm.nuclear, "TWh/yr");
+        document.getElementById("lblSolHydro").innerHTML = formatBuildBadge(genHydro, bm.hydro, "TWh/yr");
+        document.getElementById("lblSolBioGeo").innerHTML = formatBuildBadge(genBioGeo, bm.biogeo, "TWh/yr");
 
-        document.getElementById("lblSolBattery").innerHTML = formatBuildBadge(storBattery, 0.8, "TWh");
-        document.getElementById("lblSolPumped").innerHTML = formatBuildBadge(storPumped, 9.0, "TWh");
-        document.getElementById("lblSolCaes").innerHTML = formatBuildBadge(storCaes, 0.2, "TWh");
-        document.getElementById("lblSolGravity").innerHTML = formatBuildBadge(storGravity, 0.05, "TWh");
-        document.getElementById("lblSolFlywheel").innerHTML = formatBuildBadge(storFlywheel, 0.02, "TWh");
-        document.getElementById("lblSolH2").innerHTML = formatBuildBadge(storH2, 0.5, "TWh");
+        document.getElementById("lblSolBattery").innerHTML = formatBuildBadge(storBattery, bm.batt, "TWh");
+        document.getElementById("lblSolPumped").innerHTML = formatBuildBadge(storPumped, bm.pumped, "TWh");
+        document.getElementById("lblSolCaes").innerHTML = formatBuildBadge(storCaes, bm.caes, "TWh");
+        document.getElementById("lblSolGravity").innerHTML = formatBuildBadge(storGravity, bm.grav, "TWh");
+        document.getElementById("lblSolFlywheel").innerHTML = formatBuildBadge(storFlywheel, bm.fly, "TWh");
+        document.getElementById("lblSolH2").innerHTML = formatBuildBadge(storH2, bm.h2, "TWh");
 
         const totalCleanGen = genSolar + genWind + genNuclear + genHydro + genBioGeo;
-        const usefulGoalTwh = 75000.0;
+        const usefulGoalTwh = cfg.goalTwh;
         const totalStorageTwh = storBattery + storPumped + storCaes + storGravity + storFlywheel + storH2;
 
         const variableGen = genSolar + genWind;
@@ -13465,14 +13487,14 @@
         const varFrac = totalCleanGen > 0 ? (variableGen / totalCleanGen) : 0;
 
         // Storage firming adequacy
-        const dailyUsefulDemand = usefulGoalTwh / 365.25; // ~205.3 TWh/day
+        const dailyUsefulDemand = usefulGoalTwh / 365.25;
         const storageBufferDays = totalStorageTwh / dailyUsefulDemand;
-        const reqStorageBuffer = varFrac * 30.0; // Needs up to ~30 TWh if 100% variable
-        const storageAdequacy = Math.min(1.0, totalStorageTwh / Math.max(1.0, reqStorageBuffer));
+        const reqStorageBuffer = varFrac * cfg.storReq;
+        const storageAdequacy = Math.min(1.0, totalStorageTwh / Math.max(0.05, reqStorageBuffer));
         const gridFirmingScore = Math.round(((1.0 - varFrac) * 1.0 + varFrac * (0.65 + 0.35 * storageAdequacy)) * 100);
 
         const effectiveCleanUseful = totalCleanGen * (gridFirmingScore / 100.0);
-        const fossilDisplacedGt = Math.min(41.0, (effectiveCleanUseful / usefulGoalTwh) * 41.0);
+        const fossilDisplacedGt = Math.min(cfg.fossilGt, (effectiveCleanUseful / usefulGoalTwh) * cfg.fossilGt);
         const remainingFossilGt = Math.max(0, 41.0 - fossilDisplacedGt);
 
         const netPpmRate = (remainingFossilGt * 0.46) / 7.824;
@@ -13480,21 +13502,21 @@
 
         // Update Top Stat Badges
         const pctGoal = ((totalCleanGen / usefulGoalTwh) * 100).toFixed(1);
-        const totalGenMult = (totalCleanGen / 11650).toFixed(1);
-        const totalGenAdd = Math.max(0, totalCleanGen - 11650);
+        const totalGenMult = (totalCleanGen / Math.max(1, cfg.baseGen)).toFixed(1);
+        const totalGenAdd = Math.max(0, totalCleanGen - cfg.baseGen);
         document.getElementById("solStatGenVal").innerHTML = `${totalCleanGen.toLocaleString()} <span style="font-size: 0.8rem; color: var(--text-muted);">TWh/yr</span>`;
         document.getElementById("solStatGenSub").textContent = `${pctGoal}% of goal · Total Build: ${totalGenMult}× fleet (+${totalGenAdd.toLocaleString()} TWh/yr)`;
 
-        document.getElementById("solStatDisplacedVal").innerHTML = `${fossilDisplacedGt.toFixed(1)} <span style="font-size: 0.8rem; color: var(--text-muted);">Gt CO₂/yr</span>`;
-        document.getElementById("solStatDisplacedSub").textContent = `${remainingFossilGt.toFixed(1)} Gt CO₂/yr remaining emissions`;
+        document.getElementById("solStatDisplacedVal").innerHTML = `${fossilDisplacedGt.toFixed(2)} <span style="font-size: 0.8rem; color: var(--text-muted);">Gt CO₂/yr</span>`;
+        document.getElementById("solStatDisplacedSub").textContent = `${(cfg.fossilGt - fossilDisplacedGt).toFixed(2)} Gt CO₂/yr remaining in scope (${remainingFossilGt.toFixed(1)} Gt global)`;
 
         document.getElementById("solStatGrowthVal").innerHTML = `${netPpmRate >= 0 ? '+' : ''}${netPpmRate.toFixed(2)} <span style="font-size: 0.8rem; color: var(--text-muted);">ppm/yr</span>`;
-        document.getElementById("solStatGrowthSub").textContent = `${netPpmRate >= 0 ? '+' : ''}${warmingRateDecade.toFixed(2)} °C/decade warming pace`;
+        document.getElementById("solStatGrowthSub").textContent = `${netPpmRate >= 0 ? '+' : ''}${warmingRateDecade.toFixed(2)} °C/decade global pace`;
 
-        const storMult = (totalStorageTwh / 10.57).toFixed(1);
-        const storAdd = Math.max(0, totalStorageTwh - 10.57);
+        const storMult = (totalStorageTwh / Math.max(0.01, cfg.baseStor)).toFixed(1);
+        const storAdd = Math.max(0, totalStorageTwh - cfg.baseStor);
         document.getElementById("solStatFirmingVal").innerHTML = `${gridFirmingScore}% <span style="font-size: 0.8rem; color: var(--text-muted);">Reliability</span>`;
-        document.getElementById("solStatFirmingSub").textContent = `Buffer: ~${storageBufferDays.toFixed(1)} days (${totalStorageTwh.toFixed(1)} TWh · ${storMult}× build, +${storAdd.toFixed(1)} TWh)`;
+        document.getElementById("solStatFirmingSub").textContent = `Buffer: ~${storageBufferDays.toFixed(1)} days (${totalStorageTwh.toFixed(2)} TWh · ${storMult}× build, +${storAdd.toFixed(2)} TWh)`;
 
         drawSolutionsChart();
       }
@@ -13532,17 +13554,20 @@
         const storFlywheel = parseFloat(sliderSolFlywheel.value);
         const storH2 = parseFloat(sliderSolH2.value);
 
+        const cfgD = (typeof getSolutionsRegionConfig === "function")
+          ? getSolutionsRegionConfig()
+          : { goalTwh: 75000.0, fossilGt: 41.0, storReq: 30.0 };
         const totalCleanGen = genSolar + genWind + genNuclear + genHydro + genBioGeo;
-        const usefulGoalTwh = 75000.0;
+        const usefulGoalTwh = cfgD.goalTwh;
         const totalStorageTwh = storBattery + storPumped + storCaes + storGravity + storFlywheel + storH2;
         const variableGen = genSolar + genWind;
         const varFrac = totalCleanGen > 0 ? (variableGen / totalCleanGen) : 0;
-        const reqStorageBuffer = varFrac * 30.0;
-        const storageAdequacy = Math.min(1.0, totalStorageTwh / Math.max(1.0, reqStorageBuffer));
+        const reqStorageBuffer = varFrac * cfgD.storReq;
+        const storageAdequacy = Math.min(1.0, totalStorageTwh / Math.max(0.05, reqStorageBuffer));
         const gridFirmingScore = (1.0 - varFrac) * 1.0 + varFrac * (0.65 + 0.35 * storageAdequacy);
 
         const effectiveCleanUseful = totalCleanGen * gridFirmingScore;
-        const fossilDisplacedGt = Math.min(41.0, (effectiveCleanUseful / usefulGoalTwh) * 41.0);
+        const fossilDisplacedGt = Math.min(cfgD.fossilGt, (effectiveCleanUseful / usefulGoalTwh) * cfgD.fossilGt);
         const finalRemainingGt = Math.max(0, 41.0 - fossilDisplacedGt);
 
         // Multi-year integration: 2026 to 2100 (75 years)
@@ -13746,6 +13771,60 @@
         solCtx.restore();
       }
 
+      function getSolutionsRegionConfig() {
+        const ukEl = document.getElementById("chkSolUK");
+        const rowEl = document.getElementById("chkSolRoW");
+        const uk = ukEl ? ukEl.checked : true;
+        const row = rowEl ? rowEl.checked : true;
+        if (uk && !row) {
+          return {
+            key: "uk",
+            label: "UK Only",
+            goalTwh: 650,
+            fossilGt: 0.38,
+            baseGen: 175,
+            baseStor: 0.04,
+            storReq: 15.0,
+            baseMap: { solar: 16, wind: 95, nuclear: 42, hydro: 6, biogeo: 16, batt: 0.01, pumped: 0.03, caes: 0.0, grav: 0.0, fly: 0.0, h2: 0.0 },
+            bounds: {
+              solar: [0, 250, 5], wind: [0, 450, 5], nuclear: [0, 200, 5], hydro: [0, 40, 2], biogeo: [0, 80, 2],
+              batt: [0, 5, 0.05], pumped: [0, 5, 0.05], caes: [0, 5, 0.05], grav: [0, 2, 0.05], fly: [0, 1, 0.02], h2: [0, 15, 0.25]
+            }
+          };
+        }
+        if (!uk && row) {
+          return {
+            key: "row",
+            label: "Rest of World (excl. UK)",
+            goalTwh: 74350,
+            fossilGt: 40.62,
+            baseGen: 11475,
+            baseStor: 10.53,
+            storReq: 30.0,
+            baseMap: { solar: 1584, wind: 2205, nuclear: 2608, hydro: 4294, biogeo: 784, batt: 0.79, pumped: 8.97, caes: 0.2, grav: 0.05, fly: 0.02, h2: 0.5 },
+            bounds: {
+              solar: [0, 50000, 500], wind: [0, 40000, 500], nuclear: [0, 20000, 250], hydro: [0, 10000, 200], biogeo: [0, 10000, 100],
+              batt: [0, 50, 0.5], pumped: [0, 40, 0.5], caes: [0, 20, 0.2], grav: [0, 15, 0.2], fly: [0, 5, 0.1], h2: [0, 50, 0.5]
+            }
+          };
+        }
+        return {
+          key: "global",
+          label: "Global (UK + Rest of World)",
+          goalTwh: 75000,
+          fossilGt: 41.0,
+          baseGen: 11650,
+          baseStor: 10.57,
+          storReq: 30.0,
+          baseMap: { solar: 1600, wind: 2300, nuclear: 2650, hydro: 4300, biogeo: 800, batt: 0.8, pumped: 9.0, caes: 0.2, grav: 0.05, fly: 0.02, h2: 0.5 },
+          bounds: {
+            solar: [0, 50000, 500], wind: [0, 40000, 500], nuclear: [0, 20000, 250], hydro: [0, 10000, 200], biogeo: [0, 10000, 100],
+            batt: [0, 50, 0.5], pumped: [0, 40, 0.5], caes: [0, 20, 0.2], grav: [0, 15, 0.2], fly: [0, 5, 0.1], h2: [0, 50, 0.5]
+          }
+        };
+      }
+      window.getSolutionsRegionConfig = getSolutionsRegionConfig;
+
       function initSolutionsView() {
         if (!sliderSolSolar) return;
 
@@ -13763,37 +13842,86 @@
           }
         });
 
-        // Presets
-        const presets = {
+        // Presets (Global, UK-only, and Rest-of-World scaled)
+        const globalPresets = {
           presetSolBaseline: { solar: 1600, wind: 2300, nuclear: 2650, hydro: 4300, biogeo: 800, batt: 0.8, pumped: 9.0, caes: 0.2, grav: 0.05, fly: 0.02, h2: 0.5 },
           presetSolNZE: { solar: 24000, wind: 18000, nuclear: 5500, hydro: 7000, biogeo: 3500, batt: 16.0, pumped: 18.0, caes: 4.0, grav: 2.0, fly: 0.5, h2: 12.0 },
           presetSol100Ren: { solar: 38000, wind: 26000, nuclear: 1500, hydro: 6500, biogeo: 3000, batt: 28.0, pumped: 24.0, caes: 8.0, grav: 5.0, fly: 1.0, h2: 25.0 },
           presetSolNuclear: { solar: 14000, wind: 10000, nuclear: 20000, hydro: 6000, biogeo: 2500, batt: 8.0, pumped: 12.0, caes: 2.0, grav: 1.5, fly: 0.8, h2: 6.0 },
           presetSolBalanced: { solar: 22000, wind: 16000, nuclear: 10000, hydro: 6000, biogeo: 3000, batt: 14.0, pumped: 16.0, caes: 4.0, grav: 3.0, fly: 0.6, h2: 10.0 }
         };
+        const ukPresets = {
+          presetSolBaseline: { solar: 16, wind: 95, nuclear: 42, hydro: 6, biogeo: 16, batt: 0.01, pumped: 0.03, caes: 0.0, grav: 0.0, fly: 0.0, h2: 0.0 },
+          presetSolNZE: { solar: 120, wind: 340, nuclear: 120, hydro: 10, biogeo: 45, batt: 0.2, pumped: 0.1, caes: 0.5, grav: 0.0, fly: 0.02, h2: 10.0 },
+          presetSol100Ren: { solar: 160, wind: 440, nuclear: 0, hydro: 12, biogeo: 38, batt: 0.35, pumped: 0.15, caes: 1.0, grav: 0.1, fly: 0.05, h2: 14.0 },
+          presetSolNuclear: { solar: 80, wind: 240, nuclear: 200, hydro: 10, biogeo: 35, batt: 0.1, pumped: 0.08, caes: 0.2, grav: 0.0, fly: 0.02, h2: 4.0 },
+          presetSolBalanced: { solar: 110, wind: 320, nuclear: 150, hydro: 10, biogeo: 40, batt: 0.2, pumped: 0.1, caes: 0.4, grav: 0.0, fly: 0.02, h2: 8.0 }
+        };
 
-        Object.keys(presets).forEach(btnId => {
+        function applyPresetValues(presetId) {
+          const cfg = getSolutionsRegionConfig();
+          const b = cfg.bounds;
+          const setBounds = (el, arr) => { if (el) { el.min = arr[0]; el.max = arr[1]; el.step = arr[2]; } };
+          setBounds(sliderSolSolar, b.solar); setBounds(sliderSolWind, b.wind); setBounds(sliderSolNuclear, b.nuclear);
+          setBounds(sliderSolHydro, b.hydro); setBounds(sliderSolBioGeo, b.biogeo);
+          setBounds(sliderSolBattery, b.batt); setBounds(sliderSolPumped, b.pumped); setBounds(sliderSolCaes, b.caes);
+          setBounds(sliderSolGravity, b.grav); setBounds(sliderSolFlywheel, b.fly); setBounds(sliderSolH2, b.h2);
+
+          let p;
+          if (cfg.key === "uk") {
+            p = ukPresets[presetId] || ukPresets.presetSolBaseline;
+          } else if (cfg.key === "row") {
+            const gp = globalPresets[presetId] || globalPresets.presetSolBaseline;
+            const up = ukPresets[presetId] || ukPresets.presetSolBaseline;
+            p = {};
+            Object.keys(gp).forEach(k => { p[k] = Math.max(0, +(gp[k] - up[k]).toFixed(2)); });
+          } else {
+            p = globalPresets[presetId] || globalPresets.presetSolBaseline;
+          }
+          sliderSolSolar.value = p.solar;
+          sliderSolWind.value = p.wind;
+          sliderSolNuclear.value = p.nuclear;
+          sliderSolHydro.value = p.hydro;
+          sliderSolBioGeo.value = p.biogeo;
+          sliderSolBattery.value = p.batt;
+          sliderSolPumped.value = p.pumped;
+          sliderSolCaes.value = p.caes;
+          sliderSolGravity.value = p.grav;
+          sliderSolFlywheel.value = p.fly;
+          sliderSolH2.value = p.h2;
+
+          const topGoal = document.getElementById("solBadgeGoal");
+          const leftGoal = document.getElementById("solLeftGoalBadge");
+          const summaryEl = document.getElementById("solScopeSummary");
+          if (topGoal) topGoal.textContent = `Goal: ${cfg.goalTwh.toLocaleString()} TWh ⓘ`;
+          if (leftGoal) leftGoal.textContent = `Useful TWh Goal: ${cfg.goalTwh.toLocaleString()} ⓘ`;
+          if (summaryEl) summaryEl.textContent = `${cfg.label} · Goal: ${cfg.goalTwh.toLocaleString()} TWh/yr · Baseline: ${cfg.fossilGt} Gt CO₂/yr`;
+          updateSolutionsCalculations();
+        }
+
+        Object.keys(globalPresets).forEach(btnId => {
           const btn = document.getElementById(btnId);
           if (btn) {
             btn.addEventListener("click", () => {
               document.querySelectorAll("#solutionsView .budget-preset-btn").forEach(b => b.classList.remove("active"));
               btn.classList.add("active");
-              const p = presets[btnId];
-              sliderSolSolar.value = p.solar;
-              sliderSolWind.value = p.wind;
-              sliderSolNuclear.value = p.nuclear;
-              sliderSolHydro.value = p.hydro;
-              sliderSolBioGeo.value = p.biogeo;
-              sliderSolBattery.value = p.batt;
-              sliderSolPumped.value = p.pumped;
-              sliderSolCaes.value = p.caes;
-              sliderSolGravity.value = p.grav;
-              sliderSolFlywheel.value = p.fly;
-              sliderSolH2.value = p.h2;
-              updateSolutionsCalculations();
+              applyPresetValues(btnId);
             });
           }
         });
+
+        const chkUK = document.getElementById("chkSolUK");
+        const chkRoW = document.getElementById("chkSolRoW");
+        function handleScopeChange(changed) {
+          if (chkUK && chkRoW && !chkUK.checked && !chkRoW.checked) {
+            if (changed === chkUK) chkRoW.checked = true;
+            else chkUK.checked = true;
+          }
+          const activeBtn = document.querySelector("#solutionsView .budget-preset-btn.active");
+          applyPresetValues(activeBtn ? activeBtn.id : "presetSolBaseline");
+        }
+        if (chkUK) chkUK.addEventListener("change", () => handleScopeChange(chkUK));
+        if (chkRoW) chkRoW.addEventListener("change", () => handleScopeChange(chkRoW));
 
         if (solutionsChart) {
           solutionsChart.addEventListener("mousemove", e => {
