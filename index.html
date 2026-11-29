@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.0</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.1</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4784,7 +4784,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.0</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.1</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5258,7 +5258,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.0</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.1</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -13582,78 +13582,102 @@
 
         const cfg = (typeof getSolutionsRegionConfig === "function")
           ? getSolutionsRegionConfig()
-          : { goalTwh: 75000 };
-        const maxGen = Math.max(cfg.goalTwh * 0.65, genSolar, genWind, genNuclear, genHydro, genBioGeo, 1);
+          : { goalTwh: 75000, baseStor: 10.57, baseMap: { solar: 1600, wind: 2300, nuclear: 2650, hydro: 4300, biogeo: 800, batt: 0.8, pumped: 9.0, caes: 0.2, grav: 0.05, fly: 0.02, h2: 0.5 } };
+        const bm = cfg.baseMap || { solar: 1600, wind: 2300, nuclear: 2650, hydro: 4300, biogeo: 800, batt: 0.8, pumped: 9.0, caes: 0.2, grav: 0.05, fly: 0.02, h2: 0.5 };
+        const maxGen = Math.max(cfg.goalTwh * 0.65, genSolar, genWind, genNuclear, genHydro, genBioGeo, bm.solar, bm.wind, bm.nuclear, bm.hydro, bm.biogeo, 1);
 
         const genItems = [
-          { label: "Solar PV", val: genSolar, color: "#facc15" },
-          { label: "Wind", val: genWind, color: "#38bdf8" },
-          { label: "Nuclear", val: genNuclear, color: "#a855f7" },
-          { label: "Hydro", val: genHydro, color: "#10b981" },
-          { label: "Geo/Bio", val: genBioGeo, color: "#34d399" }
+          { label: "Solar PV", val: genSolar, now: bm.solar, color: "#facc15" },
+          { label: "Wind", val: genWind, now: bm.wind, color: "#38bdf8" },
+          { label: "Nuclear", val: genNuclear, now: bm.nuclear, color: "#a855f7" },
+          { label: "Hydro", val: genHydro, now: bm.hydro, color: "#10b981" },
+          { label: "Geo/Bio", val: genBioGeo, now: bm.biogeo, color: "#34d399" }
         ];
 
-        const labelW = 72;
-        const valW = 108;
-        const barW = Math.max(80, w - labelW - valW - 12);
+        const labelW = 68;
+        const valW = 128;
+        const barW = Math.max(80, w - labelW - valW - 10);
 
         ctx.font = "bold 11px system-ui, sans-serif";
         ctx.fillStyle = "#94a3b8";
         ctx.textAlign = "left";
-        ctx.fillText("Clean Generation Mix (TWh/yr & % of Mix)", 4, 14);
+        ctx.fillText("Clean Generation Mix (TWh/yr)", 4, 14);
+        ctx.textAlign = "right";
+        ctx.font = "10px system-ui, sans-serif";
+        ctx.fillStyle = "#cbd5e1";
+        ctx.fillText("■ Selected   ■ Now (2026)", w - 4, 14);
+        ctx.fillStyle = "rgba(148, 163, 184, 0.55)";
+        ctx.fillRect(w - 67, 7, 7, 7);
 
         genItems.forEach((it, i) => {
-          const y = 24 + i * 24;
+          const y = 23 + i * 25;
           ctx.fillStyle = "#e2e8f0";
           ctx.font = "11px system-ui, sans-serif";
           ctx.textAlign = "left";
           ctx.fillText(it.label, 4, y + 13);
 
-          ctx.fillStyle = "rgba(255,255,255,0.06)";
-          ctx.fillRect(labelW, y + 2, barW, 14);
+          ctx.fillStyle = "rgba(255,255,255,0.05)";
+          ctx.fillRect(labelW, y + 2, barW, 15);
 
+          // Top bar: Selected mix
           const fillW = Math.min(barW, (it.val / maxGen) * barW);
           ctx.fillStyle = it.color;
-          ctx.fillRect(labelW, y + 2, fillW, 14);
+          ctx.fillRect(labelW, y + 2, fillW, 9);
+
+          // Bottom bar: Now (2026) baseline
+          const nowW = Math.min(barW, ((it.now || 0) / maxGen) * barW);
+          ctx.fillStyle = "rgba(148, 163, 184, 0.55)";
+          ctx.fillRect(labelW, y + 12, nowW, 5);
 
           const pct = totalGen > 0 ? ((it.val / totalGen) * 100).toFixed(0) : "0";
+          const multStr = it.now > 0 ? ` · ${(it.val / it.now).toFixed(1)}×` : "";
           ctx.fillStyle = "#cbd5e1";
           ctx.font = "10px ui-monospace, monospace";
           ctx.textAlign = "right";
-          ctx.fillText(`${it.val.toLocaleString()} (${pct}%)`, w - 4, y + 13);
+          ctx.fillText(`${it.val.toLocaleString()} (${pct}%${multStr})`, w - 4, y + 13);
         });
 
-        // Storage stacked horizontal bar
-        const storY = 156;
+        // Storage stacked horizontal bars: Selected vs Now (2026)
+        const storY = 158;
         ctx.fillStyle = "#94a3b8";
         ctx.font = "bold 11px system-ui, sans-serif";
         ctx.textAlign = "left";
-        ctx.fillText(`Grid Storage Mix (${totalStor.toFixed(2)} TWh Total)`, 4, storY);
+        const baseStor = cfg.baseStor || 10.57;
+        ctx.fillText(`Grid Storage: ${totalStor.toFixed(1)} TWh vs Now ${baseStor.toFixed(1)} TWh`, 4, storY);
 
         const storItems = [
-          { label: "Battery", val: storBattery, color: "#38bdf8" },
-          { label: "Pumped", val: storPumped, color: "#10b981" },
-          { label: "CAES", val: storCaes, color: "#f59e0b" },
-          { label: "Gravity", val: storGravity, color: "#a78bfa" },
-          { label: "Flywheel", val: storFlywheel, color: "#e879f9" },
-          { label: "H2", val: storH2, color: "#f97316" }
+          { label: "Battery", val: storBattery, now: bm.batt || 0, color: "#38bdf8" },
+          { label: "Pumped", val: storPumped, now: bm.pumped || 0, color: "#10b981" },
+          { label: "CAES", val: storCaes, now: bm.caes || 0, color: "#f59e0b" },
+          { label: "Gravity", val: storGravity, now: bm.grav || 0, color: "#a78bfa" },
+          { label: "Flywheel", val: storFlywheel, now: bm.fly || 0, color: "#e879f9" },
+          { label: "H2", val: storH2, now: bm.h2 || 0, color: "#f97316" }
         ];
 
-        const sbX = 4, sbY = storY + 8, sbW = w - 8, sbH = 18;
+        const maxStorScale = Math.max(totalStor, baseStor, 0.1);
+        const sbX = 4, sbY = storY + 7, sbW = w - 8, sbH = 12;
         ctx.fillStyle = "rgba(255,255,255,0.06)";
         ctx.fillRect(sbX, sbY, sbW, sbH);
         let curX = sbX;
         storItems.forEach((st) => {
-          if (totalStor <= 0 || st.val <= 0) return;
-          const sw = (st.val / totalStor) * sbW;
+          if (st.val <= 0) return;
+          const sw = (st.val / maxStorScale) * sbW;
           ctx.fillStyle = st.color;
           ctx.fillRect(curX, sbY, sw, sbH);
           curX += sw;
         });
 
+        // Now (2026) storage bar scaled to maxStorScale
+        const nbY = sbY + 14;
+        ctx.fillStyle = "rgba(255,255,255,0.04)";
+        ctx.fillRect(sbX, nbY, sbW, 7);
+        const nowStorW = (baseStor / maxStorScale) * sbW;
+        ctx.fillStyle = "rgba(148, 163, 184, 0.55)";
+        ctx.fillRect(sbX, nbY, nowStorW, 7);
+
         // Storage legend row
         let lx = 4;
-        const ly = sbY + 32;
+        const ly = nbY + 21;
         ctx.font = "10px ui-monospace, monospace";
         storItems.forEach((st) => {
           const pct = totalStor > 0 ? Math.round((st.val / totalStor) * 100) : 0;
