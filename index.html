@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.12</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.13</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4817,7 +4817,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.12</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.13</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5291,7 +5291,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.12</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.13</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -13677,36 +13677,84 @@
         const selW = Math.min(34, colW * 0.40);
         const nowW = Math.min(22, colW * 0.26);
 
-        ctx.strokeStyle = "rgba(255,255,255,0.12)";
+        // 3D floor platform along baseline
+        ctx.fillStyle = "rgba(255,255,255,0.05)";
+        ctx.beginPath();
+        ctx.moveTo(padX, plotBottom);
+        ctx.lineTo(w - padX, plotBottom);
+        ctx.lineTo(w - padX + 8, plotBottom - 5);
+        ctx.lineTo(padX + 8, plotBottom - 5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.14)";
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(padX, plotBottom);
         ctx.lineTo(w - padX, plotBottom);
         ctx.stroke();
 
+        function draw3DVBar(bx, by, bw, bh, frontFill, topFill, sideFill) {
+          if (bh <= 0) return;
+          const dx = 6, dy = -4;
+          // Front face
+          ctx.fillStyle = frontFill;
+          ctx.fillRect(bx, by, bw, bh);
+          // Top 3D face
+          ctx.fillStyle = topFill;
+          ctx.beginPath();
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx + dx, by + dy);
+          ctx.lineTo(bx + bw + dx, by + dy);
+          ctx.lineTo(bx + bw, by);
+          ctx.closePath();
+          ctx.fill();
+          // Right 3D face
+          ctx.fillStyle = sideFill;
+          ctx.beginPath();
+          ctx.moveTo(bx + bw, by);
+          ctx.lineTo(bx + bw + dx, by + dy);
+          ctx.lineTo(bx + bw + dx, by + bh + dy);
+          ctx.lineTo(bx + bw, by + bh);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        const topColors = {
+          "#facc15": "#fef08a",
+          "#38bdf8": "#7dd3fc",
+          "#a855f7": "#d8b4fe",
+          "#10b981": "#6ee7b7",
+          "#34d399": "#a7f3d0"
+        };
+        const sideColors = {
+          "#facc15": "#ca8a04",
+          "#38bdf8": "#0284c7",
+          "#a855f7": "#7e22ce",
+          "#10b981": "#047857",
+          "#34d399": "#059669"
+        };
+
         solGenHitBoxes = [];
         genItems.forEach((it, i) => {
           const cx = padX + i * colW + colW / 2;
-          const totalPairW = selW + 4 + nowW;
+          const totalPairW = selW + 6 + nowW;
           const selX = cx - totalPairW / 2;
-          const nowX = selX + selW + 4;
+          const nowX = selX + selW + 6;
 
-          const selH = Math.min(plotH, Math.max(it.gw > 0 ? 3 : 0, (it.gw / maxGw) * plotH));
-          const nowH = Math.min(plotH, Math.max(it.nowGw > 0 ? 3 : 0, (it.nowGw / maxGw) * plotH));
+          const selH = Math.min(plotH, Math.max(it.gw > 0 ? 4 : 0, (it.gw / maxGw) * plotH));
+          const nowH = Math.min(plotH, Math.max(it.nowGw > 0 ? 4 : 0, (it.nowGw / maxGw) * plotH));
 
-          // Selected vertical bar
-          ctx.fillStyle = it.color;
-          ctx.fillRect(selX, plotBottom - selH, selW, selH);
+          // 3D Selected vertical bar
+          draw3DVBar(selX, plotBottom - selH, selW, selH, it.color, topColors[it.color] || it.color, sideColors[it.color] || it.color);
 
-          // Now (2026) vertical bar
-          ctx.fillStyle = "rgba(148, 163, 184, 0.58)";
-          ctx.fillRect(nowX, plotBottom - nowH, nowW, nowH);
+          // 3D Now (2026) vertical bar
+          draw3DVBar(nowX, plotBottom - nowH, nowW, nowH, "rgba(148, 163, 184, 0.58)", "rgba(203, 213, 225, 0.72)", "rgba(100, 116, 139, 0.65)");
 
           // GW number above Selected bar
           ctx.fillStyle = "#f8fafc";
           ctx.font = "bold 10px ui-monospace, monospace";
           ctx.textAlign = "center";
-          ctx.fillText(it.gw.toLocaleString() + " GW", cx, Math.max(28, plotBottom - selH - 5));
+          ctx.fillText(it.gw.toLocaleString() + " GW", cx, Math.max(28, plotBottom - selH - 8));
 
           // Label below baseline
           ctx.fillStyle = "#cbd5e1";
