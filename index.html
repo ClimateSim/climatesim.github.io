@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.9.31</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.9.32</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4770,7 +4770,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.9.31</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.9.32</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5244,7 +5244,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.9.31</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.9.32</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -16647,6 +16647,32 @@
         ctx.stroke();
         ctx.restore();
 
+        // Clickable spike markers (①-⑥)
+        spikeHitBoxes = [];
+        PRICE_SPIKES_EXPLAINER.forEach((sp) => {
+          const sIdx = data.findIndex(r => r[0] === sp.week);
+          if (sIdx < 0) return;
+          const pt = data[sIdx];
+          if (pt[9] === null || pt[9] === undefined) return;
+          const sx = padLeft + (sIdx / Math.max(1, n - 1)) * plotW;
+          const sy = padTop + plotH - (Math.min(priceMax, Math.max(0, pt[9])) / priceMax) * plotH;
+          const by = Math.max(padTop + 9, sy - 11);
+          const isAct = (activeSpikeId === sp.id || hoveredSpikeId === sp.id);
+          ctx.beginPath();
+          ctx.arc(sx, by, isAct ? 8.5 : 7.5, 0, Math.PI * 2);
+          ctx.fillStyle = isAct ? (sp.id === "nov26" ? "#fde047" : "#fb7185") : "rgba(15, 23, 42, 0.92)";
+          ctx.fill();
+          ctx.strokeStyle = sp.id === "nov26" ? "#fde047" : "#fb7185";
+          ctx.lineWidth = isAct ? 2 : 1.4;
+          ctx.stroke();
+          ctx.fillStyle = isAct ? "#0f172a" : (sp.id === "nov26" ? "#fde047" : "#fda4af");
+          ctx.font = "bold 10px ui-monospace, monospace";
+          ctx.textAlign = "center";
+          ctx.fillText("?", sx, by + 3.5);
+          spikeHitBoxes.push({ id: sp.id, title: sp.title, x: sx, y: by, r: 16 });
+        });
+        ctx.textAlign = "left";
+
         if (typeof activeIdx === "number" && activeIdx >= 0 && activeIdx < n) {
           const pt = data[activeIdx];
           const x = padLeft + (activeIdx / Math.max(1, n - 1)) * plotW;
@@ -19269,32 +19295,6 @@
           const x = padL + idx * step + barW / 2;
           ctx.fillText(String(yr), Math.min(w - padR - 14, Math.max(padL + 14, x)), h - padB + 7);
         });
-
-        // Clickable spike markers (①-⑥)
-        spikeHitBoxes = [];
-        PRICE_SPIKES_EXPLAINER.forEach((sp) => {
-          const sIdx = data.findIndex(r => r[0] === sp.week);
-          if (sIdx < 0) return;
-          const pt = data[sIdx];
-          if (pt[9] === null || pt[9] === undefined) return;
-          const sx = padLeft + (sIdx / Math.max(1, n - 1)) * plotW;
-          const sy = padTop + plotH - (Math.min(priceMax, Math.max(0, pt[9])) / priceMax) * plotH;
-          const by = Math.max(padTop + 9, sy - 11);
-          const isAct = (activeSpikeId === sp.id || hoveredSpikeId === sp.id);
-          ctx.beginPath();
-          ctx.arc(sx, by, isAct ? 8.5 : 7.5, 0, Math.PI * 2);
-          ctx.fillStyle = isAct ? (sp.id === "nov26" ? "#fde047" : "#fb7185") : "rgba(15, 23, 42, 0.92)";
-          ctx.fill();
-          ctx.strokeStyle = sp.id === "nov26" ? "#fde047" : "#fb7185";
-          ctx.lineWidth = isAct ? 2 : 1.4;
-          ctx.stroke();
-          ctx.fillStyle = isAct ? "#0f172a" : (sp.id === "nov26" ? "#fde047" : "#fda4af");
-          ctx.font = "bold 10px ui-monospace, monospace";
-          ctx.textAlign = "center";
-          ctx.fillText("?", sx, by + 3.5);
-          spikeHitBoxes.push({ id: sp.id, title: sp.title, x: sx, y: by, r: 16 });
-        });
-        ctx.textAlign = "left";
 
         // Hover crosshair & readout update
         const readout = document.getElementById("introNoaaReadout");
