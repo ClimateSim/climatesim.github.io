@@ -1,6 +1,6 @@
 // ClimateSim Progressive Web App (PWA) Service Worker
-// Version: v7.9.20
-const CACHE_NAME = 'climatesim-v7.9.20';
+// Version: v7.9.21
+const CACHE_NAME = 'climatesim-v7.9.21';
 
 const PRECACHE_ASSETS = [
   './',
