@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.9.26</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.9.27</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4332,9 +4332,6 @@
               <button type="button" id="btnSupplyCursorNext" title="Next week (Right Arrow)" style="background: rgba(30, 41, 59, 0.9); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 4px; padding: 1px 6px; font-size: 0.7rem; cursor: pointer;">▶</button>
               <span id="supplyDemandHoverReadout" style="font-size: 0.73rem; font-family: ui-monospace, monospace; color: #7dd3fc;">Hover, tap, or use ◀/▶ / Arrow keys</span>
               <span style="font-size: 0.68rem; color: #94a3b8; font-family: ui-monospace, monospace;">NESO, Ember &amp; ONS/National Gas</span>
-              <button type="button" class="btn btn-secondary" onclick="openGasSapModal()" style="font-size: 0.70rem; padding: 2px 8px; color: #fde047; border-color: rgba(253, 224, 71, 0.45);">
-                🔥 What is Gas SAP? ⓘ
-              </button>
             </div>
           </div>
           <div style="display: flex; gap: 12px; align-items: stretch; flex-wrap: wrap;">
@@ -4346,7 +4343,7 @@
               <canvas id="supplyMixPieCanvas" style="position: relative; inset: auto; width: 136px; height: 136px; display: block;"></canvas>
               <div id="supplyPieBreakdown" style="font-size: 0.66rem; font-family: ui-monospace, monospace; color: #94a3b8; text-align: center; line-height: 1.35; margin-top: 4px;"></div>
               <div id="supplyPiePrice" style="font-size: 0.69rem; font-family: ui-monospace, monospace; font-weight: 700; color: #fb7185; text-align: center; margin-top: 4px;"></div>
-              <div id="supplyPieGasPrice" style="font-size: 0.69rem; font-family: ui-monospace, monospace; font-weight: 700; color: #fde047; text-align: center; margin-top: 2px;"></div>
+              <div id="supplyPieGasPrice" tabindex="0" role="button" title="Hover, click, or long-click: What is Gas SAP?" style="font-size: 0.69rem; font-family: ui-monospace, monospace; font-weight: 700; color: #fde047; text-align: center; margin-top: 3px; cursor: pointer; text-decoration: underline dotted;"></div>
             </div>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 6px; font-size: 0.70rem; color: #94a3b8;">
@@ -4763,7 +4760,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.9.26</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.9.27</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5237,7 +5234,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.9.26</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.9.27</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -16381,8 +16378,8 @@
         }
         if (gasPriceEl) {
           gasPriceEl.textContent = (gasPr !== null && gasPr !== undefined)
-            ? ("Gas SAP: £" + gasPr.toFixed(0) + "/MWh (" + (gasPr / 10).toFixed(1) + "p/kWh)")
-            : "Gas SAP: pending";
+            ? ("🔥 Gas SAP: £" + gasPr.toFixed(0) + "/MWh (" + (gasPr / 10).toFixed(1) + "p/kWh) ⓘ")
+            : "🔥 Gas SAP: pending ⓘ";
         }
         if (breakEl && total > 0) {
           const gasPct = Math.round((gas / total) * 100);
@@ -16675,6 +16672,28 @@
             if (agileReadout) agileReadout.textContent = "Hover or tap any day (" + agileChartStartYear + "–2026)";
             renderAgileHeatmap();
             renderSupplyDemandChart();
+          });
+        }
+
+        const gasPieEl = document.getElementById("supplyPieGasPrice");
+        if (gasPieEl) {
+          let gasHoverTimer = null;
+          let gasLongPressTimer = null;
+          gasPieEl.addEventListener("mouseenter", () => {
+            clearTimeout(gasHoverTimer);
+            gasHoverTimer = setTimeout(() => { openGasSapModal(); }, 420);
+          });
+          gasPieEl.addEventListener("mouseleave", () => clearTimeout(gasHoverTimer));
+          gasPieEl.addEventListener("pointerdown", () => {
+            clearTimeout(gasLongPressTimer);
+            gasLongPressTimer = setTimeout(() => { openGasSapModal(); }, 500);
+          });
+          ["pointerup", "pointercancel", "pointermove"].forEach(evt => {
+            gasPieEl.addEventListener(evt, () => clearTimeout(gasLongPressTimer), { passive: true });
+          });
+          gasPieEl.addEventListener("click", () => openGasSapModal());
+          gasPieEl.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openGasSapModal(); }
           });
         }
 
