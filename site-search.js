@@ -558,6 +558,203 @@
       border-color: #38bdf8 !important;
       color: #ffffff !important;
     }
+    .cs-share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .cs-share-btn:hover, .cs-share-btn[aria-expanded="true"] {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: #34d399;
+      color: #ffffff;
+    }
+    .cs-share-popover {
+      display: none;
+      position: fixed;
+      z-index: 25800;
+      width: min(440px, calc(100vw - 24px));
+      max-height: calc(100dvh - 80px);
+      overflow-y: auto;
+      background: rgba(11, 19, 34, 0.98);
+      border: 1.5px solid rgba(52, 211, 153, 0.6);
+      border-radius: 12px;
+      padding: 13px 14px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.92), 0 0 24px rgba(16, 185, 129, 0.2);
+      backdrop-filter: blur(12px);
+      color: #e2e8f0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .cs-share-popover.open {
+      display: block;
+    }
+    .cs-share-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .cs-share-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .cs-share-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .cs-share-badge {
+      font-size: 0.65rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 999px;
+      padding: 1px 7px;
+      white-space: nowrap;
+    }
+    .cs-share-url-box {
+      width: 100%;
+      box-sizing: border-box;
+      background: rgba(6, 11, 22, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 7px;
+      padding: 8px 10px;
+      color: #7dd3fc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.74rem;
+      word-break: break-all;
+      line-height: 1.4;
+      user-select: all;
+      -webkit-user-select: all;
+      margin-bottom: 9px;
+    }
+    .cs-share-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .cs-share-action-btn {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      background: rgba(16, 185, 129, 0.16);
+      color: #ecfdf5;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .cs-share-action-btn:hover {
+      background: rgba(16, 185, 129, 0.3);
+      color: #ffffff;
+    }
+    .cs-share-action-btn.secondary {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.14);
+      color: #e0f2fe;
+    }
+    .cs-share-action-btn.secondary:hover {
+      background: rgba(56, 189, 248, 0.28);
+      color: #ffffff;
+    }
+    .cs-share-list {
+      margin-top: 11px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .cs-share-list-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .cs-share-card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .cs-share-card-row.featured {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(14, 30, 56, 0.82);
+    }
+    .cs-share-card-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .cs-share-card-name {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cs-share-card-url {
+      font-size: 0.65rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #7dd3fc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cs-share-mini-copy {
+      flex-shrink: 0;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.12);
+      color: #bae6fd;
+      cursor: pointer;
+    }
+    .cs-share-mini-copy:hover {
+      background: rgba(56, 189, 248, 0.28);
+      color: #ffffff;
+    }
+    .cs-hdr-link-cue {
+      font-size: 0.72em;
+      opacity: 0.55;
+      margin-left: 4px;
+      vertical-align: middle;
+      transition: opacity 0.15s ease;
+    }
+    #headerTitle:hover .cs-hdr-link-cue,
+    header h1:hover .cs-hdr-link-cue {
+      opacity: 1;
+    }
     @media (max-width: 480px) {
       .cs-hamburger-grid {
         grid-template-columns: 1fr !important;
@@ -747,6 +944,97 @@
     backdrop.classList.remove("open");
   }
 
+  const CS_SHARE_CARD_MAP = {
+    "#global-temperature-record": "share/global-temperature-record.html",
+    "#gb-supply-demand-price": "share/gb-supply-demand-price.html",
+    "#Dunkelflaute": "share/uk-dunkelflaute.html",
+    "#dunkel": "share/uk-dunkelflaute.html",
+    "#CarbonBudgets": "share/carbon-budgets.html",
+    "#GHGSources": "share/ghg-sources.html",
+    "#EnergySolutions": "share/energy-solutions.html",
+    "#1-million-year": "share/1-million-year.html",
+    "#WarmingSim": "share/warming-simulator.html"
+  };
+
+  const CS_SIM_PREVIEW_CARDS = [
+    { label: "🌍 Earth's Energy Imbalance (Intro)", path: "", mode: "simple-mode" },
+    { label: "🌡️ Global Temperature Record (1880–2024)", path: "share/global-temperature-record.html", mode: "simple-mode" },
+    { label: "🔬 Global Warming Simulator", path: "share/warming-simulator.html", mode: "advanced-mode" },
+    { label: "🧊 1 Million Years of CO₂ & Temp", path: "share/1-million-year.html", mode: "advanced-mode" },
+    { label: "🇬🇧 UK Dünkelflaute & Storage", path: "share/uk-dunkelflaute.html", mode: "dunkel-mode" },
+    { label: "⚡ GB Supply, Demand & Elec/Gas Prices", path: "share/gb-supply-demand-price.html", mode: "dunkel-mode" },
+    { label: "🛢️ Carbon Budgets & Fossil Fuels", path: "share/carbon-budgets.html", mode: "budgets-mode" },
+    { label: "🏭 Greenhouse Gas Sources", path: "share/ghg-sources.html", mode: "sources-mode" },
+    { label: "💡 Clean Energy Solutions", path: "share/energy-solutions.html", mode: "solutions-mode" }
+  ];
+
+  function getPreviewBaseDir() {
+    if (window.location.protocol && window.location.protocol.startsWith("http")) {
+      return window.location.origin + window.location.pathname.replace(/[^/]*$/, "");
+    }
+    return "https://climatesim.org/";
+  }
+
+  function getPreviewUrlForHash(hashId) {
+    const key = hashId.startsWith("#") ? hashId : ("#" + hashId);
+    const cardPath = CS_SHARE_CARD_MAP[key];
+    if (cardPath) return getPreviewBaseDir() + cardPath;
+    return null;
+  }
+
+  function getCurrentPagePreviewInfo() {
+    const base = getPreviewBaseDir();
+    const aw = document.getElementById("appWrapper");
+    if (aw) {
+      if (aw.classList.contains("advanced-mode")) {
+        return { title: "Global Warming Simulator", url: base + "share/warming-simulator.html", mode: "advanced-mode", isSim: true };
+      }
+      if (aw.classList.contains("dunkel-mode")) {
+        return { title: "UK Dünkelflaute & Energy Storage", url: base + "share/uk-dunkelflaute.html", mode: "dunkel-mode", isSim: true };
+      }
+      if (aw.classList.contains("budgets-mode")) {
+        return { title: "Carbon Budgets & Fossil Fuels", url: base + "share/carbon-budgets.html", mode: "budgets-mode", isSim: true };
+      }
+      if (aw.classList.contains("sources-mode")) {
+        return { title: "Global Greenhouse Gas Sources", url: base + "share/ghg-sources.html", mode: "sources-mode", isSim: true };
+      }
+      if (aw.classList.contains("solutions-mode")) {
+        return { title: "Clean Energy Solutions & Grid Storage", url: base + "share/energy-solutions.html", mode: "solutions-mode", isSim: true };
+      }
+      return { title: "ClimateSim — Earth's Energy Imbalance", url: base, mode: "simple-mode", isSim: true };
+    }
+    const fileName = (window.location.pathname.split("/").pop() || "index.html");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    const title = (ogTitle && ogTitle.getAttribute("content")) || document.title || "ClimateSim";
+    const url = (fileName === "index.html" || fileName === "") ? base : (base + fileName);
+    return { title, url, mode: null, isSim: false };
+  }
+
+  function copyTextWithFallback(text, onDone) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => { if (onDone) onDone(); }).catch(() => {
+        fallbackCopy(text);
+        if (onDone) onDone();
+      });
+    } else {
+      fallbackCopy(text);
+      if (onDone) onDone();
+    }
+  }
+
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (_) {}
+  }
+
   function injectSearchTrigger() {
     document.body.appendChild(backdrop);
 
@@ -757,6 +1045,170 @@
     btn.title = "Search across all ClimateSim pages (Shortcut: / or Ctrl+K)";
     btn.innerHTML = `<span>🔍</span><span>Search</span><span class="cs-search-kbd">/</span>`;
     btn.addEventListener("click", openSearch);
+
+    // Header Share URL button & Preview-Ready URL Popover (available on ALL pages)
+    const shareBtn = document.createElement("button");
+    shareBtn.type = "button";
+    shareBtn.id = "btnCsShareUrl";
+    shareBtn.className = "cs-share-btn";
+    shareBtn.setAttribute("aria-expanded", "false");
+    shareBtn.title = "Copy preview-ready share URL for this page (OpenGraph preview enabled)";
+    shareBtn.innerHTML = `<span>🔗</span><span>Share URL</span>`;
+
+    const sharePop = document.createElement("div");
+    sharePop.id = "csSharePopover";
+    sharePop.className = "cs-share-popover";
+    sharePop.setAttribute("role", "dialog");
+    sharePop.setAttribute("aria-label", "Preview-ready share URL");
+    document.body.appendChild(sharePop);
+
+    function closeSharePopover() {
+      sharePop.classList.remove("open");
+      shareBtn.setAttribute("aria-expanded", "false");
+    }
+
+    function positionSharePopover(anchorEl) {
+      const refEl = (anchorEl && anchorEl.getBoundingClientRect) ? anchorEl : shareBtn;
+      const rect = refEl.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      const w = Math.min(440, vw - 24);
+      sharePop.style.width = w + "px";
+      let left = rect.right - w;
+      if (left < 12) left = 12;
+      if (left + w > vw - 12) left = vw - w - 12;
+      const top = Math.max(12, Math.min(vh - 180, rect.bottom + 8));
+      sharePop.style.left = Math.round(left) + "px";
+      sharePop.style.top = Math.round(top) + "px";
+      sharePop.style.maxHeight = Math.max(180, Math.floor(vh - top - 16)) + "px";
+    }
+
+    function renderSharePopoverContent() {
+      const info = getCurrentPagePreviewInfo();
+      const base = getPreviewBaseDir();
+      let extraHtml = "";
+      if (info.isSim) {
+        const sortedCards = CS_SIM_PREVIEW_CARDS.slice().sort((a, b) => {
+          const aMatch = a.mode === info.mode ? 0 : 1;
+          const bMatch = b.mode === info.mode ? 0 : 1;
+          return aMatch - bMatch;
+        });
+        const rows = sortedCards.map((c) => {
+          const fullUrl = base + c.path;
+          const isCurrent = fullUrl === info.url;
+          if (isCurrent) return "";
+          const featured = c.mode === info.mode ? " featured" : "";
+          return `
+            <div class="cs-share-card-row${featured}">
+              <div class="cs-share-card-meta">
+                <div class="cs-share-card-name">${escapeHtml(c.label)}</div>
+                <div class="cs-share-card-url">${escapeHtml(fullUrl)}</div>
+              </div>
+              <button type="button" class="cs-share-mini-copy" data-copy-url="${escapeHtml(fullUrl)}">Copy</button>
+            </div>
+          `;
+        }).filter(Boolean).join("");
+        extraHtml = `
+          <div class="cs-share-list">
+            <div class="cs-share-list-label">Other Preview-Enabled Chart &amp; View URLs</div>
+            ${rows}
+          </div>
+        `;
+      }
+      sharePop.innerHTML = `
+        <div class="cs-share-head">
+          <div class="cs-share-title-wrap">
+            <span class="cs-share-title">🔗 ${escapeHtml(info.title)}</span>
+            <span class="cs-share-badge">Preview Card ✓</span>
+          </div>
+          <button type="button" id="csShareCloseBtn" style="background:none;border:none;color:#94a3b8;font-size:1.2rem;line-height:1;cursor:pointer;padding:0 2px;" aria-label="Close share URL">&times;</button>
+        </div>
+        <div class="cs-share-url-box" id="csShareUrlText">${escapeHtml(info.url)}</div>
+        <div class="cs-share-actions">
+          <button type="button" class="cs-share-action-btn" id="csShareCopyMainBtn">📋 Copy Preview URL</button>
+          ${navigator.share ? `<button type="button" class="cs-share-action-btn secondary" id="csShareNativeBtn">📤 Share…</button>` : ""}
+        </div>
+        ${extraHtml}
+      `;
+      const closeX = sharePop.querySelector("#csShareCloseBtn");
+      if (closeX) closeX.addEventListener("click", closeSharePopover);
+      const copyMain = sharePop.querySelector("#csShareCopyMainBtn");
+      if (copyMain) {
+        copyMain.addEventListener("click", () => {
+          copyTextWithFallback(info.url, () => {
+            copyMain.textContent = "✓ Copied!";
+            setTimeout(() => { copyMain.textContent = "📋 Copy Preview URL"; }, 1800);
+          });
+        });
+      }
+      const nativeBtn = sharePop.querySelector("#csShareNativeBtn");
+      if (nativeBtn && navigator.share) {
+        nativeBtn.addEventListener("click", () => {
+          navigator.share({ title: info.title, url: info.url }).catch(() => {});
+        });
+      }
+      sharePop.querySelectorAll(".cs-share-mini-copy").forEach((b) => {
+        b.addEventListener("click", () => {
+          const u = b.getAttribute("data-copy-url");
+          if (!u) return;
+          copyTextWithFallback(u, () => {
+            b.textContent = "✓ Copied";
+            setTimeout(() => { b.textContent = "Copy"; }, 1600);
+          });
+        });
+      });
+    }
+
+    function openSharePopover(anchorEl) {
+      const legacyPop = document.getElementById("pwaAnchorPopover");
+      if (legacyPop) legacyPop.style.display = "none";
+      renderSharePopoverContent();
+      sharePop.classList.add("open");
+      shareBtn.setAttribute("aria-expanded", "true");
+      positionSharePopover(anchorEl || shareBtn);
+    }
+
+    shareBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (sharePop.classList.contains("open")) {
+        closeSharePopover();
+      } else {
+        openSharePopover(shareBtn);
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (sharePop.classList.contains("open") && !sharePop.contains(e.target) && !shareBtn.contains(e.target)) {
+        closeSharePopover();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeSharePopover();
+    });
+    window.addEventListener("resize", () => {
+      if (sharePop.classList.contains("open")) positionSharePopover(shareBtn);
+    });
+    window.openClimateSimShareUrl = () => openSharePopover(shareBtn);
+
+    // Also make main page header title (#headerTitle on index.html, or header h1 on standalone pages) open the preview URL popover on click
+    const pageHdrTitle = document.getElementById("headerTitle") || document.querySelector("header h1");
+    if (pageHdrTitle) {
+      pageHdrTitle.style.cursor = "pointer";
+      if (!pageHdrTitle.getAttribute("title")) {
+        pageHdrTitle.setAttribute("title", "Click for preview-ready share URL");
+      }
+      if (pageHdrTitle.tagName === "H1" && !pageHdrTitle.querySelector(".h1-link-hint, .cs-hdr-link-cue")) {
+        const cue = document.createElement("span");
+        cue.className = "cs-hdr-link-cue";
+        cue.setAttribute("aria-hidden", "true");
+        cue.textContent = "🔗";
+        pageHdrTitle.appendChild(cue);
+      }
+      pageHdrTitle.addEventListener("click", (e) => {
+        if (e.target && e.target.closest && e.target.closest("a, button")) return;
+        e.stopPropagation();
+        openSharePopover(shareBtn);
+      });
+    }
 
     const guideBtn = document.getElementById("openModalBtn");
     const navPanel = document.querySelector(".header-nav-row, nav.nav-links, nav.nav-links-row, header nav");
@@ -916,6 +1368,7 @@
       headerCtrlContainer.style.gap = "8px";
       headerCtrlContainer.style.flexWrap = "wrap";
       guideBtn.style.display = "none";
+      headerCtrlContainer.appendChild(shareBtn);
       headerCtrlContainer.appendChild(btn);
       if (hamBtn) headerCtrlContainer.appendChild(hamBtn);
     } else if (navPanel && navPanel.parentElement) {
@@ -924,12 +1377,25 @@
       ctrlWrap.style.alignItems = "center";
       ctrlWrap.style.gap = "8px";
       ctrlWrap.style.flexWrap = "wrap";
+      ctrlWrap.appendChild(shareBtn);
       ctrlWrap.appendChild(btn);
       if (hamBtn) ctrlWrap.appendChild(hamBtn);
       navPanel.parentElement.insertBefore(ctrlWrap, navPanel);
     } else {
-      btn.classList.add("cs-search-floating");
-      document.body.appendChild(btn);
+      const hdr = document.querySelector("header, .header-bar");
+      if (hdr) {
+        const ctrlWrap = document.createElement("div");
+        ctrlWrap.style.display = "flex";
+        ctrlWrap.style.alignItems = "center";
+        ctrlWrap.style.gap = "8px";
+        ctrlWrap.style.flexWrap = "wrap";
+        ctrlWrap.appendChild(shareBtn);
+        ctrlWrap.appendChild(btn);
+        hdr.appendChild(ctrlWrap);
+      } else {
+        btn.classList.add("cs-search-floating");
+        document.body.appendChild(btn);
+      }
     }
 
     backdrop.addEventListener("click", closeSearch);
@@ -1215,8 +1681,9 @@
       if (!targetEl || !targetEl.id) return;
       clearTimeout(hideTimer);
       activeHeading = targetEl;
-      popup.querySelector(".cs-anchor-hash").textContent = `#${targetEl.id}`;
-      popup.querySelector(".cs-anchor-copy").textContent = "Copy link";
+      const previewUrl = getPreviewUrlForHash(targetEl.id);
+      popup.querySelector(".cs-anchor-hash").textContent = previewUrl ? ("🔗 " + CS_SHARE_CARD_MAP["#" + targetEl.id]) : (`#${targetEl.id}`);
+      popup.querySelector(".cs-anchor-copy").textContent = previewUrl ? "Copy preview URL" : "Copy link";
       positionPopup(targetEl);
       if (autoHideMs > 0) {
         hideTimer = setTimeout(() => {
@@ -1239,13 +1706,12 @@
     popup.addEventListener("click", (e) => {
       e.stopPropagation();
       if (!activeHeading || !activeHeading.id) return;
-      const url = `${window.location.origin}${window.location.pathname}${window.location.search}#${activeHeading.id}`;
+      const previewUrl = getPreviewUrlForHash(activeHeading.id);
+      const url = previewUrl || `${window.location.origin}${window.location.pathname}${window.location.search}#${activeHeading.id}`;
       try {
         history.replaceState(null, "", `#${activeHeading.id}`);
       } catch (_) {}
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).catch(() => {});
-      }
+      copyTextWithFallback(url);
       popup.querySelector(".cs-anchor-copy").textContent = "✓ Copied!";
       scheduleHidePopup(1400);
     });
