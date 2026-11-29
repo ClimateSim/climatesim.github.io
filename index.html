@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.2</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.3</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4080,8 +4080,9 @@
               </div>
               <span class="badge badge-cyan" id="solMixBarBadge">11,650 TWh/yr · 10.6 TWh storage</span>
             </div>
-            <div style="background: #070c16; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;">
-              <canvas id="solMixBarCanvas" style="position: relative; inset: auto; width: 100%; height: 225px; display: block;"></canvas>
+            <div style="position: relative; background: #070c16; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;">
+              <canvas id="solMixBarCanvas" style="position: relative; inset: auto; width: 100%; height: 255px; display: block; cursor: pointer;"></canvas>
+              <div id="solMixBarTooltip" style="display: none; position: absolute; z-index: 15; pointer-events: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(56, 189, 248, 0.6); border-radius: 6px; padding: 5px 9px; font-size: 0.72rem; font-family: ui-monospace, monospace; color: #f8fafc; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,0.55); transform: translate(-50%, -100%);"></div>
             </div>
           </div>
 
@@ -4781,7 +4782,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.2</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.3</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5255,7 +5256,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.2</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.3</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -13541,6 +13542,7 @@
         if (typeof drawSolutionsMixBarChart === "function") drawSolutionsMixBarChart();
       }
 
+      let solGenHitBoxes = [];
       function drawSolutionsMixBarChart() {
         const canvas = document.getElementById("solMixBarCanvas");
         if (!canvas) return;
@@ -13570,7 +13572,7 @@
         const dpr = window.devicePixelRatio || 1;
         const rect = canvas.getBoundingClientRect();
         const w = Math.max(300, Math.floor(rect.width || 560));
-        const h = 225;
+        const h = 255;
         canvas.width = w * dpr;
         canvas.height = h * dpr;
         const ctx = canvas.getContext("2d");
@@ -13591,14 +13593,10 @@
           { label: "Geo/Bio", val: genBioGeo, now: bm.biogeo, color: "#34d399" }
         ];
 
-        const labelW = 68;
-        const valW = 128;
-        const barW = Math.max(80, w - labelW - valW - 10);
-
         ctx.font = "bold 11px system-ui, sans-serif";
         ctx.fillStyle = "#94a3b8";
         ctx.textAlign = "left";
-        ctx.fillText("Clean Generation Mix (TWh/yr)", 4, 14);
+        ctx.fillText("Clean Generation Mix (TWh/yr · hover/long-click bar for % & ×)", 4, 14);
         ctx.textAlign = "right";
         ctx.font = "10px system-ui, sans-serif";
         ctx.fillStyle = "#cbd5e1";
@@ -13606,36 +13604,63 @@
         ctx.fillStyle = "rgba(148, 163, 184, 0.55)";
         ctx.fillRect(w - 67, 7, 7, 7);
 
+        // Vertical bar chart area: y = 36 .. 152 (plotH = 116)
+        const plotTop = 36;
+        const plotBottom = 152;
+        const plotH = plotBottom - plotTop;
+        const padX = 14;
+        const colW = (w - padX * 2) / genItems.length;
+        const selW = Math.min(34, colW * 0.42);
+        const nowW = Math.min(18, colW * 0.22);
+
+        ctx.strokeStyle = "rgba(255,255,255,0.12)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padX, plotBottom);
+        ctx.lineTo(w - padX, plotBottom);
+        ctx.stroke();
+
+        solGenHitBoxes = [];
         genItems.forEach((it, i) => {
-          const y = 23 + i * 25;
-          ctx.fillStyle = "#e2e8f0";
-          ctx.font = "11px system-ui, sans-serif";
-          ctx.textAlign = "left";
-          ctx.fillText(it.label, 4, y + 13);
+          const cx = padX + i * colW + colW / 2;
+          const totalPairW = selW + 3 + nowW;
+          const selX = cx - totalPairW / 2;
+          const nowX = selX + selW + 3;
 
-          ctx.fillStyle = "rgba(255,255,255,0.05)";
-          ctx.fillRect(labelW, y + 2, barW, 15);
+          const selH = Math.min(plotH, Math.max(it.val > 0 ? 3 : 0, (it.val / maxGen) * plotH));
+          const nowH = Math.min(plotH, Math.max((it.now || 0) > 0 ? 3 : 0, ((it.now || 0) / maxGen) * plotH));
 
-          // Top bar: Selected mix
-          const fillW = Math.min(barW, (it.val / maxGen) * barW);
+          // Selected vertical bar
           ctx.fillStyle = it.color;
-          ctx.fillRect(labelW, y + 2, fillW, 9);
+          ctx.fillRect(selX, plotBottom - selH, selW, selH);
 
-          // Bottom bar: Now (2026) baseline
-          const nowW = Math.min(barW, ((it.now || 0) / maxGen) * barW);
+          // Now (2026) vertical bar
           ctx.fillStyle = "rgba(148, 163, 184, 0.55)";
-          ctx.fillRect(labelW, y + 12, nowW, 5);
+          ctx.fillRect(nowX, plotBottom - nowH, nowW, nowH);
+
+          // TWh number above Selected bar
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "bold 10px ui-monospace, monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(it.val.toLocaleString(), cx, Math.max(28, plotBottom - selH - 5));
+
+          // Label below baseline
+          ctx.fillStyle = "#cbd5e1";
+          ctx.font = "11px system-ui, sans-serif";
+          ctx.fillText(it.label, cx, plotBottom + 14);
 
           const pct = totalGen > 0 ? ((it.val / totalGen) * 100).toFixed(0) : "0";
-          const multStr = it.now > 0 ? ` · ${(it.val / it.now).toFixed(1)}×` : "";
-          ctx.fillStyle = "#cbd5e1";
-          ctx.font = "10px ui-monospace, monospace";
-          ctx.textAlign = "right";
-          ctx.fillText(`${it.val.toLocaleString()} (${pct}%${multStr})`, w - 4, y + 13);
+          const multStr = it.now > 0 ? `${(it.val / it.now).toFixed(1)}×` : "—";
+          solGenHitBoxes.push({
+            label: it.label, val: it.val, pct, multStr,
+            x0: padX + i * colW, x1: padX + (i + 1) * colW,
+            y0: 22, y1: plotBottom + 18,
+            cx, topY: Math.max(26, plotBottom - selH - 12)
+          });
         });
 
-        // Storage stacked horizontal bars: Selected vs Now (2026)
-        const storY = 158;
+        // Storage stacked horizontal bars: Selected vs Now (2026) (kept horizontal as requested)
+        const storY = 186;
         ctx.fillStyle = "#94a3b8";
         ctx.font = "bold 11px system-ui, sans-serif";
         ctx.textAlign = "left";
@@ -13689,6 +13714,33 @@
           lx += tw;
         });
       }
+      (function initSolMixBarHover() {
+        const canvas = document.getElementById("solMixBarCanvas");
+        const tip = document.getElementById("solMixBarTooltip");
+        if (!canvas || !tip) return;
+        function showTip(clientX, clientY) {
+          const rect = canvas.getBoundingClientRect();
+          const x = clientX - rect.left;
+          const y = clientY - rect.top;
+          const hit = solGenHitBoxes.find(b => x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1);
+          if (!hit) { tip.style.display = "none"; return; }
+          tip.textContent = `${hit.label}: ${hit.val.toLocaleString()} TWh/yr · ${hit.pct}% of mix · ${hit.multStr} Now (2026)`;
+          tip.style.left = Math.min(rect.width - 130, Math.max(130, hit.cx)) + "px";
+          tip.style.top = Math.max(26, hit.topY) + "px";
+          tip.style.display = "block";
+        }
+        let lpTimer = null;
+        canvas.addEventListener("mousemove", (e) => showTip(e.clientX, e.clientY));
+        canvas.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+        canvas.addEventListener("click", (e) => showTip(e.clientX, e.clientY));
+        canvas.addEventListener("pointerdown", (e) => {
+          clearTimeout(lpTimer);
+          lpTimer = setTimeout(() => showTip(e.clientX, e.clientY), 420);
+        });
+        ["pointerup", "pointercancel", "pointermove"].forEach(ev => {
+          canvas.addEventListener(ev, () => clearTimeout(lpTimer), { passive: true });
+        });
+      })();
       window.drawSolutionsMixBarChart = drawSolutionsMixBarChart;
 
       function drawSolutionsChart() {
