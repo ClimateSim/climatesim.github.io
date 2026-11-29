@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.14</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.15</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -3964,8 +3964,8 @@
                 <span>📊</span> Clean Energy &amp; Storage Mix
               </div>
               <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;" id="solMixBarBadge">
-              <span style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc; padding: 3px 9px; border-radius: 6px; font-weight: 700;">Solution Cost: $624 Billion/yr</span>
-              <span style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; padding: 3px 9px; border-radius: 6px; font-weight: 700;">Now (2026) Cost: $624 Billion/yr</span>
+              <span title="Annualised LCOE: upfront build cost + financing + O&amp;M amortized over plant life (~25–30 yr renewables, ~40–60 yr nuclear)" style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc; padding: 3px 9px; border-radius: 6px; font-weight: 700; cursor: help;">Solution Cost: $624 Billion/yr (LCOE)</span>
+              <span title="2026 fleet valued at new-build annualised LCOE for an apples-to-apples replacement-cost comparison" style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; padding: 3px 9px; border-radius: 6px; font-weight: 700; cursor: help;">Now (2026) Cost: $624 Billion/yr (LCOE)</span>
               <span style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399; padding: 3px 9px; border-radius: 6px; font-weight: 700;">Storage: 10.6 TWh</span>
             </div>
             </div>
@@ -3974,6 +3974,7 @@
               <div id="solMixBarTooltip" style="display: none; position: absolute; z-index: 15; pointer-events: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(56, 189, 248, 0.6); border-radius: 6px; padding: 6px 10px; font-size: 0.71rem; font-family: ui-monospace, monospace; color: #f8fafc; max-width: 250px; white-space: normal; line-height: 1.38; box-shadow: 0 6px 18px rgba(0,0,0,0.6);"></div>
             </div>
             <div style="font-size: 0.69rem; color: #94a3b8; margin-top: 6px; line-height: 1.4;">
+              <strong>Costs:</strong> Annualised LCOE (capital build + financing + O&amp;M amortized over ~25–30 yr wind/solar/hydro or ~40–60 yr nuclear life; Now 2026 shown on a new-build replacement-cost basis).<br>
               <strong>Sources:</strong> Generation &amp; GW (<a href="https://ember-climate.org/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">Ember</a>, <a href="https://www.iea.org/energy-system/electricity" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IEA</a>, <a href="https://www.gov.uk/government/collections/energy-trends" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">DESNZ UK Energy Trends</a>) · LCOE (<a href="https://www.irena.org/Publications/2024/Sep/Renewable-Power-Generation-Costs-in-2023" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IRENA</a> / Lazard) · Storage (<a href="https://royalsociety.org/news-resources/projects/low-carbon-energy-programme/large-scale-electricity-storage/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">Royal Society 2023</a>, <a href="https://www.hydropower.org/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IHA</a>, <a href="https://www.neso.energy/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">NESO</a>).
             </div>
           </div>
@@ -4817,7 +4818,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.14</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.15</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5291,7 +5292,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.14</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.15</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -13643,8 +13644,8 @@
         const fmtStor = (twh) => (twh > 0 && twh < 1) ? `${Math.round(twh * 1000)} GWh` : `${twh.toFixed(1)} TWh`;
         if (badge) {
           badge.innerHTML =
-            `<span style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;padding:3px 9px;border-radius:6px;font-weight:700;">Solution Cost: ${fmtCost(totalSolCostB)}</span>` +
-            `<span style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(148,163,184,0.12);border:1px solid rgba(148,163,184,0.3);color:#cbd5e1;padding:3px 9px;border-radius:6px;font-weight:700;">Now (2026) Cost: ${fmtCost(totalNowCostB)}</span>` +
+            `<span title="Annualised LCOE: upfront build cost + financing + O&amp;M amortized over plant life (~25–30 yr renewables, ~40–60 yr nuclear)" style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;padding:3px 9px;border-radius:6px;font-weight:700;cursor:help;">Solution Cost: ${fmtCost(totalSolCostB)} (LCOE)</span>` +
+            `<span title="2026 fleet valued at new-build annualised LCOE for an apples-to-apples replacement-cost comparison" style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(148,163,184,0.12);border:1px solid rgba(148,163,184,0.3);color:#cbd5e1;padding:3px 9px;border-radius:6px;font-weight:700;cursor:help;">Now (2026) Cost: ${fmtCost(totalNowCostB)} (LCOE)</span>` +
             `<span style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);color:#34d399;padding:3px 9px;border-radius:6px;font-weight:700;">Storage: ${fmtStor(totalStor)}</span>`;
         }
 
@@ -13767,13 +13768,13 @@
 
           // Separate hitboxes for Selected bar and Now (2026) bar (multi-line HTML)
           solGenHitBoxes.push({
-            html: `<strong style="color:${it.color};">${it.label} (Selected)</strong><br>${it.val.toLocaleString()} TWh/yr · ${pctSel}% of mix<br>${multStr} Now · Est. ${fmtCost(it.costB)}`,
+            html: `<strong style="color:${it.color};">${it.label} (Selected)</strong><br>${it.val.toLocaleString()} TWh/yr · ${pctSel}% of mix<br>${multStr} Now · Est. ${fmtCost(it.costB)}<br><span style="color:#94a3b8;">Annualised LCOE over plant life</span>`,
             x0: padX + i * colW, x1: nowX - 1,
             y0: 22, y1: plotBottom + 18,
             cx: selX + selW / 2, topY: Math.max(26, plotBottom - selH - 12)
           });
           solGenHitBoxes.push({
-            html: `<strong style="color:#cbd5e1;">${it.label} (Now 2026)</strong><br>${(it.now || 0).toLocaleString()} TWh/yr (${it.nowGw.toLocaleString()} GW)<br>${pctNow}% of Now · Est. ${fmtCost(it.nowCostB)}`,
+            html: `<strong style="color:#cbd5e1;">${it.label} (Now 2026)</strong><br>${(it.now || 0).toLocaleString()} TWh/yr (${it.nowGw.toLocaleString()} GW)<br>${pctNow}% of Now · Est. ${fmtCost(it.nowCostB)}<br><span style="color:#94a3b8;">Annualised LCOE (replacement-cost basis)</span>`,
             x0: nowX - 1, x1: padX + (i + 1) * colW,
             y0: 22, y1: plotBottom + 18,
             cx: nowX + nowW / 2, topY: Math.max(26, plotBottom - nowH - 12)
