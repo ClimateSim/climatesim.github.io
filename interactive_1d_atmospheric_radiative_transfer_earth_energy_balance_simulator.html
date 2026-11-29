@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.3</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.4</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4782,7 +4782,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.3</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.4</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5256,7 +5256,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.3</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.4</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -13583,7 +13583,7 @@
           ? getSolutionsRegionConfig()
           : { goalTwh: 75000, baseStor: 10.57, baseMap: { solar: 1600, wind: 2300, nuclear: 2650, hydro: 4300, biogeo: 800, batt: 0.8, pumped: 9.0, caes: 0.2, grav: 0.05, fly: 0.02, h2: 0.5 } };
         const bm = cfg.baseMap || { solar: 1600, wind: 2300, nuclear: 2650, hydro: 4300, biogeo: 800, batt: 0.8, pumped: 9.0, caes: 0.2, grav: 0.05, fly: 0.02, h2: 0.5 };
-        const maxGen = Math.max(cfg.goalTwh * 0.65, genSolar, genWind, genNuclear, genHydro, genBioGeo, bm.solar, bm.wind, bm.nuclear, bm.hydro, bm.biogeo, 1);
+        const maxGen = Math.max(genSolar, genWind, genNuclear, genHydro, genBioGeo, bm.solar, bm.wind, bm.nuclear, bm.hydro, bm.biogeo, 1) * 1.18;
 
         const genItems = [
           { label: "Solar PV", val: genSolar, now: bm.solar, color: "#facc15" },
@@ -13597,12 +13597,19 @@
         ctx.fillStyle = "#94a3b8";
         ctx.textAlign = "left";
         ctx.fillText("Clean Generation Mix (TWh/yr · hover/long-click bar for % & ×)", 4, 14);
-        ctx.textAlign = "right";
         ctx.font = "10px system-ui, sans-serif";
+        const nowLblW = ctx.measureText("Now (2026)").width;
+        const selLblW = ctx.measureText("Selected").width;
+        const nowLblX = w - 4 - nowLblW;
+        ctx.fillStyle = "rgba(148, 163, 184, 0.65)";
+        ctx.fillRect(nowLblX - 11, 7, 8, 8);
         ctx.fillStyle = "#cbd5e1";
-        ctx.fillText("■ Selected   ■ Now (2026)", w - 4, 14);
-        ctx.fillStyle = "rgba(148, 163, 184, 0.55)";
-        ctx.fillRect(w - 67, 7, 7, 7);
+        ctx.fillText("Now (2026)", nowLblX, 14);
+        const selLblX = nowLblX - 22 - selLblW;
+        ctx.fillStyle = "#38bdf8";
+        ctx.fillRect(selLblX - 11, 7, 8, 8);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.fillText("Selected", selLblX, 14);
 
         // Vertical bar chart area: y = 36 .. 152 (plotH = 116)
         const plotTop = 36;
