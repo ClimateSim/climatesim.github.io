@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.9.29</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.9.30</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4335,8 +4335,9 @@
             </div>
           </div>
           <div style="display: flex; gap: 12px; align-items: stretch; flex-wrap: wrap;">
-            <div style="flex: 1 1 520px; min-width: 280px;">
+            <div style="flex: 1 1 520px; min-width: 280px; position: relative;">
               <canvas id="supplyDemandCanvas" tabindex="0" aria-label="GB Electricity Supply by Source, Demand, Wholesale Electricity Price and Wholesale Gas SAP Price chart. Use Left and Right arrow keys to step weeks." style="position: relative; inset: auto; width: 100%; height: 215px; display: block; cursor: crosshair; outline: none;"></canvas>
+              <div id="spikeCanvasTooltip" style="display: none; position: absolute; z-index: 15; pointer-events: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(251, 113, 133, 0.65); border-radius: 6px; padding: 4px 8px; font-size: 0.70rem; color: #f8fafc; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,0.55); transform: translate(-50%, -100%);"></div>
             </div>
             <div id="supplyMixPieWrap" style="flex: 0 0 192px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 8px 10px;">
               <div id="supplyPieTitle" style="font-size: 0.70rem; font-family: ui-monospace, monospace; color: #e2e8f0; font-weight: 700; margin-bottom: 2px;">Mix: Latest Week</div>
@@ -4365,13 +4366,13 @@
           <!-- Clickable 2021-2023 & 2026 Price Spike Labels + Expandable Explainer -->
           <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08);">
             <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-              <span style="font-size: 0.69rem; color: #94a3b8; font-weight: 700;">Major Price Spikes (click to inspect):</span>
-              <button type="button" class="btn btn-secondary spike-pill-btn" data-spike-id="sep21" onclick="selectPriceSpike('sep21')" style="font-size: 0.68rem; padding: 2px 7px; color: #fda4af; border-color: rgba(251, 113, 133, 0.35);">① Sep '21 (£268)</button>
-              <button type="button" class="btn btn-secondary spike-pill-btn" data-spike-id="dec21" onclick="selectPriceSpike('dec21')" style="font-size: 0.68rem; padding: 2px 7px; color: #fda4af; border-color: rgba(251, 113, 133, 0.35);">② Dec '21 (£307)</button>
-              <button type="button" class="btn btn-secondary spike-pill-btn" data-spike-id="mar22" onclick="selectPriceSpike('mar22')" style="font-size: 0.68rem; padding: 2px 7px; color: #fda4af; border-color: rgba(251, 113, 133, 0.35);">③ Mar '22 (£310)</button>
-              <button type="button" class="btn btn-secondary spike-pill-btn" data-spike-id="aug22" onclick="selectPriceSpike('aug22')" style="font-size: 0.68rem; padding: 2px 7px; color: #fb7185; border-color: rgba(244, 63, 94, 0.55); font-weight: 700;">④ Aug '22 (£515)</button>
-              <button type="button" class="btn btn-secondary spike-pill-btn" data-spike-id="dec22" onclick="selectPriceSpike('dec22')" style="font-size: 0.68rem; padding: 2px 7px; color: #fda4af; border-color: rgba(251, 113, 133, 0.35);">⑤ Dec '22 (£358)</button>
-              <button type="button" class="btn btn-secondary spike-pill-btn" data-spike-id="nov26" onclick="selectPriceSpike('nov26')" style="font-size: 0.68rem; padding: 2px 7px; color: #fde047; border-color: rgba(253, 224, 71, 0.45);">⑥ Nov '26 (£215)</button>
+              <span style="font-size: 0.69rem; color: #94a3b8; font-weight: 700;">Price Spikes (? = hover/click):</span>
+              <button type="button" class="btn btn-secondary spike-pill-btn" data-spike-id="sep21" onclick="selectPriceSpike('sep21')" style="font-size: 0.68rem; padding: 2px 7px; color: #fda4af; border-color: rgba(251, 113, 133, 0.35);">? Sep '21</button>
+              <button type="button" class="btn btn-secondary spike-pill-btn" data-spike-id="dec21" onclick="selectPriceSpike('dec21')" style="font-size: 0.68rem; padding: 2px 7px; color: #fda4af; border-color: rgba(251, 113, 133, 0.35);">? Dec '21</button>
+              <button type="button" class="btn btn-secondary spike-pill-btn" data-spike-id="mar22" onclick="selectPriceSpike('mar22')" style="font-size: 0.68rem; padding: 2px 7px; color: #fda4af; border-color: rgba(251, 113, 133, 0.35);">? Mar '22</button>
+              <button type="button" class="btn btn-secondary spike-pill-btn" data-spike-id="aug22" onclick="selectPriceSpike('aug22')" style="font-size: 0.68rem; padding: 2px 7px; color: #fb7185; border-color: rgba(244, 63, 94, 0.55); font-weight: 700;">? Aug '22</button>
+              <button type="button" class="btn btn-secondary spike-pill-btn" data-spike-id="dec22" onclick="selectPriceSpike('dec22')" style="font-size: 0.68rem; padding: 2px 7px; color: #fda4af; border-color: rgba(251, 113, 133, 0.35);">? Dec '22</button>
+              <button type="button" class="btn btn-secondary spike-pill-btn" data-spike-id="nov26" onclick="selectPriceSpike('nov26')" style="font-size: 0.68rem; padding: 2px 7px; color: #fde047; border-color: rgba(253, 224, 71, 0.45);">? Nov '26</button>
             </div>
             <div id="spikeExplainerCard" style="display: none; margin-top: 8px; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(251, 113, 133, 0.4); border-radius: 8px; padding: 10px 12px; font-size: 0.77rem; color: #e2e8f0; line-height: 1.5;">
               <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px;">
@@ -4780,7 +4781,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.9.29</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.9.30</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5254,7 +5255,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.9.29</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.9.30</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -16396,6 +16397,7 @@
         }
       ];
       let activeSpikeId = null;
+      let hoveredSpikeId = null;
       let spikeHitBoxes = [];
       function selectPriceSpike(id) {
         const card = document.getElementById("spikeExplainerCard");
@@ -16729,7 +16731,33 @@
           }
         }
 
-        canvas.addEventListener("mousemove", (e) => handleMove(e.clientX, false));
+        const spikeTip = document.getElementById("spikeCanvasTooltip");
+        canvas.addEventListener("mousemove", (e) => {
+          const rect = canvas.getBoundingClientRect();
+          const cx = e.clientX - rect.left;
+          const cy = e.clientY - rect.top;
+          const hit = spikeHitBoxes.find(b => Math.hypot(cx - b.x, cy - b.y) <= b.r);
+          if (hit) {
+            hoveredSpikeId = hit.id;
+            canvas.style.cursor = "pointer";
+            if (spikeTip) {
+              spikeTip.textContent = hit.title + " · Click to expand";
+              spikeTip.style.left = Math.min(rect.width - 140, Math.max(140, hit.x)) + "px";
+              spikeTip.style.top = Math.max(24, hit.y - 10) + "px";
+              spikeTip.style.display = "block";
+            }
+          } else {
+            hoveredSpikeId = null;
+            canvas.style.cursor = "crosshair";
+            if (spikeTip) spikeTip.style.display = "none";
+          }
+          handleMove(e.clientX, false);
+        });
+        canvas.addEventListener("mouseleave", () => {
+          hoveredSpikeId = null;
+          if (spikeTip) spikeTip.style.display = "none";
+          renderSupplyDemandChart();
+        });
         canvas.addEventListener("click", (e) => {
           const rect = canvas.getBoundingClientRect();
           const cx = e.clientX - rect.left;
@@ -19263,19 +19291,19 @@
           const sx = padLeft + (sIdx / Math.max(1, n - 1)) * plotW;
           const sy = padTop + plotH - (Math.min(priceMax, Math.max(0, pt[9])) / priceMax) * plotH;
           const by = Math.max(padTop + 9, sy - 11);
-          const isAct = (activeSpikeId === sp.id);
+          const isAct = (activeSpikeId === sp.id || hoveredSpikeId === sp.id);
           ctx.beginPath();
-          ctx.arc(sx, by, 7.5, 0, Math.PI * 2);
-          ctx.fillStyle = isAct ? "#fb7185" : "rgba(15, 23, 42, 0.9)";
+          ctx.arc(sx, by, isAct ? 8.5 : 7.5, 0, Math.PI * 2);
+          ctx.fillStyle = isAct ? (sp.id === "nov26" ? "#fde047" : "#fb7185") : "rgba(15, 23, 42, 0.92)";
           ctx.fill();
           ctx.strokeStyle = sp.id === "nov26" ? "#fde047" : "#fb7185";
-          ctx.lineWidth = isAct ? 2 : 1.3;
+          ctx.lineWidth = isAct ? 2 : 1.4;
           ctx.stroke();
           ctx.fillStyle = isAct ? "#0f172a" : (sp.id === "nov26" ? "#fde047" : "#fda4af");
-          ctx.font = "bold 9px ui-monospace, monospace";
+          ctx.font = "bold 10px ui-monospace, monospace";
           ctx.textAlign = "center";
-          ctx.fillText(sp.num, sx, by + 3);
-          spikeHitBoxes.push({ id: sp.id, x: sx, y: by, r: 11 });
+          ctx.fillText("?", sx, by + 3.5);
+          spikeHitBoxes.push({ id: sp.id, title: sp.title, x: sx, y: by, r: 12 });
         });
         ctx.textAlign = "left";
 
