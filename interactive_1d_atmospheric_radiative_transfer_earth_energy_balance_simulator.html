@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.25</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.26</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4388,10 +4388,19 @@
               <span style="font-size: 0.68rem; color: #94a3b8; font-family: ui-monospace, monospace;">NESO, Ember &amp; ONS/National Gas</span>
             </div>
           </div>
-          <div style="display: flex; gap: 12px; align-items: stretch; flex-wrap: wrap;">
+          <div style="display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap;">
             <div style="flex: 1 1 520px; min-width: 280px; position: relative;">
-              <canvas id="supplyDemandCanvas" tabindex="0" aria-label="GB Electricity Supply by Source, Demand, Wholesale Electricity Price and Wholesale Gas SAP Price chart. Use Left and Right arrow keys to step weeks." style="position: relative; inset: auto; width: 100%; height: 215px; display: block; cursor: crosshair; outline: none;"></canvas>
+              <canvas id="supplyDemandCanvas" tabindex="0" aria-label="GB Electricity Supply by Source, Demand, Wholesale Electricity Price and Wholesale Gas SAP Price chart. Use Left and Right arrow keys to step weeks." style="position: relative; inset: auto; width: 100%; height: 215px; display: block; cursor: crosshair; outline: none; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;"></canvas>
               <div id="spikeCanvasTooltip" style="display: none; position: absolute; z-index: 15; pointer-events: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(251, 113, 133, 0.65); border-radius: 6px; padding: 5px 9px; font-size: 0.70rem; color: #f8fafc; max-width: 260px; white-space: normal; line-height: 1.35; box-shadow: 0 6px 18px rgba(0,0,0,0.55);"></div>
+              <!-- Expandable Geopolitical & Grid Explanation Card (opened by tapping/clicking ? on graph spikes) -->
+              <div id="spikeExplainerCard" style="display: none; margin-top: 8px; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(251, 113, 133, 0.4); border-radius: 8px; padding: 10px 12px; font-size: 0.77rem; color: #e2e8f0; line-height: 1.5;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px;">
+                  <strong id="spikeExplainerTitle" style="color: #fda4af;"></strong>
+                  <button type="button" onclick="selectPriceSpike(null)" style="background: rgba(148,163,184,0.15); border: 1px solid rgba(148,163,184,0.3); color: #cbd5e1; border-radius: 4px; padding: 0 6px; font-size: 0.75rem; cursor: pointer;">✕</button>
+                </div>
+                <div id="spikeExplainerStats" style="font-size: 0.71rem; font-family: ui-monospace, monospace; color: #7dd3fc; margin-bottom: 5px;"></div>
+                <div id="spikeExplainerBody" style="color: #cbd5e1;"></div>
+              </div>
             </div>
             <div id="supplyMixPieWrap" style="flex: 0 0 192px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 8px 10px;">
               <div id="supplyPieTitle" style="font-size: 0.70rem; font-family: ui-monospace, monospace; color: #e2e8f0; font-weight: 700; margin-bottom: 2px;">Mix: Latest Week</div>
@@ -4416,15 +4425,6 @@
           </div>
           <div style="font-size: 0.71rem; color: #cbd5e1; margin-top: 4px; line-height: 1.4;">
             It's the gap between <strong>winter demand (~38–42 GW)</strong> and <strong>non-gas supply</strong> (wind + solar + nuclear + bio/hydro + imports) that forces <strong>gas (~12–16 GW)</strong> onto the margin—keeping gas in charge of wholesale electricity prices even on moderately windy winter weeks. The dashed gold line shows the GB wholesale gas <strong>System Average Price (ONS / National Gas, £/MWh thermal)</strong>: because gas turbines convert fuel at ~50% efficiency plus carbon costs, wholesale electricity tracks roughly <strong>2–2.8×</strong> the wholesale gas price whenever gas sets the margin.
-          </div>
-          <!-- Expandable Geopolitical & Grid Explanation Card (opened by clicking ? on graph spikes) -->
-          <div id="spikeExplainerCard" style="display: none; margin-top: 8px; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(251, 113, 133, 0.4); border-radius: 8px; padding: 10px 12px; font-size: 0.77rem; color: #e2e8f0; line-height: 1.5;">
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px;">
-              <strong id="spikeExplainerTitle" style="color: #fda4af;"></strong>
-              <button type="button" onclick="selectPriceSpike(null)" style="background: rgba(148,163,184,0.15); border: 1px solid rgba(148,163,184,0.3); color: #cbd5e1; border-radius: 4px; padding: 0 6px; font-size: 0.75rem; cursor: pointer;">✕</button>
-            </div>
-            <div id="spikeExplainerStats" style="font-size: 0.71rem; font-family: ui-monospace, monospace; color: #7dd3fc; margin-bottom: 5px;"></div>
-            <div id="spikeExplainerBody" style="color: #cbd5e1;"></div>
           </div>
         </div>
         </div>
@@ -4824,7 +4824,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.25</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.26</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5298,7 +5298,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.25</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.26</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -17414,16 +17414,68 @@
         }
 
         const spikeTip = document.getElementById("spikeCanvasTooltip");
-        canvas.addEventListener("mousemove", (e) => {
+        function findSpikeHit(clientX, clientY, extraR) {
           const rect = canvas.getBoundingClientRect();
-          const cx = e.clientX - rect.left;
-          const cy = e.clientY - rect.top;
-          const hit = spikeHitBoxes.find(b => Math.hypot(cx - b.x, cy - b.y) <= b.r);
+          const cx = clientX - rect.left;
+          const cy = clientY - rect.top;
+          const pad = extraR || 0;
+          let best = null;
+          let bestDist = Infinity;
+          for (const b of spikeHitBoxes) {
+            const d = Math.hypot(cx - b.x, cy - b.y);
+            if (d <= b.r + pad && d < bestDist) {
+              best = b;
+              bestDist = d;
+            }
+          }
+          return { hit: best, rect };
+        }
+        let spikeLongPressTimer = null;
+        let suppressSpikeCanvasClick = false;
+        let spikePressStartX = 0;
+        let spikePressStartY = 0;
+        canvas.addEventListener("pointerdown", (e) => {
+          if (e.pointerType !== "touch" && e.button !== 0) return;
+          const { hit } = findSpikeHit(e.clientX, e.clientY, e.pointerType === "touch" ? 6 : 0);
+          if (!hit) return;
+          spikePressStartX = e.clientX;
+          spikePressStartY = e.clientY;
+          clearTimeout(spikeLongPressTimer);
+          spikeLongPressTimer = setTimeout(() => {
+            suppressSpikeCanvasClick = true;
+            if (spikeTip) spikeTip.style.display = "none";
+            if (activeSpikeId !== hit.id) selectPriceSpike(hit.id);
+          }, 420);
+        });
+        canvas.addEventListener("pointermove", (e) => {
+          if (spikeLongPressTimer && Math.hypot(e.clientX - spikePressStartX, e.clientY - spikePressStartY) > 10) {
+            clearTimeout(spikeLongPressTimer);
+            spikeLongPressTimer = null;
+          }
+        }, { passive: true });
+        ["pointerup", "pointercancel"].forEach(evt => {
+          canvas.addEventListener(evt, () => {
+            clearTimeout(spikeLongPressTimer);
+            spikeLongPressTimer = null;
+          }, { passive: true });
+        });
+        canvas.addEventListener("contextmenu", (e) => {
+          const { hit } = findSpikeHit(e.clientX, e.clientY, 6);
+          if (hit) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (spikeTip) spikeTip.style.display = "none";
+            if (activeSpikeId !== hit.id) selectPriceSpike(hit.id);
+          }
+        });
+        canvas.addEventListener("mousemove", (e) => {
+          const { hit, rect } = findSpikeHit(e.clientX, e.clientY, 0);
           if (hit) {
             hoveredSpikeId = hit.id;
             canvas.style.cursor = "pointer";
             if (spikeTip) {
-              spikeTip.textContent = hit.title + " · Click to expand";
+              const isTouchLike = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+              spikeTip.textContent = hit.title + (isTouchLike ? " · Tap to expand" : " · Click to expand");
               spikeTip.style.display = "block";
               const sw = spikeTip.offsetWidth || 220;
               const sh = spikeTip.offsetHeight || 36;
@@ -17443,11 +17495,14 @@
           renderSupplyDemandChart();
         });
         canvas.addEventListener("click", (e) => {
-          const rect = canvas.getBoundingClientRect();
-          const cx = e.clientX - rect.left;
-          const cy = e.clientY - rect.top;
-          const hit = spikeHitBoxes.find(b => Math.hypot(cx - b.x, cy - b.y) <= b.r);
+          if (suppressSpikeCanvasClick) {
+            suppressSpikeCanvasClick = false;
+            return;
+          }
+          const isTouchLike = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+          const { hit } = findSpikeHit(e.clientX, e.clientY, isTouchLike ? 6 : 0);
           if (hit) {
+            if (spikeTip) spikeTip.style.display = "none";
             selectPriceSpike(hit.id);
             try { canvas.focus({ preventScroll: true }); } catch (_) {}
             return;
@@ -19664,7 +19719,10 @@
             return { hash: "", label: "ClimateSim — Earth's Energy Imbalance" };
           }
         }
-        const anchored = el.closest("[id='sector-emissions'], [id='country-emissions'], [id='fossil-breakdown'], [id='llewellyn-smith'], [id='global-temperature-record'], [id='gb-supply-demand-price'], [id='uk-electricity-bill-breakdown'], #gbSupplyDemandHeading, .dunkel-hash-anchor[id], .card-title[id], h1[id], h2[id], h3[id]");
+        if (el.closest("canvas, button, input, select, textarea, [role='button']")) {
+          return null;
+        }
+        const anchored = el.closest("[id='sector-emissions'], [id='country-emissions'], [id='fossil-breakdown'], [id='llewellyn-smith'], [id='global-temperature-record'], [id='uk-electricity-bill-breakdown'], #gbSupplyDemandHeading, .dunkel-hash-anchor[id], .card-title[id], h1[id], h2[id], h3[id]");
         if (anchored) {
           const id = anchored.id === "gbSupplyDemandHeading"
             ? "gb-supply-demand-price"
@@ -19772,7 +19830,7 @@
       }, true);
       document.addEventListener("contextmenu", (e) => {
         const info = resolveAnchorTarget(e.target);
-        if (info && (window.matchMedia("(display-mode: standalone)").matches || e.target.closest(".card-title[id], [id='country-emissions'], [id='fossil-breakdown'], [id='llewellyn-smith'], [id='gb-supply-demand-price'], #gbSupplyDemandHeading"))) {
+        if (info && (window.matchMedia("(display-mode: standalone)").matches || e.target.closest(".card-title[id], [id='country-emissions'], [id='fossil-breakdown'], [id='llewellyn-smith'], #gbSupplyDemandHeading"))) {
           e.preventDefault();
           showPwaAnchorPopover(info);
         }
