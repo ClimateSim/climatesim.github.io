@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.30</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.31</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4125,6 +4125,10 @@
             </div>
             <span class="badge badge-emerald" id="solChartBadgeWarming">2100: +2.68°C</span>
           </div>
+          <div id="solChartScopeNote" style="display: none; margin: 6px 0 8px; padding: 6px 10px; border-radius: 6px; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.28); font-size: 0.74rem; color: #cbd5e1; line-height: 1.4; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+            <span id="solChartScopeNoteText"></span>
+            <button type="button" id="btnSolEnableGlobalScope" style="background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 5px; padding: 3px 9px; font-size: 0.72rem; font-weight: 700; cursor: pointer; white-space: nowrap;">🌍 Include Rest of World</button>
+          </div>
 
           <!-- Canvas Trajectory Chart -->
           <div style="position: relative; width: 100%; height: 350px; background: #070c16; border-radius: 8px; border: 1px solid var(--border); overflow: hidden;">
@@ -4140,6 +4144,10 @@
             <div style="display: flex; align-items: center; gap: 5px;">
               <span style="display: inline-block; width: 14px; height: 3px; background: #10b981; border-radius: 2px;"></span>
               <span>Selected Clean Transition</span>
+            </div>
+            <div id="solLegendWorldMatched" style="display: none; align-items: center; gap: 5px;">
+              <span style="display: inline-block; width: 14px; height: 2px; border-top: 2px dashed #38bdf8;"></span>
+              <span>If World Matched UK %</span>
             </div>
             <div style="display: flex; align-items: center; gap: 5px;">
               <span style="display: inline-block; width: 14px; height: 2px; border-top: 2px dashed #f59e0b;"></span>
@@ -4824,7 +4832,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.30</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.31</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5303,7 +5311,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.30</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.31</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -13982,6 +13990,9 @@
         // Multi-year integration: 2026 to 2100 (75 years)
         const bauTrajectory = [];
         const cleanTrajectory = [];
+        const worldMatchedTrajectory = [];
+        const isUkOnly = cfgD.key === "uk";
+        const ukShareDisplaced = cfgD.fossilGt > 0 ? Math.min(1.0, fossilDisplacedGt / cfgD.fossilGt) : 0;
 
         // BAU: 41 Gt/yr constant
         let bauCo2 = 427.0;
@@ -13992,6 +14003,11 @@
         let clCo2 = 427.0;
         let clTs = 1.26;
         let clTd = 0.55;
+
+        // World-matched (used in UK-only scope to show global impact if world matched UK %)
+        let wmCo2 = 427.0;
+        let wmTs = 1.26;
+        let wmTd = 0.55;
 
         for (let y = 2026; y <= 2100; y++) {
           const stepYr = y - 2026;
@@ -14018,14 +14034,43 @@
           clTs += clDts_dt;
           clTd += clDtd_dt;
           cleanTrajectory.push({ year: y, tempObs: clTs - 0.121, co2: clCo2 });
+
+          if (isUkOnly) {
+            const wmRemainingGt = 41.0 * (1.0 - ukShareDisplaced * ramp);
+            const wmNetPpm = (wmRemainingGt * 0.46) / 7.824;
+            wmCo2 += wmNetPpm;
+            const wmDf = ALPHA_RF * Math.log(wmCo2 / CO2_BASE);
+            const wmDts_dt = (wmDf - LAMBDA_FEEDBACK * wmTs - GAMMA * (wmTs - wmTd)) / CM;
+            const wmDtd_dt = (GAMMA * (wmTs - wmTd)) / CD;
+            wmTs += wmDts_dt;
+            wmTd += wmDtd_dt;
+            worldMatchedTrajectory.push({ year: y, tempObs: wmTs - 0.121, co2: wmCo2 });
+          }
         }
 
+        const finalBauTemp = bauTrajectory[bauTrajectory.length - 1].tempObs;
         const final2100Temp = cleanTrajectory[cleanTrajectory.length - 1].tempObs;
         const finalBadge = document.getElementById("solChartBadgeWarming");
         if (finalBadge) {
-          finalBadge.textContent = `2100: +${final2100Temp.toFixed(2)}°C`;
+          const deltaVsBau = final2100Temp - finalBauTemp;
+          finalBadge.textContent = isUkOnly
+            ? `2100: +${final2100Temp.toFixed(2)}°C (${deltaVsBau.toFixed(2)}°C vs BAU)`
+            : `2100: +${final2100Temp.toFixed(2)}°C`;
           finalBadge.className = final2100Temp <= 1.5 ? "badge badge-emerald" : (final2100Temp <= 2.0 ? "badge badge-amber" : "badge badge-rose");
         }
+        const scopeNoteEl = document.getElementById("solChartScopeNote");
+        const scopeNoteTextEl = document.getElementById("solChartScopeNoteText");
+        const wmLegendEl = document.getElementById("solLegendWorldMatched");
+        if (scopeNoteEl && scopeNoteTextEl) {
+          if (isUkOnly) {
+            const wmFinal = worldMatchedTrajectory[worldMatchedTrajectory.length - 1].tempObs;
+            scopeNoteEl.style.display = "flex";
+            scopeNoteTextEl.innerHTML = `<strong>UK Only (0.38 Gt / 41 Gt global = 0.9%):</strong> UK cuts alone shift 2100 global warming by <strong>${(final2100Temp - finalBauTemp).toFixed(2)}°C</strong>. Dashed cyan shows <strong>+${wmFinal.toFixed(2)}°C</strong> if the world matched this UK clean share (${Math.round(ukShareDisplaced * 100)}%).`;
+          } else {
+            scopeNoteEl.style.display = "none";
+          }
+        }
+        if (wmLegendEl) wmLegendEl.style.display = isUkOnly ? "flex" : "none";
 
         // Layout bounds
         const padL = 50;
@@ -14132,6 +14177,22 @@
         });
         solCtx.stroke();
         solCtx.restore();
+
+        // 3. In UK-Only scope, draw Dashed Cyan Curve: If World Matched UK Clean Share
+        if (isUkOnly && worldMatchedTrajectory.length) {
+          solCtx.save();
+          solCtx.strokeStyle = "#38bdf8";
+          solCtx.lineWidth = 2.6;
+          solCtx.setLineDash([6, 4]);
+          solCtx.beginPath();
+          worldMatchedTrajectory.forEach((pt, i) => {
+            const px = xFromYear(pt.year);
+            const py = yFromTemp(pt.tempObs);
+            if (i === 0) solCtx.moveTo(px, py); else solCtx.lineTo(px, py);
+          });
+          solCtx.stroke();
+          solCtx.restore();
+        }
 
         // Mouse crosshair & tooltip
         if (solHoverActive && solHoverX >= padL && solHoverX <= padL + plotW) {
@@ -14331,6 +14392,14 @@
         }
         if (chkUK) chkUK.addEventListener("change", () => handleScopeChange(chkUK));
         if (chkRoW) chkRoW.addEventListener("change", () => handleScopeChange(chkRoW));
+        const btnSolEnableGlobal = document.getElementById("btnSolEnableGlobalScope");
+        if (btnSolEnableGlobal) {
+          btnSolEnableGlobal.addEventListener("click", () => {
+            if (chkUK) chkUK.checked = true;
+            if (chkRoW) chkRoW.checked = true;
+            handleScopeChange(chkRoW);
+          });
+        }
 
         if (solutionsChart) {
           solutionsChart.addEventListener("mousemove", e => {
