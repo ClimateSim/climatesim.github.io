@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.39</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.40</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4853,7 +4853,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.39</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.40</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5332,7 +5332,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.39</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.40</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -13868,7 +13868,7 @@
             ctx.fillText(it.label, cx, plotBottom + 14);
 
             solGenHitBoxes.push({
-              html: `<strong style="color:#cbd5e1;">${it.label} (Now 2026)</strong><br>${(it.now || 0).toLocaleString()} TWh/yr (${it.nowGw.toLocaleString()} GW)<br>${pctNow}% of Now · Est. ${fmtCost(it.nowCostB)}<br><span style="color:#94a3b8;">LCoE: ${lcoeStr} (replacement-cost basis)</span>`,
+              html: `<strong style="color:#cbd5e1;">${it.label} (Now 2026)</strong><br>${(it.now || 0).toLocaleString()} TWh/yr (${it.nowGw.toLocaleString()} GW)<br>${pctNow}% of 2026 clean mix · Est. ${fmtCost(it.nowCostB)}<br><span style="color:#94a3b8;">LCoE: ${lcoeStr} (replacement-cost basis)</span>`,
               x0: padX + i * colW, x1: padX + (i + 1) * colW,
               y0: 22, y1: plotBottom + 18,
               cx: cx, topY: Math.max(26, plotBottom - nowH - 12)
@@ -13913,13 +13913,13 @@
 
           // Separate hitboxes: Now (2026) on left, Selected solution on right
           solGenHitBoxes.push({
-            html: `<strong style="color:#cbd5e1;">${it.label} (Now 2026)</strong><br>${(it.now || 0).toLocaleString()} TWh/yr (${it.nowGw.toLocaleString()} GW)<br>${pctNow}% of Now · Est. ${fmtCost(it.nowCostB)}<br><span style="color:#94a3b8;">LCoE: ${lcoeStr} (replacement-cost basis)</span>`,
+            html: `<strong style="color:#cbd5e1;">${it.label} (Now 2026)</strong><br>${(it.now || 0).toLocaleString()} TWh/yr (${it.nowGw.toLocaleString()} GW)<br>${pctNow}% of 2026 clean mix · Est. ${fmtCost(it.nowCostB)}<br><span style="color:#94a3b8;">LCoE: ${lcoeStr} (replacement-cost basis)</span>`,
             x0: padX + i * colW, x1: selX - 2,
             y0: 22, y1: plotBottom + 18,
             cx: nowCx, topY: Math.max(26, plotBottom - nowH - 12)
           });
           solGenHitBoxes.push({
-            html: `<strong style="color:${it.color};">${it.label} (Selected solution)</strong><br>${it.val.toLocaleString()} TWh/yr · ${pctSel}% of mix<br>${multStr} Now · Est. ${fmtCost(it.costB)} (${fmtDeltaCost(it.costB - it.nowCostB)} vs Now)<br><span style="color:#94a3b8;">LCoE: ${lcoeStr} (annualised over plant life)</span>`,
+            html: `<strong style="color:${it.color};">${it.label} (Selected solution)</strong><br>${it.val.toLocaleString()} TWh/yr · ${pctSel}% of clean mix<br>${multStr} Now · Est. ${fmtCost(it.costB)} (${fmtDeltaCost(it.costB - it.nowCostB)} vs Now)<br><span style="color:#94a3b8;">LCoE: ${lcoeStr} (annualised over plant life)</span>`,
             x0: selX - 2, x1: padX + (i + 1) * colW,
             y0: 22, y1: plotBottom + 18,
             cx: selCx, topY: Math.max(26, plotBottom - selH - 12)
