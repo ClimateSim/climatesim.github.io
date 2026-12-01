@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.36</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.37</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4853,7 +4853,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.36</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.37</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5332,7 +5332,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.36</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.37</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -13685,7 +13685,13 @@
         const totalNowGen = (bm.solar || 0) + (bm.wind || 0) + (bm.nuclear || 0) + (bm.hydro || 0) + (bm.biogeo || 0);
 
         const toGw = (twh, cf) => Math.round((twh * 1000) / (8760 * cf));
-        const fmtCost = (bYr) => bYr >= 1000 ? `$${(bYr / 1000).toFixed(2)} Trillion/yr` : `$${Math.round(bYr).toLocaleString()} Billion/yr`;
+        const isUkScope = cfg && cfg.key === "uk";
+        const curSym = isUkScope ? "£" : "$";
+        const curFx = isUkScope ? 0.79 : 1;
+        const fmtCost = (bYrUsd) => {
+          const bYr = bYrUsd * curFx;
+          return bYr >= 1000 ? `${curSym}${(bYr / 1000).toFixed(2)} Trillion/yr` : `${curSym}${Math.round(bYr).toLocaleString()} Billion/yr`;
+        };
 
         const genItems = [
           { label: "Solar PV", val: genSolar, now: bm.solar, cf: 0.18, lcoe: 0.04, color: "#facc15" },
@@ -13837,7 +13843,8 @@
           const pctNow = totalNowGen > 0 ? ((it.now / totalNowGen) * 100).toFixed(0) : "0";
           const multStr = it.now > 0 ? `${(it.val / it.now).toFixed(1)}×` : "—";
 
-          const lcoeStr = `$${it.lcoe === 0.075 ? "0.075" : it.lcoe.toFixed(2)}/kWh`;
+          const lcoeVal = it.lcoe * curFx;
+          const lcoeStr = `${curSym}${isUkScope ? lcoeVal.toFixed(3).replace(/0$/, "") : (it.lcoe === 0.075 ? "0.075" : it.lcoe.toFixed(2))}/kWh`;
 
           // Separate hitboxes for Selected bar and Now (2026) bar (multi-line HTML)
           solGenHitBoxes.push({
