@@ -13740,25 +13740,35 @@
         const activePresetBtn = document.querySelector("#presetSolBaseline.active, #presetSolNZE.active, #presetSol100Ren.active, #presetSolNuclear.active, #presetSolBalanced.active");
         const presetId = activePresetBtn ? activePresetBtn.id : "custom";
         const hasTransition = (presetId !== "presetSolBaseline") || (totalGen > totalNowGen * 1.03);
+        const endYearMap = {
+          presetSol100Ren: 2045,
+          presetSolNZE: 2050,
+          presetSolBalanced: 2050,
+          presetSolNuclear: 2055
+        };
+        const startYear = 2026;
+        const endYear = endYearMap[presetId] || 2050;
 
-        const maxGw = Math.max(...genItems.map(x => hasTransition ? Math.max(x.gw, x.nowGw) : x.nowGw), 1) * 1.26;
+        const totalNowGw = genItems.reduce((s, x) => s + x.nowGw, 0);
+        const totalSelGw = genItems.reduce((s, x) => s + x.gw, 0);
+        const maxGw = Math.max(totalNowGw, hasTransition ? totalSelGw : totalNowGw, 1) * 1.18;
 
         ctx.font = "bold 11px system-ui, sans-serif";
         ctx.fillStyle = "#94a3b8";
         ctx.textAlign = "left";
-        ctx.fillText("Installed Capacity (GW) · hover/long-click bar for TWh, % & cost", 4, 14);
+        ctx.fillText("Installed Capacity (GW · Stacked) · hover/long-click for breakdown", 4, 14);
         ctx.font = "10px system-ui, sans-serif";
         const nowLblW = ctx.measureText("Now (2026)").width;
         if (!hasTransition) {
           const nowLblX = w - 4 - nowLblW;
-          ctx.fillStyle = "rgba(148, 163, 184, 0.65)";
+          ctx.fillStyle = "rgba(148, 163, 184, 0.55)";
           ctx.fillRect(nowLblX - 11, 7, 8, 8);
           ctx.fillStyle = "#cbd5e1";
           ctx.fillText("Now (2026)", nowLblX, 14);
         } else {
           const selText = "Selected solution";
           const selLblW = ctx.measureText(selText).width;
-          const swatchW = 5 * 5; // 5 colours side-by-side
+          const swatchW = 5 * 5;
           const selLblX = w - 4 - selLblW;
           const swatchStartX = selLblX - 4 - swatchW;
           genItems.forEach((it, idx) => {
@@ -13769,163 +13779,192 @@
           ctx.fillText(selText, selLblX, 14);
 
           const nowLblX = swatchStartX - 14 - nowLblW;
-          ctx.fillStyle = "rgba(148, 163, 184, 0.65)";
+          ctx.fillStyle = "rgba(148, 163, 184, 0.55)";
           ctx.fillRect(nowLblX - 11, 7, 8, 8);
           ctx.fillStyle = "#cbd5e1";
           ctx.fillText("Now (2026)", nowLblX, 14);
         }
 
-        // Vertical bar chart area: y = 36 .. 152 (plotH = 116)
-        const plotTop = 36;
+        // Stacked line/area chart area: y = 30 .. 152 (plotH = 122)
+        const plotTop = 30;
         const plotBottom = 152;
         const plotH = plotBottom - plotTop;
-        const padX = 14;
-        const colW = (w - padX * 2) / genItems.length;
-        const selW = Math.min(34, colW * 0.38);
-        const nowW = Math.min(26, colW * 0.28);
+        const padL = 34;
+        const padR = 54;
+        const plotW = Math.max(80, w - padL - padR);
 
-        // 3D floor platform along baseline
-        ctx.fillStyle = "rgba(255,255,255,0.05)";
-        ctx.beginPath();
-        ctx.moveTo(padX, plotBottom);
-        ctx.lineTo(w - padX, plotBottom);
-        ctx.lineTo(w - padX + 8, plotBottom - 5);
-        ctx.lineTo(padX + 8, plotBottom - 5);
-        ctx.closePath();
-        ctx.fill();
+        // Baseline & subtle horizontal gridlines
         ctx.strokeStyle = "rgba(255,255,255,0.14)";
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.moveTo(padX, plotBottom);
-        ctx.lineTo(w - padX, plotBottom);
+        ctx.moveTo(padL, plotBottom);
+        ctx.lineTo(padL + plotW, plotBottom);
         ctx.stroke();
 
-        function draw3DVBar(bx, by, bw, bh, frontFill, topFill, sideFill) {
-          if (bh <= 0) return;
-          const dx = 6, dy = -4;
-          // Front face
-          ctx.fillStyle = frontFill;
-          ctx.fillRect(bx, by, bw, bh);
-          // Top 3D face
-          ctx.fillStyle = topFill;
-          ctx.beginPath();
-          ctx.moveTo(bx, by);
-          ctx.lineTo(bx + dx, by + dy);
-          ctx.lineTo(bx + bw + dx, by + dy);
-          ctx.lineTo(bx + bw, by);
-          ctx.closePath();
-          ctx.fill();
-          // Right 3D face
-          ctx.fillStyle = sideFill;
-          ctx.beginPath();
-          ctx.moveTo(bx + bw, by);
-          ctx.lineTo(bx + bw + dx, by + dy);
-          ctx.lineTo(bx + bw + dx, by + bh + dy);
-          ctx.lineTo(bx + bw, by + bh);
-          ctx.closePath();
-          ctx.fill();
-        }
-
-        const topColors = {
-          "#facc15": "#fef08a",
-          "#38bdf8": "#7dd3fc",
-          "#a855f7": "#d8b4fe",
-          "#10b981": "#6ee7b7",
-          "#34d399": "#a7f3d0"
-        };
-        const sideColors = {
-          "#facc15": "#ca8a04",
-          "#38bdf8": "#0284c7",
-          "#a855f7": "#7e22ce",
-          "#10b981": "#047857",
-          "#34d399": "#059669"
-        };
-
+        const steps = 18;
         solGenHitBoxes = [];
-        genItems.forEach((it, i) => {
-          const cx = padX + i * colW + colW / 2;
-          const nowH = Math.min(plotH, Math.max(it.nowGw > 0 ? 4 : 0, (it.nowGw / maxGw) * plotH));
-          const selH = Math.min(plotH, Math.max(it.gw > 0 ? 4 : 0, (it.gw / maxGw) * plotH));
 
-          const pctSel = totalGen > 0 ? ((it.val / totalGen) * 100).toFixed(0) : "0";
-          const pctNow = totalNowGen > 0 ? ((it.now / totalNowGen) * 100).toFixed(0) : "0";
-          const multStr = it.now > 0 ? `${(it.val / it.now).toFixed(1)}×` : "—";
-          const lcoeVal = it.lcoe * curFx;
-          const lcoeStr = `${curSym}${isUkScope ? lcoeVal.toFixed(3).replace(/0$/, "") : (it.lcoe === 0.075 ? "0.075" : it.lcoe.toFixed(2))}/kWh`;
+        if (!hasTransition) {
+          // Only Now (2026) shaded grey band across the plot
+          const nowY = plotBottom - (totalNowGw / maxGw) * plotH;
+          ctx.fillStyle = "rgba(148, 163, 184, 0.28)";
+          ctx.fillRect(padL, nowY, plotW, plotBottom - nowY);
+          ctx.save();
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(padL, nowY);
+          ctx.lineTo(padL + plotW, nowY);
+          ctx.stroke();
+          ctx.restore();
 
-          if (!hasTransition) {
-            // Only Now (2026) bar centered in column
-            const singleNowW = Math.min(36, colW * 0.42);
-            const nowX = cx - singleNowW / 2;
-            draw3DVBar(nowX, plotBottom - nowH, singleNowW, nowH, "rgba(148, 163, 184, 0.62)", "rgba(203, 213, 225, 0.78)", "rgba(100, 116, 139, 0.68)");
+          ctx.fillStyle = "#cbd5e1";
+          ctx.font = "bold 10px ui-monospace, monospace";
+          ctx.textAlign = "left";
+          ctx.fillText(`Now (2026): ${totalNowGw.toLocaleString()} GW`, padL + 6, Math.max(24, nowY - 7));
+          ctx.fillStyle = "rgba(148, 163, 184, 0.78)";
+          ctx.font = "italic 10px system-ui, sans-serif";
+          ctx.textAlign = "right";
+          ctx.fillText("Select a transition above to plot stacked build", padL + plotW - 4, Math.max(24, nowY - 7));
 
-            ctx.fillStyle = "#cbd5e1";
-            ctx.font = "bold 10px ui-monospace, monospace";
-            ctx.textAlign = "center";
-            ctx.fillText(it.nowGw.toLocaleString() + " GW", cx, Math.max(28, plotBottom - nowH - 8));
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "10px ui-monospace, monospace";
+          ctx.textAlign = "center";
+          ctx.fillText("2026", padL, plotBottom + 13);
 
-            ctx.fillStyle = "#cbd5e1";
-            ctx.font = "11px system-ui, sans-serif";
-            ctx.fillText(it.label, cx, plotBottom + 14);
-
-            solGenHitBoxes.push({
-              html: `<strong style="color:#cbd5e1;">${it.label} (Now 2026)</strong><br>${(it.now || 0).toLocaleString()} TWh/yr (${it.nowGw.toLocaleString()} GW)<br>${pctNow}% of 2026 clean mix · Est. ${fmtCost(it.nowCostB)}<br><span style="color:#94a3b8;">LCoE: ${lcoeStr} (replacement-cost basis)</span>`,
-              x0: padX + i * colW, x1: padX + (i + 1) * colW,
-              y0: 22, y1: plotBottom + 18,
-              cx: cx, topY: Math.max(26, plotBottom - nowH - 12)
-            });
-            return;
+          const nowLines = genItems.map(it => {
+            const pctNow = totalNowGen > 0 ? ((it.now / totalNowGen) * 100).toFixed(0) : "0";
+            return `<span style="color:${it.color};">■</span> ${it.label}: ${it.nowGw.toLocaleString()} GW (${pctNow}%)`;
+          }).join("<br>");
+          solGenHitBoxes.push({
+            html: `<strong style="color:#cbd5e1;">Now (2026) Fleet: ${totalNowGw.toLocaleString()} GW</strong><br>${nowLines}`,
+            x0: padL, x1: padL + plotW, y0: 18, y1: plotBottom + 16,
+            cx: padL + plotW / 2, topY: Math.max(22, nowY - 8)
+          });
+        } else {
+          // Stacked area + line curves for each source (bottom to top)
+          // Precompute cumulative arrays per step
+          const cumLayers = []; // cumLayers[layerIdx][stepIdx] = { x, y, cumGw, srcGw }
+          for (let li = 0; li < genItems.length; li++) {
+            cumLayers.push([]);
+          }
+          for (let s = 0; s <= steps; s++) {
+            const t = s / steps;
+            const ease = t * t * (3 - 2 * t);
+            const px = padL + t * plotW;
+            let runningGw = 0;
+            for (let li = 0; li < genItems.length; li++) {
+              const it = genItems[li];
+              const srcGw = it.nowGw + (it.gw - it.nowGw) * ease;
+              runningGw += srcGw;
+              const py = plotBottom - (runningGw / maxGw) * plotH;
+              cumLayers[li].push({ x: px, y: py, cumGw: runningGw, srcGw });
+            }
           }
 
-          // Now (2026) FIRST (left), Selected solution SECOND (right)
-          const totalPairW = nowW + 8 + selW;
-          const nowX = cx - totalPairW / 2;
-          const selX = nowX + nowW + 8;
+          // Draw each stacked band from bottom to top
+          for (let li = 0; li < genItems.length; li++) {
+            const it = genItems[li];
+            const topPts = cumLayers[li];
+            const botPts = li === 0 ? null : cumLayers[li - 1];
 
-          // 3D Now (2026) vertical bar (first)
-          draw3DVBar(nowX, plotBottom - nowH, nowW, nowH, "rgba(148, 163, 184, 0.58)", "rgba(203, 213, 225, 0.72)", "rgba(100, 116, 139, 0.65)");
+            ctx.beginPath();
+            topPts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+            if (botPts) {
+              for (let idx = botPts.length - 1; idx >= 0; idx--) {
+                ctx.lineTo(botPts[idx].x, botPts[idx].y);
+              }
+            } else {
+              ctx.lineTo(topPts[topPts.length - 1].x, plotBottom);
+              ctx.lineTo(topPts[0].x, plotBottom);
+            }
+            ctx.closePath();
+            ctx.fillStyle = it.color + "55";
+            ctx.fill();
 
-          // 3D Selected solution vertical bar (second)
-          draw3DVBar(selX, plotBottom - selH, selW, selH, it.color, topColors[it.color] || it.color, sideColors[it.color] || it.color);
-
-          // GW labels above both Now and Selected bars (with anti-overlap stagger)
-          let yNowLbl = Math.max(27, plotBottom - nowH - 8);
-          let ySelLbl = Math.max(27, plotBottom - selH - 8);
-          const nowCx = nowX + nowW / 2;
-          const selCx = selX + selW / 2;
-          if (Math.abs(yNowLbl - ySelLbl) < 12 && Math.abs(selCx - nowCx) < 58) {
-            if (selH >= nowH) ySelLbl = Math.max(24, yNowLbl - 12);
-            else yNowLbl = Math.max(24, ySelLbl - 12);
+            // Top line for this stacked layer
+            ctx.beginPath();
+            topPts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+            ctx.strokeStyle = it.color;
+            ctx.lineWidth = 1.9;
+            ctx.stroke();
           }
+
+          // Overlay "Now (2026)" as a shaded grey region across the chart
+          const nowY = plotBottom - (totalNowGw / maxGw) * plotH;
+          ctx.fillStyle = "rgba(148, 163, 184, 0.30)";
+          ctx.fillRect(padL, nowY, plotW, plotBottom - nowY);
+          ctx.save();
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = "#e2e8f0";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(padL, nowY);
+          ctx.lineTo(padL + plotW, nowY);
+          ctx.stroke();
+          ctx.restore();
+
+          // End labels (Total Selected GW & Now GW)
+          const endTopPt = cumLayers[genItems.length - 1][steps];
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "bold 10px ui-monospace, monospace";
+          ctx.textAlign = "right";
+          ctx.fillText(`${totalSelGw.toLocaleString()} GW`, padL + plotW + 46, Math.max(24, endTopPt.y + 4));
 
           ctx.fillStyle = "#cbd5e1";
           ctx.font = "bold 9.5px ui-monospace, monospace";
+          ctx.textAlign = "left";
+          ctx.fillText(`Now: ${totalNowGw.toLocaleString()} GW`, padL + 4, Math.max(24, nowY - 6));
+
+          // X-axis year ticks
+          const midYr = Math.round((startYear + endYear) / 2);
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "10px ui-monospace, monospace";
           ctx.textAlign = "center";
-          ctx.fillText(it.nowGw.toLocaleString() + " GW", nowCx, yNowLbl);
+          ctx.fillText(String(startYear), padL, plotBottom + 13);
+          ctx.fillText(String(midYr), padL + plotW / 2, plotBottom + 13);
+          ctx.fillText(String(endYear), padL + plotW, plotBottom + 13);
 
-          ctx.fillStyle = "#f8fafc";
-          ctx.font = "bold 10px ui-monospace, monospace";
-          ctx.fillText(it.gw.toLocaleString() + " GW", selCx, ySelLbl);
-
-          // Label below baseline
-          ctx.fillStyle = "#cbd5e1";
-          ctx.font = "11px system-ui, sans-serif";
-          ctx.fillText(it.label, cx, plotBottom + 14);
-
-          // Separate hitboxes: Now (2026) on left, Selected solution on right
-          solGenHitBoxes.push({
-            html: `<strong style="color:#cbd5e1;">${it.label} (Now 2026)</strong><br>${(it.now || 0).toLocaleString()} TWh/yr (${it.nowGw.toLocaleString()} GW)<br>${pctNow}% of 2026 clean mix · Est. ${fmtCost(it.nowCostB)}<br><span style="color:#94a3b8;">LCoE: ${lcoeStr} (replacement-cost basis)</span>`,
-            x0: padX + i * colW, x1: selX - 2,
-            y0: 22, y1: plotBottom + 18,
-            cx: nowCx, topY: Math.max(26, plotBottom - nowH - 12)
+          // Compact source colour key below year ticks
+          let kx = padL;
+          const ky = plotBottom + 24;
+          ctx.font = "9.5px system-ui, sans-serif";
+          genItems.forEach((it) => {
+            const lbl = `${it.label} (${it.gw.toLocaleString()} GW)`;
+            const kw = ctx.measureText(lbl).width + 16;
+            if (kx + kw > w - 4) return;
+            ctx.fillStyle = it.color;
+            ctx.fillRect(kx, ky - 7, 7, 7);
+            ctx.fillStyle = "#cbd5e1";
+            ctx.textAlign = "left";
+            ctx.fillText(lbl, kx + 10, ky);
+            kx += kw;
           });
-          solGenHitBoxes.push({
-            html: `<strong style="color:${it.color};">${it.label} (Selected solution)</strong><br>${it.val.toLocaleString()} TWh/yr · ${pctSel}% of clean mix<br>${multStr} Now · Est. ${fmtCost(it.costB)} (${fmtDeltaCost(it.costB - it.nowCostB)} vs Now)<br><span style="color:#94a3b8;">LCoE: ${lcoeStr} (annualised over plant life)</span>`,
-            x0: selX - 2, x1: padX + (i + 1) * colW,
-            y0: 22, y1: plotBottom + 18,
-            cx: selCx, topY: Math.max(26, plotBottom - selH - 12)
-          });
-        });
+
+          // Interactive hover slices across the timeline
+          const sliceCount = 6;
+          const sliceW = plotW / sliceCount;
+          for (let k = 0; k < sliceCount; k++) {
+            const sIdx = Math.min(steps, Math.round(((k + 0.5) / sliceCount) * steps));
+            const t = sIdx / steps;
+            const ease = t * t * (3 - 2 * t);
+            const yr = Math.round(startYear + (endYear - startYear) * t);
+            const topP = cumLayers[genItems.length - 1][sIdx];
+            const lines = genItems.slice().reverse().map((it) => {
+              const g = Math.round(it.nowGw + (it.gw - it.nowGw) * ease);
+              const twh = Math.round((it.now || 0) + (it.val - (it.now || 0)) * ease);
+              return `<span style="color:${it.color};">■</span> ${it.label}: <strong>${g.toLocaleString()} GW</strong> (${twh.toLocaleString()} TWh/yr)`;
+            }).join("<br>");
+            solGenHitBoxes.push({
+              html: `<strong style="color:#f8fafc;">${yr} Stacked Capacity: ${Math.round(topP.cumGw).toLocaleString()} GW</strong> <span style="color:#cbd5e1;">(Now: ${totalNowGw.toLocaleString()} GW)</span><br>${lines}`,
+              x0: k === 0 ? 0 : padL + k * sliceW,
+              x1: k === sliceCount - 1 ? w : padL + (k + 1) * sliceW,
+              y0: 18, y1: plotBottom + 18,
+              cx: topP.x, topY: Math.max(22, topP.y - 6)
+            });
+          }
+        }
 
         // Storage stacked horizontal bars: Selected vs Now (2026) (kept horizontal as requested)
         const storY = 186;
