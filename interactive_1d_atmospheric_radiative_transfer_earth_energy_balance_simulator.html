@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.35</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.36</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -3986,23 +3986,23 @@
             </div>
           </div>
 
-      <!-- Wholesale (£/MWh) & Retail (£/kWh) Price Bar Chart -->
+      <!-- Wholesale (£/MWh) & Retail (£/kWh) Price Line Chart -->
       <div class="card" id="solPriceBarCard" style="margin-bottom: 0;">
         <div class="card-title-row">
           <div class="card-title" onclick="openGuideToPriceCalcSection()" style="display: flex; align-items: center; gap: 8px; cursor: pointer;" title="Click to read how Wholesale (£/MWh) and Retail (£/kWh) prices are calculated">
-            <span>💷</span> Wholesale (£/MWh) &amp; Retail (£/kWh) Electricity Prices: Now vs. Transition <span style="font-size: 0.78rem; color: #38bdf8; opacity: 0.9;">ⓘ</span>
+            <span>📈</span> Wholesale (£/MWh) &amp; Retail (£/kWh) Price Trajectory <span style="font-size: 0.78rem; color: #38bdf8; opacity: 0.9;">ⓘ</span>
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;" id="solPriceBarBadge">
-            <span style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc; padding: 3px 9px; border-radius: 6px; font-weight: 700;">Wholesale: £85 → £49/MWh</span>
-            <span style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: #34d399; padding: 3px 9px; border-radius: 6px; font-weight: 700;">Retail: £0.26 → £0.16/kWh</span>
+            <span style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; padding: 3px 9px; border-radius: 6px; font-weight: 700;">Wholesale (2026): £85/MWh</span>
+            <span style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; padding: 3px 9px; border-radius: 6px; font-weight: 700;">Retail (2026): £0.26/kWh</span>
           </div>
         </div>
         <div style="position: relative; background: #070c16; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;">
-          <canvas id="solPriceBarCanvas" style="position: relative; inset: auto; width: 100%; height: 155px; display: block; cursor: pointer;"></canvas>
+          <canvas id="solPriceBarCanvas" style="position: relative; inset: auto; width: 100%; height: 165px; display: block; cursor: pointer;"></canvas>
           <div id="solPriceBarTooltip" style="display: none; position: absolute; z-index: 15; pointer-events: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(56, 189, 248, 0.6); border-radius: 6px; padding: 6px 10px; font-size: 0.71rem; font-family: ui-monospace, monospace; color: #f8fafc; max-width: 260px; white-space: normal; line-height: 1.38; box-shadow: 0 6px 18px rgba(0,0,0,0.6);"></div>
         </div>
         <div style="font-size: 0.69rem; color: #94a3b8; margin-top: 6px; line-height: 1.4;">
-          <strong>GB Benchmark:</strong> <em>Now (2026)</em> reflects gas-marginal wholesale (~£85/MWh; Dünkelflaute peaks £150–215/MWh) &amp; Ofgem/standard retail (£0.26/kWh). <em>Transition</em> reflects clean-mix LCOE (£0.79/$) + storage firming + grid/levy charges spread over electrified demand. <a href="javascript:void(0)" onclick="openGuideToPriceCalcSection()" style="color: #7dd3fc; text-decoration: underline; font-weight: 700; margin-left: 4px;">How prices are calculated [Guide ⓘ]</a>
+          <strong>GB Benchmark:</strong> Starts at <em>2026</em> gas-marginal wholesale (~£85/MWh; Dünkelflaute peaks £150–215/MWh) &amp; Ofgem/standard retail (£0.26/kWh). End year is set by the selected transition (2045 Renewables · 2050 IEA/Balanced · 2055 High Nuclear). <a href="javascript:void(0)" onclick="openGuideToPriceCalcSection()" style="color: #7dd3fc; text-decoration: underline; font-weight: 700; margin-left: 4px;">How prices are calculated [Guide ⓘ]</a>
         </div>
       </div>
 
@@ -4853,7 +4853,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.35</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.36</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5332,7 +5332,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.35</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.36</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -7020,9 +7020,9 @@
             • <b>Post-Financing Dividend:</b> Unlike fossil fuels that must be bought every year forever, once a clean generator's 20–25 year build financing is paid off, ongoing energy cost drops to minimal O&amp;M.
           </div>
 
-          <h4 id="sec-wholesale-retail-prices">3. How Wholesale (£/MWh) &amp; Retail (£/kWh) Transition Prices Are Calculated</h4>
+          <h4 id="sec-wholesale-retail-prices">3. How Wholesale (£/MWh) &amp; Retail (£/kWh) Transition Trajectories Are Calculated</h4>
           <p>
-            The <strong>Wholesale &amp; Retail Electricity Prices</strong> bar chart dynamically models how your selected clean generation and storage mix shifts GB electricity prices away from gas-marginal pricing:
+            The <strong>Wholesale &amp; Retail Price Trajectory</strong> line chart starts at today's <strong>2026</strong> gas-marginal baseline and projects a smooth S-curve to the selected transition's target year (<strong>2045</strong> for 100% Renewables, <strong>2050</strong> for IEA Net Zero / Balanced, or <strong>2055</strong> for High Nuclear; no transition line is shown while on the 2026 baseline):
           </p>
           <div class="code-box">
             • <b>Now (2026) Wholesale (£85/MWh):</b> Typical GB gas-marginal clearing price (with winter <em>Dünkelflaute</em> spikes reaching £150–215/MWh).<br>
@@ -13949,7 +13949,7 @@
         if (!canvas) return;
         const rect = canvas.getBoundingClientRect();
         const w = Math.max(260, Math.floor(rect.width || 600));
-        const h = Math.max(140, Math.floor(rect.height || 155));
+        const h = Math.max(150, Math.floor(rect.height || 165));
         const dpr = window.devicePixelRatio || 1;
         canvas.width = w * dpr;
         canvas.height = h * dpr;
@@ -13957,12 +13957,27 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, w, h);
 
+        // Determine active transition preset & end year
+        const activePresetBtn = document.querySelector("#presetSolBaseline.active, #presetSolNZE.active, #presetSol100Ren.active, #presetSolNuclear.active, #presetSolBalanced.active");
+        const presetId = activePresetBtn ? activePresetBtn.id : "custom";
+        const baseGen = (cfg && cfg.baseGen) ? cfg.baseGen : 11650;
+        const hasTransition = (presetId !== "presetSolBaseline") || (totalGen > baseGen * 1.03);
+
+        const endYearMap = {
+          presetSol100Ren: 2045,
+          presetSolNZE: 2050,
+          presetSolBalanced: 2050,
+          presetSolNuclear: 2055
+        };
+        const startYear = 2026;
+        const endYear = endYearMap[presetId] || 2050;
+
         // Compute clean-mix LCOE (£/MWh) + storage firming uplift, blended with gas-marginal if below goal
         const gbpPerUsd = 0.79;
         const goalTwh = (cfg && cfg.goalTwh) ? cfg.goalTwh : 75000;
         const cleanFrac = Math.min(1, totalGen / Math.max(1, goalTwh));
-        const avgLcoeUsdPerKwh = totalGen > 0 ? (totalSolCostB / totalGen) : 0.05; // $B/yr / TWh = $/kWh
-        const baseCleanMwh = avgLcoeUsdPerKwh * 1000 * gbpPerUsd; // £/MWh
+        const avgLcoeUsdPerKwh = totalGen > 0 ? (totalSolCostB / totalGen) : 0.05;
+        const baseCleanMwh = avgLcoeUsdPerKwh * 1000 * gbpPerUsd;
         const baseStor = (cfg && cfg.baseStor) ? cfg.baseStor : 10.57;
         const storFirmingMwh = totalStor > baseStor * 1.2 ? 12 : 6;
         const cleanWholesaleMwh = Math.round(baseCleanMwh + storFirmingMwh);
@@ -13971,7 +13986,6 @@
         const transWholesaleMwh = Math.round(nowWholesaleMwh * (1 - cleanFrac) + cleanWholesaleMwh * cleanFrac);
 
         const nowRetailKwh = 0.26;
-        // Non-energy network/levies/VAT compress from £0.175/kWh toward £0.11/kWh as fixed grid costs spread over higher electrified TWh & legacy CfDs roll off
         const nonEnergyKwh = 0.175 - 0.065 * cleanFrac;
         const transRetailKwh = +(transWholesaleMwh / 1000 + nonEnergyKwh).toFixed(2);
 
@@ -13979,38 +13993,21 @@
         const rPct = Math.round(((transRetailKwh - nowRetailKwh) / nowRetailKwh) * 100);
         const pBadge = document.getElementById("solPriceBarBadge");
         if (pBadge) {
-          pBadge.innerHTML =
-            `<span style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;padding:3px 9px;border-radius:6px;font-weight:700;">Wholesale: £${nowWholesaleMwh} → £${transWholesaleMwh}/MWh (${wPct > 0 ? "+" : ""}${wPct}%)</span>` +
-            `<span style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.35);color:#34d399;padding:3px 9px;border-radius:6px;font-weight:700;">Retail: £${nowRetailKwh.toFixed(2)} → £${transRetailKwh.toFixed(2)}/kWh (${rPct > 0 ? "+" : ""}${rPct}%)</span>`;
+          if (!hasTransition) {
+            pBadge.innerHTML =
+              `<span style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(148,163,184,0.12);border:1px solid rgba(148,163,184,0.3);color:#cbd5e1;padding:3px 9px;border-radius:6px;font-weight:700;">Wholesale (2026): £${nowWholesaleMwh}/MWh</span>` +
+              `<span style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(148,163,184,0.12);border:1px solid rgba(148,163,184,0.3);color:#cbd5e1;padding:3px 9px;border-radius:6px;font-weight:700;">Retail (2026): £${nowRetailKwh.toFixed(2)}/kWh</span>`;
+          } else {
+            pBadge.innerHTML =
+              `<span style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;padding:3px 9px;border-radius:6px;font-weight:700;">Wholesale (${startYear}→${endYear}): £${nowWholesaleMwh} → £${transWholesaleMwh}/MWh (${wPct > 0 ? "+" : ""}${wPct}%)</span>` +
+              `<span style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.35);color:#34d399;padding:3px 9px;border-radius:6px;font-weight:700;">Retail (${startYear}→${endYear}): £${nowRetailKwh.toFixed(2)} → £${transRetailKwh.toFixed(2)}/kWh (${rPct > 0 ? "+" : ""}${rPct}%)</span>`;
+          }
         }
 
         const halfW = w / 2;
         const plotTop = 34;
         const plotBottom = h - 24;
         const plotH = plotBottom - plotTop;
-
-        function draw3DBar(bx, by, bw, bh, frontFill, topFill, sideFill) {
-          if (bh <= 0) return;
-          const dx = 6, dy = -4;
-          ctx.fillStyle = frontFill;
-          ctx.fillRect(bx, by, bw, bh);
-          ctx.fillStyle = topFill;
-          ctx.beginPath();
-          ctx.moveTo(bx, by);
-          ctx.lineTo(bx + dx, by + dy);
-          ctx.lineTo(bx + bw + dx, by + dy);
-          ctx.lineTo(bx + bw, by);
-          ctx.closePath();
-          ctx.fill();
-          ctx.fillStyle = sideFill;
-          ctx.beginPath();
-          ctx.moveTo(bx + bw, by);
-          ctx.lineTo(bx + bw + dx, by + dy);
-          ctx.lineTo(bx + bw + dx, by + bh + dy);
-          ctx.lineTo(bx + bw, by + bh);
-          ctx.closePath();
-          ctx.fill();
-        }
 
         // Divider between Wholesale and Retail panels
         ctx.strokeStyle = "rgba(148, 163, 184, 0.18)";
@@ -14022,85 +14019,149 @@
 
         const panels = [
           {
-            xStart: 10, xEnd: halfW - 10,
+            xStart: 12, xEnd: halfW - 14,
             title: "Wholesale Electricity (£/MWh)",
-            maxV: Math.max(nowWholesaleMwh, transWholesaleMwh, 100) * 1.15,
-            bars: [
-              {
-                label: "Now (2026)", val: nowWholesaleMwh, disp: `£${nowWholesaleMwh}/MWh`,
-                front: "rgba(148,163,184,0.62)", top: "rgba(203,213,225,0.78)", side: "rgba(100,116,139,0.72)",
-                html: `<strong style="color:#cbd5e1;">Now Wholesale (£${nowWholesaleMwh}/MWh)</strong><br>Gas-marginal pricing sets clearing price ~90% of hours<br><span style="color:#fbbf24;">Dünkelflaute winter spikes: £150–215/MWh</span>`
-              },
-              {
-                label: "Transition", val: transWholesaleMwh, disp: `£${transWholesaleMwh}/MWh`,
-                front: "#38bdf8", top: "#7dd3fc", side: "#0284c7",
-                html: `<strong style="color:#38bdf8;">Transition Wholesale (£${transWholesaleMwh}/MWh)</strong><br>Clean LCOE (~£${Math.round(baseCleanMwh)}/MWh) + storage firming (~£${storFirmingMwh}/MWh)<br><span style="color:#34d399;">${wPct}% vs Now (${Math.round(cleanFrac * 100)}% clean goal)</span>`
-              }
-            ]
+            nowVal: nowWholesaleMwh, endVal: transWholesaleMwh,
+            minV: 0, maxV: Math.max(nowWholesaleMwh, transWholesaleMwh, 100) * 1.18,
+            color: "#38bdf8", areaCol: "rgba(56, 189, 248, 0.16)",
+            fmt: (v) => `£${Math.round(v)}/MWh`,
+            nowNote: "Gas-marginal pricing (~90% of hours); winter spikes £150–215/MWh",
+            endNote: `Clean LCOE (~£${Math.round(baseCleanMwh)}/MWh) + storage firming (~£${storFirmingMwh}/MWh)`
           },
           {
-            xStart: halfW + 10, xEnd: w - 10,
+            xStart: halfW + 14, xEnd: w - 12,
             title: "Retail Domestic (£/kWh)",
-            maxV: Math.max(nowRetailKwh, transRetailKwh, 0.30) * 1.15,
-            bars: [
-              {
-                label: "Now (2026)", val: nowRetailKwh, disp: `£${nowRetailKwh.toFixed(2)}/kWh`,
-                front: "rgba(148,163,184,0.62)", top: "rgba(203,213,225,0.78)", side: "rgba(100,116,139,0.72)",
-                html: `<strong style="color:#cbd5e1;">Now Retail (£${nowRetailKwh.toFixed(2)}/kWh)</strong><br>~8.5p wholesale + ~17.5p network, levies &amp; VAT<br><span style="color:#fbbf24;">Octopus Agile peaks up to 42.7p/kWh</span>`
-              },
-              {
-                label: "Transition", val: transRetailKwh, disp: `£${transRetailKwh.toFixed(2)}/kWh`,
-                front: "#10b981", top: "#6ee7b7", side: "#047857",
-                html: `<strong style="color:#34d399;">Transition Retail (£${transRetailKwh.toFixed(2)}/kWh)</strong><br>~${(transWholesaleMwh / 10).toFixed(1)}p wholesale + ~${(nonEnergyKwh * 100).toFixed(1)}p grid/levies (spread over higher TWh)<br><span style="color:#34d399;">${rPct}% vs Now</span>`
-              }
-            ]
+            nowVal: nowRetailKwh, endVal: transRetailKwh,
+            minV: 0, maxV: Math.max(nowRetailKwh, transRetailKwh, 0.30) * 1.18,
+            color: "#10b981", areaCol: "rgba(16, 185, 129, 0.16)",
+            fmt: (v) => `£${v.toFixed(2)}/kWh`,
+            nowNote: "~8.5p wholesale + ~17.5p network, levies & VAT (Agile peaks 42.7p)",
+            endNote: `~${(transWholesaleMwh / 10).toFixed(1)}p wholesale + ~${(nonEnergyKwh * 100).toFixed(1)}p grid/levies`
           }
         ];
 
         solPriceHitBoxes = [];
         panels.forEach((p) => {
-          const pw = p.xEnd - p.xStart;
+          const padL = 22, padR = 22;
+          const x0 = p.xStart + padL, x1 = p.xEnd - padR;
+          const pw = Math.max(40, x1 - x0);
+          const midX = (p.xStart + p.xEnd) / 2;
+
           ctx.fillStyle = "#94a3b8";
           ctx.font = "bold 11px system-ui, sans-serif";
           ctx.textAlign = "center";
-          ctx.fillText(p.title, p.xStart + pw / 2, 14);
+          ctx.fillText(p.title, midX, 14);
 
-          // 3D floor platform
-          ctx.fillStyle = "rgba(255,255,255,0.05)";
+          // Baseline axis
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+          ctx.lineWidth = 1;
           ctx.beginPath();
-          ctx.moveTo(p.xStart + 8, plotBottom);
-          ctx.lineTo(p.xEnd - 8, plotBottom);
-          ctx.lineTo(p.xEnd - 2, plotBottom - 4);
-          ctx.lineTo(p.xStart + 14, plotBottom - 4);
+          ctx.moveTo(x0, plotBottom);
+          ctx.lineTo(x1, plotBottom);
+          ctx.stroke();
+
+          const yNow = plotBottom - (p.nowVal / p.maxV) * plotH;
+
+          // Dashed 2026 reference line
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+          ctx.beginPath();
+          ctx.moveTo(x0, yNow);
+          ctx.lineTo(x1, yNow);
+          ctx.stroke();
+          ctx.restore();
+
+          // Start year dot & label (always shown)
+          ctx.beginPath();
+          ctx.arc(x0, yNow, 4, 0, Math.PI * 2);
+          ctx.fillStyle = "#cbd5e1";
+          ctx.fill();
+          ctx.fillStyle = "#cbd5e1";
+          ctx.font = "bold 10px ui-monospace, monospace";
+          ctx.textAlign = "left";
+          ctx.fillText(p.fmt(p.nowVal), x0 + 6, Math.max(26, yNow - 7));
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "10px ui-monospace, monospace";
+          ctx.fillText(String(startYear), x0 - 4, plotBottom + 14);
+
+          if (!hasTransition) {
+            ctx.fillStyle = "rgba(148, 163, 184, 0.72)";
+            ctx.font = "italic 10px system-ui, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("Select a transition above to plot path", midX, plotBottom - 10);
+            solPriceHitBoxes.push({
+              html: `<strong style="color:#cbd5e1;">${startYear} Baseline: ${p.fmt(p.nowVal)}</strong><br>${p.nowNote}`,
+              x0: p.xStart, x1: p.xEnd, y0: 18, y1: plotBottom + 18,
+              cx: x0 + 20, topY: Math.max(22, yNow - 8)
+            });
+            return;
+          }
+
+          // Smooth S-curve trajectory from startYear to endYear
+          const steps = 16;
+          const pts = [];
+          for (let i = 0; i <= steps; i++) {
+            const t = i / steps;
+            const s = t * t * (3 - 2 * t); // smoothstep S-curve
+            const val = p.nowVal + (p.endVal - p.nowVal) * s;
+            const yr = Math.round(startYear + (endYear - startYear) * t);
+            const px = x0 + t * pw;
+            const py = plotBottom - (val / p.maxV) * plotH;
+            pts.push({ x: px, y: py, val, yr, t });
+          }
+
+          // Area fill under transition curve
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, plotBottom);
+          pts.forEach(pt => ctx.lineTo(pt.x, pt.y));
+          ctx.lineTo(pts[pts.length - 1].x, plotBottom);
           ctx.closePath();
+          ctx.fillStyle = p.areaCol;
           ctx.fill();
 
-          const bw = Math.min(48, pw * 0.24);
-          const gap = Math.min(28, pw * 0.14);
-          const startX = p.xStart + (pw - (bw * 2 + gap)) / 2;
+          // Transition curve
+          ctx.beginPath();
+          pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = 2.6;
+          ctx.stroke();
 
-          p.bars.forEach((b, idx) => {
-            const bx = startX + idx * (bw + gap);
-            const bh = Math.max(4, (b.val / p.maxV) * plotH);
-            const by = plotBottom - bh;
-            draw3DBar(bx, by, bw, bh, b.front, b.top, b.side);
+          // End point dot & label
+          const last = pts[pts.length - 1];
+          ctx.beginPath();
+          ctx.arc(last.x, last.y, 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
 
-            ctx.fillStyle = "#f8fafc";
-            ctx.font = "bold 10px ui-monospace, monospace";
-            ctx.textAlign = "center";
-            ctx.fillText(b.disp, bx + bw / 2, Math.max(26, by - 7));
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "bold 10.5px ui-monospace, monospace";
+          ctx.textAlign = "right";
+          ctx.fillText(p.fmt(p.endVal), last.x - 6, Math.max(26, last.y - 8));
 
-            ctx.fillStyle = "#cbd5e1";
-            ctx.font = "10.5px system-ui, sans-serif";
-            ctx.fillText(b.label, bx + bw / 2, plotBottom + 14);
+          // X-axis midpoint and endYear labels
+          const midYr = Math.round((startYear + endYear) / 2);
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "10px ui-monospace, monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(String(midYr), (x0 + x1) / 2, plotBottom + 14);
+          ctx.textAlign = "right";
+          ctx.fillText(String(endYear), x1 + 4, plotBottom + 14);
 
+          // Interactive hover slices along the curve
+          const sliceW = pw / 5;
+          for (let k = 0; k < 5; k++) {
+            const pt = pts[Math.min(pts.length - 1, Math.round((k + 0.5) / 5 * steps))];
+            const pctVsNow = Math.round(((pt.val - p.nowVal) / p.nowVal) * 100);
+            const sx0 = k === 0 ? p.xStart : x0 + k * sliceW;
+            const sx1 = k === 4 ? p.xEnd : x0 + (k + 1) * sliceW;
+            const noteTxt = k < 2 ? p.nowNote : p.endNote;
             solPriceHitBoxes.push({
-              html: b.html,
-              x0: bx - 8, x1: bx + bw + 10,
-              y0: 20, y1: plotBottom + 18,
-              cx: bx + bw / 2, topY: Math.max(24, by - 10)
+              html: `<strong style="color:${p.color};">${pt.yr}: ${p.fmt(pt.val)}</strong> (${pctVsNow > 0 ? "+" : ""}${pctVsNow}% vs ${startYear})<br>${noteTxt}`,
+              x0: sx0, x1: sx1, y0: 18, y1: plotBottom + 18,
+              cx: pt.x, topY: Math.max(22, pt.y - 8)
             });
-          });
+          }
         });
       }
 
