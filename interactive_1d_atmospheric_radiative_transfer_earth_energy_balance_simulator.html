@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.38</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.39</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4853,7 +4853,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.38</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.39</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5332,7 +5332,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.38</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.39</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -13736,7 +13736,11 @@
             `<span style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(56,189,248,0.10);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;padding:3px 9px;border-radius:6px;font-weight:700;">Storage: ${fmtStor(totalStor)}</span>`;
         }
 
-        const maxGw = Math.max(...genItems.map(x => Math.max(x.gw, x.nowGw)), 1) * 1.22;
+        const activePresetBtn = document.querySelector("#presetSolBaseline.active, #presetSolNZE.active, #presetSol100Ren.active, #presetSolNuclear.active, #presetSolBalanced.active");
+        const presetId = activePresetBtn ? activePresetBtn.id : "custom";
+        const hasTransition = (presetId !== "presetSolBaseline") || (totalGen > totalNowGen * 1.03);
+
+        const maxGw = Math.max(...genItems.map(x => hasTransition ? Math.max(x.gw, x.nowGw) : x.nowGw), 1) * 1.26;
 
         ctx.font = "bold 11px system-ui, sans-serif";
         ctx.fillStyle = "#94a3b8";
@@ -13744,17 +13748,31 @@
         ctx.fillText("Installed Capacity (GW) · hover/long-click bar for TWh, % & cost", 4, 14);
         ctx.font = "10px system-ui, sans-serif";
         const nowLblW = ctx.measureText("Now (2026)").width;
-        const selLblW = ctx.measureText("Selected").width;
-        const nowLblX = w - 4 - nowLblW;
-        ctx.fillStyle = "rgba(148, 163, 184, 0.65)";
-        ctx.fillRect(nowLblX - 11, 7, 8, 8);
-        ctx.fillStyle = "#cbd5e1";
-        ctx.fillText("Now (2026)", nowLblX, 14);
-        const selLblX = nowLblX - 22 - selLblW;
-        ctx.fillStyle = "#38bdf8";
-        ctx.fillRect(selLblX - 11, 7, 8, 8);
-        ctx.fillStyle = "#cbd5e1";
-        ctx.fillText("Selected", selLblX, 14);
+        if (!hasTransition) {
+          const nowLblX = w - 4 - nowLblW;
+          ctx.fillStyle = "rgba(148, 163, 184, 0.65)";
+          ctx.fillRect(nowLblX - 11, 7, 8, 8);
+          ctx.fillStyle = "#cbd5e1";
+          ctx.fillText("Now (2026)", nowLblX, 14);
+        } else {
+          const selText = "Selected solution";
+          const selLblW = ctx.measureText(selText).width;
+          const swatchW = 5 * 5; // 5 colours side-by-side
+          const selLblX = w - 4 - selLblW;
+          const swatchStartX = selLblX - 4 - swatchW;
+          genItems.forEach((it, idx) => {
+            ctx.fillStyle = it.color;
+            ctx.fillRect(swatchStartX + idx * 5, 7, 5, 8);
+          });
+          ctx.fillStyle = "#cbd5e1";
+          ctx.fillText(selText, selLblX, 14);
+
+          const nowLblX = swatchStartX - 14 - nowLblW;
+          ctx.fillStyle = "rgba(148, 163, 184, 0.65)";
+          ctx.fillRect(nowLblX - 11, 7, 8, 8);
+          ctx.fillStyle = "#cbd5e1";
+          ctx.fillText("Now (2026)", nowLblX, 14);
+        }
 
         // Vertical bar chart area: y = 36 .. 152 (plotH = 116)
         const plotTop = 36;
@@ -13762,8 +13780,8 @@
         const plotH = plotBottom - plotTop;
         const padX = 14;
         const colW = (w - padX * 2) / genItems.length;
-        const selW = Math.min(34, colW * 0.40);
-        const nowW = Math.min(22, colW * 0.26);
+        const selW = Math.min(34, colW * 0.38);
+        const nowW = Math.min(26, colW * 0.28);
 
         // 3D floor platform along baseline
         ctx.fillStyle = "rgba(255,255,255,0.05)";
@@ -13825,49 +13843,86 @@
         solGenHitBoxes = [];
         genItems.forEach((it, i) => {
           const cx = padX + i * colW + colW / 2;
-          const totalPairW = selW + 6 + nowW;
-          const selX = cx - totalPairW / 2;
-          const nowX = selX + selW + 6;
-
-          const selH = Math.min(plotH, Math.max(it.gw > 0 ? 4 : 0, (it.gw / maxGw) * plotH));
           const nowH = Math.min(plotH, Math.max(it.nowGw > 0 ? 4 : 0, (it.nowGw / maxGw) * plotH));
+          const selH = Math.min(plotH, Math.max(it.gw > 0 ? 4 : 0, (it.gw / maxGw) * plotH));
 
-          // 3D Selected vertical bar
-          draw3DVBar(selX, plotBottom - selH, selW, selH, it.color, topColors[it.color] || it.color, sideColors[it.color] || it.color);
+          const pctSel = totalGen > 0 ? ((it.val / totalGen) * 100).toFixed(0) : "0";
+          const pctNow = totalNowGen > 0 ? ((it.now / totalNowGen) * 100).toFixed(0) : "0";
+          const multStr = it.now > 0 ? `${(it.val / it.now).toFixed(1)}×` : "—";
+          const lcoeVal = it.lcoe * curFx;
+          const lcoeStr = `${curSym}${isUkScope ? lcoeVal.toFixed(3).replace(/0$/, "") : (it.lcoe === 0.075 ? "0.075" : it.lcoe.toFixed(2))}/kWh`;
 
-          // 3D Now (2026) vertical bar
+          if (!hasTransition) {
+            // Only Now (2026) bar centered in column
+            const singleNowW = Math.min(36, colW * 0.42);
+            const nowX = cx - singleNowW / 2;
+            draw3DVBar(nowX, plotBottom - nowH, singleNowW, nowH, "rgba(148, 163, 184, 0.62)", "rgba(203, 213, 225, 0.78)", "rgba(100, 116, 139, 0.68)");
+
+            ctx.fillStyle = "#cbd5e1";
+            ctx.font = "bold 10px ui-monospace, monospace";
+            ctx.textAlign = "center";
+            ctx.fillText(it.nowGw.toLocaleString() + " GW", cx, Math.max(28, plotBottom - nowH - 8));
+
+            ctx.fillStyle = "#cbd5e1";
+            ctx.font = "11px system-ui, sans-serif";
+            ctx.fillText(it.label, cx, plotBottom + 14);
+
+            solGenHitBoxes.push({
+              html: `<strong style="color:#cbd5e1;">${it.label} (Now 2026)</strong><br>${(it.now || 0).toLocaleString()} TWh/yr (${it.nowGw.toLocaleString()} GW)<br>${pctNow}% of Now · Est. ${fmtCost(it.nowCostB)}<br><span style="color:#94a3b8;">LCoE: ${lcoeStr} (replacement-cost basis)</span>`,
+              x0: padX + i * colW, x1: padX + (i + 1) * colW,
+              y0: 22, y1: plotBottom + 18,
+              cx: cx, topY: Math.max(26, plotBottom - nowH - 12)
+            });
+            return;
+          }
+
+          // Now (2026) FIRST (left), Selected solution SECOND (right)
+          const totalPairW = nowW + 8 + selW;
+          const nowX = cx - totalPairW / 2;
+          const selX = nowX + nowW + 8;
+
+          // 3D Now (2026) vertical bar (first)
           draw3DVBar(nowX, plotBottom - nowH, nowW, nowH, "rgba(148, 163, 184, 0.58)", "rgba(203, 213, 225, 0.72)", "rgba(100, 116, 139, 0.65)");
 
-          // GW number above Selected bar
+          // 3D Selected solution vertical bar (second)
+          draw3DVBar(selX, plotBottom - selH, selW, selH, it.color, topColors[it.color] || it.color, sideColors[it.color] || it.color);
+
+          // GW labels above both Now and Selected bars (with anti-overlap stagger)
+          let yNowLbl = Math.max(27, plotBottom - nowH - 8);
+          let ySelLbl = Math.max(27, plotBottom - selH - 8);
+          const nowCx = nowX + nowW / 2;
+          const selCx = selX + selW / 2;
+          if (Math.abs(yNowLbl - ySelLbl) < 12 && Math.abs(selCx - nowCx) < 58) {
+            if (selH >= nowH) ySelLbl = Math.max(24, yNowLbl - 12);
+            else yNowLbl = Math.max(24, ySelLbl - 12);
+          }
+
+          ctx.fillStyle = "#cbd5e1";
+          ctx.font = "bold 9.5px ui-monospace, monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(it.nowGw.toLocaleString() + " GW", nowCx, yNowLbl);
+
           ctx.fillStyle = "#f8fafc";
           ctx.font = "bold 10px ui-monospace, monospace";
-          ctx.textAlign = "center";
-          ctx.fillText(it.gw.toLocaleString() + " GW", cx, Math.max(28, plotBottom - selH - 8));
+          ctx.fillText(it.gw.toLocaleString() + " GW", selCx, ySelLbl);
 
           // Label below baseline
           ctx.fillStyle = "#cbd5e1";
           ctx.font = "11px system-ui, sans-serif";
           ctx.fillText(it.label, cx, plotBottom + 14);
 
-          const pctSel = totalGen > 0 ? ((it.val / totalGen) * 100).toFixed(0) : "0";
-          const pctNow = totalNowGen > 0 ? ((it.now / totalNowGen) * 100).toFixed(0) : "0";
-          const multStr = it.now > 0 ? `${(it.val / it.now).toFixed(1)}×` : "—";
-
-          const lcoeVal = it.lcoe * curFx;
-          const lcoeStr = `${curSym}${isUkScope ? lcoeVal.toFixed(3).replace(/0$/, "") : (it.lcoe === 0.075 ? "0.075" : it.lcoe.toFixed(2))}/kWh`;
-
-          // Separate hitboxes for Selected bar and Now (2026) bar (multi-line HTML)
-          solGenHitBoxes.push({
-            html: `<strong style="color:${it.color};">${it.label} (Selected)</strong><br>${it.val.toLocaleString()} TWh/yr · ${pctSel}% of mix<br>${multStr} Now · Est. ${fmtCost(it.costB)} (${fmtDeltaCost(it.costB - it.nowCostB)} vs Now)<br><span style="color:#94a3b8;">LCoE: ${lcoeStr} (annualised over plant life)</span>`,
-            x0: padX + i * colW, x1: nowX - 1,
-            y0: 22, y1: plotBottom + 18,
-            cx: selX + selW / 2, topY: Math.max(26, plotBottom - selH - 12)
-          });
+          // Separate hitboxes: Now (2026) on left, Selected solution on right
           solGenHitBoxes.push({
             html: `<strong style="color:#cbd5e1;">${it.label} (Now 2026)</strong><br>${(it.now || 0).toLocaleString()} TWh/yr (${it.nowGw.toLocaleString()} GW)<br>${pctNow}% of Now · Est. ${fmtCost(it.nowCostB)}<br><span style="color:#94a3b8;">LCoE: ${lcoeStr} (replacement-cost basis)</span>`,
-            x0: nowX - 1, x1: padX + (i + 1) * colW,
+            x0: padX + i * colW, x1: selX - 2,
             y0: 22, y1: plotBottom + 18,
-            cx: nowX + nowW / 2, topY: Math.max(26, plotBottom - nowH - 12)
+            cx: nowCx, topY: Math.max(26, plotBottom - nowH - 12)
+          });
+          solGenHitBoxes.push({
+            html: `<strong style="color:${it.color};">${it.label} (Selected solution)</strong><br>${it.val.toLocaleString()} TWh/yr · ${pctSel}% of mix<br>${multStr} Now · Est. ${fmtCost(it.costB)} (${fmtDeltaCost(it.costB - it.nowCostB)} vs Now)<br><span style="color:#94a3b8;">LCoE: ${lcoeStr} (annualised over plant life)</span>`,
+            x0: selX - 2, x1: padX + (i + 1) * colW,
+            y0: 22, y1: plotBottom + 18,
+            cx: selCx, topY: Math.max(26, plotBottom - selH - 12)
           });
         });
 
