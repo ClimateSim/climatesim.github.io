@@ -4085,7 +4085,7 @@
             </div>
             </div>
             <div style="position: relative; background: #070c16; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;">
-              <canvas id="solMixBarCanvas" style="position: relative; inset: auto; width: 100%; height: 255px; display: block; cursor: pointer;"></canvas>
+              <canvas id="solMixBarCanvas" style="position: relative; inset: auto; width: 100%; height: 295px; display: block; cursor: pointer;"></canvas>
               <div id="solMixBarTooltip" style="display: none; position: absolute; z-index: 15; pointer-events: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(56, 189, 248, 0.6); border-radius: 6px; padding: 6px 10px; font-size: 0.71rem; font-family: ui-monospace, monospace; color: #f8fafc; max-width: 250px; white-space: normal; line-height: 1.38; box-shadow: 0 6px 18px rgba(0,0,0,0.6);"></div>
             </div>
             <div style="font-size: 0.69rem; color: #94a3b8; margin-top: 6px; line-height: 1.4;">
@@ -13682,7 +13682,7 @@
         const dpr = window.devicePixelRatio || 1;
         const rect = canvas.getBoundingClientRect();
         const w = Math.max(300, Math.floor(rect.width || 560));
-        const h = 255;
+        const h = 295;
         canvas.width = w * dpr;
         canvas.height = h * dpr;
         const ctx = canvas.getContext("2d");
@@ -13914,8 +13914,8 @@
 
           ctx.fillStyle = "#cbd5e1";
           ctx.font = "bold 9.5px ui-monospace, monospace";
-          ctx.textAlign = "left";
-          ctx.fillText(`Now: ${totalNowGw.toLocaleString()} GW`, padL + 4, Math.max(24, nowY - 6));
+          ctx.textAlign = "right";
+          ctx.fillText(`Now: ${totalNowGw.toLocaleString()} GW`, padL + plotW - 4, Math.max(24, nowY - 6));
 
           // X-axis year ticks
           const midYr = Math.round((startYear + endYear) / 2);
@@ -13926,20 +13926,30 @@
           ctx.fillText(String(midYr), padL + plotW / 2, plotBottom + 13);
           ctx.fillText(String(endYear), padL + plotW, plotBottom + 13);
 
-          // Compact source colour key below year ticks
-          let kx = padL;
-          const ky = plotBottom + 24;
-          ctx.font = "9.5px system-ui, sans-serif";
-          genItems.forEach((it) => {
-            const lbl = `${it.label} (${it.gw.toLocaleString()} GW)`;
-            const kw = ctx.measureText(lbl).width + 16;
-            if (kx + kw > w - 4) return;
+          // Stacked source legend on the upper-left side of the chart (no end-state GW figures)
+          const revItems = genItems.slice().reverse();
+          ctx.font = "bold 9.5px system-ui, sans-serif";
+          let maxLegW = 0;
+          revItems.forEach(it => {
+            maxLegW = Math.max(maxLegW, ctx.measureText(it.label).width);
+          });
+          const legBoxW = maxLegW + 22;
+          const legRowH = 14;
+          const legBoxH = revItems.length * legRowH + 8;
+          const legBoxX = padL + 6;
+          const legBoxY = plotTop + 2;
+          ctx.fillStyle = "rgba(7, 12, 22, 0.72)";
+          ctx.fillRect(legBoxX, legBoxY, legBoxW, legBoxH);
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
+          ctx.lineWidth = 1;
+          ctx.strokeRect(legBoxX, legBoxY, legBoxW, legBoxH);
+          revItems.forEach((it, idx) => {
+            const ry = legBoxY + 13 + idx * legRowH;
             ctx.fillStyle = it.color;
-            ctx.fillRect(kx, ky - 7, 7, 7);
-            ctx.fillStyle = "#cbd5e1";
+            ctx.fillRect(legBoxX + 6, ry - 7, 7, 7);
+            ctx.fillStyle = "#e2e8f0";
             ctx.textAlign = "left";
-            ctx.fillText(lbl, kx + 10, ky);
-            kx += kw;
+            ctx.fillText(it.label, legBoxX + 17, ry);
           });
 
           // Interactive hover slices across the timeline
@@ -13960,19 +13970,19 @@
               html: `<strong style="color:#f8fafc;">${yr} Stacked Capacity: ${Math.round(topP.cumGw).toLocaleString()} GW</strong> <span style="color:#cbd5e1;">(Now: ${totalNowGw.toLocaleString()} GW)</span><br>${lines}`,
               x0: k === 0 ? 0 : padL + k * sliceW,
               x1: k === sliceCount - 1 ? w : padL + (k + 1) * sliceW,
-              y0: 18, y1: plotBottom + 18,
+              y0: 18, y1: plotBottom + 16,
               cx: topP.x, topY: Math.max(22, topP.y - 6)
             });
           }
         }
 
-        // Storage stacked horizontal bars: Selected vs Now (2026) (kept horizontal as requested)
-        const storY = 186;
+        // Grid Storage Pie Chart with concentric shaded grey Now (2026) overlay
+        const storY = 180;
         ctx.fillStyle = "#94a3b8";
         ctx.font = "bold 11px system-ui, sans-serif";
         ctx.textAlign = "left";
         const baseStor = cfg.baseStor || 10.57;
-        ctx.fillText(`Grid Storage: ${fmtStor(totalStor)} vs Now ${fmtStor(baseStor)}`, 4, storY);
+        ctx.fillText(`Grid Storage: ${fmtStor(totalStor)} vs Now ${fmtStor(baseStor)} · hover slice or grey Now core`, 4, storY);
 
         const storItems = [
           { label: "Battery", val: storBattery, now: bm.batt || 0, color: "#38bdf8" },
@@ -13983,72 +13993,108 @@
           { label: "H2", val: storH2, now: bm.h2 || 0, color: "#f97316" }
         ];
 
-        const maxStorScale = Math.max(totalStor, baseStor, 0.1);
-        const sbX = 4, sbY = storY + 7, sbW = w - 8, sbH = 12;
-        ctx.fillStyle = "rgba(255,255,255,0.06)";
-        ctx.fillRect(sbX, sbY, sbW, sbH);
-        let curX = sbX;
-        storItems.forEach((st) => {
-          if (st.val <= 0) return;
-          const sw = (st.val / maxStorScale) * sbW;
-          ctx.fillStyle = st.color;
-          ctx.fillRect(curX, sbY, sw, sbH);
-          const pct = totalStor > 0 ? ((st.val / totalStor) * 100).toFixed(1).replace(/\.0$/, "") : "0";
-          const nowStr = st.now > 0 ? ` · Now: ${fmtStor(st.now)}` : "";
-          solGenHitBoxes.push({
-            html: `<strong style="color:${st.color};">${st.label} Storage (Selected)</strong><br>${fmtStor(st.val)} · <strong>${pct}%</strong> of ${fmtStor(totalStor)}${nowStr}`,
-            x0: curX, x1: curX + Math.max(sw, 4),
-            y0: storY - 12, y1: sbY + sbH + 1,
-            cx: curX + sw / 2, topY: sbY - 2
+        const pieCx = 68;
+        const pieCy = 240;
+        const pieR = 44;
+        const storTotalDraw = Math.max(totalStor, 0.0001);
+
+        // Draw pie wedges for Selected Storage
+        let startAng = -Math.PI / 2;
+        if (totalStor > 0) {
+          storItems.forEach((st) => {
+            if (st.val <= 0) return;
+            const sliceAng = (st.val / storTotalDraw) * Math.PI * 2;
+            const endAng = startAng + sliceAng;
+            ctx.beginPath();
+            ctx.moveTo(pieCx, pieCy);
+            ctx.arc(pieCx, pieCy, pieR, startAng, endAng);
+            ctx.closePath();
+            ctx.fillStyle = st.color;
+            ctx.fill();
+            ctx.strokeStyle = "#070c16";
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+
+            const a0 = startAng, a1 = endAng;
+            const pct = ((st.val / storTotalDraw) * 100).toFixed(1).replace(/\.0$/, "");
+            const nowStr = st.now > 0 ? ` · Now: ${fmtStor(st.now)}` : "";
+            const midAng = (a0 + a1) / 2;
+            solGenHitBoxes.push({
+              html: `<strong style="color:${st.color};">${st.label} Storage (Selected)</strong><br>${fmtStor(st.val)} · <strong>${pct}%</strong> of ${fmtStor(totalStor)}${nowStr}`,
+              cx: pieCx + Math.cos(midAng) * (pieR * 0.6),
+              topY: pieCy - pieR + 4,
+              contains: (mx, my) => {
+                const dx = mx - pieCx, dy = my - pieCy;
+                const dist = Math.hypot(dx, dy);
+                if (dist > pieR + 3) return false;
+                let ang = Math.atan2(dy, dx);
+                if (ang < -Math.PI / 2) ang += Math.PI * 2;
+                return ang >= a0 && ang <= a1;
+              }
+            });
+            startAng = endAng;
           });
-          curX += sw;
-        });
+        } else {
+          ctx.beginPath();
+          ctx.arc(pieCx, pieCy, pieR, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(148, 163, 184, 0.25)";
+          ctx.fill();
+        }
 
-        // Now (2026) storage bar scaled to maxStorScale
-        const nbY = sbY + 14;
-        ctx.fillStyle = "rgba(255,255,255,0.04)";
-        ctx.fillRect(sbX, nbY, sbW, 7);
-        const nowStorW = (baseStor / maxStorScale) * sbW;
-        ctx.fillStyle = "rgba(148, 163, 184, 0.55)";
-        ctx.fillRect(sbX, nbY, nowStorW, 7);
-
-        const selStorParts = storItems
-          .filter(s => s.val > 0)
-          .map(s => `${s.label} ${totalStor > 0 ? Math.round((s.val / totalStor) * 100) : 0}%`);
-        // Fallback summary hitbox for any remaining empty track on the Selected storage row
-        solGenHitBoxes.push({
-          html: `<strong style="color:#34d399;">Selected Storage (${fmtStor(totalStor)})</strong><br>` + (selStorParts.length ? selStorParts.join(" · ") : "None"),
-          x0: sbX, x1: sbX + sbW,
-          y0: storY - 12, y1: sbY + sbH + 1,
-          cx: w / 2, topY: sbY - 2
-        });
-
+        // Overlay concentric shaded grey circle representing Now (2026) storage (area-proportional)
+        const nowRatio = Math.min(1, baseStor / Math.max(totalStor, baseStor, 0.001));
+        const rNow = baseStor > 0 ? Math.max(6, pieR * Math.sqrt(nowRatio)) : 0;
         const storNote = (cfg.key === "uk")
           ? `<strong style="color:#cbd5e1;">UK Now (40 GWh)</strong><br>~30 GWh pumped hydro (Dinorwig, Ffestiniog, Cruachan &amp; Foyers)<br>+ ~10 GWh grid batteries`
           : `<strong style="color:#cbd5e1;">Global Now (${fmtStor(baseStor)})</strong><br>~9.0 TWh pumped hydro + ~0.8 TWh batteries<br>+ ~0.5 TWh H₂ + CAES/gravity/flywheels`;
-        solGenHitBoxes.push({
-          html: storNote,
-          x0: sbX, x1: sbX + sbW,
-          y0: sbY + sbH + 1, y1: nbY + 14,
-          cx: w / 2, topY: nbY - 2
-        });
 
-        // Storage legend row
-        let lx = 4;
-        const ly = nbY + 21;
+        if (rNow > 0) {
+          // Put Now core hitbox BEFORE pie wedges so hovering the inner grey circle shows Now breakdown
+          solGenHitBoxes.unshift({
+            html: storNote,
+            cx: pieCx,
+            topY: pieCy - rNow,
+            contains: (mx, my) => Math.hypot(mx - pieCx, my - pieCy) <= Math.max(rNow + 2, 10)
+          });
+
+          ctx.beginPath();
+          ctx.arc(pieCx, pieCy, rNow, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(148, 163, 184, 0.52)";
+          ctx.fill();
+          ctx.save();
+          ctx.setLineDash([3, 2]);
+          ctx.strokeStyle = "#e2e8f0";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Storage pie legend (2-column layout to the right of the pie)
+        const legStartX = 136;
+        const colGap = Math.max(115, Math.floor((w - legStartX - 8) / 2));
         ctx.font = "10px ui-monospace, monospace";
-        storItems.forEach((st) => {
+        storItems.forEach((st, idx) => {
+          const col = idx % 2;
+          const row = Math.floor(idx / 2);
+          const lx = legStartX + col * colGap;
+          const ly = 208 + row * 20;
           const pct = totalStor > 0 ? Math.round((st.val / totalStor) * 100) : 0;
-          const txt = `${st.label} ${pct}%`;
-          const tw = ctx.measureText(txt).width + 18;
-          if (lx + tw > w) return;
+          const txt = `${st.label} ${pct}% (${fmtStor(st.val)})`;
           ctx.fillStyle = st.color;
           ctx.fillRect(lx, ly - 8, 8, 8);
           ctx.fillStyle = "#cbd5e1";
           ctx.textAlign = "left";
-          ctx.fillText(txt, lx + 11, ly);
-          lx += tw;
+          ctx.fillText(txt, lx + 12, ly);
         });
+        // Now (2026) grey legend row below the 6 technologies
+        const nowLegY = 208 + 3 * 20 + 4;
+        ctx.fillStyle = "rgba(148, 163, 184, 0.65)";
+        ctx.fillRect(legStartX, nowLegY - 8, 8, 8);
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(legStartX, nowLegY - 8, 8, 8);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.fillText(`Now (2026) overlay: ${fmtStor(baseStor)}`, legStartX + 12, nowLegY);
 
         if (typeof drawSolutionsPriceBarChart === "function") {
           drawSolutionsPriceBarChart(genItems, totalGen, totalSolCostB, totalStor, cfg);
@@ -14316,7 +14362,7 @@
           const rect = canvas.getBoundingClientRect();
           const x = clientX - rect.left;
           const y = clientY - rect.top;
-          const hit = solGenHitBoxes.find(b => x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1);
+          const hit = solGenHitBoxes.find(b => b.contains ? b.contains(x, y) : (x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1));
           if (!hit) { tip.style.display = "none"; return; }
           tip.innerHTML = hit.html || hit.text || "";
           tip.style.display = "block";
