@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.37</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.38</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -3981,7 +3981,7 @@
               <div id="solMixBarTooltip" style="display: none; position: absolute; z-index: 15; pointer-events: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(56, 189, 248, 0.6); border-radius: 6px; padding: 6px 10px; font-size: 0.71rem; font-family: ui-monospace, monospace; color: #f8fafc; max-width: 250px; white-space: normal; line-height: 1.38; box-shadow: 0 6px 18px rgba(0,0,0,0.6);"></div>
             </div>
             <div style="font-size: 0.69rem; color: #94a3b8; margin-top: 6px; line-height: 1.4;">
-              <strong>Costs:</strong> Annualised LCOE (capital build + financing + O&amp;M amortized over ~25–30 yr wind/solar/hydro or ~40–60 yr nuclear life; Now 2026 shown on a new-build replacement-cost basis).<br>
+              <strong>Costs:</strong> Annualised LCOE (capital build + financing + O&amp;M amortized over ~25–30 yr wind/solar/hydro or ~40–60 yr nuclear life; Now 2026 shown on a new-build replacement-cost basis). <a href="javascript:void(0)" onclick="openGuideToEndUseCapexSection()" style="color: #7dd3fc; text-decoration: underline; font-weight: 700;">Excludes end-use &amp; industrial CapEx (e.g. blast furnaces) [Guide ⓘ]</a><br>
               <strong>Sources:</strong> Generation &amp; GW (<a href="https://ember-climate.org/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">Ember</a>, <a href="https://www.iea.org/energy-system/electricity" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IEA</a>, <a href="https://www.gov.uk/government/collections/energy-trends" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">DESNZ UK Energy Trends</a>) · LCOE (<a href="https://www.irena.org/Publications/2024/Sep/Renewable-Power-Generation-Costs-in-2023" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IRENA</a> / Lazard) · Storage (<a href="https://royalsociety.org/news-resources/projects/low-carbon-energy-programme/large-scale-electricity-storage/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">Royal Society 2023</a>, <a href="https://www.hydropower.org/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IHA</a>, <a href="https://www.neso.energy/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">NESO</a>).
             </div>
           </div>
@@ -4853,7 +4853,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.37</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.38</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5332,7 +5332,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.37</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.38</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -7031,7 +7031,17 @@
             • <b>Transition Retail (£/kWh):</b> <code>(Transition Wholesale ÷ 1,000) + Non-Energy Charges</code>, where fixed network &amp; legacy levy costs compress from 17.5p/kWh toward <b>11.0p/kWh</b> as legacy CfD subsidies roll off and fixed grid costs spread across higher electrified TWh demand (e.g., 4.9p + 11.0p = <b>~£0.16/kWh</b> for 100% Renewables).
           </div>
 
-          <h4>4. Clean Generation Technologies, Costs &amp; Capacities</h4>
+          <h4 id="sec-end-use-capex">4. What's Excluded: End-Use &amp; Industrial Conversion CapEx (Total Demand Scope)</h4>
+          <p>
+            The <strong>75,000 TWh/yr</strong> global (<strong>650 TWh/yr</strong> UK) target covers <strong>total economy-wide energy demand</strong> (electricity + transport + heating + industry), not just today's electricity grid. While EVs and heat pumps achieve a 3×–4× efficiency gain, heavy industry does not—which is why 135,000 TWh of primary fossil energy compresses by ~1.8× rather than 4×, leaving headroom for steel, cement, chemicals, and synthetic/hydrogen fuels.
+          </p>
+          <div class="code-box">
+            • <b>What LCOE Badges Price:</b> <code>Solution Cost</code> and <code>Extra Clean Gen</code> price <em>clean electricity generation</em> only (annualised build + financing + O&amp;M).<br>
+            • <b>What Is Excluded:</b> Upfront end-use conversion CapEx—such as replacing coal blast furnaces with <b>Electric Arc Furnaces (EAFs)</b> and <b>green hydrogen Direct Reduced Iron (H₂-DRI)</b>, industrial electric kilns, heat pumps, EVs, electrolysers, and transmission/distribution grid expansion.<br>
+            • <b>System-Wide Balance:</b> In economy-wide transition models (e.g., Way et al. 2022 / IEA Net Zero), these substantial upfront conversion and grid investments are largely offset over the asset lifetime by avoided fossil fuel purchases and lower maintenance.
+          </div>
+
+          <h4>5. Clean Generation Technologies, Costs &amp; Capacities</h4>
           <ul style="margin-left: 20px; margin-top: 6px; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; color: var(--text-muted);">
             <li><strong>Solar Photovoltaics (PV):</strong> Current global capacity ~1,600 GW (output ~1,600 TWh/yr). Levelized Cost of Electricity (LCOE) is <strong>$0.03 to $0.05 / kWh</strong> (down >85% since 2010; the cheapest source of new bulk energy in history). Capacity factor averages 18% to 22%, necessitating daytime solar storage firming.</li>
             <li><strong>Wind Power (Onshore & Offshore):</strong> Current global capacity ~1,020 GW (output ~2,300 TWh/yr). LCOE is <strong>$0.035 to $0.05 / kWh onshore</strong> and <strong>$0.07 to $0.09 / kWh offshore</strong>. Capacity factors reach 35% onshore and 45%–55% for offshore turbines. Produces higher output in winter and night, offering strong seasonal complementarity to solar PV.</li>
@@ -7040,7 +7050,7 @@
             <li><strong>Geothermal, Biomass & Marine:</strong> Current global capacity ~175 GW (Biomass ~145 GW, Geothermal ~16 GW, Marine ~0.5 GW; output ~800 TWh/yr). LCOE is <strong>$0.05 to $0.08 / kWh for geothermal</strong> and <strong>$0.07 to $0.12 / kWh for biomass</strong>. Operates at ~70% to 85% capacity factor, delivering continuous high-temperature industrial steam and dispatchable firm power.</li>
           </ul>
 
-          <h4>5. Physics, Costs & Mechanics of the Six Grid Storage Technologies</h4>
+          <h4>6. Physics, Costs & Mechanics of the Six Grid Storage Technologies</h4>
           <p>
             Because solar and wind generation vary with weather and daylight, energy storage and grid firming are required to prevent outages (such as during multi-day winter wind/solar lulls, or <em>Dünkelflaute</em>):
           </p>
@@ -18592,6 +18602,18 @@
         }, 80);
       }
       window.openGuideToPriceCalcSection = openGuideToPriceCalcSection;
+
+      function openGuideToEndUseCapexSection() {
+        if (modalOverlay) modalOverlay.style.display = "flex";
+        setDocPage("page-solutions-storage");
+        setTimeout(() => {
+          const targetSec = document.getElementById("sec-end-use-capex");
+          if (targetSec) {
+            targetSec.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }, 80);
+      }
+      window.openGuideToEndUseCapexSection = openGuideToEndUseCapexSection;
 
       document.querySelectorAll(".toc-link").forEach(link => {
         link.addEventListener("click", () => setDocPage(link.dataset.target));
