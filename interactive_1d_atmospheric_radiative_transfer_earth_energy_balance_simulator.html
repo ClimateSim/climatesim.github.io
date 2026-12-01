@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.33</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.34</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -3986,6 +3986,26 @@
             </div>
           </div>
 
+      <!-- Wholesale (£/MWh) & Retail (£/kWh) Price Bar Chart -->
+      <div class="card" id="solPriceBarCard" style="margin-bottom: 0;">
+        <div class="card-title-row">
+          <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
+            <span>💷</span> Wholesale (£/MWh) &amp; Retail (£/kWh) Electricity Prices: Now vs. Transition
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;" id="solPriceBarBadge">
+            <span style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc; padding: 3px 9px; border-radius: 6px; font-weight: 700;">Wholesale: £85 → £49/MWh</span>
+            <span style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: #34d399; padding: 3px 9px; border-radius: 6px; font-weight: 700;">Retail: £0.26 → £0.16/kWh</span>
+          </div>
+        </div>
+        <div style="position: relative; background: #070c16; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;">
+          <canvas id="solPriceBarCanvas" style="position: relative; inset: auto; width: 100%; height: 155px; display: block; cursor: pointer;"></canvas>
+          <div id="solPriceBarTooltip" style="display: none; position: absolute; z-index: 15; pointer-events: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(56, 189, 248, 0.6); border-radius: 6px; padding: 6px 10px; font-size: 0.71rem; font-family: ui-monospace, monospace; color: #f8fafc; max-width: 260px; white-space: normal; line-height: 1.38; box-shadow: 0 6px 18px rgba(0,0,0,0.6);"></div>
+        </div>
+        <div style="font-size: 0.69rem; color: #94a3b8; margin-top: 6px; line-height: 1.4;">
+          <strong>GB Benchmark:</strong> <em>Now (2026)</em> reflects gas-marginal wholesale (~£85/MWh; Dünkelflaute peaks £150–215/MWh) &amp; Ofgem/standard retail (£0.26/kWh). <em>Transition</em> reflects clean-mix LCOE (£0.79/$) + storage firming + grid/levy charges spread over electrified demand.
+        </div>
+      </div>
+
       <!-- Top Real-Time Metrics Strip -->
       <div class="top-stats-strip" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 0;">
         <div class="stat-card">
@@ -4833,7 +4853,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.33</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.34</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5312,7 +5332,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.33</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.34</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -13906,7 +13926,204 @@
           ctx.fillText(txt, lx + 11, ly);
           lx += tw;
         });
+
+        if (typeof drawSolutionsPriceBarChart === "function") {
+          drawSolutionsPriceBarChart(genItems, totalGen, totalSolCostB, totalStor, cfg);
+        }
       }
+
+      let solPriceHitBoxes = [];
+      function drawSolutionsPriceBarChart(genItems, totalGen, totalSolCostB, totalStor, cfg) {
+        const canvas = document.getElementById("solPriceBarCanvas");
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(260, Math.floor(rect.width || 600));
+        const h = Math.max(140, Math.floor(rect.height || 155));
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        // Compute clean-mix LCOE (£/MWh) + storage firming uplift, blended with gas-marginal if below goal
+        const gbpPerUsd = 0.79;
+        const goalTwh = (cfg && cfg.goalTwh) ? cfg.goalTwh : 75000;
+        const cleanFrac = Math.min(1, totalGen / Math.max(1, goalTwh));
+        const avgLcoeUsdPerKwh = totalGen > 0 ? (totalSolCostB / totalGen) : 0.05; // $B/yr / TWh = $/kWh
+        const baseCleanMwh = avgLcoeUsdPerKwh * 1000 * gbpPerUsd; // £/MWh
+        const baseStor = (cfg && cfg.baseStor) ? cfg.baseStor : 10.57;
+        const storFirmingMwh = totalStor > baseStor * 1.2 ? 12 : 6;
+        const cleanWholesaleMwh = Math.round(baseCleanMwh + storFirmingMwh);
+
+        const nowWholesaleMwh = 85;
+        const transWholesaleMwh = Math.round(nowWholesaleMwh * (1 - cleanFrac) + cleanWholesaleMwh * cleanFrac);
+
+        const nowRetailKwh = 0.26;
+        // Non-energy network/levies/VAT compress from £0.175/kWh toward £0.11/kWh as fixed grid costs spread over higher electrified TWh & legacy CfDs roll off
+        const nonEnergyKwh = 0.175 - 0.065 * cleanFrac;
+        const transRetailKwh = +(transWholesaleMwh / 1000 + nonEnergyKwh).toFixed(2);
+
+        const wPct = Math.round(((transWholesaleMwh - nowWholesaleMwh) / nowWholesaleMwh) * 100);
+        const rPct = Math.round(((transRetailKwh - nowRetailKwh) / nowRetailKwh) * 100);
+        const pBadge = document.getElementById("solPriceBarBadge");
+        if (pBadge) {
+          pBadge.innerHTML =
+            `<span style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;padding:3px 9px;border-radius:6px;font-weight:700;">Wholesale: £${nowWholesaleMwh} → £${transWholesaleMwh}/MWh (${wPct > 0 ? "+" : ""}${wPct}%)</span>` +
+            `<span style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.35);color:#34d399;padding:3px 9px;border-radius:6px;font-weight:700;">Retail: £${nowRetailKwh.toFixed(2)} → £${transRetailKwh.toFixed(2)}/kWh (${rPct > 0 ? "+" : ""}${rPct}%)</span>`;
+        }
+
+        const halfW = w / 2;
+        const plotTop = 34;
+        const plotBottom = h - 24;
+        const plotH = plotBottom - plotTop;
+
+        function draw3DBar(bx, by, bw, bh, frontFill, topFill, sideFill) {
+          if (bh <= 0) return;
+          const dx = 6, dy = -4;
+          ctx.fillStyle = frontFill;
+          ctx.fillRect(bx, by, bw, bh);
+          ctx.fillStyle = topFill;
+          ctx.beginPath();
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx + dx, by + dy);
+          ctx.lineTo(bx + bw + dx, by + dy);
+          ctx.lineTo(bx + bw, by);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = sideFill;
+          ctx.beginPath();
+          ctx.moveTo(bx + bw, by);
+          ctx.lineTo(bx + bw + dx, by + dy);
+          ctx.lineTo(bx + bw + dx, by + bh + dy);
+          ctx.lineTo(bx + bw, by + bh);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Divider between Wholesale and Retail panels
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.18)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(halfW, 8);
+        ctx.lineTo(halfW, h - 8);
+        ctx.stroke();
+
+        const panels = [
+          {
+            xStart: 10, xEnd: halfW - 10,
+            title: "Wholesale Electricity (£/MWh)",
+            maxV: Math.max(nowWholesaleMwh, transWholesaleMwh, 100) * 1.15,
+            bars: [
+              {
+                label: "Now (2026)", val: nowWholesaleMwh, disp: `£${nowWholesaleMwh}/MWh`,
+                front: "rgba(148,163,184,0.62)", top: "rgba(203,213,225,0.78)", side: "rgba(100,116,139,0.72)",
+                html: `<strong style="color:#cbd5e1;">Now Wholesale (£${nowWholesaleMwh}/MWh)</strong><br>Gas-marginal pricing sets clearing price ~90% of hours<br><span style="color:#fbbf24;">Dünkelflaute winter spikes: £150–215/MWh</span>`
+              },
+              {
+                label: "Transition", val: transWholesaleMwh, disp: `£${transWholesaleMwh}/MWh`,
+                front: "#38bdf8", top: "#7dd3fc", side: "#0284c7",
+                html: `<strong style="color:#38bdf8;">Transition Wholesale (£${transWholesaleMwh}/MWh)</strong><br>Clean LCOE (~£${Math.round(baseCleanMwh)}/MWh) + storage firming (~£${storFirmingMwh}/MWh)<br><span style="color:#34d399;">${wPct}% vs Now (${Math.round(cleanFrac * 100)}% clean goal)</span>`
+              }
+            ]
+          },
+          {
+            xStart: halfW + 10, xEnd: w - 10,
+            title: "Retail Domestic (£/kWh)",
+            maxV: Math.max(nowRetailKwh, transRetailKwh, 0.30) * 1.15,
+            bars: [
+              {
+                label: "Now (2026)", val: nowRetailKwh, disp: `£${nowRetailKwh.toFixed(2)}/kWh`,
+                front: "rgba(148,163,184,0.62)", top: "rgba(203,213,225,0.78)", side: "rgba(100,116,139,0.72)",
+                html: `<strong style="color:#cbd5e1;">Now Retail (£${nowRetailKwh.toFixed(2)}/kWh)</strong><br>~8.5p wholesale + ~17.5p network, levies &amp; VAT<br><span style="color:#fbbf24;">Octopus Agile peaks up to 42.7p/kWh</span>`
+              },
+              {
+                label: "Transition", val: transRetailKwh, disp: `£${transRetailKwh.toFixed(2)}/kWh`,
+                front: "#10b981", top: "#6ee7b7", side: "#047857",
+                html: `<strong style="color:#34d399;">Transition Retail (£${transRetailKwh.toFixed(2)}/kWh)</strong><br>~${(transWholesaleMwh / 10).toFixed(1)}p wholesale + ~${(nonEnergyKwh * 100).toFixed(1)}p grid/levies (spread over higher TWh)<br><span style="color:#34d399;">${rPct}% vs Now</span>`
+              }
+            ]
+          }
+        ];
+
+        solPriceHitBoxes = [];
+        panels.forEach((p) => {
+          const pw = p.xEnd - p.xStart;
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "bold 11px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(p.title, p.xStart + pw / 2, 14);
+
+          // 3D floor platform
+          ctx.fillStyle = "rgba(255,255,255,0.05)";
+          ctx.beginPath();
+          ctx.moveTo(p.xStart + 8, plotBottom);
+          ctx.lineTo(p.xEnd - 8, plotBottom);
+          ctx.lineTo(p.xEnd - 2, plotBottom - 4);
+          ctx.lineTo(p.xStart + 14, plotBottom - 4);
+          ctx.closePath();
+          ctx.fill();
+
+          const bw = Math.min(48, pw * 0.24);
+          const gap = Math.min(28, pw * 0.14);
+          const startX = p.xStart + (pw - (bw * 2 + gap)) / 2;
+
+          p.bars.forEach((b, idx) => {
+            const bx = startX + idx * (bw + gap);
+            const bh = Math.max(4, (b.val / p.maxV) * plotH);
+            const by = plotBottom - bh;
+            draw3DBar(bx, by, bw, bh, b.front, b.top, b.side);
+
+            ctx.fillStyle = "#f8fafc";
+            ctx.font = "bold 10px ui-monospace, monospace";
+            ctx.textAlign = "center";
+            ctx.fillText(b.disp, bx + bw / 2, Math.max(26, by - 7));
+
+            ctx.fillStyle = "#cbd5e1";
+            ctx.font = "10.5px system-ui, sans-serif";
+            ctx.fillText(b.label, bx + bw / 2, plotBottom + 14);
+
+            solPriceHitBoxes.push({
+              html: b.html,
+              x0: bx - 8, x1: bx + bw + 10,
+              y0: 20, y1: plotBottom + 18,
+              cx: bx + bw / 2, topY: Math.max(24, by - 10)
+            });
+          });
+        });
+      }
+
+      (function initSolPriceBarHover() {
+        const canvas = document.getElementById("solPriceBarCanvas");
+        const tip = document.getElementById("solPriceBarTooltip");
+        if (!canvas || !tip) return;
+        function showTip(clientX, clientY) {
+          const rect = canvas.getBoundingClientRect();
+          const x = clientX - rect.left;
+          const y = clientY - rect.top;
+          const hit = solPriceHitBoxes.find(b => x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1);
+          if (!hit) { tip.style.display = "none"; return; }
+          tip.innerHTML = hit.html || "";
+          tip.style.display = "block";
+          const tw = tip.offsetWidth || 210;
+          const th = tip.offsetHeight || 52;
+          const leftPx = Math.min(rect.width - tw - 6, Math.max(6, hit.cx - tw / 2));
+          const topPx = (hit.topY - th - 6 >= 4) ? (hit.topY - th - 6) : Math.min(rect.height - th - 4, hit.topY + 18);
+          tip.style.left = Math.round(leftPx) + "px";
+          tip.style.top = Math.round(topPx) + "px";
+        }
+        let lpTimer = null;
+        canvas.addEventListener("mousemove", (e) => showTip(e.clientX, e.clientY));
+        canvas.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+        canvas.addEventListener("click", (e) => showTip(e.clientX, e.clientY));
+        canvas.addEventListener("pointerdown", (e) => {
+          clearTimeout(lpTimer);
+          lpTimer = setTimeout(() => showTip(e.clientX, e.clientY), 420);
+        });
+        ["pointerup", "pointercancel", "pointermove"].forEach(ev => {
+          canvas.addEventListener(ev, () => clearTimeout(lpTimer), { passive: true });
+        });
+      })();
       (function initSolMixBarHover() {
         const canvas = document.getElementById("solMixBarCanvas");
         const tip = document.getElementById("solMixBarTooltip");
