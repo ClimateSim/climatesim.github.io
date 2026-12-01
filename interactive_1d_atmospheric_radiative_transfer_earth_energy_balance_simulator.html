@@ -2925,7 +2925,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.32</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.33</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted);" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -3971,8 +3971,9 @@
               <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;" id="solMixBarBadge">
               <span title="Annualised LCOE: upfront build cost + financing + O&amp;M amortized over plant life (~25–30 yr renewables, ~40–60 yr nuclear)" style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc; padding: 3px 9px; border-radius: 6px; font-weight: 700; cursor: help;">Solution Cost: $624 Billion/yr (LCOE)</span>
               <span title="2026 fleet valued at new-build annualised LCOE for an apples-to-apples replacement-cost comparison" style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; padding: 3px 9px; border-radius: 6px; font-weight: 700; cursor: help;">Now (2026) Cost: $624 Billion/yr (LCOE)</span>
-              <span title="Incremental annualised LCOE above the Now (2026) baseline (Solution Cost minus Now Cost)" style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: #fbbf24; padding: 3px 9px; border-radius: 6px; font-weight: 700; cursor: help;">Additional Cost: $0 Billion/yr</span>
-              <span style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399; padding: 3px 9px; border-radius: 6px; font-weight: 700;">Storage: 10.6 TWh</span>
+              <span onclick="openGuideToFossilSavingsSection()" title="Extra annualised clean-generation LCOE above the 2026 clean fleet (excludes avoided fossil fuel spending). Click to read why total &amp; wholesale bills fall." style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: #fbbf24; padding: 3px 9px; border-radius: 6px; font-weight: 700; cursor: pointer;">Extra Clean Gen: $0 Billion/yr ⓘ</span>
+              <span onclick="openGuideToFossilSavingsSection()" title="Estimated annual fossil fuel spend avoided (gas, petrol, diesel, thermal coal displaced at ~$170/t CO₂). Click for full Guide breakdown." style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; padding: 3px 9px; border-radius: 6px; font-weight: 700; cursor: pointer;">Est. Fossil Fuel Saved: $0 Billion/yr ⓘ</span>
+              <span style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(56, 189, 248, 0.10); border: 1px solid rgba(56, 189, 248, 0.28); color: #7dd3fc; padding: 3px 9px; border-radius: 6px; font-weight: 700;">Storage: 10.6 TWh</span>
             </div>
             </div>
             <div style="position: relative; background: #070c16; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;">
@@ -4832,7 +4833,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.32</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.33</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5311,7 +5312,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.32</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.33</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -6989,7 +6990,17 @@
             </button>
           </p>
 
-          <h4>2. Clean Generation Technologies, Costs & Capacities</h4>
+          <h4 id="sec-net-energy-cost">2. Why Clean Power Lowers Total &amp; Wholesale Energy Bills (Avoided Fossil Fuel Spend)</h4>
+          <p>
+            On the <strong>Clean Energy &amp; Storage Mix</strong> chart, the <strong>Now (2026) Cost</strong> only prices existing <em>clean</em> electricity (for example, ~175 TWh/yr in the UK at ~$11B/yr). It does <strong>not</strong> include the far larger annual spend on fossil gas, petrol, diesel, and thermal coal (~1,300+ TWh/yr of primary fossil energy in the UK, or 135,000 TWh/yr globally).
+          </p>
+          <div class="code-box">
+            • <b>Extra Clean Gen vs. Avoided Fossil Fuel:</b> Scaling UK clean power 3.7× (175 → 650 TWh/yr) adds ~<b>$21B/yr</b> in annualised LCOE, but displaces <b>0.38 Gt CO₂/yr</b> of fossil fuels—avoiding roughly <b>$55–80B/yr</b> (~$65B/yr central) in gas, petrol, and diesel purchases. Net total energy spending falls.<br>
+            • <b>Why Wholesale Electricity Prices Fall:</b> Under marginal pricing, gas-fired power sets Great Britain's wholesale clearing price ~90% of the time (£75–215/MWh), even though wind and solar have near-zero marginal running cost. Once clean generation and storage displace gas from setting the marginal price, wholesale electricity trends toward renewable LCOE (~$0.04–0.05/kWh) plus firming/grid charges.<br>
+            • <b>Post-Financing Dividend:</b> Unlike fossil fuels that must be bought every year forever, once a clean generator's 20–25 year build financing is paid off, ongoing energy cost drops to minimal O&amp;M.
+          </div>
+
+          <h4>3. Clean Generation Technologies, Costs &amp; Capacities</h4>
           <ul style="margin-left: 20px; margin-top: 6px; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; color: var(--text-muted);">
             <li><strong>Solar Photovoltaics (PV):</strong> Current global capacity ~1,600 GW (output ~1,600 TWh/yr). Levelized Cost of Electricity (LCOE) is <strong>$0.03 to $0.05 / kWh</strong> (down >85% since 2010; the cheapest source of new bulk energy in history). Capacity factor averages 18% to 22%, necessitating daytime solar storage firming.</li>
             <li><strong>Wind Power (Onshore & Offshore):</strong> Current global capacity ~1,020 GW (output ~2,300 TWh/yr). LCOE is <strong>$0.035 to $0.05 / kWh onshore</strong> and <strong>$0.07 to $0.09 / kWh offshore</strong>. Capacity factors reach 35% onshore and 45%–55% for offshore turbines. Produces higher output in winter and night, offering strong seasonal complementarity to solar PV.</li>
@@ -6998,7 +7009,7 @@
             <li><strong>Geothermal, Biomass & Marine:</strong> Current global capacity ~175 GW (Biomass ~145 GW, Geothermal ~16 GW, Marine ~0.5 GW; output ~800 TWh/yr). LCOE is <strong>$0.05 to $0.08 / kWh for geothermal</strong> and <strong>$0.07 to $0.12 / kWh for biomass</strong>. Operates at ~70% to 85% capacity factor, delivering continuous high-temperature industrial steam and dispatchable firm power.</li>
           </ul>
 
-          <h4>3. Physics, Costs & Mechanics of the Six Grid Storage Technologies</h4>
+          <h4>4. Physics, Costs & Mechanics of the Six Grid Storage Technologies</h4>
           <p>
             Because solar and wind generation vary with weather and daylight, energy storage and grid firming are required to prevent outages (such as during multi-day winter wind/solar lulls, or <em>Dünkelflaute</em>):
           </p>
@@ -13593,10 +13604,12 @@
         document.getElementById("solStatFirmingVal").innerHTML = `${gridFirmingScore}% <span style="font-size: 0.8rem; color: var(--text-muted);">Reliability</span>`;
         document.getElementById("solStatFirmingSub").textContent = `Buffer: ~${storageBufferDays.toFixed(1)} days (${totalStorageTwh.toFixed(2)} TWh · ${storMult}× build, +${storAdd.toFixed(2)} TWh)`;
 
+        lastSolDisplacedGt = fossilDisplacedGt;
         drawSolutionsChart();
         if (typeof drawSolutionsMixBarChart === "function") drawSolutionsMixBarChart();
       }
 
+      let lastSolDisplacedGt = 0;
       let solGenHitBoxes = [];
       function drawSolutionsMixBarChart() {
         const canvas = document.getElementById("solMixBarCanvas");
@@ -13664,14 +13677,16 @@
           return sign + fmtCost(Math.abs(diffB));
         };
         const addCostB = totalSolCostB - totalNowCostB;
+        const fossilSavedB = Math.max(0, lastSolDisplacedGt) * 170;
 
         const fmtStor = (twh) => (twh > 0 && twh < 1) ? `${Math.round(twh * 1000)} GWh` : `${twh.toFixed(1)} TWh`;
         if (badge) {
           badge.innerHTML =
             `<span title="Annualised LCOE: upfront build cost + financing + O&amp;M amortized over plant life (~25–30 yr renewables, ~40–60 yr nuclear)" style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;padding:3px 9px;border-radius:6px;font-weight:700;cursor:help;">Solution Cost: ${fmtCost(totalSolCostB)} (LCOE)</span>` +
             `<span title="2026 fleet valued at new-build annualised LCOE for an apples-to-apples replacement-cost comparison" style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(148,163,184,0.12);border:1px solid rgba(148,163,184,0.3);color:#cbd5e1;padding:3px 9px;border-radius:6px;font-weight:700;cursor:help;">Now (2026) Cost: ${fmtCost(totalNowCostB)} (LCOE)</span>` +
-            `<span title="Incremental annualised LCOE above the Now (2026) baseline (Solution Cost minus Now Cost)" style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);color:#fbbf24;padding:3px 9px;border-radius:6px;font-weight:700;cursor:help;">Additional Cost: ${fmtDeltaCost(addCostB)}</span>` +
-            `<span style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);color:#34d399;padding:3px 9px;border-radius:6px;font-weight:700;">Storage: ${fmtStor(totalStor)}</span>`;
+            `<span onclick="openGuideToFossilSavingsSection()" title="Extra annualised clean-generation LCOE above the 2026 clean fleet (excludes avoided fossil fuel spending). Click to read why total &amp; wholesale bills fall." style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);color:#fbbf24;padding:3px 9px;border-radius:6px;font-weight:700;cursor:pointer;">Extra Clean Gen: ${fmtDeltaCost(addCostB)} ⓘ</span>` +
+            `<span onclick="openGuideToFossilSavingsSection()" title="Estimated annual fossil fuel spend avoided (gas, petrol, diesel, thermal coal displaced at ~$170/t CO₂). Click for full Guide breakdown." style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#34d399;padding:3px 9px;border-radius:6px;font-weight:700;cursor:pointer;">Est. Fossil Fuel Saved: ${fmtCost(fossilSavedB)} ⓘ</span>` +
+            `<span style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(56,189,248,0.10);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;padding:3px 9px;border-radius:6px;font-weight:700;">Storage: ${fmtStor(totalStor)}</span>`;
         }
 
         const maxGw = Math.max(...genItems.map(x => Math.max(x.gw, x.nowGw)), 1) * 1.22;
@@ -18257,6 +18272,18 @@
           }
         }, 80);
       }
+
+      function openGuideToFossilSavingsSection() {
+        if (modalOverlay) modalOverlay.style.display = "flex";
+        setDocPage("page-solutions-storage");
+        setTimeout(() => {
+          const targetSec = document.getElementById("sec-net-energy-cost");
+          if (targetSec) {
+            targetSec.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }, 80);
+      }
+      window.openGuideToFossilSavingsSection = openGuideToFossilSavingsSection;
 
       document.querySelectorAll(".toc-link").forEach(link => {
         link.addEventListener("click", () => setDocPage(link.dataset.target));
