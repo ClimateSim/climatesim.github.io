@@ -2926,7 +2926,7 @@
           <div style="min-width: 0; flex: 1;">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.47</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.48</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.38; margin-top: 2px; overflow-wrap: anywhere;" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4875,7 +4875,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.47</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.48</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5354,7 +5354,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.47</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.48</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -14215,6 +14215,7 @@
             label: it.label,
             color: it.color,
             nowGw,
+            goalGw: Math.max(0, it.gw || 0),
             rate,
             endGw: projPts[projPts.length - 1].gw,
             histPts,
@@ -14224,6 +14225,10 @@
 
         const totalNowGw = series.reduce((s, x) => s + x.nowGw, 0);
         const total2050Gw = series.reduce((s, x) => s + x.endGw, 0);
+        const totalGoalGw = series.reduce((s, x) => s + x.goalGw, 0);
+        const activePresetBtn = document.querySelector("#presetSolBaseline.active, #presetSolNZE.active, #presetSol100Ren.active, #presetSolNuclear.active, #presetSolBalanced.active");
+        const presetId = activePresetBtn ? activePresetBtn.id : "custom";
+        const hasTransition = (presetId !== "presetSolBaseline") || series.some((s) => Math.abs(s.goalGw - s.nowGw) > Math.max(2, s.nowGw * 0.03));
 
         const badgeWrap = document.getElementById("solCapHistoryBadge");
         if (badgeWrap) {
@@ -14231,6 +14236,7 @@
           badgeWrap.innerHTML =
             `<span style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(148,163,184,0.12);border:1px solid rgba(148,163,184,0.3);color:#cbd5e1;padding:3px 9px;border-radius:6px;font-weight:700;">Now (2026): ${Math.round(totalNowGw).toLocaleString()} GW</span>` +
             `<span style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;padding:3px 9px;border-radius:6px;font-weight:700;">2050 (at 2026 rate): ${Math.round(total2050Gw).toLocaleString()} GW</span>` +
+            (hasTransition ? `<span style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#34d399;padding:3px 9px;border-radius:6px;font-weight:700;">Selected 2050 Goal: ${Math.round(totalGoalGw).toLocaleString()} GW</span>` : "") +
             `<button type="button" id="btnSolCapProjMode" onclick="toggleSolCapProjMode()" style="font-size:0.72rem;font-family:ui-monospace,monospace;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;padding:3px 9px;border-radius:6px;font-weight:700;cursor:pointer;" title="Toggle between projecting the 2026 annual GW/yr addition rate (linear) vs compounding the 2026 %/yr growth rate (exponential)">${modeLabel}</button>`;
         }
 
@@ -14238,11 +14244,12 @@
         series.forEach((s) => {
           s.histPts.forEach((p) => { if (p.gw > maxGw) maxGw = p.gw; });
           s.projPts.forEach((p) => { if (p.gw > maxGw) maxGw = p.gw; });
+          if (hasTransition && s.goalGw > maxGw) maxGw = s.goalGw;
         });
         maxGw *= 1.12;
 
         const padL = 48;
-        const padR = 72;
+        const padR = hasTransition ? 100 : 72;
         const plotTop = 22;
         const plotBottom = h - 26;
         const plotW = Math.max(80, w - padL - padR);
@@ -14329,19 +14336,57 @@
             ctx.fillStyle = s.color;
             ctx.fill();
           });
+
+          // Selected solution 2050 goal diamond marker on the right edge
+          if (hasTransition) {
+            const gx = xForYr(endYr);
+            const gy = yForGw(s.goalGw);
+            const r = 4.5;
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(gx, gy - r);
+            ctx.lineTo(gx + r, gy);
+            ctx.lineTo(gx, gy + r);
+            ctx.lineTo(gx - r, gy);
+            ctx.closePath();
+            ctx.fillStyle = s.color;
+            ctx.fill();
+            ctx.strokeStyle = "#070c16";
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+            ctx.restore();
+          }
         });
 
-        // Right-side 2050 end labels with simple vertical collision avoidance
-        const endLabels = series.map((s) => ({
-          label: s.label,
-          color: s.color,
-          gw: s.endGw,
-          y: yForGw(s.endGw)
-        })).sort((a, b) => a.y - b.y);
-        const minGap = 12;
+        // Right-side 2050 labels (projected + selected solution goal) with vertical collision avoidance
+        const endLabels = [];
+        series.forEach((s) => {
+          endLabels.push({
+            color: s.color,
+            text: `${Math.round(s.endGw).toLocaleString()} GW`,
+            y: yForGw(s.endGw)
+          });
+          if (hasTransition) {
+            endLabels.push({
+              color: s.color,
+              text: `◆ ${Math.round(s.goalGw).toLocaleString()} GW`,
+              y: yForGw(s.goalGw)
+            });
+          }
+        });
+        endLabels.sort((a, b) => a.y - b.y);
+        const minGap = hasTransition ? 11 : 12;
         for (let i = 1; i < endLabels.length; i++) {
           if (endLabels[i].y - endLabels[i - 1].y < minGap) {
             endLabels[i].y = endLabels[i - 1].y + minGap;
+          }
+        }
+        if (endLabels.length > 0 && endLabels[endLabels.length - 1].y > plotBottom - 4) {
+          endLabels[endLabels.length - 1].y = plotBottom - 4;
+          for (let i = endLabels.length - 2; i >= 0; i--) {
+            if (endLabels[i + 1].y - endLabels[i].y < minGap) {
+              endLabels[i].y = endLabels[i + 1].y - minGap;
+            }
           }
         }
         ctx.font = "bold 9.5px ui-monospace, monospace";
@@ -14349,7 +14394,7 @@
         endLabels.forEach((el) => {
           const ly = Math.min(plotBottom - 2, Math.max(plotTop + 8, el.y + 3));
           ctx.fillStyle = el.color;
-          ctx.fillText(`${Math.round(el.gw).toLocaleString()} GW`, padL + plotW + 6, ly);
+          ctx.fillText(el.text, padL + plotW + 6, ly);
         });
 
         // X-axis year ticks (1996, 2006, 2016, 2026, 2038, 2050)
@@ -14390,7 +14435,7 @@
         });
         ctx.fillStyle = "#94a3b8";
         ctx.font = "9px system-ui, sans-serif";
-        ctx.fillText("━━ 1996–2026 · ╌╌ 2026–2050", legX + 6, legY + legH - 6);
+        ctx.fillText(hasTransition ? "━━ Hist · ╌╌ Proj · ◆ Goal" : "━━ 1996–2026 · ╌╌ 2026–2050", legX + 6, legY + legH - 6);
 
         // Interactive hover slices every 2 years from 1996 to 2050
         solCapHistoryHitBoxes = [];
@@ -14406,7 +14451,8 @@
             return vb - va;
           }).map((s) => {
             const val = isProj ? s.projPts[yr - nowYr].gw : s.histPts[yr - startYr].gw;
-            return `<span style="color:${s.color};">■</span> ${s.label}: <strong>${Math.round(val).toLocaleString()} GW</strong>`;
+            const goalPart = (hasTransition && yr >= nowYr) ? ` <span style="color:#94a3b8;">(Goal: ${Math.round(s.goalGw).toLocaleString()})</span>` : "";
+            return `<span style="color:${s.color};">■</span> ${s.label}: <strong>${Math.round(val).toLocaleString()} GW</strong>${goalPart}`;
           }).join("<br>");
           const totYr = series.reduce((sum, s) => sum + (isProj ? s.projPts[yr - nowYr].gw : s.histPts[yr - startYr].gw), 0);
           const tag = isProj ? `Projected (${solCapProjMode === "compound" ? "Compound" : "Linear"})` : (yr === nowYr ? "Now (2026)" : "Historical");
