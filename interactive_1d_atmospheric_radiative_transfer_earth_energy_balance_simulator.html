@@ -4205,6 +4205,65 @@
 
       </div>
 
+      <!-- Note & Diagram: The "Last TWh" Storage Economics Problem -->
+      <div class="card" id="solLastTwhCard" style="margin-bottom: 0; border-left: 3px solid #f59e0b;">
+        <div class="card-title-row">
+          <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
+            <span>🧪</span> The "Last TWh" Problem: Why Markets Won't Build Seasonal Hydrogen Storage
+          </div>
+          <span class="badge badge-amber" style="font-size: 0.72rem;">Market Failure · Strategic Reserve</span>
+        </div>
+        <div style="background: #070c16; border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 10px;">
+          <svg viewBox="0 0 760 215" width="100%" style="display: block; height: auto;" role="img" aria-label="Diagram showing cycling frequency falling and break-even discharge cost spiking for the last TWh of seasonal hydrogen storage">
+            <!-- Zones -->
+            <rect x="46" y="18" width="225" height="156" fill="rgba(56, 189, 248, 0.07)" rx="4" />
+            <rect x="275" y="18" width="195" height="156" fill="rgba(245, 158, 11, 0.06)" rx="4" />
+            <rect x="474" y="18" width="240" height="156" fill="rgba(244, 63, 94, 0.11)" rx="4" />
+
+            <!-- Zone labels -->
+            <text x="158" y="34" fill="#7dd3fc" font-size="10.5" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">1st GWh–TWh: Daily Cycling</text>
+            <text x="158" y="47" fill="#94a3b8" font-size="9.5" text-anchor="middle" font-family="ui-monospace, monospace">Batteries &amp; Pumped Hydro (~300/yr)</text>
+
+            <text x="372" y="34" fill="#fbbf24" font-size="10.5" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">Mid-Duration</text>
+            <text x="372" y="47" fill="#94a3b8" font-size="9.5" text-anchor="middle" font-family="ui-monospace, monospace">CAES / Multi-day (~20–50/yr)</text>
+
+            <text x="594" y="34" fill="#fda4af" font-size="10.5" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">The "Last TWh": Seasonal H₂</text>
+            <text x="594" y="47" fill="#fca5a5" font-size="9.5" text-anchor="middle" font-family="ui-monospace, monospace">Salt Caverns (&lt;1 cycle/yr)</text>
+
+            <!-- Axes -->
+            <line x1="46" y1="174" x2="714" y2="174" stroke="rgba(148, 163, 184, 0.4)" stroke-width="1.2" />
+            <line x1="46" y1="18" x2="46" y2="174" stroke="rgba(148, 163, 184, 0.4)" stroke-width="1.2" />
+
+            <!-- Market Price Cap / Political Ceiling -->
+            <line x1="46" y1="112" x2="714" y2="112" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5,4" />
+            <text x="52" y="106" fill="#fbbf24" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace">Market Price Cap / Political Ceiling (~£300–£500/MWh)</text>
+
+            <!-- Cycles/yr curve (falling from top-left to bottom-right) -->
+            <path d="M 56 62 C 150 68, 250 115, 380 150 C 490 166, 610 170, 704 171" fill="none" stroke="#38bdf8" stroke-width="2.6" />
+            <text x="64" y="77" fill="#38bdf8" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace">Cycles/yr (Utilization)</text>
+
+            <!-- Required Break-Even Discharge Cost curve (rising sharply at Last TWh) -->
+            <path d="M 56 156 C 190 154, 340 144, 460 120 C 555 96, 635 56, 704 28" fill="none" stroke="#f43f5e" stroke-width="2.8" />
+            <circle cx="672" cy="40" r="4.5" fill="#f43f5e" />
+            <text x="662" y="56" fill="#fda4af" font-size="9.5" font-weight="700" text-anchor="end" font-family="ui-monospace, monospace">Break-Even Cost: £500–£2,000+/MWh</text>
+
+            <!-- Missing Money Callout -->
+            <line x1="600" y1="68" x2="600" y2="110" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="3,2" />
+            <text x="594" y="92" fill="#fde68a" font-size="9.5" font-weight="700" text-anchor="end" font-family="system-ui, sans-serif">"Missing Money" Gap →</text>
+
+            <!-- X-axis caption -->
+            <text x="380" y="194" fill="#cbd5e1" font-size="10.5" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">Cumulative Grid Storage Capacity (1st GWh → Last TWh for 1-in-10 yr Dünkelflaute)</text>
+            <text x="46" y="194" fill="#64748b" font-size="9.5" text-anchor="start" font-family="ui-monospace, monospace">Bankable</text>
+            <text x="714" y="194" fill="#fda4af" font-size="9.5" text-anchor="end" font-family="ui-monospace, monospace">Unbankable Merchant</text>
+          </svg>
+        </div>
+        <div style="font-size: 0.78rem; color: #cbd5e1; line-height: 1.5; display: flex; flex-direction: column; gap: 6px;">
+          <div><strong style="color: #7dd3fc;">1. Cycling Collapse:</strong> The first GWh of batteries or pumped hydro cycles ~250–365 times/year, amortizing CapEx daily. The <strong>last TWh</strong> of seasonal hydrogen salt caverns sits full for months waiting for a rare multi-week winter <em>Dünkelflaute</em>—discharging <strong>&lt;1 cycle/yr</strong>.</div>
+          <div><strong style="color: #fda4af;">2. The "Missing Money" Market Failure:</strong> Spreading fixed CapEx (electrolysers, cavern leaching, H₂ turbines, plus ~65–70% round-trip energy loss) over &lt;1 cycle/yr pushes break-even prices to <strong>£500–£2,000+/MWh</strong>. Price caps, political intervention during crises, and lender risk-aversion mean a pure merchant market will never finance the last TWh.</div>
+          <div><strong style="color: #34d399;">3. Policy &amp; Market Design Solution:</strong> Seasonal H₂ caverns must be procured as <strong>strategic reliability insurance</strong> rather than merchant arbitrage—via <strong>Ofgem/DESNZ Cap-and-Floor</strong> contracts, <strong>Strategic Reserve / Capacity Market</strong> availability payments, or publicly backed strategic energy reserves.</div>
+        </div>
+      </div>
+
       <!-- Collapsible Panel: Storage Technology Physical Reality, Costs & Global Capacities (Hidden by Default) -->
       <div class="card" id="solStorageTechCard" style="display: none; margin-bottom: 0;">
         <div class="card-title-row">
