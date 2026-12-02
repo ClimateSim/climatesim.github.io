@@ -2926,7 +2926,7 @@
           <div style="min-width: 0; flex: 1;">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.50</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.51</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.38; margin-top: 2px; overflow-wrap: anywhere;" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4214,47 +4214,76 @@
           <span class="badge badge-amber" style="font-size: 0.72rem;">Market Failure · Strategic Reserve</span>
         </div>
         <div style="background: #070c16; border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 10px;">
-          <svg viewBox="0 0 760 215" width="100%" style="display: block; height: auto;" role="img" aria-label="Diagram showing cycling frequency falling and break-even discharge cost spiking for the last TWh of seasonal hydrogen storage">
+          <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-bottom: 6px; font-size: 0.72rem; color: #cbd5e1;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span style="display: inline-block; width: 16px; height: 3px; background: #38bdf8; border-radius: 2px;"></span>
+              <span><strong style="color: #7dd3fc;">Blue line:</strong> Cycles / year (how often it runs)</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span style="display: inline-block; width: 16px; height: 3px; background: #f43f5e; border-radius: 2px;"></span>
+              <span><strong style="color: #fda4af;">Red line:</strong> Break-even price needed (£/MWh)</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span style="display: inline-block; width: 16px; height: 0; border-top: 2px dashed #fbbf24;"></span>
+              <span><strong style="color: #fde68a;">Amber dashed:</strong> Wholesale price cap (~£300–£500/MWh)</span>
+            </div>
+          </div>
+          <svg viewBox="0 0 760 236" width="100%" style="display: block; height: auto;" role="img" aria-label="Diagram showing cycling frequency falling on the left axis and break-even discharge price rising above the wholesale price cap on the right axis for the last TWh of seasonal hydrogen storage">
             <!-- Zones -->
-            <rect x="46" y="18" width="225" height="156" fill="rgba(56, 189, 248, 0.07)" rx="4" />
-            <rect x="275" y="18" width="195" height="156" fill="rgba(245, 158, 11, 0.06)" rx="4" />
-            <rect x="474" y="18" width="240" height="156" fill="rgba(244, 63, 94, 0.11)" rx="4" />
+            <rect x="70" y="10" width="205" height="174" fill="rgba(56, 189, 248, 0.07)" rx="4" />
+            <rect x="279" y="10" width="190" height="174" fill="rgba(245, 158, 11, 0.06)" rx="4" />
+            <rect x="473" y="10" width="217" height="174" fill="rgba(244, 63, 94, 0.11)" rx="4" />
 
-            <!-- Zone labels -->
-            <text x="158" y="34" fill="#7dd3fc" font-size="10.5" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">1st GWh–TWh: Daily Cycling</text>
-            <text x="158" y="47" fill="#94a3b8" font-size="9.5" text-anchor="middle" font-family="ui-monospace, monospace">Batteries &amp; Pumped Hydro (~300/yr)</text>
+            <!-- Zone labels (kept cleanly above curves) -->
+            <text x="172" y="25" fill="#7dd3fc" font-size="10.5" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">1st GWh–TWh: Daily Cycling</text>
+            <text x="172" y="38" fill="#94a3b8" font-size="9.2" text-anchor="middle" font-family="ui-monospace, monospace">Batteries &amp; Pumped Hydro (~300/yr)</text>
 
-            <text x="372" y="34" fill="#fbbf24" font-size="10.5" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">Mid-Duration</text>
-            <text x="372" y="47" fill="#94a3b8" font-size="9.5" text-anchor="middle" font-family="ui-monospace, monospace">CAES / Multi-day (~20–50/yr)</text>
+            <text x="374" y="25" fill="#fbbf24" font-size="10.5" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">Mid-Duration</text>
+            <text x="374" y="38" fill="#94a3b8" font-size="9.2" text-anchor="middle" font-family="ui-monospace, monospace">CAES / Multi-day (~20–50/yr)</text>
 
-            <text x="594" y="34" fill="#fda4af" font-size="10.5" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">The "Last TWh": Seasonal H₂</text>
-            <text x="594" y="47" fill="#fca5a5" font-size="9.5" text-anchor="middle" font-family="ui-monospace, monospace">Salt Caverns (&lt;1 cycle/yr)</text>
+            <text x="581" y="25" fill="#fda4af" font-size="10.5" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">The "Last TWh": Seasonal H₂</text>
+            <text x="581" y="38" fill="#fca5a5" font-size="9.2" text-anchor="middle" font-family="ui-monospace, monospace">Salt Caverns (&lt;1 cycle/yr)</text>
 
-            <!-- Axes -->
-            <line x1="46" y1="174" x2="714" y2="174" stroke="rgba(148, 163, 184, 0.4)" stroke-width="1.2" />
-            <line x1="46" y1="18" x2="46" y2="174" stroke="rgba(148, 163, 184, 0.4)" stroke-width="1.2" />
+            <!-- Axes: Left (Cycles/yr), Right (Break-Even £/MWh), Bottom (Capacity) -->
+            <line x1="70" y1="184" x2="690" y2="184" stroke="rgba(148, 163, 184, 0.45)" stroke-width="1.2" />
+            <line x1="70" y1="48" x2="70" y2="184" stroke="rgba(56, 189, 248, 0.55)" stroke-width="1.3" />
+            <line x1="690" y1="48" x2="690" y2="184" stroke="rgba(244, 63, 94, 0.55)" stroke-width="1.3" />
+
+            <!-- Left Y-Axis Ticks (Cycles/yr) -->
+            <text x="64" y="62" fill="#38bdf8" font-size="9" font-weight="700" text-anchor="end" font-family="ui-monospace, monospace">300+/yr</text>
+            <text x="64" y="120" fill="#38bdf8" font-size="9" text-anchor="end" font-family="ui-monospace, monospace">50/yr</text>
+            <text x="64" y="179" fill="#38bdf8" font-size="9" font-weight="700" text-anchor="end" font-family="ui-monospace, monospace">&lt;1/yr</text>
+            <text x="16" y="116" fill="#7dd3fc" font-size="9" font-weight="700" text-anchor="middle" transform="rotate(-90 16 116)" font-family="system-ui, sans-serif">Cycles / yr</text>
+
+            <!-- Right Y-Axis Ticks (Break-Even Price £/MWh) -->
+            <text x="696" y="62" fill="#fda4af" font-size="9" font-weight="700" text-anchor="start" font-family="ui-monospace, monospace">£2,000+</text>
+            <text x="696" y="122" fill="#fbbf24" font-size="9" font-weight="700" text-anchor="start" font-family="ui-monospace, monospace">£400 cap</text>
+            <text x="696" y="172" fill="#fda4af" font-size="9" text-anchor="start" font-family="ui-monospace, monospace">£100/MWh</text>
+            <text x="748" y="116" fill="#fda4af" font-size="9" font-weight="700" text-anchor="middle" transform="rotate(90 748 116)" font-family="system-ui, sans-serif">Break-Even £/MWh</text>
 
             <!-- Market Price Cap / Political Ceiling -->
-            <line x1="46" y1="112" x2="714" y2="112" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5,4" />
-            <text x="52" y="106" fill="#fbbf24" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace">Market Price Cap / Political Ceiling (~£300–£500/MWh)</text>
+            <line x1="70" y1="119" x2="690" y2="119" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5,4" />
+            <rect x="76" y="123" width="218" height="14" rx="3" fill="rgba(7, 12, 22, 0.85)" />
+            <text x="80" y="133" fill="#fbbf24" font-size="9" font-weight="700" font-family="ui-monospace, monospace">Price Cap / Political Ceiling (~£300–£500)</text>
 
-            <!-- Cycles/yr curve (falling from top-left to bottom-right) -->
-            <path d="M 56 62 C 150 68, 250 115, 380 150 C 490 166, 610 170, 704 171" fill="none" stroke="#38bdf8" stroke-width="2.6" />
-            <text x="64" y="77" fill="#38bdf8" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace">Cycles/yr (Utilization)</text>
+            <!-- Cycles/yr curve (Blue: falling from top-left to bottom-right) -->
+            <path d="M 78 60 C 165 65, 255 110, 375 154 C 485 172, 595 176, 682 177" fill="none" stroke="#38bdf8" stroke-width="2.6" />
 
-            <!-- Required Break-Even Discharge Cost curve (rising sharply at Last TWh) -->
-            <path d="M 56 156 C 190 154, 340 144, 460 120 C 555 96, 635 56, 704 28" fill="none" stroke="#f43f5e" stroke-width="2.8" />
-            <circle cx="672" cy="40" r="4.5" fill="#f43f5e" />
-            <text x="662" y="56" fill="#fda4af" font-size="9.5" font-weight="700" text-anchor="end" font-family="ui-monospace, monospace">Break-Even Cost: £500–£2,000+/MWh</text>
+            <!-- Required Break-Even Discharge Price curve (Red: rising sharply at Last TWh) -->
+            <path d="M 78 168 C 205 166, 335 156, 445 130 C 535 106, 610 72, 682 54" fill="none" stroke="#f43f5e" stroke-width="2.8" />
+            <circle cx="655" cy="61" r="4.5" fill="#f43f5e" />
 
-            <!-- Missing Money Callout -->
-            <line x1="600" y1="68" x2="600" y2="110" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="3,2" />
-            <text x="594" y="92" fill="#fde68a" font-size="9.5" font-weight="700" text-anchor="end" font-family="system-ui, sans-serif">"Missing Money" Gap →</text>
+            <!-- Missing Money Gap Arrow & Callout -->
+            <line x1="600" y1="78" x2="600" y2="117" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="3,2" />
+            <polygon points="600,74 596,81 604,81" fill="#fbbf24" />
+            <polygon points="600,119 596,112 604,112" fill="#fbbf24" />
+            <rect x="478" y="88" width="116" height="16" rx="3" fill="rgba(7, 12, 22, 0.9)" stroke="rgba(251, 191, 36, 0.35)" stroke-width="0.8" />
+            <text x="536" y="99" fill="#fde68a" font-size="9" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">"Missing Money" Gap →</text>
 
-            <!-- X-axis caption -->
-            <text x="380" y="194" fill="#cbd5e1" font-size="10.5" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">Cumulative Grid Storage Capacity (1st GWh → Last TWh for 1-in-10 yr Dünkelflaute)</text>
-            <text x="46" y="194" fill="#64748b" font-size="9.5" text-anchor="start" font-family="ui-monospace, monospace">Bankable</text>
-            <text x="714" y="194" fill="#fda4af" font-size="9.5" text-anchor="end" font-family="ui-monospace, monospace">Unbankable Merchant</text>
+            <!-- X-axis caption & plain-English bankability labels -->
+            <text x="380" y="201" fill="#cbd5e1" font-size="10" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">Cumulative Grid Storage Capacity (1st GWh → Last TWh for 1-in-10 yr Dünkelflaute)</text>
+            <text x="70" y="220" fill="#7dd3fc" font-size="9.2" font-weight="600" text-anchor="start" font-family="system-ui, sans-serif">✓ Private banks will fund (daily revenue)</text>
+            <text x="690" y="220" fill="#fda4af" font-size="9.2" font-weight="600" text-anchor="end" font-family="system-ui, sans-serif">✗ Private market won't fund (sits idle for years)</text>
           </svg>
         </div>
         <div style="font-size: 0.78rem; color: #cbd5e1; line-height: 1.5; display: flex; flex-direction: column; gap: 6px;">
@@ -4934,7 +4963,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.50</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.51</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5413,7 +5442,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.50</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.51</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -20350,7 +20379,7 @@
       function shouldSkipNode(node) {
         let cur = node.parentNode;
         while (cur && cur.nodeType === 1) {
-          if (SKIP_TAGS.has(cur.tagName)) return true;
+          if (SKIP_TAGS.has((cur.tagName || "").toUpperCase())) return true;
           if (cur.id === "globalUnitTooltip" || cur.id === "historicalTreemapTooltip") return true;
           if (cur.classList && (cur.classList.contains("unit-tooltip-term") || cur.classList.contains("has-tooltip") || cur.classList.contains("unit-flex-preserve"))) return true;
           if (cur.isContentEditable) return true;
