@@ -2926,7 +2926,7 @@
           <div style="min-width: 0; flex: 1;">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.42</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.47</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.38; margin-top: 2px; overflow-wrap: anywhere;" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4094,6 +4094,27 @@
             </div>
           </div>
 
+      <!-- Generator Capacity: 30-Year History (1996-2026) & 2050 Projection -->
+      <div class="card" id="solCapHistoryCard" style="margin-bottom: 0;">
+        <div class="card-title-row">
+          <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
+            <span>📈</span> Generator Capacity: 30-Year History &amp; 2050 Projection (GW)
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;" id="solCapHistoryBadge">
+            <span style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; padding: 3px 9px; border-radius: 6px; font-weight: 700;">Now (2026): 3,411 GW</span>
+            <span style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc; padding: 3px 9px; border-radius: 6px; font-weight: 700;">2050 (at 2026 rate): — GW</span>
+            <button type="button" id="btnSolCapProjMode" onclick="toggleSolCapProjMode()" style="font-size: 0.72rem; font-family: ui-monospace, monospace; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4); color: #7dd3fc; padding: 3px 9px; border-radius: 6px; font-weight: 700; cursor: pointer;" title="Toggle between projecting the 2026 annual GW/yr addition rate (linear) vs compounding the 2026 %/yr growth rate (exponential)">Mode: Linear (GW/yr)</button>
+          </div>
+        </div>
+        <div style="position: relative; background: #070c16; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;">
+          <canvas id="solCapHistoryCanvas" style="position: relative; inset: auto; width: 100%; height: 225px; display: block; cursor: crosshair;"></canvas>
+          <div id="solCapHistoryTooltip" style="display: none; position: absolute; z-index: 15; pointer-events: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(56, 189, 248, 0.6); border-radius: 6px; padding: 6px 10px; font-size: 0.71rem; font-family: ui-monospace, monospace; color: #f8fafc; max-width: 270px; white-space: normal; line-height: 1.38; box-shadow: 0 6px 18px rgba(0,0,0,0.6);"></div>
+        </div>
+        <div style="font-size: 0.69rem; color: #94a3b8; margin-top: 6px; line-height: 1.4;">
+          <strong>History &amp; Trend:</strong> Solid lines show 30 years of historical installed capacity (1996–2026, scaled to the 2026 fleet); <span style="color:#e2e8f0; border-bottom: 1.5px dashed #94a3b8;">dashed lines</span> project 2026–2050 forward at each generator's 2026 growth rate. Hover or tap any year for a per-generator breakdown.
+        </div>
+      </div>
+
       <!-- Wholesale (£/MWh) & Retail (£/kWh) Price Line Chart -->
       <div class="card" id="solPriceBarCard" style="margin-bottom: 0;">
         <div class="card-title-row">
@@ -4854,7 +4875,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.42</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.47</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5333,7 +5354,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.42</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.47</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -14099,7 +14120,340 @@
         if (typeof drawSolutionsPriceBarChart === "function") {
           drawSolutionsPriceBarChart(genItems, totalGen, totalSolCostB, totalStor, cfg);
         }
+        if (typeof drawSolutionsCapHistoryChart === "function") {
+          drawSolutionsCapHistoryChart(genItems, cfg);
+        }
       }
+
+      let solCapProjMode = "linear"; // "linear" (2026 GW/yr addition rate) | "compound" (2026 %/yr CAGR)
+      let solCapHistoryHitBoxes = [];
+      let lastSolCapGenItems = null;
+      let lastSolCapCfg = null;
+
+      function toggleSolCapProjMode() {
+        solCapProjMode = solCapProjMode === "linear" ? "compound" : "linear";
+        if (lastSolCapGenItems && typeof drawSolutionsCapHistoryChart === "function") {
+          drawSolutionsCapHistoryChart(lastSolCapGenItems, lastSolCapCfg);
+        } else if (typeof drawSolutionsMixBarChart === "function") {
+          drawSolutionsMixBarChart();
+        }
+      }
+      window.toggleSolCapProjMode = toggleSolCapProjMode;
+
+      function drawSolutionsCapHistoryChart(genItems, cfg) {
+        const canvas = document.getElementById("solCapHistoryCanvas");
+        if (!canvas || !genItems) return;
+        lastSolCapGenItems = genItems;
+        lastSolCapCfg = cfg;
+
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(260, Math.floor(rect.width || 600));
+        const h = Math.max(200, Math.floor(rect.height || 225));
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const isUk = cfg && cfg.key === "uk";
+        // Historical anchor fractions relative to 2026 fleet at [1996, 2002, 2008, 2014, 2020, 2026]
+        const anchorYears = [1996, 2002, 2008, 2014, 2020, 2026];
+        const profilesGlobal = {
+          "Solar PV": { anchors: [0.002, 0.004, 0.015, 0.10, 0.33, 1.00], rate2026: 0.22 },
+          "Wind":     { anchors: [0.010, 0.045, 0.160, 0.42, 0.72, 1.00], rate2026: 0.11 },
+          "Nuclear":  { anchors: [0.880, 0.920, 0.940, 0.91, 0.96, 1.00], rate2026: 0.015 },
+          "Hydro":    { anchors: [0.520, 0.600, 0.710, 0.84, 0.93, 1.00], rate2026: 0.018 },
+          "Geo/Bio":  { anchors: [0.250, 0.340, 0.480, 0.68, 0.86, 1.00], rate2026: 0.035 }
+        };
+        const profilesUk = {
+          "Solar PV": { anchors: [0.001, 0.002, 0.005, 0.32, 0.78, 1.00], rate2026: 0.10 },
+          "Wind":     { anchors: [0.010, 0.025, 0.110, 0.42, 0.80, 1.00], rate2026: 0.08 },
+          "Nuclear":  { anchors: [2.050, 1.900, 1.650, 1.50, 1.25, 1.00], rate2026: -0.03 },
+          "Hydro":    { anchors: [0.850, 0.880, 0.910, 0.95, 0.98, 1.00], rate2026: 0.003 },
+          "Geo/Bio":  { anchors: [0.120, 0.240, 0.400, 0.72, 0.94, 1.00], rate2026: 0.01 }
+        };
+        const profiles = isUk ? profilesUk : profilesGlobal;
+
+        const interpHistFrac = (anchors, yr) => {
+          if (yr <= anchorYears[0]) return anchors[0];
+          if (yr >= anchorYears[anchorYears.length - 1]) return anchors[anchors.length - 1];
+          for (let i = 0; i < anchorYears.length - 1; i++) {
+            const y0 = anchorYears[i], y1 = anchorYears[i + 1];
+            if (yr >= y0 && yr <= y1) {
+              const t = (yr - y0) / (y1 - y0);
+              return anchors[i] + (anchors[i + 1] - anchors[i]) * t;
+            }
+          }
+          return 1.0;
+        };
+
+        const startYr = 1996;
+        const nowYr = 2026;
+        const endYr = 2050;
+        const histYears = [];
+        for (let yr = startYr; yr <= nowYr; yr++) histYears.push(yr);
+        const projYears = [];
+        for (let yr = nowYr; yr <= endYr; yr++) projYears.push(yr);
+
+        const series = genItems.map((it) => {
+          const prof = profiles[it.label] || { anchors: [0.2, 0.35, 0.5, 0.7, 0.85, 1.0], rate2026: 0.03 };
+          const nowGw = Math.max(0, it.nowGw || 0);
+          const rate = prof.rate2026;
+          const histPts = histYears.map((yr) => ({
+            yr,
+            gw: nowGw * interpHistFrac(prof.anchors, yr)
+          }));
+          const projPts = projYears.map((yr) => {
+            const dt = yr - nowYr;
+            const gw = solCapProjMode === "compound"
+              ? Math.max(0, nowGw * Math.pow(1 + rate, dt))
+              : Math.max(0, nowGw * (1 + rate * dt));
+            return { yr, gw };
+          });
+          return {
+            label: it.label,
+            color: it.color,
+            nowGw,
+            rate,
+            endGw: projPts[projPts.length - 1].gw,
+            histPts,
+            projPts
+          };
+        });
+
+        const totalNowGw = series.reduce((s, x) => s + x.nowGw, 0);
+        const total2050Gw = series.reduce((s, x) => s + x.endGw, 0);
+
+        const badgeWrap = document.getElementById("solCapHistoryBadge");
+        if (badgeWrap) {
+          const modeLabel = solCapProjMode === "compound" ? "Mode: Compound (%/yr)" : "Mode: Linear (GW/yr)";
+          badgeWrap.innerHTML =
+            `<span style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(148,163,184,0.12);border:1px solid rgba(148,163,184,0.3);color:#cbd5e1;padding:3px 9px;border-radius:6px;font-weight:700;">Now (2026): ${Math.round(totalNowGw).toLocaleString()} GW</span>` +
+            `<span style="font-size:0.74rem;font-family:ui-monospace,monospace;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;padding:3px 9px;border-radius:6px;font-weight:700;">2050 (at 2026 rate): ${Math.round(total2050Gw).toLocaleString()} GW</span>` +
+            `<button type="button" id="btnSolCapProjMode" onclick="toggleSolCapProjMode()" style="font-size:0.72rem;font-family:ui-monospace,monospace;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;padding:3px 9px;border-radius:6px;font-weight:700;cursor:pointer;" title="Toggle between projecting the 2026 annual GW/yr addition rate (linear) vs compounding the 2026 %/yr growth rate (exponential)">${modeLabel}</button>`;
+        }
+
+        let maxGw = 10;
+        series.forEach((s) => {
+          s.histPts.forEach((p) => { if (p.gw > maxGw) maxGw = p.gw; });
+          s.projPts.forEach((p) => { if (p.gw > maxGw) maxGw = p.gw; });
+        });
+        maxGw *= 1.12;
+
+        const padL = 48;
+        const padR = 72;
+        const plotTop = 22;
+        const plotBottom = h - 26;
+        const plotW = Math.max(80, w - padL - padR);
+        const plotH = Math.max(60, plotBottom - plotTop);
+
+        const xForYr = (yr) => padL + ((yr - startYr) / (endYr - startYr)) * plotW;
+        const yForGw = (gw) => plotBottom - (gw / maxGw) * plotH;
+        const xNow = xForYr(nowYr);
+
+        // Shaded 2026-2050 projection region
+        ctx.fillStyle = "rgba(56, 189, 248, 0.045)";
+        ctx.fillRect(xNow, plotTop, padL + plotW - xNow, plotH);
+
+        // Horizontal Y gridlines & labels
+        const fmtGwTick = (v) => v >= 10000 ? `${(v / 1000).toFixed(0)}k` : (v >= 1000 ? `${(v / 1000).toFixed(1)}k` : `${Math.round(v)}`);
+        const yTicks = 4;
+        ctx.font = "10px ui-monospace, monospace";
+        for (let t = 0; t <= yTicks; t++) {
+          const val = (maxGw / yTicks) * t;
+          const gy = yForGw(val);
+          ctx.strokeStyle = t === 0 ? "rgba(255,255,255,0.18)" : "rgba(148,163,184,0.12)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(padL, gy);
+          ctx.lineTo(padL + plotW, gy);
+          ctx.stroke();
+
+          ctx.fillStyle = "#94a3b8";
+          ctx.textAlign = "right";
+          ctx.fillText(fmtGwTick(val) + " GW", padL - 6, gy + 3);
+        }
+
+        // Vertical Now (2026) divider
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = "rgba(226, 232, 240, 0.45)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(xNow, plotTop);
+        ctx.lineTo(xNow, plotBottom);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "bold 9.5px ui-monospace, monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("Now (2026)", xNow, plotTop - 6);
+
+        // Draw each generator: solid 1996-2026, dashed 2026-2050
+        series.forEach((s) => {
+          // Solid historical line
+          ctx.save();
+          ctx.setLineDash([]);
+          ctx.strokeStyle = s.color;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          s.histPts.forEach((p, idx) => {
+            const px = xForYr(p.yr);
+            const py = yForGw(p.gw);
+            if (idx === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+
+          // Dashed 2026-2050 projection line
+          ctx.setLineDash([6, 4]);
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          s.projPts.forEach((p, idx) => {
+            const px = xForYr(p.yr);
+            const py = yForGw(p.gw);
+            if (idx === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          ctx.restore();
+
+          // 2026 & 2050 dots
+          [s.nowGw, s.endGw].forEach((val, i) => {
+            const px = i === 0 ? xNow : xForYr(endYr);
+            const py = yForGw(val);
+            ctx.beginPath();
+            ctx.arc(px, py, i === 0 ? 3 : 3.6, 0, Math.PI * 2);
+            ctx.fillStyle = s.color;
+            ctx.fill();
+          });
+        });
+
+        // Right-side 2050 end labels with simple vertical collision avoidance
+        const endLabels = series.map((s) => ({
+          label: s.label,
+          color: s.color,
+          gw: s.endGw,
+          y: yForGw(s.endGw)
+        })).sort((a, b) => a.y - b.y);
+        const minGap = 12;
+        for (let i = 1; i < endLabels.length; i++) {
+          if (endLabels[i].y - endLabels[i - 1].y < minGap) {
+            endLabels[i].y = endLabels[i - 1].y + minGap;
+          }
+        }
+        ctx.font = "bold 9.5px ui-monospace, monospace";
+        ctx.textAlign = "left";
+        endLabels.forEach((el) => {
+          const ly = Math.min(plotBottom - 2, Math.max(plotTop + 8, el.y + 3));
+          ctx.fillStyle = el.color;
+          ctx.fillText(`${Math.round(el.gw).toLocaleString()} GW`, padL + plotW + 6, ly);
+        });
+
+        // X-axis year ticks (1996, 2006, 2016, 2026, 2038, 2050)
+        const xTicks = [1996, 2006, 2016, 2026, 2038, 2050];
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "10px ui-monospace, monospace";
+        ctx.textAlign = "center";
+        xTicks.forEach((yr) => {
+          ctx.fillText(String(yr), xForYr(yr), plotBottom + 14);
+        });
+
+        // Upper-left compact legend box (generator + 2026 growth rate)
+        ctx.font = "bold 9.5px system-ui, sans-serif";
+        const legRows = series.map((s) => {
+          const rPct = (s.rate * 100);
+          const rStr = `${rPct >= 0 ? "+" : ""}${Math.abs(rPct) < 2 ? rPct.toFixed(1) : Math.round(rPct)}%/yr`;
+          return { color: s.color, txt: `${s.label} (${rStr})` };
+        });
+        let maxLegW = ctx.measureText("Solid: 1996–2026 · Dashed: Proj.").width;
+        legRows.forEach((r) => { maxLegW = Math.max(maxLegW, ctx.measureText(r.txt).width + 14); });
+        const legW = maxLegW + 16;
+        const legH = legRows.length * 14 + 22;
+        const legX = padL + 8;
+        const legY = plotTop + 4;
+        ctx.fillStyle = "rgba(7, 12, 22, 0.78)";
+        ctx.fillRect(legX, legY, legW, legH);
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.24)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(legX, legY, legW, legH);
+
+        legRows.forEach((r, idx) => {
+          const ry = legY + 13 + idx * 14;
+          ctx.fillStyle = r.color;
+          ctx.fillRect(legX + 6, ry - 7, 7, 7);
+          ctx.fillStyle = "#e2e8f0";
+          ctx.textAlign = "left";
+          ctx.fillText(r.txt, legX + 17, ry);
+        });
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "9px system-ui, sans-serif";
+        ctx.fillText("━━ 1996–2026 · ╌╌ 2026–2050", legX + 6, legY + legH - 6);
+
+        // Interactive hover slices every 2 years from 1996 to 2050
+        solCapHistoryHitBoxes = [];
+        const stepYrs = 2;
+        const sliceCount = Math.floor((endYr - startYr) / stepYrs) + 1;
+        const sliceW = plotW / sliceCount;
+        for (let k = 0; k < sliceCount; k++) {
+          const yr = startYr + k * stepYrs;
+          const isProj = yr > nowYr;
+          const rowsHtml = series.slice().sort((a, b) => {
+            const va = isProj ? a.projPts[yr - nowYr].gw : a.histPts[yr - startYr].gw;
+            const vb = isProj ? b.projPts[yr - nowYr].gw : b.histPts[yr - startYr].gw;
+            return vb - va;
+          }).map((s) => {
+            const val = isProj ? s.projPts[yr - nowYr].gw : s.histPts[yr - startYr].gw;
+            return `<span style="color:${s.color};">■</span> ${s.label}: <strong>${Math.round(val).toLocaleString()} GW</strong>`;
+          }).join("<br>");
+          const totYr = series.reduce((sum, s) => sum + (isProj ? s.projPts[yr - nowYr].gw : s.histPts[yr - startYr].gw), 0);
+          const tag = isProj ? `Projected (${solCapProjMode === "compound" ? "Compound" : "Linear"})` : (yr === nowYr ? "Now (2026)" : "Historical");
+          solCapHistoryHitBoxes.push({
+            html: `<strong style="color:#f8fafc;">${yr} · ${tag}</strong> <span style="color:#7dd3fc;">(${Math.round(totYr).toLocaleString()} GW)</span><br>${rowsHtml}`,
+            x0: k === 0 ? 0 : padL + k * sliceW - sliceW * 0.5,
+            x1: k === sliceCount - 1 ? w : padL + (k + 0.5) * sliceW,
+            y0: 0,
+            y1: h,
+            cx: xForYr(yr),
+            topY: plotTop + 16
+          });
+        }
+      }
+
+      (function initSolCapHistoryHover() {
+        const canvas = document.getElementById("solCapHistoryCanvas");
+        const tip = document.getElementById("solCapHistoryTooltip");
+        if (!canvas || !tip) return;
+        function showTip(clientX, clientY) {
+          const rect = canvas.getBoundingClientRect();
+          const x = clientX - rect.left;
+          const y = clientY - rect.top;
+          const hit = solCapHistoryHitBoxes.find(b => x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1);
+          if (!hit) { tip.style.display = "none"; return; }
+          tip.innerHTML = hit.html || "";
+          tip.style.display = "block";
+          const tw = tip.offsetWidth || 210;
+          const th = tip.offsetHeight || 60;
+          const leftPx = Math.min(rect.width - tw - 6, Math.max(6, hit.cx - tw / 2));
+          const topPx = Math.min(rect.height - th - 6, Math.max(6, hit.topY));
+          tip.style.left = Math.round(leftPx) + "px";
+          tip.style.top = Math.round(topPx) + "px";
+        }
+        let lpTimer = null;
+        canvas.addEventListener("mousemove", (e) => showTip(e.clientX, e.clientY));
+        canvas.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+        canvas.addEventListener("click", (e) => showTip(e.clientX, e.clientY));
+        canvas.addEventListener("pointerdown", (e) => {
+          clearTimeout(lpTimer);
+          lpTimer = setTimeout(() => showTip(e.clientX, e.clientY), 420);
+        });
+        ["pointerup", "pointercancel", "pointermove"].forEach(ev => {
+          canvas.addEventListener(ev, () => clearTimeout(lpTimer), { passive: true });
+        });
+      })();
+      window.drawSolutionsCapHistoryChart = drawSolutionsCapHistoryChart;
 
       let solPriceHitBoxes = [];
       function drawSolutionsPriceBarChart(genItems, totalGen, totalSolCostB, totalStor, cfg) {
