@@ -284,7 +284,7 @@
 
     .live-metrics-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
       gap: 10px;
       margin-top: 12px;
     }
@@ -616,7 +616,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">⚡ UK Power Market &amp; Grid Physics</span>
-          <span class="version-tag">v7.10.58</span>
+          <span class="version-tag">v7.10.59</span>
         </div>
         <nav class="nav-links-row" aria-label="Site navigation">
           <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
@@ -787,13 +787,14 @@
             </g>
 
             <!-- 2. Pipe Bottleneck Card -->
-            <g transform="translate(430, 184)">
-              <rect width="194" height="104" rx="10" fill="rgba(16, 25, 43, 0.94)" stroke="#f59e0b" stroke-width="1.5" />
-              <text x="12" y="22" fill="#fbbf24" font-size="11" font-weight="800" font-family="system-ui">NORTH–SOUTH PIPE (B6)</text>
-              <text x="12" y="42" fill="#ffffff" font-size="16" font-weight="900" font-family="monospace" id="svgPipeCap">Limit: ~6.8 GW</text>
-              <text x="12" y="60" fill="#cbd5e1" font-size="10.5" font-family="system-ui" id="svgPipeState">Checking constraint…</text>
-              <text x="12" y="78" fill="#f43f5e" font-size="10" font-weight="700" font-family="monospace" id="svgPipeCost">Curtailment + Redispatch</text>
-              <text x="12" y="94" fill="#94a3b8" font-size="9.5" font-family="system-ui">~£1.5–£2.5bn/yr added to bills</text>
+            <g transform="translate(430, 174)">
+              <rect width="194" height="124" rx="10" fill="rgba(16, 25, 43, 0.94)" stroke="#f59e0b" stroke-width="1.5" />
+              <text x="12" y="21" fill="#fbbf24" font-size="11" font-weight="800" font-family="system-ui">NORTH–SOUTH PIPE (B6)</text>
+              <text x="12" y="40" fill="#ffffff" font-size="15.5" font-weight="900" font-family="monospace" id="svgPipeCap">Limit: ~6.8 GW</text>
+              <text x="12" y="57" fill="#cbd5e1" font-size="10" font-family="system-ui" id="svgPipeState">Checking constraint…</text>
+              <text x="12" y="75" fill="#f43f5e" font-size="10.5" font-weight="800" font-family="monospace" id="svgPipeCost">Curtailment: --</text>
+              <text x="12" y="92" fill="#fbbf24" font-size="9.5" font-weight="700" font-family="monospace" id="svgCurtailAnnual">2026 YTD: £2.0bn+ (~£65/home)</text>
+              <text x="12" y="109" fill="#94a3b8" font-size="9" font-family="system-ui">Bid-off wind + Offer-on gas</text>
             </g>
 
             <!-- 3. South Card -->
@@ -823,6 +824,11 @@
             <div class="mini-stat-label">North vs South Split</div>
             <div class="mini-stat-val" style="color: var(--cyan);" id="statSplit">--</div>
             <div class="mini-stat-sub" id="statSplitSub">Wind North vs Gas South</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">2026 Curtailment</div>
+            <div class="mini-stat-val" style="color: var(--amber);" id="statCurtailCost">£2.0bn+</div>
+            <div class="mini-stat-sub" id="statCurtailSub">~£65/yr per UK household</div>
           </div>
         </div>
       </section>
@@ -949,7 +955,7 @@
         Live regional data via <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">NESO / National Energy System Operator Carbon Intensity API</a>. Bill structure calibrated to Ofgem Default Tariff Cap &amp; NESO constraint benchmarks.
       </div>
       <div>
-        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.58</strong></span>
+        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.59</strong></span>
       </div>
     </footer>
 
@@ -1305,8 +1311,22 @@
           ? "4× 2GW subsea cables open"
           : (isBottlenecked ? "PIPE FULL → Gas runs in South" : "Headroom available in pipe");
         document.getElementById("svgPipeCost").textContent = state.eglOpen
-          ? "Curtailment slashed >70%"
-          : (isBottlenecked ? "Active Bid-Off / Offer-On" : "Minimal constraint cost");
+          ? "Est. Rate: ~£1.5M/day (-70%)"
+          : (isBottlenecked ? "Est. Rate: ~£8–£14M/day" : "Est. Rate: ~£0–£1M/day");
+        const curtailAnnualEl = document.getElementById("svgCurtailAnnual");
+        if (curtailAnnualEl) {
+          curtailAnnualEl.textContent = state.eglOpen
+            ? "Post-EGL: ~£0.5bn/yr (-75%)"
+            : "2026 YTD: £2.0bn+ (~£65/home)";
+        }
+        const statCurtailEl = document.getElementById("statCurtailCost");
+        const statCurtailSubEl = document.getElementById("statCurtailSub");
+        if (statCurtailEl && statCurtailSubEl) {
+          statCurtailEl.textContent = state.eglOpen ? "~£0.5bn/yr" : "£2.0bn+ YTD";
+          statCurtailSubEl.textContent = state.eglOpen
+            ? "EGL1–4 cuts curtailment ~75%"
+            : (isBottlenecked ? "~£8–14M/day active bottleneck" : "2026 record (~£65/yr per home)");
+        }
 
         // Animation speeds
         const spinDur = state.northWind > 60 ? "1.3s" : (state.northWind > 25 ? "2.8s" : "7.0s");
