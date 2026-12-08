@@ -180,6 +180,13 @@
       desc: "Interactive Project Drawdown database of Highly Recommended electricity & grid solutions ranked by Gt CO₂-eq avoided, speed, and cost (linked in Energy Solutions)."
     },
     {
+      title: "CBI Economics & ECIU (2025) — Net gains: the UK's net zero economy",
+      page: "Energy Solutions",
+      url: "index.html#cbi-net-gains-2025",
+      tags: "cbi economics eciu net gains uk net zero economy 2025 gva 105 billion 1.1 million jobs smes productivity wages multiplier growth",
+      desc: "CBI Economics & ECIU report quantifying ~£105bn GVA (~3.8% of UK economy), 1.1M FTE jobs, +11% wage premium, and +45–48% higher productivity in the UK net zero economy."
+    },
+    {
       title: "UK Temperature Stripes (1500–2025) & HadCET",
       page: "UK Impacts",
       url: "uk_climate_impacts_500_years.html#temperature-stripes",
