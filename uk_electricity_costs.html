@@ -478,11 +478,11 @@
     .intl-plot-area {
       position: relative;
       height: 270px;
-      min-width: 540px;
+      min-width: 680px;
       display: flex;
       align-items: flex-end;
       justify-content: space-around;
-      gap: 14px;
+      gap: 10px;
       border-bottom: 1.5px solid rgba(148, 163, 184, 0.45);
       padding-bottom: 0;
     }
@@ -524,7 +524,7 @@
       white-space: nowrap;
     }
     .intl-bar-stack {
-      width: 46px;
+      width: 40px;
       display: flex;
       flex-direction: column-reverse;
       border-radius: 5px 5px 0 0;
@@ -547,11 +547,22 @@
       transition: height 0.25s ease;
     }
     .intl-x-labels {
-      min-width: 540px;
+      min-width: 680px;
       display: flex;
       justify-content: space-around;
-      gap: 14px;
+      gap: 10px;
       margin-top: 8px;
+    }
+    .intl-divider {
+      width: 1px;
+      height: 88%;
+      border-left: 1.5px dashed rgba(148, 163, 184, 0.35);
+      align-self: flex-end;
+      flex-shrink: 0;
+    }
+    .intl-x-divider {
+      width: 1px;
+      flex-shrink: 0;
     }
     .intl-x-label {
       flex: 1;
@@ -657,7 +668,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">⚡ UK Power Market &amp; Grid Physics</span>
-          <span class="version-tag">v7.10.61</span>
+          <span class="version-tag">v7.10.62</span>
         </div>
         <nav class="nav-links-row" aria-label="Site navigation">
           <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
@@ -915,7 +926,7 @@
     <section class="card" aria-label="International Household Electricity Price Components Comparison">
       <div class="card-header">
         <div>
-          <div class="card-title"><span>📊</span> UK vs. Next 6 Most Expensive European Countries (By Supply Component)</div>
+          <div class="card-title"><span>📊</span> UK vs. Top 6 Most Expensive &amp; Bottom 3 Cheapest EU Countries</div>
           <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 3px;">
             All-in domestic electricity price per kWh (including amortised standing charges) split into Eurostat/Ofgem supply components. Tap or hover any country bar for exact figures.
           </p>
@@ -941,6 +952,9 @@
       <div class="intl-detail-strip" id="intlDetailStrip">
         <span>Hover or tap a country column above to inspect its exact component split.</span>
       </div>
+      <p style="font-size: 0.74rem; color: var(--text-muted); margin-top: 10px; line-height: 1.45;">
+        <strong>Footnote:</strong> This chart compares the <strong>United Kingdom</strong> (Ofgem Default Tariff Cap) against the <strong>top six most expensive</strong> (Germany, Belgium, Denmark, Ireland, Czechia, Italy) and <strong>bottom three cheapest</strong> (Bulgaria, Malta, Hungary) EU-27 countries in Eurostat's 2025 Band DC dataset (<code>nrg_pc_204_c</code>, 2,500–4,999 kWh/yr, including amortised standing charges; converted at £0.84 = €1). <em>*Ireland's net total reflects temporary government household electricity credits (~4.0p/kWh).</em>
+      </p>
     </section>
 
     <!-- REGIONAL LIVE SNAPSHOT -->
@@ -998,7 +1012,7 @@
         Live regional data via <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">NESO / National Energy System Operator Carbon Intensity API</a>. Bill structure calibrated to Ofgem Default Tariff Cap &amp; NESO constraint benchmarks.
       </div>
       <div>
-        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.61</strong></span>
+        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.62</strong></span>
       </div>
     </footer>
 
@@ -1184,6 +1198,39 @@
             policy: (0.0888 - 0.0288) * EUR_TO_PENCE,
             vat: 0.0288 * EUR_TO_PENCE,
             note: "Gas-heavy generation keeps Energy & Supply high, alongside system charges (oneri di sistema) and 10% domestic VAT."
+          },
+          {
+            code: "BG",
+            flag: "🇧🇬",
+            name: "Bulgaria",
+            sub: "Bottom 3 EU",
+            energy: 0.0766 * EUR_TO_PENCE,
+            network: 0.0341 * EUR_TO_PENCE,
+            policy: 0.0000 * EUR_TO_PENCE,
+            vat: 0.0221 * EUR_TO_PENCE,
+            note: "3rd cheapest EU-27: regulated domestic tariffs backed by Kozloduy nuclear + lignite, low network fees, and 20% VAT."
+          },
+          {
+            code: "MT",
+            flag: "🇲🇹",
+            name: "Malta",
+            sub: "Bottom 3 EU",
+            energy: 0.0732 * EUR_TO_PENCE,
+            network: 0.0470 * EUR_TO_PENCE,
+            policy: 0.0015 * EUR_TO_PENCE,
+            vat: 0.0061 * EUR_TO_PENCE,
+            note: "2nd cheapest EU-27: state-capped consumer tariffs (subsidised LNG/interconnector costs) and 5% reduced VAT."
+          },
+          {
+            code: "HU",
+            flag: "🇭🇺",
+            name: "Hungary",
+            sub: "Cheapest EU",
+            energy: 0.0253 * EUR_TO_PENCE,
+            network: 0.0596 * EUR_TO_PENCE,
+            policy: 0.0000 * EUR_TO_PENCE,
+            vat: 0.0229 * EUR_TO_PENCE,
+            note: "Cheapest EU-27: heavily state-regulated residential energy price cap (rezsicsökkentés) + Paks nuclear baseload, with 27% VAT."
           }
         ];
 
@@ -1198,7 +1245,7 @@
           gridHtml += `<div class="intl-grid-line" style="bottom: ${bottomPct}%;"><span class="intl-grid-label">${v}${unitLabel}</span></div>`;
         }
 
-        const colsHtml = countries.map(c => {
+        const colsHtml = countries.map((c, idx) => {
           const e = c.energy * factor;
           const n = c.network * factor;
           const p = c.policy * factor;
@@ -1206,7 +1253,8 @@
           const netTotal = (c.energy + c.network + c.policy + c.vat + (c.creditOffset || 0)) * factor;
           const hPct = val => Math.max(0, (val / maxScale) * 100).toFixed(2);
           const totalTitle = c.creditOffset ? `${netTotal.toFixed(1)}${unitLabel}*` : `${netTotal.toFixed(1)}${unitLabel}`;
-          return `
+          const divider = idx === 7 ? `<div class="intl-divider" title="Top 6 most expensive vs Bottom 3 cheapest EU-27"></div>` : "";
+          return divider + `
             <div class="intl-col${c.code === 'UK' ? ' is-uk' : ''}${c.code === activeIntlCode ? ' active' : ''}" data-code="${c.code}" tabindex="0" role="button" aria-label="${c.name}: ${netTotal.toFixed(1)}${unitLabel}/kWh">
               <div class="intl-col-total">${totalTitle}</div>
               <div class="intl-bar-stack" style="height: ${hPct(e + n + p + v)}%;">
@@ -1220,7 +1268,7 @@
         }).join("");
 
         plotEl.innerHTML = gridHtml + colsHtml;
-        labelsEl.innerHTML = countries.map(c => `
+        labelsEl.innerHTML = countries.map((c, idx) => (idx === 7 ? `<div class="intl-x-divider"></div>` : "") + `
           <div class="intl-x-label">
             ${c.flag} ${c.name}
             <span class="intl-x-sub">${c.sub}</span>
