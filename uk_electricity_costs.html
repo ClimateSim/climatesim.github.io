@@ -445,6 +445,145 @@
       gap: 6px;
     }
 
+    /* INTERNATIONAL STACKED BAR CHART */
+    .intl-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+    .intl-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .intl-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .intl-chart-box {
+      position: relative;
+      background: rgba(6, 11, 20, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 10px;
+      padding: 18px 16px 14px 48px;
+      overflow-x: auto;
+    }
+    .intl-plot-area {
+      position: relative;
+      height: 270px;
+      min-width: 540px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      gap: 14px;
+      border-bottom: 1.5px solid rgba(148, 163, 184, 0.45);
+      padding-bottom: 0;
+    }
+    .intl-grid-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 1px dashed rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+    .intl-grid-label {
+      position: absolute;
+      left: -44px;
+      top: -7px;
+      width: 38px;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: #64748b;
+    }
+    .intl-col {
+      flex: 1;
+      max-width: 82px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      cursor: pointer;
+    }
+    .intl-col-total {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+      white-space: nowrap;
+    }
+    .intl-bar-stack {
+      width: 46px;
+      display: flex;
+      flex-direction: column-reverse;
+      border-radius: 5px 5px 0 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .intl-col:hover .intl-bar-stack,
+    .intl-col.active .intl-bar-stack {
+      transform: translateY(-2px);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+      border-color: #38bdf8;
+    }
+    .intl-col.is-uk .intl-bar-stack {
+      border: 1.5px solid #fbbf24;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.22);
+    }
+    .intl-seg {
+      width: 100%;
+      transition: height 0.25s ease;
+    }
+    .intl-x-labels {
+      min-width: 540px;
+      display: flex;
+      justify-content: space-around;
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .intl-x-label {
+      flex: 1;
+      max-width: 82px;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      line-height: 1.25;
+    }
+    .intl-x-sub {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: #94a3b8;
+      font-family: var(--font-mono);
+    }
+    .intl-detail-strip {
+      margin-top: 12px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
     .footer-box {
       border-top: 1px solid rgba(56, 189, 248, 0.2);
       padding-top: 20px;
@@ -477,7 +616,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">⚡ UK Power Market &amp; Grid Physics</span>
-          <span class="version-tag">v7.10.56</span>
+          <span class="version-tag">v7.10.57</span>
         </div>
         <nav class="nav-links-row" aria-label="Site navigation">
           <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
@@ -692,6 +831,38 @@
 
     </div>
 
+    <!-- INTERNATIONAL STACKED BAR CHART: UK VS NEXT 6 MOST EXPENSIVE COUNTRIES -->
+    <section class="card" aria-label="International Household Electricity Price Components Comparison">
+      <div class="card-header">
+        <div>
+          <div class="card-title"><span>📊</span> UK vs. Next 6 Most Expensive European Countries (By Supply Component)</div>
+          <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 3px;">
+            All-in domestic electricity price per kWh (including amortised standing charges) split into Eurostat/Ofgem supply components. Tap or hover any country bar for exact figures.
+          </p>
+        </div>
+        <div class="scenario-bar" style="margin-bottom: 0;" role="group" aria-label="Unit toggle">
+          <button type="button" class="scenario-btn active" id="btnUnitPence" data-unit="p">p / kWh (GBP)</button>
+          <button type="button" class="scenario-btn" id="btnUnitEuro" data-unit="eur">€c / kWh (EUR)</button>
+        </div>
+      </div>
+
+      <div class="intl-legend">
+        <span class="intl-legend-item"><span class="intl-dot" style="background: #f43f5e;"></span> Energy &amp; Supply (Wholesale + Retail Margin)</span>
+        <span class="intl-legend-item"><span class="intl-dot" style="background: #38bdf8;"></span> Network Costs (Transmission &amp; Distribution)</span>
+        <span class="intl-legend-item"><span class="intl-dot" style="background: #10b981;"></span> Policy Levies &amp; Energy Taxes (ex-VAT)</span>
+        <span class="intl-legend-item"><span class="intl-dot" style="background: #f59e0b;"></span> VAT</span>
+      </div>
+
+      <div class="intl-chart-box">
+        <div class="intl-plot-area" id="intlPlotArea"></div>
+        <div class="intl-x-labels" id="intlXLabels"></div>
+      </div>
+
+      <div class="intl-detail-strip" id="intlDetailStrip">
+        <span>Hover or tap a country column above to inspect its exact component split.</span>
+      </div>
+    </section>
+
     <!-- REGIONAL LIVE SNAPSHOT -->
     <section class="card" aria-label="Live GB Regional Generation Mix">
       <div class="card-header">
@@ -747,7 +918,7 @@
         Live regional data via <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">NESO / National Energy System Operator Carbon Intensity API</a>. Bill structure calibrated to Ofgem Default Tariff Cap &amp; NESO constraint benchmarks.
       </div>
       <div>
-        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.56</strong></span>
+        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.57</strong></span>
       </div>
     </footer>
 
@@ -832,7 +1003,197 @@
             <div class="cost-desc">${r.desc}</div>
           </div>
         `).join("");
+
+        renderIntlChart(kwh, wholesale + supplier, network, policy, vat);
       }
+
+      // 1b. International Stacked Bar Chart (UK + Next 6 Most Expensive Countries, Eurostat nrg_pc_204_c 2025 Band DC)
+      let intlUnit = "p"; // "p" (pence/kWh, £0.84 = €1) or "eur" (€c/kWh)
+      const EUR_TO_PENCE = 84.0;
+      let activeIntlCode = "UK";
+
+      function renderIntlChart(ukKwh, ukEnergyGbp, ukNetGbp, ukPolicyGbp, ukVatGbp) {
+        const plotEl = document.getElementById("intlPlotArea");
+        const labelsEl = document.getElementById("intlXLabels");
+        const detailEl = document.getElementById("intlDetailStrip");
+        if (!plotEl || !labelsEl) return;
+
+        // Convert UK annual £ components to p/kWh (or €c/kWh) for selected consumption
+        const kwh = ukKwh || 2700;
+        const ukEnergyP = (ukEnergyGbp / kwh) * 100;
+        const ukNetP = (ukNetGbp / kwh) * 100;
+        const ukPolicyP = (ukPolicyGbp / kwh) * 100;
+        const ukVatP = (ukVatGbp / kwh) * 100;
+
+        // Eurostat nrg_pc_204_c (2025, Band DC 2,500–4,999 kWh/yr, EUR/kWh)
+        const countries = [
+          {
+            code: "UK",
+            flag: "🇬🇧",
+            name: "UK",
+            sub: `${(kwh / 1000).toFixed(1)} MWh`,
+            energy: ukEnergyP,
+            network: ukNetP,
+            policy: ukPolicyP,
+            vat: ukVatP,
+            note: "Ofgem Cap (incl. £223/yr standing charge). Wholesale set by gas ~98% of hrs; policy levies skewed onto electricity."
+          },
+          {
+            code: "DE",
+            flag: "🇩🇪",
+            name: "Germany",
+            sub: "Eurostat 2025",
+            energy: 0.1481 * EUR_TO_PENCE,
+            network: 0.1130 * EUR_TO_PENCE,
+            policy: (0.1241 - 0.0615) * EUR_TO_PENCE,
+            vat: 0.0615 * EUR_TO_PENCE,
+            note: "Highest EU retail price: heavy grid expansion fees (Energiewende), electricity tax, concession fees & 19% VAT."
+          },
+          {
+            code: "BE",
+            flag: "🇧🇪",
+            name: "Belgium",
+            sub: "Eurostat 2025",
+            energy: 0.1541 * EUR_TO_PENCE,
+            network: 0.1196 * EUR_TO_PENCE,
+            policy: (0.0799 - 0.0200) * EUR_TO_PENCE,
+            vat: 0.0200 * EUR_TO_PENCE,
+            note: "High distribution network tariffs (Flanders/Wallonia) + regional green certificates, partially offset by 6% reduced VAT."
+          },
+          {
+            code: "DK",
+            flag: "🇩🇰",
+            name: "Denmark",
+            sub: "Eurostat 2025",
+            energy: 0.0964 * EUR_TO_PENCE,
+            network: 0.0790 * EUR_TO_PENCE,
+            policy: (0.1659 - 0.0695) * EUR_TO_PENCE,
+            vat: 0.0695 * EUR_TO_PENCE,
+            note: "Lowest wholesale/energy cost of the group thanks to wind, but ~49% of the bill is electricity duty & 25% VAT."
+          },
+          {
+            code: "IE",
+            flag: "🇮🇪",
+            name: "Ireland",
+            sub: "Eurostat 2025",
+            energy: 0.2290 * EUR_TO_PENCE,
+            network: 0.1245 * EUR_TO_PENCE,
+            policy: 0,
+            vat: 0.0318 * EUR_TO_PENCE,
+            creditOffset: -0.0477 * EUR_TO_PENCE,
+            note: "Highest raw energy + island network cost in Europe (32.4p gross before ~4.0p/kWh state household electricity credits → 28.4p net)."
+          },
+          {
+            code: "CZ",
+            flag: "🇨🇿",
+            name: "Czechia",
+            sub: "Eurostat 2025",
+            energy: 0.1494 * EUR_TO_PENCE,
+            network: 0.0947 * EUR_TO_PENCE,
+            policy: (0.0796 - 0.0562) * EUR_TO_PENCE,
+            vat: 0.0562 * EUR_TO_PENCE,
+            note: "High fossil-linked wholesale price, POZE renewables levy, and 21% VAT."
+          },
+          {
+            code: "IT",
+            flag: "🇮🇹",
+            name: "Italy",
+            sub: "Eurostat 2025",
+            energy: 0.1800 * EUR_TO_PENCE,
+            network: 0.0444 * EUR_TO_PENCE,
+            policy: (0.0888 - 0.0288) * EUR_TO_PENCE,
+            vat: 0.0288 * EUR_TO_PENCE,
+            note: "Gas-heavy generation keeps Energy & Supply high, alongside system charges (oneri di sistema) and 10% domestic VAT."
+          }
+        ];
+
+        const factor = intlUnit === "p" ? 1 : (100 / EUR_TO_PENCE);
+        const unitLabel = intlUnit === "p" ? "p" : "€c";
+        const maxScale = intlUnit === "p" ? 40 : 45;
+        const step = 10;
+
+        let gridHtml = "";
+        for (let v = step; v <= maxScale; v += step) {
+          const bottomPct = (v / maxScale) * 100;
+          gridHtml += `<div class="intl-grid-line" style="bottom: ${bottomPct}%;"><span class="intl-grid-label">${v}${unitLabel}</span></div>`;
+        }
+
+        const colsHtml = countries.map(c => {
+          const e = c.energy * factor;
+          const n = c.network * factor;
+          const p = c.policy * factor;
+          const v = c.vat * factor;
+          const netTotal = (c.energy + c.network + c.policy + c.vat + (c.creditOffset || 0)) * factor;
+          const hPct = val => Math.max(0, (val / maxScale) * 100).toFixed(2);
+          const totalTitle = c.creditOffset ? `${netTotal.toFixed(1)}${unitLabel}*` : `${netTotal.toFixed(1)}${unitLabel}`;
+          return `
+            <div class="intl-col${c.code === 'UK' ? ' is-uk' : ''}${c.code === activeIntlCode ? ' active' : ''}" data-code="${c.code}" tabindex="0" role="button" aria-label="${c.name}: ${netTotal.toFixed(1)}${unitLabel}/kWh">
+              <div class="intl-col-total">${totalTitle}</div>
+              <div class="intl-bar-stack" style="height: ${hPct(e + n + p + v)}%;">
+                <div class="intl-seg" style="height: ${((e / (e + n + p + v)) * 100).toFixed(2)}%; background: #f43f5e;" title="Energy &amp; Supply: ${e.toFixed(1)}${unitLabel}"></div>
+                <div class="intl-seg" style="height: ${((n / (e + n + p + v)) * 100).toFixed(2)}%; background: #38bdf8;" title="Network: ${n.toFixed(1)}${unitLabel}"></div>
+                ${p > 0 ? `<div class="intl-seg" style="height: ${((p / (e + n + p + v)) * 100).toFixed(2)}%; background: #10b981;" title="Policy/Taxes (ex-VAT): ${p.toFixed(1)}${unitLabel}"></div>` : ""}
+                <div class="intl-seg" style="height: ${((v / (e + n + p + v)) * 100).toFixed(2)}%; background: #f59e0b;" title="VAT: ${v.toFixed(1)}${unitLabel}"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        plotEl.innerHTML = gridHtml + colsHtml;
+        labelsEl.innerHTML = countries.map(c => `
+          <div class="intl-x-label">
+            ${c.flag} ${c.name}
+            <span class="intl-x-sub">${c.sub}</span>
+          </div>
+        `).join("");
+
+        function updateDetailStrip(code) {
+          const c = countries.find(x => x.code === code) || countries[0];
+          const e = (c.energy * factor).toFixed(1);
+          const n = (c.network * factor).toFixed(1);
+          const p = (c.policy * factor).toFixed(1);
+          const v = (c.vat * factor).toFixed(1);
+          const net = ((c.energy + c.network + c.policy + c.vat + (c.creditOffset || 0)) * factor).toFixed(1);
+          detailEl.innerHTML = `
+            <div>
+              <strong style="color: #fff;">${c.flag} ${c.name} (${net} ${unitLabel}/kWh):</strong>
+              <span style="color: #fda4af;">Energy ${e}${unitLabel}</span> ·
+              <span style="color: #38bdf8;">Network ${n}${unitLabel}</span> ·
+              <span style="color: #34d399;">Policy/Tax ${p}${unitLabel}</span> ·
+              <span style="color: #fbbf24;">VAT ${v}${unitLabel}</span>
+            </div>
+            <div style="font-size: 0.74rem; color: #94a3b8;">${c.note}</div>
+          `;
+        }
+
+        plotEl.querySelectorAll(".intl-col").forEach(col => {
+          const activate = () => {
+            activeIntlCode = col.dataset.code;
+            plotEl.querySelectorAll(".intl-col").forEach(el => el.classList.toggle("active", el.dataset.code === activeIntlCode));
+            updateDetailStrip(activeIntlCode);
+          };
+          col.addEventListener("mouseenter", activate);
+          col.addEventListener("click", activate);
+          col.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); }
+          });
+        });
+
+        updateDetailStrip(activeIntlCode);
+      }
+
+      document.getElementById("btnUnitPence").addEventListener("click", () => {
+        intlUnit = "p";
+        document.getElementById("btnUnitPence").classList.add("active");
+        document.getElementById("btnUnitEuro").classList.remove("active");
+        updateBillBreakdown();
+      });
+      document.getElementById("btnUnitEuro").addEventListener("click", () => {
+        intlUnit = "eur";
+        document.getElementById("btnUnitEuro").classList.add("active");
+        document.getElementById("btnUnitPence").classList.remove("active");
+        updateBillBreakdown();
+      });
 
       sliderKwh.addEventListener("input", updateBillBreakdown);
       updateBillBreakdown();
