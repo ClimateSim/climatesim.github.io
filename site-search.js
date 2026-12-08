@@ -1280,6 +1280,7 @@
           { label: "🛢️ Carbon Budgets", href: "index.html#CarbonBudgets", btnId: "btnModeBudgets", color: "#fbbf24" },
           { label: "🏭 Greenhouse Gas Sources", href: "index.html#GHGSources", btnId: "btnModeSources", color: "#fb923c" },
           { label: "🇬🇧 UK Dünkelflaute", href: "index.html#dunkel", btnId: "btnModeDunkel", color: "#38bdf8" },
+          { label: "💷 UK Electricity Costs", href: "uk_electricity_costs.html", color: "#fbbf24" },
           { label: "💡 Energy Solutions", href: "index.html#EnergySolutions", btnId: "btnModeSolutions", color: "#34d399" },
           { label: "📊 Impacts", href: "uk_climate_impacts_500_years.html", color: "#fbbf24" },
           { label: "🌍 Pale Blue Dot", href: "we_only_have_one_pale_blue_dot.html", color: "#34d399" },
