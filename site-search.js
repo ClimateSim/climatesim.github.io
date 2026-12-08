@@ -68,6 +68,13 @@
       desc: "Standalone plain-English guide explaining why our planet is warming and practical pathways to restore balance."
     },
     {
+      title: "UK Retail Electricity Costs & North–South Grid Bottleneck",
+      page: "UK Electricity Costs",
+      url: "uk_electricity_costs.html",
+      tags: "uk electricity costs retail bill ofgem price cap wholesale gas marginal pricing b6 boundary constraint curtailment wind scotland north south pipe egl",
+      desc: "Interactive Ofgem retail electricity bill breakdown plus live Great Britain North–South pipe diagram showing excess Scottish wind vs Southern gas turbines."
+    },
+    {
       title: "Warming Simulator (Earth Energy Balance & 500-Year Trajectory)",
       page: "Warming Simulator",
       url: "index.html#WarmingSim",

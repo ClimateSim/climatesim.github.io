@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  Zero-Knowledge Authorship Verification Hash:
+  SHA-256: 2308c58eff8d7bacfcbfcb553eb4985f25abf8dc1a55234c163a31a5b243d02f
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="copyright" content="© 2026 Earth Energy Balance Simulator Project. Licensed under CC BY-SA 4.0.">
+  <meta name="authorship-verification" content="sha256:2308c58eff8d7bacfcbfcb553eb4985f25abf8dc1a55234c163a31a5b243d02f">
+  <title>UK Retail Electricity Costs &amp; North–South Grid Bottleneck | ClimateSim</title>
+  <meta name="description" content="Interactive breakdown of UK retail electricity bills, marginal gas pricing, and a live Great Britain North–South transmission pipe diagram showing Scottish excess wind vs Southern gas turbines.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://climatesim.org/uk_electricity_costs.html">
+  <meta property="og:title" content="UK Retail Electricity Costs &amp; North–South Grid Bottleneck">
+  <meta property="og:description" content="Where does your UK electricity bill go, and why does wind-rich Britain still burn gas in the South? Live regional grid flow &amp; Ofgem cost breakdown.">
+  <meta property="og:image" content="https://climatesim.org/icon-512.png">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#070d17">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+
+  <style>
+    :root {
+      --bg: #070d17;
+      --bg-grad: radial-gradient(circle at 50% 0%, #0f1c30 0%, #070d17 75%);
+      --card-bg: #10192b;
+      --card-border: rgba(56, 189, 248, 0.22);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --purple: #a855f7;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* HEADER */
+    .header-bar {
+      background: rgba(16, 25, 43, 0.85);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-pill {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .version-tag {
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .nav-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.7);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      border-color: var(--cyan);
+      color: #fff;
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    h1.main-title {
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+    h1.main-title span { color: var(--cyan); }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 920px;
+    }
+
+    /* CARDS & GRIDS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--emerald-light);
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-light);
+      animation: pulseDot 1.8s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.75); }
+    }
+
+    /* CONTROLS */
+    .scenario-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .scenario-btn {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.75);
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .scenario-btn:hover { border-color: var(--cyan); color: #fff; }
+    .scenario-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    /* SVG PIPE DIAGRAM */
+    .uk-diagram-wrap {
+      background: #060b14;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .uk-diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @keyframes spinTurbine {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .turbine-blades {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinTurbine var(--spin-dur, 2.4s) linear infinite;
+    }
+
+    @keyframes flowPipe {
+      from { stroke-dashoffset: 36; }
+      to { stroke-dashoffset: 0; }
+    }
+    .pipe-flow-anim {
+      stroke-dasharray: 10 8;
+      animation: flowPipe var(--flow-dur, 1.1s) linear infinite;
+    }
+
+    @keyframes gasPulse {
+      0%, 100% { opacity: 0.95; }
+      50% { opacity: 0.45; }
+    }
+    .gas-flame {
+      animation: gasPulse var(--gas-dur, 1.2s) ease-in-out infinite;
+    }
+
+    .live-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 600px) {
+      .live-metrics-row { grid-template-columns: 1fr; }
+    }
+    .mini-stat {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .mini-stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .mini-stat-val {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .mini-stat-sub {
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    /* COST BREAKDOWN */
+    .bill-controls {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .slider-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    .stacked-bar {
+      width: 100%;
+      height: 26px;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      margin-bottom: 14px;
+    }
+    .stacked-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .cost-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .cost-row {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-left: 4px solid var(--cyan);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .cost-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cost-name {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #fff;
+    }
+    .cost-figures {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+    .cost-desc {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    /* REGIONAL TABLE & EXPLAINERS */
+    .region-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .region-chip {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+    }
+    .region-chip-name {
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .region-bar {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      display: flex;
+      margin: 6px 0;
+    }
+
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .insight-box {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+    .insight-box h3 {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-box {
+      border-top: 1px solid rgba(56, 189, 248, 0.2);
+      padding-top: 20px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 12px;
+    }
+    .footer-link {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="header-bar">
+      <div class="header-top-row">
+        <div class="badge-wrap">
+          <span class="badge-pill">⚡ UK Power Market &amp; Grid Physics</span>
+          <span class="version-tag">v7.10.56</span>
+        </div>
+        <nav class="nav-links-row" aria-label="Site navigation">
+          <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
+          <a href="index.html#Dunkelflaute" class="nav-btn" style="color: #38bdf8; border-color: rgba(56, 189, 248, 0.4);">🇬🇧 UK Dünkelflaute</a>
+          <a href="index.html#EnergySolutions" class="nav-btn" style="color: #34d399; border-color: rgba(52, 211, 153, 0.35);">💡 Energy Solutions</a>
+          <a href="what_can_i_do.html" class="nav-btn" style="color: #34d399;">🌱 What Can I Do?</a>
+          <a href="whats_new.html" class="nav-btn">✨ What's New</a>
+        </nav>
+      </div>
+      <div>
+        <h1 class="main-title">UK Retail Electricity Costs &amp; <span>The North–South Grid Bottleneck</span></h1>
+        <p class="subtitle">
+          Where every pound of a British electricity bill goes (Ofgem Price Cap), why wholesale prices track natural gas even on windy nights, and how the <strong>B6 Anglo–Scottish transmission pipe</strong> forces Scotland to curtail excess wind while gas turbines fire in the South.
+        </p>
+      </div>
+    </header>
+
+    <!-- MAIN 2-COLUMN WORKSPACE -->
+    <div class="grid-2">
+
+      <!-- LEFT: LIVE UK NORTH-SOUTH PIPE DIAGRAM -->
+      <section class="card" aria-label="Great Britain North-South Transmission Bottleneck">
+        <div class="card-header">
+          <div class="card-title"><span>🔌</span> Live GB North–South Wind &amp; Gas Pipe</div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span class="live-pill" id="liveStatusPill"><span class="live-dot"></span><span id="liveStatusText">Fetching NESO / Carbon Intensity…</span></span>
+            <button type="button" class="scenario-btn" id="btnRefreshLive" title="Re-fetch live GB regional generation">↻ Refresh</button>
+          </div>
+        </div>
+
+        <div class="scenario-bar" role="group" aria-label="Grid scenario selector">
+          <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 700;">View:</span>
+          <button type="button" class="scenario-btn active" data-mode="live">📡 Live GB Grid</button>
+          <button type="button" class="scenario-btn" data-mode="windy">💨 High-Wind Bottleneck</button>
+          <button type="button" class="scenario-btn" data-mode="calm">🌫️ Calm Winter Peak</button>
+          <button type="button" class="scenario-btn" data-mode="egl">🚢 Post-EGL1–4 Cables (2031)</button>
+        </div>
+
+        <div class="uk-diagram-wrap">
+          <svg class="uk-diagram-svg" viewBox="0 0 640 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of Great Britain showing excess wind generation in Scotland, the B6 transmission pipe bottleneck, and gas turbines running in Southern England">
+            <defs>
+              <linearGradient id="pipeGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="55%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#f43f5e" />
+              </linearGradient>
+              <filter id="glowCyan" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+            </defs>
+
+            <!-- Subtle Grid Background -->
+            <rect width="640" height="520" fill="#060b14" />
+            <g stroke="rgba(56,189,248,0.06)" stroke-width="1">
+              <line x1="0" y1="130" x2="640" y2="130" />
+              <line x1="0" y1="260" x2="640" y2="260" />
+              <line x1="0" y1="390" x2="640" y2="390" />
+              <line x1="210" y1="0" x2="210" y2="520" />
+              <line x1="430" y1="0" x2="430" y2="520" />
+            </g>
+
+            <!-- Stylized Great Britain Silhouette (Left/Center-Left) -->
+            <!-- Scotland (North) -->
+            <path d="M 155,34 L 220,28 L 245,48 L 235,88 L 265,112 L 245,152 L 210,168 L 168,168 L 148,142 L 136,105 L 146,66 Z"
+                  fill="rgba(16, 185, 129, 0.14)" stroke="#10b981" stroke-width="2" />
+            <!-- Northern England & Midlands -->
+            <path d="M 168,168 L 210,168 L 245,152 L 268,195 L 285,250 L 260,290 L 185,290 L 155,255 L 158,205 Z"
+                  fill="rgba(56, 189, 248, 0.08)" stroke="rgba(56, 189, 248, 0.45)" stroke-width="1.6" />
+            <!-- Wales + Southern England (South Demand Hub) -->
+            <path d="M 155,255 L 185,290 L 260,290 L 305,315 L 325,365 L 298,408 L 225,425 L 158,438 L 118,465 L 105,450 L 142,405 L 158,365 L 122,340 L 132,295 Z"
+                  fill="rgba(244, 63, 94, 0.13)" stroke="#f43f5e" stroke-width="2" />
+
+            <!-- Wind Turbines in Scotland -->
+            <g transform="translate(178, 86)">
+              <line x1="0" y1="0" x2="0" y2="34" stroke="#94a3b8" stroke-width="2.5" />
+              <g class="turbine-blades" id="svgTurbine1">
+                <path d="M0,0 L-3,-20 L3,-20 Z" fill="#34d399" />
+                <path d="M0,0 L18,8 L15,13 Z" fill="#34d399" />
+                <path d="M0,0 L-18,8 L-15,13 Z" fill="#34d399" />
+                <circle cx="0" cy="0" r="3" fill="#fff" />
+              </g>
+            </g>
+            <g transform="translate(222, 108)">
+              <line x1="0" y1="0" x2="0" y2="30" stroke="#94a3b8" stroke-width="2.2" />
+              <g class="turbine-blades" id="svgTurbine2">
+                <path d="M0,0 L-2.5,-17 L2.5,-17 Z" fill="#38bdf8" />
+                <path d="M0,0 L15,7 L12,11 Z" fill="#38bdf8" />
+                <path d="M0,0 L-15,7 L-12,11 Z" fill="#38bdf8" />
+                <circle cx="0" cy="0" r="2.5" fill="#fff" />
+              </g>
+            </g>
+
+            <!-- B6 Boundary Line (Anglo-Scottish Border) -->
+            <line x1="115" y1="168" x2="310" y2="168" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 4" />
+            <rect x="115" y="153" width="102" height="16" rx="4" fill="#0b1220" stroke="#f59e0b" stroke-width="1" />
+            <text x="166" y="164" fill="#fbbf24" font-size="9.5" font-weight="800" font-family="monospace" text-anchor="middle">B6 BOUNDARY</text>
+
+            <!-- THE NORTH-SOUTH PIPE (Center-Right Corridor) -->
+            <!-- Outer Pipe Casing -->
+            <rect x="336" y="88" width="26" height="270" rx="13" fill="#0b1220" stroke="rgba(148,163,184,0.45)" stroke-width="2.5" />
+            <!-- Bottleneck Pinch / Valve -->
+            <path d="M 332,162 L 341,172 L 341,196 L 332,206 M 366,162 L 357,172 L 357,196 L 366,206"
+                  fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" id="svgPipePinch" />
+            <!-- Inner Animated Flow Stream -->
+            <line x1="349" y1="96" x2="349" y2="350" stroke="url(#pipeGrad)" stroke-width="10" stroke-linecap="round" class="pipe-flow-anim" id="svgPipeFlow" />
+            <!-- Secondary Subsea HVDC EGL Cable (Dashed when future) -->
+            <path d="M 255,132 C 305,132 395,132 395,215 L 395,305 C 395,355 310,355 295,355"
+                  fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.28" id="svgEglCable" />
+            <text x="403" y="258" fill="#38bdf8" font-size="9" font-family="monospace" font-weight="700" id="svgEglLabel" opacity="0.45">EGL HVDC</text>
+
+            <!-- Connector Lines: Scotland -> Pipe Top, Pipe Bottom -> South -->
+            <path d="M 245,98 L 336,98" stroke="#10b981" stroke-width="3" stroke-dasharray="6 4" class="pipe-flow-anim" />
+            <path d="M 336,348 L 285,348" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 4" class="pipe-flow-anim" />
+
+            <!-- Gas Turbines (CCGT) in Southern England -->
+            <g transform="translate(208, 355)">
+              <!-- Power Station Stacks -->
+              <rect x="-18" y="8" width="36" height="22" rx="3" fill="#1e293b" stroke="#f43f5e" stroke-width="1.5" />
+              <rect x="-12" y="-10" width="8" height="18" fill="#334155" stroke="#94a3b8" stroke-width="1" />
+              <rect x="4" y="-14" width="8" height="22" fill="#334155" stroke="#94a3b8" stroke-width="1" />
+              <!-- Exhaust / Gas Flame -->
+              <circle cx="-8" cy="-16" r="5" fill="#f59e0b" class="gas-flame" id="svgGasFlame1" />
+              <circle cx="8" cy="-21" r="6" fill="#f43f5e" class="gas-flame" id="svgGasFlame2" />
+              <text x="0" y="42" fill="#fda4af" font-size="9.5" font-weight="800" font-family="monospace" text-anchor="middle">SOUTH CCGT GAS</text>
+            </g>
+
+            <!-- CALLOUT PANELS ON RIGHT -->
+            <!-- 1. North Card -->
+            <g transform="translate(430, 32)">
+              <rect width="194" height="106" rx="10" fill="rgba(16, 25, 43, 0.94)" stroke="#10b981" stroke-width="1.5" />
+              <text x="12" y="22" fill="#34d399" font-size="11" font-weight="800" font-family="system-ui">NORTH (SCOTLAND)</text>
+              <text x="12" y="42" fill="#ffffff" font-size="18" font-weight="900" font-family="monospace" id="svgNorthWind">--% Wind</text>
+              <text x="12" y="60" fill="#cbd5e1" font-size="10.5" font-family="system-ui" id="svgNorthSub">Intensity: -- g CO₂/kWh</text>
+              <text x="12" y="78" fill="#fbbf24" font-size="10" font-weight="700" font-family="monospace" id="svgNorthCurtail">Surplus: --</text>
+              <text x="12" y="95" fill="#94a3b8" font-size="9.5" font-family="system-ui">Low local demand (~9% of GB)</text>
+            </g>
+
+            <!-- 2. Pipe Bottleneck Card -->
+            <g transform="translate(430, 184)">
+              <rect width="194" height="104" rx="10" fill="rgba(16, 25, 43, 0.94)" stroke="#f59e0b" stroke-width="1.5" />
+              <text x="12" y="22" fill="#fbbf24" font-size="11" font-weight="800" font-family="system-ui">NORTH–SOUTH PIPE (B6)</text>
+              <text x="12" y="42" fill="#ffffff" font-size="16" font-weight="900" font-family="monospace" id="svgPipeCap">Limit: ~6.8 GW</text>
+              <text x="12" y="60" fill="#cbd5e1" font-size="10.5" font-family="system-ui" id="svgPipeState">Checking constraint…</text>
+              <text x="12" y="78" fill="#f43f5e" font-size="10" font-weight="700" font-family="monospace" id="svgPipeCost">Curtailment + Redispatch</text>
+              <text x="12" y="94" fill="#94a3b8" font-size="9.5" font-family="system-ui">~£1.5–£2.5bn/yr added to bills</text>
+            </g>
+
+            <!-- 3. South Card -->
+            <g transform="translate(430, 344)">
+              <rect width="194" height="106" rx="10" fill="rgba(16, 25, 43, 0.94)" stroke="#f43f5e" stroke-width="1.5" />
+              <text x="12" y="22" fill="#fda4af" font-size="11" font-weight="800" font-family="system-ui">SOUTH (ENG &amp; WALES)</text>
+              <text x="12" y="42" fill="#ffffff" font-size="18" font-weight="900" font-family="monospace" id="svgSouthGas">--% Gas</text>
+              <text x="12" y="60" fill="#cbd5e1" font-size="10.5" font-family="system-ui" id="svgSouthSub">Intensity: -- g CO₂/kWh</text>
+              <text x="12" y="78" fill="#38bdf8" font-size="10" font-weight="700" font-family="monospace" id="svgSouthOther">Wind + Nuc + Imp: --%</text>
+              <text x="12" y="95" fill="#94a3b8" font-size="9.5" font-family="system-ui">High demand (~80% of GB load)</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="live-metrics-row">
+          <div class="mini-stat">
+            <div class="mini-stat-label">GB National Wind</div>
+            <div class="mini-stat-val" style="color: var(--emerald-light);" id="statGbWind">--%</div>
+            <div class="mini-stat-sub" id="statGbWindSub">All-GB generation share</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">GB National Gas</div>
+            <div class="mini-stat-val" style="color: var(--rose);" id="statGbGas">--%</div>
+            <div class="mini-stat-sub">Sets wholesale price ~98% of hrs</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">North vs South Split</div>
+            <div class="mini-stat-val" style="color: var(--cyan);" id="statSplit">--</div>
+            <div class="mini-stat-sub" id="statSplitSub">Wind North vs Gas South</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: UK RETAIL ELECTRICITY COST BREAKDOWN -->
+      <section class="card" aria-label="UK Retail Electricity Bill Breakdown">
+        <div class="card-header">
+          <div class="card-title"><span>💷</span> UK Retail Electricity Bill Breakdown</div>
+          <span class="version-tag" style="color: #fbbf24; border-color: rgba(251, 191, 36, 0.4); background: rgba(251, 191, 36, 0.12);">Ofgem Cap Benchmark</span>
+        </div>
+
+        <div class="bill-controls">
+          <div class="slider-row">
+            <span>Annual Household Electricity Use:</span>
+            <span style="font-family: var(--font-mono); color: var(--cyan);" id="lblKwhVal">2,700 kWh/yr (Ofgem TDCV)</span>
+          </div>
+          <input type="range" id="sliderKwh" min="1000" max="8000" step="100" value="2700">
+          <div style="display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-muted); flex-wrap: wrap; gap: 6px;">
+            <span>Unit rate: <strong style="color: #fff;" id="lblUnitRate">24.8p/kWh</strong> · Standing charge: <strong style="color: #fff;">61.0p/day (£223/yr)</strong></span>
+            <span>Estimated Annual Bill: <strong style="color: #fbbf24; font-family: var(--font-mono);" id="lblTotalBill">£892/yr</strong></span>
+          </div>
+        </div>
+
+        <!-- Stacked Horizontal Bar -->
+        <div class="stacked-bar" id="costStackedBar" title="Share of total annual UK domestic electricity bill">
+          <div class="stacked-seg" id="segWholesale" style="width: 39%; background: #f43f5e;" title="Wholesale Energy (Gas Marginal Pricing)"></div>
+          <div class="stacked-seg" id="segNetwork" style="width: 24%; background: #38bdf8;" title="Network &amp; Grid Constraints"></div>
+          <div class="stacked-seg" id="segPolicy" style="width: 16%; background: #10b981;" title="Policy &amp; Green Levies"></div>
+          <div class="stacked-seg" id="segSupplier" style="width: 16%; background: #a855f7;" title="Supplier Ops, Metering &amp; Margin"></div>
+          <div class="stacked-seg" id="segVat" style="width: 5%; background: #f59e0b;" title="VAT (5%)"></div>
+        </div>
+
+        <div class="cost-list" id="costBreakdownList">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+
+    </div>
+
+    <!-- REGIONAL LIVE SNAPSHOT -->
+    <section class="card" aria-label="Live GB Regional Generation Mix">
+      <div class="card-header">
+        <div class="card-title"><span>🗺️</span> Live Great Britain Regional Mix (North → South)</div>
+        <span style="font-size: 0.76rem; color: var(--text-muted);" id="regionalTimestamp">Source: National Grid ESO / NESO Carbon Intensity API</span>
+      </div>
+      <div class="region-grid" id="regionalGrid">
+        <!-- Populated by live API -->
+      </div>
+    </section>
+
+    <!-- WHY ELECTRICITY COSTS WHAT IT DOES -->
+    <section class="card" aria-label="Structural Drivers of UK Electricity Prices">
+      <div class="card-header">
+        <div class="card-title"><span>🔍</span> Why Wind-Rich Britain Still Pays High Gas-Linked Prices</div>
+      </div>
+      <div class="insight-grid">
+        <div class="insight-box" style="border-top: 3px solid var(--rose);">
+          <h3>🔥 1. National Marginal Pricing</h3>
+          <p>Under GB's single national wholesale market, every MWh clears at the price of the <em>most expensive generator needed</em> to meet demand. Because gas CCGTs in England sit at the margin ~98% of the time, cheap Scottish wind (~£45–£55/MWh) is paid—or effectively priced alongside—gas (~£90–£110+/MWh).</p>
+        </div>
+        <div class="insight-box" style="border-top: 3px solid var(--amber);">
+          <h3>🚧 2. The B6 Pipe &amp; Constraint Payments</h3>
+          <p>Scotland generates far more wind than local demand can absorb, but the Anglo–Scottish B6 transmission boundary bottlenecks at ~6.8 GW. NESO pays Scottish wind farms to switch off (<em>bid-off</em>) and simultaneously pays gas turbines in England to fire up (<em>offer-on</em>)—adding ~£1.5–£2.5bn/yr to consumer network charges.</p>
+        </div>
+        <div class="insight-box" style="border-top: 3px solid var(--emerald);">
+          <h3>⚖️ 3. Policy Levies Skewed Against Electricity</h3>
+          <p>Roughly ~15–16% of a UK household electricity bill funds legacy renewables (RO/FiT) and social schemes, whereas gas bills carry ~5%. This creates an artificial ~4:1 electricity-to-gas price ratio—penalising electric heat pumps (COP 3.5) and EVs relative to fossil boilers.</p>
+        </div>
+        <div class="insight-box" style="border-top: 3px solid var(--cyan);">
+          <h3>🚢 4. Eastern Green Link HVDC Relief</h3>
+          <p>Four subsea HVDC "electricity motorways" (<strong>EGL1–EGL4</strong>, 2 GW each) are under construction down the North Sea coast from Torness, Peterhead, and Aberdeen to Yorkshire and Lincolnshire—expanding North–South capacity to ~15+ GW by the early 2030s and slashing wind curtailment.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-box">
+      <div class="footer-nav">
+        <a href="index.html" class="footer-link">🔬 1D Warming Simulator</a>
+        <span>·</span>
+        <a href="index.html#Dunkelflaute" class="footer-link">🇬🇧 UK Dünkelflaute</a>
+        <span>·</span>
+        <a href="index.html#EnergySolutions" class="footer-link">💡 Energy Solutions</a>
+        <span>·</span>
+        <a href="uk_climate_impacts_500_years.html" class="footer-link">📊 UK Impacts</a>
+        <span>·</span>
+        <a href="what_can_i_do.html" class="footer-link">🌱 What Can I Do?</a>
+        <span>·</span>
+        <a href="whats_new.html" class="footer-link">✨ What's New</a>
+      </div>
+      <div>
+        Live regional data via <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">NESO / National Energy System Operator Carbon Intensity API</a>. Bill structure calibrated to Ofgem Default Tariff Cap &amp; NESO constraint benchmarks.
+      </div>
+      <div>
+        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.56</strong></span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function initUkElectricityCosts() {
+      "use strict";
+
+      // 1. UK Retail Electricity Cost Model (Ofgem Price Cap benchmark: ~24.8p/kWh unit + £222.65/yr standing charge)
+      const STANDING_YR = 222.65; // ~61p/day
+      const UNIT_PENCE = 24.8;    // p/kWh
+
+      const sliderKwh = document.getElementById("sliderKwh");
+      const lblKwhVal = document.getElementById("lblKwhVal");
+      const lblTotalBill = document.getElementById("lblTotalBill");
+      const costBreakdownList = document.getElementById("costBreakdownList");
+
+      function updateBillBreakdown() {
+        const kwh = parseInt(sliderKwh.value, 10) || 2700;
+        const unitTotal = (kwh * UNIT_PENCE) / 100;
+        const grossBill = unitTotal + STANDING_YR;
+        const vat = grossBill * (0.05 / 1.05);
+        const exVat = grossBill - vat;
+
+        // Shares of ex-VAT bill (Ofgem cap structure: wholesale scales with kWh, network/policy/supplier mix unit+standing)
+        const wholesale = unitTotal * 0.505;
+        const network = (unitTotal * 0.185) + (STANDING_YR * 0.44);
+        const policy = (unitTotal * 0.175) + (STANDING_YR * 0.14);
+        const supplier = Math.max(0, exVat - wholesale - network - policy);
+
+        const pct = v => ((v / grossBill) * 100);
+        document.getElementById("segWholesale").style.width = pct(wholesale).toFixed(1) + "%";
+        document.getElementById("segNetwork").style.width = pct(network).toFixed(1) + "%";
+        document.getElementById("segPolicy").style.width = pct(policy).toFixed(1) + "%";
+        document.getElementById("segSupplier").style.width = pct(supplier).toFixed(1) + "%";
+        document.getElementById("segVat").style.width = pct(vat).toFixed(1) + "%";
+
+        const labelNote = kwh === 2700 ? " (Ofgem TDCV)" : (kwh >= 5500 ? " (Heat Pump / EV Home)" : "");
+        lblKwhVal.textContent = `${kwh.toLocaleString()} kWh/yr${labelNote}`;
+        lblTotalBill.textContent = `£${Math.round(grossBill).toLocaleString()}/yr`;
+
+        const rows = [
+          {
+            name: "1. Wholesale Electricity (Gas-Marginal Price)",
+            color: "#f43f5e",
+            gbp: wholesale,
+            desc: "Set by natural gas CCGT power stations ~98% of the time under GB national marginal pricing—even when wind, solar & nuclear supply most of the grid."
+          },
+          {
+            name: "2. Network Costs (Transmission, Distribution & Constraints)",
+            color: "#38bdf8",
+            gbp: network,
+            desc: "National Grid HV pylons, local DNO cables, plus ~£1.5–£2.5bn/yr in NESO constraint payments to turn off constrained Scottish wind and fire up Southern gas."
+          },
+          {
+            name: "3. Policy & Environmental Levies (RO, FiT, CfD, ECO)",
+            color: "#10b981",
+            gbp: policy,
+            desc: "Legacy renewables subsidies, Warm Home Discount, and Contracts for Difference (note: CfDs pay money back to consumers when gas spikes)."
+          },
+          {
+            name: "4. Supplier Operating Costs, Smart Metering & Margin",
+            color: "#a855f7",
+            gbp: supplier,
+            desc: "Retail billing, customer support, smart-meter rollout, bad-debt allowance, and Ofgem-capped supplier EBIT margin (~2%)."
+          },
+          {
+            name: "5. Domestic VAT (5%)",
+            color: "#f59e0b",
+            gbp: vat,
+            desc: "Reduced 5% UK Value Added Tax applied to domestic electricity and standing charges."
+          }
+        ];
+
+        costBreakdownList.innerHTML = rows.map(r => `
+          <div class="cost-row" style="border-left-color: ${r.color};">
+            <div class="cost-row-top">
+              <span class="cost-name">${r.name}</span>
+              <span class="cost-figures" style="color: ${r.color};">£${Math.round(r.gbp)}/yr (${pct(r.gbp).toFixed(1)}%)</span>
+            </div>
+            <div class="cost-desc">${r.desc}</div>
+          </div>
+        `).join("");
+      }
+
+      sliderKwh.addEventListener("input", updateBillBreakdown);
+      updateBillBreakdown();
+
+      // 2. Live GB Regional Wind/Gas & North-South Pipe Simulation
+      let currentMode = "live";
+      let liveCache = null;
+
+      const SCENARIOS = {
+        windy: {
+          label: "Simulated High-Wind Night",
+          northWind: 96, northIntensity: 8,
+          southGas: 42, southIntensity: 165, southOther: 58,
+          gbWind: 64, gbGas: 24, eglOpen: false, pipeLimitGw: 6.8,
+          regions: [
+            { shortname: "North Scotland", wind: 100, gas: 0, nuclear: 0, intensity: 0 },
+            { shortname: "South Scotland", wind: 92, gas: 0, nuclear: 8, intensity: 2 },
+            { shortname: "North West England", wind: 58, gas: 18, nuclear: 22, intensity: 74 },
+            { shortname: "Yorkshire", wind: 48, gas: 34, nuclear: 0, intensity: 145 },
+            { shortname: "West Midlands", wind: 26, gas: 44, nuclear: 12, intensity: 175 },
+            { shortname: "London", wind: 18, gas: 48, nuclear: 10, intensity: 192 },
+            { shortname: "South East England", wind: 15, gas: 52, nuclear: 8, intensity: 205 }
+          ]
+        },
+        calm: {
+          label: "Calm Winter Dünkelflaute Peak",
+          northWind: 14, northIntensity: 180,
+          southGas: 68, southIntensity: 275, southOther: 32,
+          gbWind: 11, gbGas: 62, eglOpen: false, pipeLimitGw: 6.8,
+          regions: [
+            { shortname: "North Scotland", wind: 22, gas: 45, nuclear: 0, intensity: 178 },
+            { shortname: "South Scotland", wind: 11, gas: 38, nuclear: 36, intensity: 155 },
+            { shortname: "North West England", wind: 9, gas: 54, nuclear: 26, intensity: 215 },
+            { shortname: "Yorkshire", wind: 8, gas: 66, nuclear: 0, intensity: 265 },
+            { shortname: "West Midlands", wind: 6, gas: 70, nuclear: 8, intensity: 280 },
+            { shortname: "London", wind: 5, gas: 72, nuclear: 6, intensity: 288 },
+            { shortname: "South East England", wind: 4, gas: 74, nuclear: 6, intensity: 295 }
+          ]
+        },
+        egl: {
+          label: "Post-EGL1–4 HVDC Cables (2031)",
+          northWind: 95, northIntensity: 6,
+          southGas: 12, southIntensity: 48, southOther: 88,
+          gbWind: 71, gbGas: 9, eglOpen: true, pipeLimitGw: 15.0,
+          regions: [
+            { shortname: "North Scotland", wind: 100, gas: 0, nuclear: 0, intensity: 0 },
+            { shortname: "South Scotland", wind: 91, gas: 0, nuclear: 9, intensity: 2 },
+            { shortname: "North West England", wind: 74, gas: 6, nuclear: 16, intensity: 24 },
+            { shortname: "Yorkshire", wind: 70, gas: 11, nuclear: 0, intensity: 44 },
+            { shortname: "West Midlands", wind: 64, gas: 13, nuclear: 10, intensity: 52 },
+            { shortname: "London", wind: 58, gas: 14, nuclear: 12, intensity: 56 },
+            { shortname: "South East England", wind: 55, gas: 16, nuclear: 12, intensity: 64 }
+          ]
+        }
+      };
+
+      function getPerc(mix, fuel) {
+        const hit = (mix || []).find(m => m.fuel === fuel);
+        return hit ? hit.perc : 0;
+      }
+
+      function renderDiagramState(state) {
+        document.getElementById("svgNorthWind").textContent = `${Math.round(state.northWind)}% Wind`;
+        document.getElementById("svgNorthSub").textContent = `Intensity: ${Math.round(state.northIntensity)} g CO₂/kWh`;
+
+        const isBottlenecked = state.northWind >= 65 && !state.eglOpen;
+        document.getElementById("svgNorthCurtail").textContent = state.eglOpen
+          ? "Surplus exported via EGL1–4!"
+          : (isBottlenecked ? "EXCESS: Wind Curtailed (Bid-Off)" : "No curtailment (low wind)");
+        document.getElementById("svgNorthCurtail").setAttribute("fill", state.eglOpen ? "#34d399" : (isBottlenecked ? "#fbbf24" : "#94a3b8"));
+
+        document.getElementById("svgSouthGas").textContent = `${Math.round(state.southGas)}% Gas`;
+        document.getElementById("svgSouthSub").textContent = `Intensity: ${Math.round(state.southIntensity)} g CO₂/kWh`;
+        document.getElementById("svgSouthOther").textContent = `Wind + Nuc + Imp: ${Math.round(state.southOther)}%`;
+
+        document.getElementById("svgPipeCap").textContent = `Limit: ~${state.pipeLimitGw.toFixed(1)} GW`;
+        document.getElementById("svgPipeState").textContent = state.eglOpen
+          ? "4× 2GW subsea cables open"
+          : (isBottlenecked ? "PIPE FULL → Gas runs in South" : "Headroom available in pipe");
+        document.getElementById("svgPipeCost").textContent = state.eglOpen
+          ? "Curtailment slashed >70%"
+          : (isBottlenecked ? "Active Bid-Off / Offer-On" : "Minimal constraint cost");
+
+        // Animation speeds
+        const spinDur = state.northWind > 60 ? "1.3s" : (state.northWind > 25 ? "2.8s" : "7.0s");
+        document.getElementById("svgTurbine1").style.setProperty("--spin-dur", spinDur);
+        document.getElementById("svgTurbine2").style.setProperty("--spin-dur", spinDur);
+
+        const gasDur = state.southGas > 40 ? "0.7s" : (state.southGas > 15 ? "1.4s" : "3.0s");
+        document.getElementById("svgGasFlame1").style.setProperty("--gas-dur", gasDur);
+        document.getElementById("svgGasFlame2").style.setProperty("--gas-dur", gasDur);
+        document.getElementById("svgGasFlame1").setAttribute("opacity", state.southGas > 5 ? "1" : "0.2");
+        document.getElementById("svgGasFlame2").setAttribute("opacity", state.southGas > 5 ? "1" : "0.2");
+
+        document.getElementById("svgEglCable").setAttribute("opacity", state.eglOpen ? "0.95" : "0.25");
+        document.getElementById("svgEglCable").setAttribute("stroke-dasharray", state.eglOpen ? "none" : "5 5");
+        document.getElementById("svgEglLabel").setAttribute("opacity", state.eglOpen ? "1" : "0.45");
+        document.getElementById("svgPipePinch").setAttribute("opacity", state.eglOpen ? "0.2" : "1");
+
+        document.getElementById("statGbWind").textContent = `${Math.round(state.gbWind)}%`;
+        document.getElementById("statGbGas").textContent = `${Math.round(state.gbGas)}%`;
+        document.getElementById("statSplit").textContent = `${Math.round(state.northWind)}% N / ${Math.round(state.southGas)}% S`;
+        document.getElementById("statSplitSub").textContent = state.label;
+
+        const regGrid = document.getElementById("regionalGrid");
+        regGrid.innerHTML = state.regions.map(r => {
+          const other = Math.max(0, 100 - r.wind - r.gas - r.nuclear);
+          return `
+            <div class="region-chip">
+              <div class="region-chip-name">
+                <span>${r.shortname}</span>
+                <span style="font-family: var(--font-mono); color: ${r.intensity < 50 ? '#34d399' : (r.intensity < 160 ? '#fbbf24' : '#fda4af')};">${r.intensity} g</span>
+              </div>
+              <div class="region-bar">
+                <div style="width: ${r.wind}%; background: #10b981;" title="Wind ${r.wind}%"></div>
+                <div style="width: ${r.nuclear}%; background: #38bdf8;" title="Nuclear ${r.nuclear}%"></div>
+                <div style="width: ${other}%; background: #a855f7;" title="Other/Imports ${other.toFixed(0)}%"></div>
+                <div style="width: ${r.gas}%; background: #f43f5e;" title="Gas ${r.gas}%"></div>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted);">
+                <span>💨 ${Math.round(r.wind)}% Wind</span>
+                <span>🔥 ${Math.round(r.gas)}% Gas</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      async function fetchLiveUkGrid() {
+        const statusEl = document.getElementById("liveStatusText");
+        statusEl.textContent = "Fetching live NESO data…";
+        try {
+          const [regRes, genRes] = await Promise.all([
+            fetch("https://api.carbonintensity.org.uk/regional"),
+            fetch("https://api.carbonintensity.org.uk/generation")
+          ]);
+          const regJson = await regRes.json();
+          const genJson = await genRes.json();
+
+          const block = regJson.data[0];
+          const regions = block.regions || [];
+          const gbMix = genJson.data.generationmix || [];
+
+          const northRegs = regions.filter(r => r.regionid === 1 || r.regionid === 2);
+          const southRegs = regions.filter(r => [10, 11, 12, 13, 14].includes(r.regionid));
+
+          const avg = (arr, fn) => arr.length ? arr.reduce((a, b) => a + fn(b), 0) / arr.length : 0;
+
+          const northWind = avg(northRegs, r => getPerc(r.generationmix, "wind"));
+          const northIntensity = avg(northRegs, r => r.intensity.forecast);
+          const southGas = avg(southRegs, r => getPerc(r.generationmix, "gas"));
+          const southIntensity = avg(southRegs, r => r.intensity.forecast);
+
+          const orderedIds = [1, 2, 3, 5, 8, 13, 14];
+          const mappedRegions = orderedIds.map(id => regions.find(r => r.regionid === id)).filter(Boolean).map(r => ({
+            shortname: r.shortname,
+            wind: getPerc(r.generationmix, "wind"),
+            gas: getPerc(r.generationmix, "gas"),
+            nuclear: getPerc(r.generationmix, "nuclear"),
+            intensity: r.intensity.forecast
+          }));
+
+          liveCache = {
+            label: "Live NESO Regional Feed",
+            northWind,
+            northIntensity,
+            southGas,
+            southIntensity,
+            southOther: Math.max(0, 100 - southGas),
+            gbWind: getPerc(gbMix, "wind"),
+            gbGas: getPerc(gbMix, "gas"),
+            eglOpen: false,
+            pipeLimitGw: 6.8,
+            regions: mappedRegions
+          };
+
+          const ts = new Date(block.from).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
+          statusEl.textContent = `LIVE · ${ts} UTC`;
+          document.getElementById("regionalTimestamp").textContent = `Live half-hour window (${ts} UTC) · NESO Carbon Intensity API`;
+          if (currentMode === "live") renderDiagramState(liveCache);
+        } catch (err) {
+          statusEl.textContent = "Offline fallback (Simulated)";
+          if (currentMode === "live") renderDiagramState(SCENARIOS.windy);
+        }
+      }
+
+      document.querySelectorAll(".scenario-btn[data-mode]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".scenario-btn[data-mode]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentMode = btn.dataset.mode;
+          if (currentMode === "live") {
+            if (liveCache) renderDiagramState(liveCache);
+            else fetchLiveUkGrid();
+          } else {
+            renderDiagramState(SCENARIOS[currentMode]);
+          }
+        });
+      });
+
+      document.getElementById("btnRefreshLive").addEventListener("click", () => {
+        currentMode = "live";
+        document.querySelectorAll(".scenario-btn[data-mode]").forEach(b => b.classList.toggle("active", b.dataset.mode === "live"));
+        fetchLiveUkGrid();
+      });
+
+      fetchLiveUkGrid();
+      setInterval(() => {
+        if (currentMode === "live") fetchLiveUkGrid();
+      }, 300000);
+    })();
+  </script>
+
+  <!-- PWA Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => {
+          console.warn('PWA ServiceWorker registration failed:', err);
+        });
+      });
+    }
+  </script>
+  <script src="site-search.js" defer></script>
+</body>
+</html>

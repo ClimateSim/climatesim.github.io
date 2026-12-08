@@ -1,6 +1,6 @@
 // ClimateSim Progressive Web App (PWA) Service Worker
-// Version: v7.10.55
-const CACHE_NAME = 'climatesim-v7.10.55';
+// Version: v7.10.56
+const CACHE_NAME = 'climatesim-v7.10.56';
 
 const PRECACHE_ASSETS = [
   './',
@@ -9,6 +9,7 @@ const PRECACHE_ASSETS = [
   './advanced.html',
   './interactive_1d_atmospheric_radiative_transfer_earth_energy_balance_simulator.html',
   './uk_climate_impacts_500_years.html',
+  './uk_electricity_costs.html',
   './impacts.html',
   './we_only_have_one_pale_blue_dot.html',
   './doughnut_economics.html',
