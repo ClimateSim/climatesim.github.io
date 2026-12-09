@@ -68,9 +68,16 @@
       desc: "Standalone plain-English guide explaining why our planet is warming and practical pathways to restore balance."
     },
     {
-      title: "AMOC Collapse Is an 'Existential Threat', Says Iceland's Climate Minister (9 Dec 2026)",
+      title: "Scotland & Central Belt Climate News: Data Centres Call-In, £5.1bn Budget, Edinburgh/Lothians EV & NatureScot",
       page: "Climate News",
-      url: "news.html#amoc-iceland-2026",
+      url: "news.html",
+      tags: "scotland central belt edinburgh west lothian midlothian east lothian data centres 5.1 billion budget ev charging naturescot upland birds chiffchaff climate news archive",
+      desc: "Daily Scotland, Central Belt, Edinburgh & Lothians climate dispatches plus clickable expandable archived editions."
+    },
+    {
+      title: "AMOC Collapse Is an 'Existential Threat', Says Iceland's Climate Minister (9 Dec 2026)",
+      page: "Climate News Archive",
+      url: "news_archive/2026-12-09-edition-1.html#amoc-iceland-2026",
       tags: "amoc atlantic meridional overturning circulation collapse existential threat iceland johann pall johannsson national security wargaming tipping point uk western europe cold",
       desc: "9 Dec 2026 Guardian report: Iceland's climate minister urges governments to treat AMOC weakening as a national security threat after ~100-expert wargaming."
     },
@@ -897,7 +904,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = "site-search-index.js?v=7.10.72";
+    s.src = "site-search-index.js?v=7.10.73";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {

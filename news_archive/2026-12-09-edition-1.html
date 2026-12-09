@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Climate News Archive: 9 December 2026 (Edition 1) — ClimateSim</title>
+  <meta name="description" content="Archived ClimateSim News & Briefings edition from 9 December 2026: AMOC national security warning, UK temperate rainforests flood study, CCC Scotland SNAP3 assessment, and Moray Climate & Nature Plan." />
+  <link rel="icon" type="image/png" href="../icon-192.png" />
+  <style>
+    :root {
+      --bg: #030712;
+      --card-bg: rgba(15, 23, 42, 0.92);
+      --border: rgba(56, 189, 248, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, #0f172a 0%, #030712 65%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .header-bar {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.88));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .badge-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+    .nav-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .nav-btn:hover { background: rgba(56, 189, 248, 0.24); }
+    h1 { font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 800; }
+    h1 span { color: var(--cyan); }
+    .subtitle { font-size: 0.88rem; color: var(--text-muted); }
+    .news-feed { display: flex; flex-direction: column; gap: 18px; }
+    .news-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .news-date { font-family: var(--font-mono); font-weight: 700; color: #cbd5e1; }
+    .news-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag-chip {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+    }
+    .tag-chip.scotland { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.38); color: #6ee7b7; }
+    .tag-chip.warning { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.4); color: #fda4af; }
+    .news-headline { font-size: 1.15rem; font-weight: 800; line-height: 1.35; }
+    .news-headline a { color: #f8fafc; text-decoration: none; }
+    .news-headline a:hover { color: var(--cyan); text-decoration: underline; }
+    .news-summary { font-size: 0.88rem; color: #cbd5e1; }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+    .stat-pill {
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-left: 3px solid var(--cyan);
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+    .stat-pill-val { font-size: 0.92rem; font-weight: 800; font-family: var(--font-mono); }
+    .stat-pill-lbl { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .news-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+      font-size: 0.8rem;
+    }
+    .btn-primary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #e0f2fe;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 7px;
+    }
+    .btn-primary-link:hover { background: rgba(56, 189, 248, 0.28); color: #fff; }
+    .related-links { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.75rem; color: var(--text-muted); }
+    .related-links a { color: #34d399; font-weight: 700; text-decoration: none; }
+    .related-links a:hover { text-decoration: underline; }
+    .footer-box {
+      border-top: 1px solid rgba(56, 189, 248, 0.2);
+      padding-top: 18px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .footer-box a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-bar">
+      <div class="header-top">
+        <span class="badge-pill">📚 Archived Edition · 9 December 2026 (Edition 1)</span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="../news.html" class="nav-btn">← Back to Latest Climate News</a>
+          <a href="../index.html" class="nav-btn">🔬 Warming Simulator</a>
+        </div>
+      </div>
+      <h1>Climate News Archive: <span>9 December 2026</span></h1>
+      <p class="subtitle">
+        Archived edition preserving the 4 initial ClimateSim dispatches (AMOC national security warning, UK temperate rainforests flood-risk study, CCC Scotland SNAP3 assessment, and Moray Climate &amp; Nature Partnership Plan).
+      </p>
+    </header>
+
+    <main class="news-feed">
+      <!-- AMOC EXISTENTIAL THREAT — ICELAND CLIMATE MINISTER (9 DEC 2026) -->
+      <article class="news-card" id="amoc-iceland-2026" style="border-top: 3px solid var(--cyan);">
+        <div class="news-meta">
+          <span class="news-date">📅 9 December 2026 · The Guardian · North Atlantic &amp; Europe</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">🌊 AMOC Tipping Point</span>
+            <span class="tag-chip">🇮🇸 Iceland National Security</span>
+            <span class="tag-chip">🇬🇧 UK &amp; Western Europe</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/environment/2026/dec/09/collapse-atlantic-current-amoc-existential-threat-iceland-climate" target="_blank" rel="noopener noreferrer">
+            Collapse of vital Atlantic current is ‘existential threat’, says Iceland’s climate minister ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Iceland’s minister of environment, energy and climate, <strong>Jóhann Páll Jóhannsson</strong>, urged governments across Europe to treat the weakening of the <strong>Atlantic Meridional Overturning Circulation (AMOC)</strong> as a national security threat—warning that a shutdown would <em>“hit almost everything we depend on”</em> and grip Western Europe (including Iceland, the UK, Ireland, and the Netherlands) in brutal winter cold while disrupting tropical monsoons.
+        </p>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/environment/2026/dec/09/collapse-atlantic-current-amoc-existential-threat-iceland-climate" target="_blank" rel="noopener noreferrer" class="btn-primary-link">📰 Read Article (The Guardian) ↗</a>
+          <div class="related-links">
+            <a href="../index.html#WarmingSim">🔬 AMOC Tipping Point Curve →</a>
+            <span>·</span>
+            <a href="../arctic_sea_ice.html">🧊 Arctic Sea Ice &amp; AMOC →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- UK TEMPERATE RAINFORESTS & FLOOD RISK (8 DEC 2026) -->
+      <article class="news-card" id="uk-temperate-rainforests-2026" style="border-top: 3px solid var(--emerald);">
+        <div class="news-meta">
+          <span class="news-date">📅 8 December 2026 · The Guardian · University of Leeds / The Wildlife Trusts</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">🌿 UK Nature-Based Solutions</span>
+            <span class="tag-chip">🌊 Flood Resilience</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/environment/2026/dec/08/restoring-uk-temperate-rainforests-reduce-downstream-flood-risk" target="_blank" rel="noopener noreferrer">
+            ‘Like a giant sponge’: restoring UK temperate rainforests may reduce downstream flood risk ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          A December 2026 <strong>University of Leeds</strong> study found that restoring Britain's Atlantic temperate rainforests—now covering less than 1% of Britain and Ireland—can cut downstream flood peaks by up to <strong>40%</strong> (−4.44% per 10% cover), nearly double the effect of conventional native woodland.
+        </p>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/environment/2026/dec/08/restoring-uk-temperate-rainforests-reduce-downstream-flood-risk" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.14); color: #a7f3d0;">📰 Read Article (The Guardian) ↗</a>
+          <div class="related-links">
+            <a href="../uk_climate_impacts_500_years.html#rainfall-stripes">🌧️ UK Rainfall Stripes →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CCC SCOTLAND ADAPTATION (9 DEC 2026) -->
+      <article class="news-card" id="ccc-scotland-2026" style="border-top: 3px solid var(--rose);">
+        <div class="news-meta">
+          <span class="news-date">📅 9 December 2026 · Climate Change Committee (CCC)</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland</span>
+            <span class="tag-chip warning">🛡️ Adaptation Gap</span>
+            <span class="tag-chip">SNAP3 Assessment</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theccc.org.uk/2026/12/09/scotland-makes-progress-on-planning-for-climate-change-but-risks-are-still-outpacing-action/" target="_blank" rel="noopener noreferrer">
+            Scotland makes progress on planning for climate change, but risks are still outpacing action ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          In its first statutory assessment of Scotland's <strong>Third National Adaptation Plan (SNAP3)</strong>, the CCC warned that on-the-ground action is still failing to keep pace with escalating flood (400,000+ homes at risk), wildfire (2,600 ha Cairngorms blaze), and health risks (12/26 indicators on track; 0 in health).
+        </p>
+        <div class="news-actions">
+          <a href="https://www.theccc.org.uk/2026/12/09/scotland-makes-progress-on-planning-for-climate-change-but-risks-are-still-outpacing-action/" target="_blank" rel="noopener noreferrer" class="btn-primary-link">🏛️ Read Full CCC Report ↗</a>
+          <div class="related-links">
+            <a href="../uk_climate_impacts_500_years.html#snow-in-scotland">❄️ Snow in Scotland →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- MORAY CLIMATE & NATURE PARTNERSHIP PLAN (DEC 2026) -->
+      <article class="news-card" id="moray-climate-plan-news" style="border-top: 3px solid var(--emerald);">
+        <div class="news-meta">
+          <span class="news-date">📅 December 2026 · Moray Council &amp; Moray CAN</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Moray, Scotland</span>
+            <span class="tag-chip">🏛️ Public Consultation</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://engage.moray.gov.uk/climate-and-nature-partnership-plan" target="_blank" rel="noopener noreferrer">
+            Draft Moray Climate and Nature Partnership Plan Open for Public Consultation (Until 1 March 2027) ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Collaborative regional strategy by <strong>Moray Council</strong> and <strong>Moray Climate Action Network (Moray CAN)</strong> covering eight pillars from nature recovery and clean energy to flood resilience and green jobs.
+        </p>
+        <div class="news-actions">
+          <a href="https://engage.moray.gov.uk/climate-and-nature-partnership-plan" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.14); color: #a7f3d0;">📄 Download Draft Plan &amp; Survey ↗</a>
+          <div class="related-links">
+            <a href="../index.html#moray-climate-plan">📚 References Entry →</a>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer-box">
+      <a href="../news.html">← Return to Live Climate News &amp; Archive</a> · <a href="../index.html">ClimateSim Home</a>
+    </footer>
+  </div>
+</body>
+</html>
