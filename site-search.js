@@ -68,6 +68,13 @@
       desc: "Standalone plain-English guide explaining why our planet is warming and practical pathways to restore balance."
     },
     {
+      title: "AMOC Collapse Is an 'Existential Threat', Says Iceland's Climate Minister (9 Dec 2026)",
+      page: "Climate News",
+      url: "news.html#amoc-iceland-2026",
+      tags: "amoc atlantic meridional overturning circulation collapse existential threat iceland johann pall johannsson national security wargaming tipping point uk western europe cold",
+      desc: "9 Dec 2026 Guardian report: Iceland's climate minister urges governments to treat AMOC weakening as a national security threat after ~100-expert wargaming."
+    },
+    {
       title: "UK Temperate Rainforests ('Like a Giant Sponge') Cut Flood Peaks Up to 40%",
       page: "Climate News",
       url: "news.html#uk-temperate-rainforests-2026",
