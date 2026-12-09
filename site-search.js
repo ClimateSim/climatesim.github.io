@@ -194,6 +194,13 @@
       desc: "CBI Economics & ECIU report quantifying ~£105bn GVA (~3.8% of UK economy), 1.1M FTE jobs, +11% wage premium, and +45–48% higher productivity in the UK net zero economy."
     },
     {
+      title: "Draft Moray Climate and Nature Partnership Plan (Moray Council & Moray CAN)",
+      page: "References",
+      url: "index.html#moray-climate-plan",
+      tags: "moray council climate nature partnership plan scotland moray can consultation engage biodiversity flood resilience energy buildings transport food land use green jobs",
+      desc: "Draft regional climate & nature partnership plan for Moray (Moray Council & Moray CAN) with permanent link to the Moray Engage PDF & public consultation."
+    },
+    {
       title: "UK Temperature Stripes (1500–2025) & HadCET",
       page: "UK Impacts",
       url: "uk_climate_impacts_500_years.html#temperature-stripes",
