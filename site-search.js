@@ -297,6 +297,13 @@
       url: "what_can_i_do.html",
       tags: "what can i do personal carbon dial heat pump ev electric car diet flights pensions systemic action",
       desc: "Interactive personal carbon footprint dial and high-impact individual & systemic climate actions."
+    },
+    {
+      title: "Circular Economy: Repairable & Upgradable Products (Fairphone, Framework, MYOM, NoWa, Suri)",
+      page: "What Can I Do?",
+      url: "what_can_i_do.html#circular-economy",
+      tags: "circular economy repairable upgradable modular longevity e-waste fairphone framework myom oat milk nowa jewellery suri toothbrush ifixit repair cafe",
+      desc: "Explainer on the circular economy, why longer-lasting user-repairable & upgradable products slash embodied carbon, with links to Fairphone, Framework, MYOM, NoWa, and Suri."
     }
   ];
 
