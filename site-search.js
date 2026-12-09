@@ -229,6 +229,13 @@
       desc: "Draft regional climate & nature partnership plan for Moray (Moray Council & Moray CAN) with permanent link to the Moray Engage PDF & public consultation."
     },
     {
+      title: "En-ROADS Climate Solutions Simulator (Climate Interactive & MIT Sloan)",
+      page: "References",
+      url: "index.html#en-roads",
+      tags: "en-roads enroads climate interactive mit sloan policy simulator carbon price subsidies renewables coal oil gas methane carbon removal 2100 warming",
+      desc: "Peer-reviewed MIT Sloan & Climate Interactive global policy simulator for testing carbon pricing, clean energy, electrification, and land-use levers."
+    },
+    {
       title: "UK Temperature Stripes (1500–2025) & HadCET",
       page: "UK Impacts",
       url: "uk_climate_impacts_500_years.html#temperature-stripes",
@@ -890,7 +897,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = "site-search-index.js";
+    s.src = "site-search-index.js?v=7.10.70";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {
