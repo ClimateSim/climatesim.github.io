@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  Zero-Knowledge Authorship Verification Hash:
+  SHA-256: 2308c58eff8d7bacfcbfcb553eb4985f25abf8dc1a55234c163a31a5b243d02f
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="copyright" content="© 2026 Earth Energy Balance Simulator Project. Licensed under CC BY-SA 4.0.">
+  <meta name="authorship-verification" content="sha256:2308c58eff8d7bacfcbfcb553eb4985f25abf8dc1a55234c163a31a5b243d02f">
+  <title>Climate News &amp; Authoritative Briefings | ClimateSim</title>
+  <meta name="description" content="Curated, evidence-backed climate science, UK &amp; Scottish adaptation assessments, energy policy, and extreme weather news dispatches.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://climatesim.org/news.html">
+  <meta property="og:title" content="Climate News &amp; Authoritative Briefings | ClimateSim">
+  <meta property="og:description" content="Curated UK, Scottish, and global climate science &amp; policy dispatches linked directly to primary statutory reports and ClimateSim data tools.">
+  <meta property="og:image" content="https://climatesim.org/icon-512.png">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#070d17">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+
+  <style>
+    :root {
+      --bg: #070d17;
+      --bg-grad: radial-gradient(circle at 50% 0%, #0f1c30 0%, #070d17 75%);
+      --card-bg: #10192b;
+      --card-border: rgba(56, 189, 248, 0.22);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --purple: #a855f7;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.58;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* HEADER */
+    .header-bar {
+      background: rgba(16, 25, 43, 0.85);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-pill {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .version-tag {
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .nav-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.7);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      border-color: var(--cyan);
+      color: #fff;
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    h1.main-title {
+      font-size: clamp(1.5rem, 3.1vw, 2.1rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+    h1.main-title span { color: var(--cyan); }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 860px;
+    }
+
+    /* FILTER PILLS */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .filter-btn {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.75);
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover { border-color: var(--cyan); color: #fff; }
+    .filter-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    /* NEWS CARDS */
+    .news-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .news-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.75rem;
+    }
+
+    .news-date {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .news-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag-chip {
+      font-size: 0.68rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.1);
+      color: #7dd3fc;
+    }
+    .tag-chip.scotland {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.12);
+      color: #6ee7b7;
+    }
+    .tag-chip.warning {
+      border-color: rgba(244, 63, 94, 0.45);
+      background: rgba(244, 63, 94, 0.12);
+      color: #fda4af;
+    }
+
+    .news-headline {
+      font-size: 1.25rem;
+      font-weight: 850;
+      color: #fff;
+      line-height: 1.3;
+    }
+    .news-headline a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .news-headline a:hover {
+      color: var(--cyan);
+      text-decoration: underline;
+    }
+
+    .news-summary {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .stat-pill {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 3px solid var(--cyan);
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+    .stat-pill-val {
+      font-family: var(--font-mono);
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #fff;
+    }
+    .stat-pill-lbl {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .news-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+      font-size: 0.8rem;
+    }
+
+    .btn-primary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #e0f2fe;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 7px;
+      transition: all 0.15s ease;
+    }
+    .btn-primary-link:hover {
+      background: rgba(56, 189, 248, 0.28);
+      color: #fff;
+    }
+
+    .related-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .related-links a {
+      color: #34d399;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .related-links a:hover { text-decoration: underline; }
+
+    .footer-box {
+      border-top: 1px solid rgba(56, 189, 248, 0.2);
+      padding-top: 20px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 12px;
+    }
+    .footer-link {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="header-bar">
+      <div class="header-top-row">
+        <div class="badge-wrap">
+          <span class="badge-pill">📰 Authoritative Climate Dispatches</span>
+          <span class="version-tag">v7.10.65</span>
+        </div>
+        <nav class="nav-links-row" aria-label="Site navigation">
+          <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
+          <a href="uk_climate_impacts_500_years.html" class="nav-btn" style="color: #fbbf24;">📊 UK Impacts</a>
+          <a href="uk_electricity_costs.html" class="nav-btn" style="color: #fbbf24;">💷 UK Electricity Costs</a>
+          <a href="whats_new.html" class="nav-btn" style="color: #34d399;">✨ What's New</a>
+        </nav>
+      </div>
+      <div>
+        <h1 class="main-title">Climate <span>News &amp; Briefings</span></h1>
+        <p class="subtitle">
+          Curated, high-signal updates from statutory advisors (Climate Change Committee, Met Office, IPCC, NESO) and regional climate plans—linked directly to primary reports and ClimateSim's interactive datasets.
+        </p>
+      </div>
+    </header>
+
+    <!-- CATEGORY FILTER -->
+    <div class="filter-bar" role="group" aria-label="Filter news by topic">
+      <span style="font-size: 0.74rem; color: var(--text-muted); font-weight: 700;">Filter:</span>
+      <button type="button" class="filter-btn active" data-cat="all">All Dispatches</button>
+      <button type="button" class="filter-btn" data-cat="scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland &amp; UK</button>
+      <button type="button" class="filter-btn" data-cat="adaptation">🛡️ Adaptation &amp; Risk</button>
+      <button type="button" class="filter-btn" data-cat="policy">🏛️ Policy &amp; Consultations</button>
+    </div>
+
+    <!-- NEWS FEED -->
+    <main class="news-feed" id="newsFeed">
+
+      <!-- STORY 1: CCC SCOTLAND ADAPTATION (9 DEC 2026) -->
+      <article class="news-card" id="ccc-scotland-2026" data-cats="scotland adaptation policy" style="border-top: 3px solid var(--rose);">
+        <div class="news-meta">
+          <span class="news-date">📅 9 December 2026 · Climate Change Committee (CCC)</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland</span>
+            <span class="tag-chip warning">🛡️ Adaptation Gap</span>
+            <span class="tag-chip">SNAP3 Assessment</span>
+          </div>
+        </div>
+
+        <h2 class="news-headline">
+          <a href="https://www.theccc.org.uk/2026/12/09/scotland-makes-progress-on-planning-for-climate-change-but-risks-are-still-outpacing-action/" target="_blank" rel="noopener noreferrer">
+            Scotland makes progress on planning for climate change, but risks are still outpacing action ↗
+          </a>
+        </h2>
+
+        <p class="news-summary">
+          In its first statutory assessment of Scotland's <strong>Third National Adaptation Plan (SNAP3)</strong>, the independent <strong>Climate Change Committee (CCC)</strong> found that while planning has improved (with tangible delivery in sectors like Scotland's rail network), on-the-ground action is still failing to keep pace with escalating flood, wildfire, water-shortage, health, and ecosystem risks. The CCC urged the Scottish Government to plan explicitly for a <strong>+2°C warmer world by 2050</strong> and guarantee long-term funding for flood resilience and wildfire response.
+        </p>
+
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #38bdf8;">
+            <div class="stat-pill-val" style="color: #38bdf8;">400,000+ Homes</div>
+            <div class="stat-pill-lbl">Currently at flood risk in Scotland (&gt;£100m/yr damage today; ~£200m/yr by 2050 at +2°C)</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #f43f5e;">
+            <div class="stat-pill-val" style="color: #fda4af;">2,600 Hectares</div>
+            <div class="stat-pill-lbl">Burned in largest Cairngorms wildfire (&gt;500 firefighters at peak; plus Arthur's Seat blazes)</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #fbbf24;">
+            <div class="stat-pill-val" style="color: #fde68a;">12 / 26 On Track</div>
+            <div class="stat-pill-lbl">Assessable SNAP3 indicators on track; <strong>0 health indicators</strong> on track as heat deaths rise</div>
+          </div>
+        </div>
+
+        <div class="news-actions">
+          <a href="https://www.theccc.org.uk/2026/12/09/scotland-makes-progress-on-planning-for-climate-change-but-risks-are-still-outpacing-action/" target="_blank" rel="noopener noreferrer" class="btn-primary-link">
+            🏛️ Read Full CCC Report &amp; Press Release ↗
+          </a>
+          <div class="related-links">
+            <span>Explore on ClimateSim:</span>
+            <a href="uk_climate_impacts_500_years.html">📊 500-Yr UK Impacts →</a>
+            <span>·</span>
+            <a href="uk_climate_impacts_500_years.html#snow-in-scotland">❄️ Snow in Scotland →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- STORY 2: MORAY CLIMATE & NATURE PARTNERSHIP PLAN (DEC 2026) -->
+      <article class="news-card" id="moray-climate-plan-news" data-cats="scotland policy adaptation" style="border-top: 3px solid var(--emerald);">
+        <div class="news-meta">
+          <span class="news-date">📅 December 2026 · Moray Council &amp; Moray CAN</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Moray, Scotland</span>
+            <span class="tag-chip">🏛️ Public Consultation</span>
+          </div>
+        </div>
+
+        <h2 class="news-headline">
+          <a href="https://engage.moray.gov.uk/climate-and-nature-partnership-plan" target="_blank" rel="noopener noreferrer">
+            Draft Moray Climate and Nature Partnership Plan Open for Public Consultation (Until 1 March 2027) ↗
+          </a>
+        </h2>
+
+        <p class="news-summary">
+          Developed collaboratively by <strong>Moray Council</strong>, <strong>Moray Climate Action Network (Moray CAN)</strong>, local businesses, and community organisations, the draft plan sets out a coordinated regional framework across eight core pillars: nature recovery, energy &amp; buildings, sustainable transport, food &amp; land use, community resilience, green jobs &amp; skills, public engagement, and partnership working.
+        </p>
+
+        <div class="news-actions">
+          <a href="https://engage.moray.gov.uk/climate-and-nature-partnership-plan" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.14); color: #a7f3d0;">
+            📄 Download Draft Plan &amp; Take Survey (Moray Engage) ↗
+          </a>
+          <div class="related-links">
+            <span>Related:</span>
+            <a href="index.html#moray-climate-plan">📚 References Entry →</a>
+            <span>·</span>
+            <a href="what_can_i_do.html">🌱 What Can I Do? →</a>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer-box">
+      <div class="footer-nav">
+        <a href="index.html" class="footer-link">🔬 1D Warming Simulator</a>
+        <span>·</span>
+        <a href="uk_climate_impacts_500_years.html" class="footer-link">📊 UK Impacts</a>
+        <span>·</span>
+        <a href="uk_electricity_costs.html" class="footer-link">💷 UK Electricity Costs</a>
+        <span>·</span>
+        <a href="national_emergency_briefing.html" class="footer-link">🚨 National Emergency Briefing</a>
+        <span>·</span>
+        <a href="whats_new.html" class="footer-link">✨ What's New</a>
+      </div>
+      <div>
+        <span>ClimateSim Evidence &amp; Public Understanding · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.65</strong></span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function initNewsFilters() {
+      "use strict";
+      const btns = document.querySelectorAll(".filter-btn[data-cat]");
+      const cards = document.querySelectorAll(".news-card[data-cats]");
+      btns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const cat = btn.dataset.cat;
+          btns.forEach(b => b.classList.toggle("active", b === btn));
+          cards.forEach(card => {
+            const cats = (card.dataset.cats || "").split(/\s+/);
+            card.style.display = (cat === "all" || cats.includes(cat)) ? "flex" : "none";
+          });
+        });
+      });
+    })();
+  </script>
+
+  <!-- PWA Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => {
+          console.warn('PWA ServiceWorker registration failed:', err);
+        });
+      });
+    }
+  </script>
+  <script src="site-search.js?v=7.10.65" defer></script>
+</body>
+</html>

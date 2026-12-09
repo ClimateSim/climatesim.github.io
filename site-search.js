@@ -68,6 +68,20 @@
       desc: "Standalone plain-English guide explaining why our planet is warming and practical pathways to restore balance."
     },
     {
+      title: "Climate News & Authoritative Briefings (CCC Scotland SNAP3, Moray Plan)",
+      page: "Climate News",
+      url: "news.html",
+      tags: "climate news briefings ccc climate change committee scotland snap3 adaptation plan flooding 400000 properties cairngorms wildfire 2600 hectares moray",
+      desc: "Curated climate science, UK & Scottish adaptation assessments, and regional climate dispatches—featuring the Dec 2026 CCC Scotland SNAP3 report."
+    },
+    {
+      title: "CCC (9 Dec 2026): Scotland Climate Adaptation Risks Still Outpacing Action",
+      page: "Climate News",
+      url: "news.html#ccc-scotland-2026",
+      tags: "ccc climate change committee scotland 2026 snap3 adaptation flooding 400000 homes 200 million cairngorms wildfire 2600 hectares health heat deaths",
+      desc: "CCC assessment of Scotland's Third National Adaptation Plan (SNAP3): 400,000+ homes at flood risk, 2,600 ha Cairngorms fire, 12/26 indicators on track (0 in health)."
+    },
+    {
       title: "UK Retail Electricity Costs & North–South Grid Bottleneck",
       page: "UK Electricity Costs",
       url: "uk_electricity_costs.html",
@@ -1295,6 +1309,7 @@
           { label: "🍩 Doughnut Economics", href: "doughnut_economics.html", color: "#fbbf24" },
           { label: "🌱 What Can I Do?", href: "what_can_i_do.html", color: "#34d399" },
           { label: "🗣️ Denialism & Silence", href: "denialism.html", color: "#fda4af" },
+          { label: "📰 Climate News", href: "news.html", color: "#38bdf8" },
           { label: "✨ What's New", href: "whats_new.html", color: "#34d399" }
         ];
 
