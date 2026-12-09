@@ -68,6 +68,13 @@
       desc: "Standalone plain-English guide explaining why our planet is warming and practical pathways to restore balance."
     },
     {
+      title: "UK Temperate Rainforests ('Like a Giant Sponge') Cut Flood Peaks Up to 40%",
+      page: "Climate News",
+      url: "news.html#uk-temperate-rainforests-2026",
+      tags: "temperate rainforests uk sponge flood risk downstream university of leeds wildlife trusts river duddon lake district mosses lichens epiphytes 40 percent",
+      desc: "Dec 2026 University of Leeds study: restoring UK temperate rainforests cuts downstream flood peaks by up to 40% (~2× conventional woodland)."
+    },
+    {
       title: "Climate News & Authoritative Briefings (CCC Scotland SNAP3, Moray Plan)",
       page: "Climate News",
       url: "news.html",
