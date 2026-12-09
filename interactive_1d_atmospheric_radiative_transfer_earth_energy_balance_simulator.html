@@ -230,6 +230,31 @@
       border-color: var(--cyan);
       color: var(--cyan);
     }
+    .budget-preset-btn.has-tooltip {
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+    }
+    .budget-preset-btn.has-tooltip::after {
+      bottom: calc(100% + 8px);
+      left: 0;
+      transform: none;
+      background: #070d17;
+      color: #d1fae5;
+      border: 1.2px solid #10b981;
+      padding: 8px 11px;
+      text-align: left;
+      font-size: 0.73rem;
+      font-weight: 500;
+      line-height: 1.45;
+      width: 290px;
+      max-width: min(310px, calc(100vw - 28px));
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.85);
+      z-index: 250;
+    }
+    .budget-preset-btn.has-tooltip:hover::after,
+    .budget-preset-btn.has-tooltip:focus-visible::after {
+      opacity: 1;
+    }
     .budget-flow-container {
       display: flex;
       flex-direction: column;
@@ -2950,7 +2975,7 @@
           <div style="min-width: 0; flex: 1;">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.74</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.75</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.38; margin-top: 2px; overflow-wrap: anywhere;" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -3263,11 +3288,10 @@
               <div class="card-title">Fossil Fuel Extraction Scenarios & Sliders</div>
             </div>
             
-            <div class="budget-preset-group">
+            <div class="budget-preset-group" id="budgetsScenarioPresetGroup">
               <button class="budget-preset-btn active" id="btnPresetCurrent">🔴 Current Trajectory (~41 Gt/yr)</button>
               <button class="budget-preset-btn" id="btnPresetStated">🟠 Stated Policies (-1%/yr)</button>
-              <button class="budget-preset-btn" id="btnPresetCut50">🟡 Managed Phase-down (-5%/yr)</button>
-              <button class="budget-preset-btn" id="btnPresetParis">🟢 Rapid Phase-out (-7%/yr)</button>
+              <button class="budget-preset-btn has-tooltip" id="btnPresetNZ50" data-tooltip="Net Zero by 2050 (Linear Cut): Straight-line reduction from current emissions to 0 Gt/yr in 2050, recalculated automatically from the current year." aria-label="Net Zero by 2050 linear emissions reduction">🟢 Net Zero by 2050</button>
               <button class="budget-preset-btn" id="btnPresetZero">🔵 Zero Fossil Extraction (cement/land-use only)</button>
             </div>
 
@@ -3383,7 +3407,7 @@
           <div class="card" style="padding: 14px 18px;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
               <div>
-                <div class="card-title" style="margin-bottom: 2px;">2025–2100 Trajectory Projection: CO₂ & Global Warming</div>
+                <div class="card-title" id="budgetsChartTitle" style="margin-bottom: 2px;">Trajectory Projection to 2100: CO₂ &amp; Global Warming</div>
                 <div style="font-size: 0.75rem; color: var(--text-muted);">
                   Live simulation driven by the selected extraction rates. Note: the budget countdown uses the IPCC AR6 remaining budget (anchored to ~1.3–1.4 °C observed warming), while this chart uses the simulator's smoother forced response (+1.14 °C above 1850–1900 today), so it reaches +1.5 °C later than the budget clock implies.
                 </div>
@@ -5049,7 +5073,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.74</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.75</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5528,7 +5552,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.74</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.75</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -8582,6 +8606,60 @@
       // Combines sensible heat of atmospheric column (~5.2 ZJ/K) + Clausius-Clapeyron moisture expansion (~1.3 ZJ/K)
       const ATMOS_HEAT_COEFF_ZJ_PER_C = 6.5;
 
+      // Dynamic Net Zero by 2050 parameters computed from the current calendar year (never hardcoded to 2026)
+      const NZ_TARGET_YEAR = 2050;
+      function getNetZero2050Params(startGt = 40.9) {
+        const currentYear = Math.max(2026, new Date().getFullYear());
+        const startYear = Math.min(NZ_TARGET_YEAR - 1, currentYear);
+        const yearsRemaining = Math.max(1, NZ_TARGET_YEAR - startYear);
+        const annualPctCut = 100.0 / yearsRemaining; // Straight-line % of startYear emissions cut each year
+        const annualPpmCut = 2.5 / yearsRemaining;
+        const annualGtCut = startGt / yearsRemaining;
+        const peakCo2 = Math.round(427.0 + 2.5 * (startYear - 2026) + 0.5 * 2.5 * yearsRemaining);
+        return {
+          startYear,
+          targetYear: NZ_TARGET_YEAR,
+          yearsRemaining,
+          annualPctCut,
+          annualPpmCut,
+          annualGtCut,
+          peakCo2
+        };
+      }
+      function getNetZero2050PpmRate(yr) {
+        const nz = getNetZero2050Params();
+        if (yr < nz.startYear) return 2.5;
+        if (yr >= nz.targetYear) return 0.0;
+        return Math.max(0.0, 2.5 * (nz.targetYear - yr) / nz.yearsRemaining);
+      }
+      function syncNZ2050Tooltips(startGt = 40.9) {
+        const nz = getNetZero2050Params(startGt);
+        const pctStr = nz.annualPctCut.toFixed(2);
+        const simBtn = document.getElementById("ratePresetNZ50");
+        if (simBtn) {
+          simBtn.setAttribute(
+            "data-tooltip",
+            `Net Zero by ${nz.targetYear} (Linear Emissions Cut): Straight-line reduction of ${pctStr}%/yr of ${nz.startYear} emissions (−${nz.annualPpmCut.toFixed(3)} ppm/yr / ~−${nz.annualGtCut.toFixed(1)} Gt CO₂/yr each year) from +2.5 to 0.0 ppm/yr over ${nz.yearsRemaining} years. The purple chart line curves smoothly to ~${nz.peakCo2} ppm because it plots cumulative CO₂ in the air, which slows to a halt as emissions hit zero.`
+          );
+          simBtn.setAttribute(
+            "aria-label",
+            `Net Zero by ${nz.targetYear}: Straight-line reduction of ${pctStr}% of ${nz.startYear} emissions per year from +2.5 to 0.0 ppm/yr by ${nz.targetYear}`
+          );
+        }
+        const bBtn = document.getElementById("btnPresetNZ50");
+        if (bBtn) {
+          bBtn.textContent = `🟢 Net Zero by ${nz.targetYear} (−${pctStr}%/yr linear)`;
+          bBtn.setAttribute(
+            "data-tooltip",
+            `Net Zero by ${nz.targetYear} (Linear Cut): Straight-line reduction of ${pctStr}%/yr of ${nz.startYear} emissions (~−${nz.annualGtCut.toFixed(1)} Gt CO₂/yr each year over ${nz.yearsRemaining} years) reaching 0.0 Gt/yr in ${nz.targetYear}. Cumulative CO₂ curves flat at ~${nz.peakCo2} ppm once emissions reach zero.`
+          );
+          bBtn.setAttribute(
+            "aria-label",
+            `Net Zero by ${nz.targetYear}: Straight-line reduction of ${pctStr}% of ${nz.startYear} emissions per year to 0 Gt/yr in ${nz.targetYear}`
+          );
+        }
+      }
+
       let state = {
         co2: BASELINE_1958_PT.co2,
         rate: 2.5,
@@ -10580,7 +10658,7 @@
         // and dynamically scales to fit the expected peak CO2 of the chosen scenario (or live simulation)
         let expectedPeakCo2 = 427;
         if (state.isNZ2050) {
-          expectedPeakCo2 = 457; // Ramps down to net zero by 2050, peaking at ~457 ppm
+          expectedPeakCo2 = getNetZero2050Params().peakCo2; // Linear ramp down from current year to Net Zero by 2050
         } else if (state.rate <= 0) {
           expectedPeakCo2 = 427;
         } else {
@@ -11727,12 +11805,15 @@
             active350Hitbox = false;
             isPointerHover = true;
             let co2TipText = `${formatSimYear(hoverYr, false)} · ${hoverYr < 1750 ? "Ice-Core " : ""}CO₂: ${Math.round(hoverCo2)} ppm`;
-            if (state.isNZ2050 && hoverYr >= 2026) {
-              if (hoverYr < 2050) {
-                const nzPct = Math.round(((2050 - hoverYr) / 24.0) * 100);
-                co2TipText += ` (emissions: ${nzPct}% · −4.17%/yr linear)`;
-              } else {
-                co2TipText += ` (Net Zero · 0% emissions)`;
+            if (state.isNZ2050) {
+              const nz = getNetZero2050Params();
+              if (hoverYr >= nz.startYear) {
+                if (hoverYr < nz.targetYear) {
+                  const nzPct = Math.round(((nz.targetYear - hoverYr) / nz.yearsRemaining) * 100);
+                  co2TipText += ` (emissions: ${nzPct}% · −${nz.annualPctCut.toFixed(2)}%/yr linear)`;
+                } else {
+                  co2TipText += ` (Net Zero · 0% emissions)`;
+                }
               }
             }
             activeTip = {
@@ -11797,8 +11878,9 @@
             isPointerHover = true;
             const simDt2050 = (state.isNZ2050 && state.year >= 2050) ? getSimulatedDeltaAt(2050) : null;
             const dt2050Note = simDt2050 !== null ? ` Projected 2050 warming: +${simDt2050.toFixed(2)}°C.` : "";
+            const nz = getNetZero2050Params();
             activeTip = {
-              text: `2050 Net Zero Target: Requires a straight-line cut of 4.17%/yr of 2026 emissions (−0.104 ppm/yr / ~−1.7 Gt CO₂/yr each year) from +2.5 to 0.0 ppm/yr over 24 years. Cumulative atmospheric CO₂ curves smoothly to 457 ppm and flattens when emissions reach zero.${dt2050Note}`,
+              text: `${nz.targetYear} Net Zero Target: Requires a straight-line cut of ${nz.annualPctCut.toFixed(2)}%/yr of ${nz.startYear} emissions (−${nz.annualPpmCut.toFixed(3)} ppm/yr / ~−${nz.annualGtCut.toFixed(1)} Gt CO₂/yr each year) from +2.5 to 0.0 ppm/yr over ${nz.yearsRemaining} years. Cumulative atmospheric CO₂ curves smoothly to ~${nz.peakCo2} ppm and flattens when emissions reach zero.${dt2050Note}`,
               stroke: "#10b981"
             };
           } else if (isOverActiveYr) {
@@ -11964,21 +12046,20 @@
           if (b15) b15.classList.remove("active");
           if (b25) b25.classList.remove("active");
 
-          const effectiveRate = state.year < 2026
-            ? 2.5
-            : (state.year < 2050 ? Math.max(0, 2.5 * (2050 - state.year) / 24.0) : 0.0);
+          const nz = getNetZero2050Params();
+          const effectiveRate = getNetZero2050PpmRate(state.year);
 
           if (sRate) sRate.value = effectiveRate.toFixed(1);
 
           if (rDisp) {
-            if (state.year < 2026) {
-              rDisp.textContent = "NZ 2050 (−4.17%/yr)";
-            } else if (state.year < 2050) {
-              rDisp.textContent = `NZ 2050 (+${effectiveRate.toFixed(1)} ppm/yr)`;
+            if (state.year < nz.startYear) {
+              rDisp.textContent = `NZ ${nz.targetYear} (−${nz.annualPctCut.toFixed(2)}%/yr)`;
+            } else if (state.year < nz.targetYear) {
+              rDisp.textContent = `NZ ${nz.targetYear} (+${effectiveRate.toFixed(1)} ppm/yr)`;
             } else {
               rDisp.textContent = "Net Zero (0.0 ppm/yr)";
             }
-            rDisp.title = "Straight-line reduction of 4.17%/yr of 2026 emissions (−0.104 ppm/yr / ~−1.7 Gt CO₂/yr each year) from +2.5 ppm/yr in 2026 to 0.0 ppm/yr in 2050.";
+            rDisp.title = `Straight-line reduction of ${nz.annualPctCut.toFixed(2)}%/yr of ${nz.startYear} emissions (−${nz.annualPpmCut.toFixed(3)} ppm/yr / ~−${nz.annualGtCut.toFixed(1)} Gt CO₂/yr each year) from +2.5 ppm/yr in ${nz.startYear} to 0.0 ppm/yr in ${nz.targetYear}.`;
           }
 
           document.querySelectorAll(".slider-pip").forEach(pip => {
@@ -12073,8 +12154,8 @@
               state.co2 = getHistoricalCO2(state.year + dt);
             } else if (state.isNZ2050) {
               // Net Zero by 2050 pathway:
-              // Emissions ramp down linearly from +2.5 ppm/yr in 2026 to 0.0 ppm/yr in 2050
-              const currentRate = state.year < 2050 ? Math.max(0, 2.5 * (2050 - state.year) / 24.0) : 0.0;
+              // Emissions ramp down linearly from +2.5 ppm/yr in the current calendar year to 0.0 ppm/yr in 2050
+              const currentRate = getNetZero2050PpmRate(state.year);
               state.co2 += currentRate * dt;
             } else if (state.rate !== 0) {
               // Beyond 2026, advance based on the chosen future scenario rate
@@ -12684,6 +12765,15 @@
 
       let budgetsHoverX = -1;
       let budgetsHoverActive = false;
+      let budgetsIsNZ2050 = false;
+
+      function getBudgetsAnnualGross(startGt, stepYr, trendPct, isNZ50, nzParams) {
+        if (isNZ50) {
+          const frac = Math.max(0.0, 1.0 - (stepYr / nzParams.yearsRemaining));
+          return startGt * frac;
+        }
+        return Math.max(0.0, startGt * Math.pow(1.0 + (trendPct / 100.0), stepYr));
+      }
 
       function updateBudgetsCalculations() {
         if (!sliderOilMbpd || !sliderGasTcf || !sliderCoalGt || !sliderTrendPct) return;
@@ -12708,6 +12798,14 @@
         const backgroundGtCo2 = 2.0;
 
         const totalGrossGt = oilGtCo2 + gasGtCo2 + coalGtCo2 + backgroundGtCo2;
+        const nz = getNetZero2050Params(totalGrossGt);
+        const baseYr = nz.startYear;
+        syncNZ2050Tooltips(totalGrossGt);
+
+        const titleEl = document.getElementById("budgetsChartTitle");
+        if (titleEl) {
+          titleEl.textContent = `${baseYr}–2100 Trajectory Projection: CO₂ & Global Warming`;
+        }
 
         // Airborne fraction (AF = 0.46) and atmospheric mass factor (7.824 Gt / ppm)
         const netPpmRate = (totalGrossGt * 0.46) / 7.824;
@@ -12715,16 +12813,16 @@
         // Equilibrium committed warming: ≈ +0.0101 °C per ppm (ALPHA_RF / 427 / LAMBDA_FEEDBACK)
         const committedRate = netPpmRate * (ALPHA_RF / 427.0) / LAMBDA_FEEDBACK;
 
-        // Remaining carbon budgets from 2026:
+        // Remaining carbon budgets:
         const budget15 = 200.0; // Gt CO2
         const budget20 = 1150.0; // Gt CO2
-        // Years until cumulative emissions (with the annual trend applied) exhaust each budget
-        const trendMultBudget = 1.0 + (trendPct / 100.0);
+        // Years until cumulative emissions (with the active trend or linear NZ 2050 ramp) exhaust each budget
         function yearsToExhaust(budget) {
           if (totalGrossGt <= 0.01) return Infinity;
           let cum = 0;
           for (let k = 0; k < 200; k++) {
-            const e = totalGrossGt * Math.pow(trendMultBudget, k);
+            const e = getBudgetsAnnualGross(totalGrossGt, k, trendPct, budgetsIsNZ2050, nz);
+            if (e <= 0.0001) return Infinity;
             if (cum + e >= budget) return k + (budget - cum) / e;
             cum += e;
           }
@@ -12743,9 +12841,14 @@
         document.getElementById("lblCoalGt").textContent = `${coalGt.toFixed(1)} Gt/yr`;
         document.getElementById("lblCoalDetail").textContent = `${coalGtCo2.toFixed(1)} Gt CO₂/yr · +${((coalGtCo2 * 0.46) / 7.824).toFixed(2)} ppm/yr`;
 
-        document.getElementById("lblTrendPct").textContent = `${trendPct >= 0 ? "+" : ""}${trendPct.toFixed(1)} % / yr`;
-        const trendDesc = trendPct === 0 ? "Constant annual extraction pace (emissions linear)" : (trendPct < 0 ? `Managed phase-down (${Math.abs(trendPct).toFixed(1)}% annual reduction)` : `Growing extraction pace (+${trendPct.toFixed(1)}% annual expansion)`);
-        document.getElementById("lblTrendDetail").textContent = trendDesc;
+        if (budgetsIsNZ2050) {
+          document.getElementById("lblTrendPct").textContent = `−${nz.annualPctCut.toFixed(2)}% / yr (linear)`;
+          document.getElementById("lblTrendDetail").textContent = `Straight-line Net Zero by ${nz.targetYear}: cutting ${nz.annualPctCut.toFixed(2)}% of ${baseYr} emissions (~${nz.annualGtCut.toFixed(1)} Gt/yr) every year over ${nz.yearsRemaining} yrs to reach 0 Gt/yr in ${nz.targetYear}`;
+        } else {
+          document.getElementById("lblTrendPct").textContent = `${trendPct >= 0 ? "+" : ""}${trendPct.toFixed(1)} % / yr`;
+          const trendDesc = trendPct === 0 ? "Constant annual extraction pace (emissions linear)" : (trendPct < 0 ? `Exponential phase-down (${Math.abs(trendPct).toFixed(1)}% annual reduction)` : `Growing extraction pace (+${trendPct.toFixed(1)}% annual expansion)`);
+          document.getElementById("lblTrendDetail").textContent = trendDesc;
+        }
 
         // Update Top KPI Cards
         document.getElementById("statExtractionGt").innerHTML = `${totalGrossGt.toFixed(1)} <span style="font-size: 0.8rem; color: var(--text-muted);">Gt CO₂/yr</span>`;
@@ -12776,14 +12879,14 @@
           badge15.textContent = "Critical";
           stat15Val.style.color = "var(--rose)";
           stat15Val.innerHTML = `~${yearsTo15.toFixed(1)} Years <span style="font-size: 0.8rem; color: var(--text-muted);">left</span>`;
-          stat15Sub.textContent = `Depleted in ~${Math.round(2026 + yearsTo15)} CE (2.0°C ${yearsTo20 === Infinity ? 'budget never exhausted' : 'in ~' + Math.round(yearsTo20) + ' yrs'})`;
+          stat15Sub.textContent = `Depleted in ~${Math.round(baseYr + yearsTo15)} CE (2.0°C ${yearsTo20 === Infinity ? 'budget never exhausted' : 'in ~' + Math.round(yearsTo20) + ' yrs'})`;
         } else {
           badge15.className = "badge badge-amber";
           badge15.textContent = "Guardrail";
           stat15Val.style.color = "var(--amber)";
           const lbl15 = yearsTo15 >= 50 ? "50+" : `~${yearsTo15.toFixed(1)}`;
           stat15Val.innerHTML = `${lbl15} Years <span style="font-size: 0.8rem; color: var(--text-muted);">left</span>`;
-          stat15Sub.textContent = yearsTo15 >= 50 ? "Budget lasts beyond mid-century at this pace" : `Depleted in ~${Math.round(2026 + yearsTo15)} CE (2.0°C ${yearsTo20 === Infinity ? 'budget never exhausted' : 'in ~' + Math.round(yearsTo20) + ' yrs'})`;
+          stat15Sub.textContent = yearsTo15 >= 50 ? "Budget lasts beyond mid-century at this pace" : `Depleted in ~${Math.round(baseYr + yearsTo15)} CE (2.0°C ${yearsTo20 === Infinity ? 'budget never exhausted' : 'in ~' + Math.round(yearsTo20) + ' yrs'})`;
         }
 
         // Flow badges
@@ -12824,21 +12927,20 @@
         const coalGtCo2 = coalGt * 1.80;
         const backgroundGtCo2 = 2.0;
         const startGrossGt = oilGtCo2 + gasGtCo2 + coalGtCo2 + backgroundGtCo2;
+        const nz = getNetZero2050Params(startGrossGt);
+        const baseYr = nz.startYear;
 
-        // Multi-year integration: 2026 to 2100 (75 years)
+        // Multi-year integration: dynamic current year (baseYr) to 2100
         const trajectory = [];
-        let curCo2 = 427.0;
+        let curCo2 = 427.0 + 2.5 * (baseYr - 2026);
         let curTs = 1.26; // rel to 1750
         let curTd = 0.55;
         let cross15Yr = null;
         let cross20Yr = null;
 
-        const trendMult = 1.0 + (trendPct / 100.0);
-
-        for (let y = 2026; y <= 2100; y++) {
-          const stepYr = y - 2026;
-          let annualGross = startGrossGt * Math.pow(trendMult, stepYr);
-          if (annualGross < 0) annualGross = 0;
+        for (let y = baseYr; y <= 2100; y++) {
+          const stepYr = y - baseYr;
+          const annualGross = getBudgetsAnnualGross(startGrossGt, stepYr, trendPct, budgetsIsNZ2050, nz);
 
           const netPpm = (annualGross * 0.46) / 7.824;
           curCo2 += netPpm;
@@ -12871,7 +12973,7 @@
         const badge20El = document.getElementById("chartCross20Badge");
         if (cross15Yr) {
           badge15El.className = "badge badge-amber";
-          badge15El.textContent = `+1.5°C Breached: ~${cross15Yr} CE (in ${cross15Yr - 2026} yrs)`;
+          badge15El.textContent = `+1.5°C Breached: ~${cross15Yr} CE (in ${cross15Yr - baseYr} yrs)`;
         } else {
           badge15El.className = "badge badge-emerald";
           badge15El.textContent = `+1.5°C: Not Breached (Protected)`;
@@ -12879,7 +12981,7 @@
 
         if (cross20Yr) {
           badge20El.className = "badge badge-rose";
-          badge20El.textContent = `+2.0°C Breached: ~${cross20Yr} CE (in ${cross20Yr - 2026} yrs)`;
+          badge20El.textContent = `+2.0°C Breached: ~${cross20Yr} CE (in ${cross20Yr - baseYr} yrs)`;
         } else {
           badge20El.className = "badge badge-emerald";
           badge20El.textContent = `+2.0°C: Not Breached`;
@@ -12900,7 +13002,7 @@
         const maxCo2 = Math.max(650, Math.ceil(Math.max(...trajectory.map(p => p.co2)) / 50) * 50);
 
         function xFromYear(yr) {
-          return padL + ((yr - 2026) / (2100 - 2026)) * plotW;
+          return padL + ((yr - baseYr) / (2100 - baseYr)) * plotW;
         }
         function yFromTemp(t) {
           return padT + plotH - ((t - minTemp) / (maxTemp - minTemp)) * plotH;
@@ -12915,8 +13017,9 @@
         bCtx.fillStyle = "#64748b";
         bCtx.font = "10px ui-monospace, monospace";
 
-        // Vertical year grid lines
-        [2026, 2040, 2060, 2080, 2100].forEach(yr => {
+        // Vertical year grid lines (dynamic baseYr to 2100)
+        const yearTicks = [baseYr, 2040, 2060, 2080, 2100].filter((yr, idx) => idx === 0 || yr - baseYr >= 6);
+        yearTicks.forEach(yr => {
           const gx = xFromYear(yr);
           bCtx.beginPath();
           bCtx.moveTo(gx, padT);
@@ -12925,6 +13028,25 @@
           bCtx.textAlign = "center";
           bCtx.fillText(`${yr}`, gx, padT + plotH + 18);
         });
+
+        // 2050 Net Zero target vertical marker
+        if (baseYr < NZ_TARGET_YEAR) {
+          const x2050 = xFromYear(NZ_TARGET_YEAR);
+          bCtx.save();
+          bCtx.strokeStyle = budgetsIsNZ2050 ? "rgba(16, 185, 129, 0.82)" : "rgba(16, 185, 129, 0.25)";
+          bCtx.lineWidth = budgetsIsNZ2050 ? 1.5 : 1;
+          bCtx.setLineDash([4, 3]);
+          bCtx.beginPath();
+          bCtx.moveTo(x2050, padT);
+          bCtx.lineTo(x2050, padT + plotH);
+          bCtx.stroke();
+          bCtx.setLineDash([]);
+          bCtx.fillStyle = budgetsIsNZ2050 ? "#10b981" : "rgba(16, 185, 129, 0.55)";
+          bCtx.font = "bold 9.5px ui-monospace, monospace";
+          bCtx.textAlign = "right";
+          bCtx.fillText("2050 Net Zero", x2050 - 5, padT + 12);
+          bCtx.restore();
+        }
 
         // Horizontal temperature grid lines (Left Axis)
         for (let t = 1.0; t <= maxTemp; t += 0.5) {
@@ -13041,8 +13163,8 @@
 
         // Draw Mouse Hover Crosshair & Tooltip
         if (budgetsHoverActive && budgetsHoverX >= padL && budgetsHoverX <= padL + plotW) {
-          const hoverYrFrac = 2026 + ((budgetsHoverX - padL) / plotW) * (2100 - 2026);
-          const hoverYr = Math.max(2026, Math.min(2100, Math.round(hoverYrFrac)));
+          const hoverYrFrac = baseYr + ((budgetsHoverX - padL) / plotW) * (2100 - baseYr);
+          const hoverYr = Math.max(baseYr, Math.min(2100, Math.round(hoverYrFrac)));
           const pt = trajectory.find(p => p.year === hoverYr) || trajectory[trajectory.length - 1];
 
           const hx = xFromYear(hoverYr);
@@ -13055,19 +13177,28 @@
           bCtx.lineTo(hx, padT + plotH);
           bCtx.stroke();
 
-          // Tooltip Box
-          const tipText1 = `${hoverYr} CE · Gross Extraction: ${pt.annualGross.toFixed(1)} Gt/yr`;
+          // Tooltip Box (positioned to the left of crosshair when space permits)
+          let nzSuffix = "";
+          if (budgetsIsNZ2050) {
+            if (hoverYr < NZ_TARGET_YEAR) {
+              const remPct = Math.round(Math.max(0, 1 - (hoverYr - baseYr) / nz.yearsRemaining) * 100);
+              nzSuffix = ` (${remPct}% · −${nz.annualPctCut.toFixed(2)}%/yr linear)`;
+            } else {
+              nzSuffix = " (Net Zero · 0%)";
+            }
+          }
+          const tipText1 = `${hoverYr} CE · Gross Extraction: ${pt.annualGross.toFixed(1)} Gt/yr${nzSuffix}`;
           const tipText2 = `CO₂: ${Math.round(pt.co2)} ppm · ΔT: +${pt.tempObs.toFixed(2)} °C (Committed: +${pt.tempEqObs.toFixed(2)} °C)`;
           bCtx.font = "bold 11px ui-monospace, monospace";
           const tw = Math.max(bCtx.measureText(tipText1).width, bCtx.measureText(tipText2).width) + 20;
-          let bx = hx - tw / 2;
+          let bx = hx - tw - 12;
+          if (bx < padL + 4) bx = Math.min(padL + plotW - tw - 4, hx + 12);
           if (bx < padL + 4) bx = padL + 4;
-          if (bx + tw > padL + plotW - 4) bx = padL + plotW - tw - 4;
           const by = padT + 8;
 
           bCtx.fillStyle = "#0c1526";
-          bCtx.strokeStyle = "var(--border)";
-          bCtx.lineWidth = 1;
+          bCtx.strokeStyle = budgetsIsNZ2050 ? "#10b981" : "var(--border)";
+          bCtx.lineWidth = budgetsIsNZ2050 ? 1.3 : 1;
           bCtx.setLineDash([]);
           bCtx.beginPath();
           bCtx.roundRect(bx, by, tw, 42, 6);
@@ -13086,12 +13217,21 @@
       }
 
       function initBudgetsView() {
+        syncNZ2050Tooltips();
         if (!sliderOilMbpd) return;
+
+        const scenarioGroup = document.getElementById("budgetsScenarioPresetGroup");
+        const clearScenarioPresets = () => {
+          if (scenarioGroup) {
+            scenarioGroup.querySelectorAll(".budget-preset-btn").forEach(b => b.classList.remove("active"));
+          }
+        };
 
         [sliderOilMbpd, sliderGasTcf, sliderCoalGt, sliderTrendPct].forEach(s => {
           if (s) {
             s.addEventListener("input", () => {
-              document.querySelectorAll(".budget-preset-btn").forEach(b => b.classList.remove("active"));
+              budgetsIsNZ2050 = false;
+              clearScenarioPresets();
               updateBudgetsCalculations();
             });
           }
@@ -13099,24 +13239,29 @@
 
         // Preset buttons
         const presets = {
-          btnPresetCurrent: { oil: 102, gas: 140, coal: 8.5, trend: 0.0 },
-          btnPresetStated: { oil: 105, gas: 150, coal: 7.5, trend: -1.0 },
-          btnPresetCut50: { oil: 102, gas: 140, coal: 8.5, trend: -5.0 },
-          btnPresetParis: { oil: 102, gas: 140, coal: 8.5, trend: -7.0 },
-          btnPresetZero: { oil: 0, gas: 0, coal: 0, trend: 0.0 }
+          btnPresetCurrent: { oil: 102, gas: 140, coal: 8.5, trend: 0.0, isNZ50: false },
+          btnPresetStated: { oil: 105, gas: 150, coal: 7.5, trend: -1.0, isNZ50: false },
+          btnPresetNZ50: { oil: 102, gas: 140, coal: 8.5, trend: null, isNZ50: true },
+          btnPresetZero: { oil: 0, gas: 0, coal: 0, trend: 0.0, isNZ50: false }
         };
 
         Object.keys(presets).forEach(btnId => {
           const btn = document.getElementById(btnId);
           if (btn) {
             btn.addEventListener("click", () => {
-              document.querySelectorAll(".budget-preset-btn").forEach(b => b.classList.remove("active"));
+              clearScenarioPresets();
               btn.classList.add("active");
               const p = presets[btnId];
+              budgetsIsNZ2050 = !!p.isNZ50;
               sliderOilMbpd.value = p.oil;
               sliderGasTcf.value = p.gas;
               sliderCoalGt.value = p.coal;
-              sliderTrendPct.value = p.trend;
+              if (p.isNZ50) {
+                const nz = getNetZero2050Params();
+                sliderTrendPct.value = Math.max(-10, -nz.annualPctCut).toFixed(1);
+              } else {
+                sliderTrendPct.value = p.trend;
+              }
               updateBudgetsCalculations();
             });
           }
@@ -19802,7 +19947,7 @@
             if (simYr <= 2026) {
               simC = getHistoricalCO2(simYr);
             } else if (state.isNZ2050) {
-              const r = simYr < 2050 ? Math.max(0, 2.5 * (2050 - simYr) / 24.0) : 0.0;
+              const r = getNetZero2050PpmRate(simYr);
               simC += r * step;
             } else if (futureRate < 0) {
               simC = Math.max(CO2_BASE, simC + futureRate * step);
@@ -21497,6 +21642,6 @@
       }
     })();
   </script>
-  <script src="site-search.js?v=7.10.74" defer></script>
+  <script src="site-search.js?v=7.10.75" defer></script>
 </body>
 </html>
