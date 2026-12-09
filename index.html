@@ -1465,6 +1465,30 @@
       font-weight: 700 !important;
       box-shadow: 0 0 8px rgba(0, 229, 255, 0.25) !important;
     }
+    .rate-preset-btn.has-tooltip {
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+    }
+    .rate-preset-btn.has-tooltip::after {
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #070d17;
+      color: #d1fae5;
+      border: 1.2px solid #10b981;
+      padding: 8px 11px;
+      text-align: left;
+      font-size: 0.73rem;
+      line-height: 1.45;
+      width: 290px;
+      max-width: min(310px, calc(100vw - 28px));
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.85);
+      z-index: 250;
+    }
+    .rate-preset-btn.has-tooltip:hover::after,
+    .rate-preset-btn.has-tooltip:focus-visible::after {
+      opacity: 1;
+    }
 
     .slider-group { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
     .slider-labels { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 600; }
@@ -2926,7 +2950,7 @@
           <div style="min-width: 0; flex: 1;">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.73</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.74</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.38; margin-top: 2px; overflow-wrap: anywhere;" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -3064,7 +3088,7 @@
               <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 6px;">
                 <button class="btn btn-secondary rate-preset-btn" id="ratePresetM1" title="Drawdown 1.5 ppm/yr">-1.5 ppm/yr</button>
                 <button class="btn btn-secondary rate-preset-btn" id="ratePreset0" title="Net Zero overnight (0.0 ppm/yr) from 2026">0.0 (Instant)</button>
-                <button class="btn btn-secondary rate-preset-btn" id="ratePresetNZ50" title="IPCC Paris Agreement Target: Smooth ramp down from +2.5 ppm/yr today to 0.0 ppm/yr (Net Zero) by 2050">Net Zero by 2050</button>
+                <button class="btn btn-secondary rate-preset-btn has-tooltip" id="ratePresetNZ50" data-tooltip="Net Zero by 2050 (Linear Emissions Cut): Straight-line reduction of 4.17%/yr of 2026 emissions (−0.104 ppm/yr / ~−1.7 Gt CO₂/yr each year) from +2.5 to 0.0 ppm/yr over 24 years. The purple chart line curves smoothly to 457 ppm because it plots cumulative CO₂ in the air, which slows to a halt as emissions hit zero." aria-label="Net Zero by 2050: Straight-line reduction of 4.17% of 2026 emissions per year from +2.5 to 0.0 ppm/yr by 2050">Net Zero by 2050</button>
                 <button class="btn btn-secondary rate-preset-btn" id="ratePreset15" title="Mid 20th Century 1.5 ppm/yr">+1.5 ppm/yr</button>
                 <button class="btn btn-secondary rate-preset-btn active" id="ratePreset25" title="Today, 2.5 ppm/yr">+2.5 ppm/yr</button>
               </div>
@@ -5025,7 +5049,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.73</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.74</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5504,7 +5528,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.73</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.74</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -11561,6 +11585,14 @@
             (mousePos.x >= present2026X - 75 && mousePos.x <= present2026X + 6 && mousePos.y >= iy2026 - 6 && mousePos.y <= iy2026 + 60)
           );
 
+          // Check 2050 Net Zero target (dashed line, rotated emerald label "2050 Net Zero", or 2050 badge)
+          const mb2050 = markerBadgeBoxes.find(mb => mb.yr === 2050);
+          const isOverNZ2050 = showNZ2050Marker && (
+            (Math.abs(mousePos.x - nz2050X) <= 10) ||
+            (mousePos.x >= nz2050X - 22 && mousePos.x <= nz2050X + 6 && mousePos.y >= tGridTop + 30 && mousePos.y <= tGridTop + 140) ||
+            (mb2050 && mousePos.x >= mb2050.bx && mousePos.x <= mb2050.bx + mb2050.bw && mousePos.y >= mb2050.by && mousePos.y <= mb2050.by + mb2050.bh)
+          );
+
           // Check Active Simulation Year marker / playhead badge
           const isOverActiveYr = (
             (Math.abs(mousePos.x - curYrX) <= 8) ||
@@ -11694,8 +11726,17 @@
             activeMeasHitbox = null;
             active350Hitbox = false;
             isPointerHover = true;
+            let co2TipText = `${formatSimYear(hoverYr, false)} · ${hoverYr < 1750 ? "Ice-Core " : ""}CO₂: ${Math.round(hoverCo2)} ppm`;
+            if (state.isNZ2050 && hoverYr >= 2026) {
+              if (hoverYr < 2050) {
+                const nzPct = Math.round(((2050 - hoverYr) / 24.0) * 100);
+                co2TipText += ` (emissions: ${nzPct}% · −4.17%/yr linear)`;
+              } else {
+                co2TipText += ` (Net Zero · 0% emissions)`;
+              }
+            }
             activeTip = {
-              text: `${formatSimYear(hoverYr, false)} · ${hoverYr < 1750 ? "Ice-Core " : ""}CO₂: ${Math.round(hoverCo2)} ppm`,
+              text: co2TipText,
               stroke: "#c084fc",
               compact: true,
               pointX: mousePos.x,
@@ -11747,6 +11788,18 @@
             activeTip = {
               text: "Present-day observational benchmark (+1.14°C anomaly rel. 1850–1900 / +1.26°C rel. 1750, 427 ppm CO2, ΔT₁₀₀y: +1.13°C over preceding 100 yrs), dividing instrumental history from future warming trajectories.",
               stroke: "#f59e0b"
+            };
+          } else if (isOverNZ2050) {
+            scheduleHideMeasTempPopover(120);
+            scheduleHideSafe350Popover(120);
+            activeMeasHitbox = null;
+            active350Hitbox = false;
+            isPointerHover = true;
+            const simDt2050 = (state.isNZ2050 && state.year >= 2050) ? getSimulatedDeltaAt(2050) : null;
+            const dt2050Note = simDt2050 !== null ? ` Projected 2050 warming: +${simDt2050.toFixed(2)}°C.` : "";
+            activeTip = {
+              text: `2050 Net Zero Target: Requires a straight-line cut of 4.17%/yr of 2026 emissions (−0.104 ppm/yr / ~−1.7 Gt CO₂/yr each year) from +2.5 to 0.0 ppm/yr over 24 years. Cumulative atmospheric CO₂ curves smoothly to 457 ppm and flattens when emissions reach zero.${dt2050Note}`,
+              stroke: "#10b981"
             };
           } else if (isOverActiveYr) {
             scheduleHideMeasTempPopover(120);
@@ -11856,7 +11909,7 @@
             const boxH = lines.length * 14 + 14;
             let tipBx = mousePos.x - boxW - 12;
             if (tipBx < tGridLeft + 4) tipBx = mousePos.x + 12;
-            let tipBy = Math.max(tGridTop + 10, mousePos.y - boxH / 2);
+            let tipBy = Math.max(tGridTop + 10, Math.min(tGridBottom - boxH - 6, mousePos.y - boxH / 2));
 
             // 100% solid opaque background to prevent graph lines from bleeding through
             ctx.fillStyle = "#070d17";
@@ -11919,12 +11972,13 @@
 
           if (rDisp) {
             if (state.year < 2026) {
-              rDisp.textContent = "NZ 2050 (+2.5 → 0 ppm/yr)";
+              rDisp.textContent = "NZ 2050 (−4.17%/yr)";
             } else if (state.year < 2050) {
               rDisp.textContent = `NZ 2050 (+${effectiveRate.toFixed(1)} ppm/yr)`;
             } else {
               rDisp.textContent = "Net Zero (0.0 ppm/yr)";
             }
+            rDisp.title = "Straight-line reduction of 4.17%/yr of 2026 emissions (−0.104 ppm/yr / ~−1.7 Gt CO₂/yr each year) from +2.5 ppm/yr in 2026 to 0.0 ppm/yr in 2050.";
           }
 
           document.querySelectorAll(".slider-pip").forEach(pip => {
@@ -11939,6 +11993,7 @@
             rDisp.textContent = Math.abs(rateVal) < 0.05
               ? "0.0 ppm/yr (Net Zero)"
               : `${rateVal > 0 ? "+" : ""}${rateVal.toFixed(1)} ppm/yr`;
+            rDisp.title = "";
           }
 
           const roundedRate = Math.round(state.rate * 10) / 10;
@@ -21442,6 +21497,6 @@
       }
     })();
   </script>
-  <script src="site-search.js?v=7.10.73" defer></script>
+  <script src="site-search.js?v=7.10.74" defer></script>
 </body>
 </html>
