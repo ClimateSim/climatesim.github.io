@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Climate News Archive: 9 December 2026 (Edition 2 — Scotland &amp; Lothians) — ClimateSim</title>
+  <meta name="description" content="Archived ClimateSim News & Briefings edition from 9 December 2026 (Edition 2): Scottish Ministers data centre call-ins, £5.1bn Scottish Climate & Nature Budget, Edinburgh & Lothians EV/flood update, and NatureScot breeding birds." />
+  <link rel="icon" type="image/png" href="../icon-192.png" />
+  <style>
+    :root {
+      --bg: #030712;
+      --card-bg: rgba(15, 23, 42, 0.92);
+      --border: rgba(56, 189, 248, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, #0f172a 0%, #030712 65%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .header-bar {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.88));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .badge-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+    .nav-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .nav-btn:hover { background: rgba(56, 189, 248, 0.24); }
+    h1 { font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 800; }
+    h1 span { color: var(--cyan); }
+    .subtitle { font-size: 0.88rem; color: var(--text-muted); }
+    .news-feed { display: flex; flex-direction: column; gap: 18px; }
+    .news-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .news-date { font-family: var(--font-mono); font-weight: 700; color: #cbd5e1; }
+    .news-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag-chip {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+    }
+    .tag-chip.scotland { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.38); color: #6ee7b7; }
+    .tag-chip.warning { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.4); color: #fda4af; }
+    .news-headline { font-size: 1.15rem; font-weight: 800; line-height: 1.35; }
+    .news-headline a { color: #f8fafc; text-decoration: none; }
+    .news-headline a:hover { color: var(--cyan); text-decoration: underline; }
+    .news-summary { font-size: 0.88rem; color: #cbd5e1; }
+    .news-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+      font-size: 0.8rem;
+    }
+    .btn-primary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #e0f2fe;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 7px;
+    }
+    .btn-primary-link:hover { background: rgba(56, 189, 248, 0.28); color: #fff; }
+    .related-links { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.75rem; color: var(--text-muted); }
+    .related-links a { color: #34d399; font-weight: 700; text-decoration: none; }
+    .related-links a:hover { text-decoration: underline; }
+    .footer-box {
+      border-top: 1px solid rgba(56, 189, 248, 0.2);
+      padding-top: 18px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .footer-box a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-bar">
+      <div class="header-top">
+        <span class="badge-pill">📚 Archived Edition · 9 December 2026 (Edition 2)</span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="../news.html" class="nav-btn">← Back to Latest Climate News</a>
+          <a href="../index.html" class="nav-btn">🔬 Warming Simulator</a>
+        </div>
+      </div>
+      <h1>Climate News Archive: <span>9 December 2026 (Scotland &amp; Lothians)</span></h1>
+      <p class="subtitle">
+        Archived edition preserving 4 Scotland, Central Belt, Edinburgh &amp; Lothians dispatches (5 data centre call-ins, £5.1bn Climate &amp; Nature Budget, Edinburgh/Lothians EV &amp; flood adaptation, and NatureScot breeding birds).
+      </p>
+    </header>
+
+    <main class="news-feed">
+      <article class="news-card" id="scotland-data-centres-2026" style="border-top: 3px solid var(--rose);">
+        <div class="news-meta">
+          <span class="news-date">📅 8 December 2026 · ITV News Border / Scottish Ministers</span>
+          <div class="news-tags"><span class="tag-chip scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland &amp; Central Belt</span><span class="tag-chip warning">🖥️ AI Data Centres</span></div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.itv.com/news/border/2026-12-08/tougher-rules-for-data-centres-in-scotland-announced" target="_blank" rel="noopener noreferrer">
+            Scottish Ministers call in five major data centre applications &amp; announce tougher climate rules ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Scottish Ministers called in five large-scale data centre planning applications and introduced stricter interim environmental and grid-impact guidance amid warnings over Central Belt grid strain and Scotland's net-zero targets.
+        </p>
+        <div class="news-actions">
+          <a href="https://www.itv.com/news/border/2026-12-08/tougher-rules-for-data-centres-in-scotland-announced" target="_blank" rel="noopener noreferrer" class="btn-primary-link">📰 Read Report (ITV News) ↗</a>
+          <div class="related-links"><a href="../index.html#DataCentres">🖥️ Data Centres &amp; AI Emissions →</a></div>
+        </div>
+      </article>
+
+      <article class="news-card" id="scotland-budget-climate-2026" style="border-top: 3px solid var(--emerald);">
+        <div class="news-meta">
+          <span class="news-date">📅 December 2026 · Scottish Government · Draft Budget 2027–28</span>
+          <div class="news-tags"><span class="tag-chip scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland</span><span class="tag-chip">💷 £5.1bn Climate &amp; Nature</span></div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.gov.scot/news/record-5-1-billion-investment-in-climate-action/" target="_blank" rel="noopener noreferrer">
+            Scottish Draft Budget 2027–28 ring-fences record £5.1 billion for climate and nature action ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Allocates £334.2m for home energy efficiency and clean heating, £63.5m for offshore wind supply chains, £61m for woodland creation, and £30.6m for peatland restoration.
+        </p>
+        <div class="news-actions">
+          <a href="https://www.gov.scot/news/record-5-1-billion-investment-in-climate-action/" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.14); color: #a7f3d0;">🏛️ Read Announcement (gov.scot) ↗</a>
+        </div>
+      </article>
+
+      <article class="news-card" id="edinburgh-lothians-ev-adaptation-2026" style="border-top: 3px solid var(--cyan);">
+        <div class="news-meta">
+          <span class="news-date">📅 December 2026 · City of Edinburgh, West Lothian &amp; Midlothian Councils</span>
+          <div class="news-tags"><span class="tag-chip scotland">🏙️ Edinburgh &amp; the Lothians</span><span class="tag-chip">⚡ 2,000 EV Chargers</span></div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.westlothian.gov.uk/article/43915/Energy-Climate-Change-News-Events" target="_blank" rel="noopener noreferrer">
+            Edinburgh, West Lothian &amp; Midlothian back joint ~2,000-charger EV rollout &amp; urban flood adaptation ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Eight councils launched the joint South of Scotland EV Charging Strategy (~2,000 public charge points by 2030), alongside Edinburgh's Climate Ready tree-canopy and SuDS flood mitigation progress.
+        </p>
+        <div class="news-actions">
+          <a href="https://www.westlothian.gov.uk/article/43915/Energy-Climate-Change-News-Events" target="_blank" rel="noopener noreferrer" class="btn-primary-link">⚡ West Lothian Climate News ↗</a>
+          <a href="https://www.edinburgh.gov.uk/news/article/14412/positive-progress-on-actions-needed-to-adapt-to-climate-change" target="_blank" rel="noopener noreferrer" class="btn-primary-link">🏙️ Edinburgh Adaptation Update ↗</a>
+        </div>
+      </article>
+
+      <article class="news-card" id="naturescot-birds-2026" style="border-top: 3px solid var(--amber);">
+        <div class="news-meta">
+          <span class="news-date">📅 December 2026 · NatureScot</span>
+          <div class="news-tags"><span class="tag-chip scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland Nature</span><span class="tag-chip warning">🐦 47% Upland Decline</span></div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.nature.scot/record-numbers-chiffchaffs-change-sound-scotlands-spring" target="_blank" rel="noopener noreferrer">
+            NatureScot: Warming winters boost Chiffchaffs while 47% of Scotland's upland breeding birds decline ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Milder winters drove record numbers of woodland birds like Chiffchaffs, while over 47% of Scotland's upland bird species have suffered long-term declines since 1994.
+        </p>
+        <div class="news-actions">
+          <a href="https://www.nature.scot/record-numbers-chiffchaffs-change-sound-scotlands-spring" target="_blank" rel="noopener noreferrer" class="btn-primary-link">🌿 Read Report (NatureScot) ↗</a>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer-box">
+      <a href="../news.html">← Return to Live Climate News &amp; Archive</a> · <a href="../index.html">ClimateSim Home</a>
+    </footer>
+  </div>
+</body>
+</html>

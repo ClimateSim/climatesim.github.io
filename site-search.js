@@ -68,9 +68,16 @@
       desc: "Standalone plain-English guide explaining why our planet is warming and practical pathways to restore balance."
     },
     {
-      title: "Scotland & Central Belt Climate News: Data Centres Call-In, £5.1bn Budget, Edinburgh/Lothians EV & NatureScot",
+      title: "UK Met Office Forecasts 2027 Hottest Year on Record (~+1.7°C) & Carbon Majors Record 35 Gt CO₂",
       page: "Climate News",
       url: "news.html",
+      tags: "met office 2027 hottest year record 1.7c el nino carbon majors influencemap 35 gt co2 coal gas 2025 new zealand high court unlawful emissions plan",
+      desc: "Dec 9–10, 2026 dispatches: Met Office ~+1.7°C 2027 forecast, fossil majors hitting record 35 Gt CO₂ (gas +10%+, coal +7%), and NZ High Court net-zero ruling."
+    },
+    {
+      title: "Scotland & Central Belt Climate News Archive (Edition 2: Data Centres, £5.1bn Budget, Lothians EV & NatureScot)",
+      page: "Climate News Archive",
+      url: "news_archive/2026-12-09-edition-2.html",
       tags: "scotland central belt edinburgh west lothian midlothian east lothian data centres 5.1 billion budget ev charging naturescot upland birds chiffchaff climate news archive",
       desc: "Daily Scotland, Central Belt, Edinburgh & Lothians climate dispatches plus clickable expandable archived editions."
     },
@@ -904,7 +911,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = "site-search-index.js?v=7.10.76";
+    s.src = "site-search-index.js?v=7.10.77";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {
