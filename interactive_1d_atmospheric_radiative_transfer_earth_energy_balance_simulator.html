@@ -2214,6 +2214,27 @@
       color: #ffffff;
       text-decoration: underline;
     }
+    .tp-guide-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin: 4px 0 8px 0;
+      padding: 6px 10px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      font-weight: 700;
+      font-size: 0.73rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tp-guide-btn:hover {
+      background: rgba(56, 189, 248, 0.25);
+      color: #ffffff;
+    }
 
     /* Interactive Measured Temperature Curve Popover */
     .measured-temp-popover {
@@ -2426,6 +2447,17 @@
       background: #0f172a; border: 1px solid var(--border); border-radius: 12px;
       max-width: 960px; max-height: calc(100vh - 110px); width: 100%; display: flex; flex-direction: column;
       overflow: hidden; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
+    }
+    @media (max-height: 540px) {
+      .modal-overlay {
+        padding: 8px;
+      }
+      .modal-card {
+        max-height: calc(100dvh - 16px);
+      }
+      .modal-header {
+        padding: 10px 14px;
+      }
     }
     .modal-header {
       padding: 16px 24px; border-bottom: 1px solid var(--border);
@@ -6149,6 +6181,25 @@
               </tr>
             </tbody>
           </table>
+
+          <h4 id="sec-tipping-point-dates" style="margin-top: 22px; color: #fda4af;">How Tipping Point Crossing Dates Are Determined</h4>
+          <p>
+            The <strong>"Reached: ~YYYY CE"</strong> badge shown inside every tipping-point card is <strong>not a fixed calendar prediction</strong>—it is calculated dynamically from your active emissions scenario and peer-reviewed temperature thresholds:
+          </p>
+          <ul style="margin-left: 20px; margin-top: 6px; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; color: var(--text-muted);">
+            <li>
+              <strong>1. Peer-Reviewed Temperature Thresholds (Armstrong McKay et al. 2022, <em>Science</em>):</strong> Each Earth-system tipping element has a central global warming threshold and uncertainty range relative to the <strong>1850–1900 IPCC pre-industrial baseline</strong> (for example, <strong>+1.5 °C</strong> for Greenland Ice Sheet, West Antarctic Ice Sheet, Warm-Water Coral Reefs, and Abrupt Permafrost Thaw; <strong>+1.8 °C</strong> for Labrador/Irminger Sea Convection; <strong>+2.0 °C</strong> for Mountain Glaciers; <strong>+3.5 °C</strong> for Amazon Dieback; and <strong>+4.0 °C</strong> for AMOC Collapse).
+            </li>
+            <li>
+              <strong>2. 1750 vs. 1850–1900 Baseline Alignment (+0.12 °C Offset):</strong> Because our 1D Energy Balance Model starts from the unforced 1750 equilibrium (278 ppm CO₂), early industrial emissions had already added ~<strong>+0.12 °C</strong> by 1850–1900. The simulator subtracts the model's exact 1850–1900 mean offset (<code>OFFSET_1850_1900 ≈ +0.12 °C</code>) from simulated warming so every threshold aligns 1:1 with IPCC AR6 (meaning +1.5 °C rel. to 1850–1900 corresponds to +1.62 °C rel. to 1750).
+            </li>
+            <li>
+              <strong>3. Dynamic Crossing-Year Interpolation:</strong> As the two-box ocean energy balance model steps forward under your chosen CO₂ trajectory (ppm/yr slider or Energy Solutions decarbonisation curve), it finds the exact year where simulated surface warming <code>ΔT_IPCC(year)</code> first reaches each threshold—linearly interpolating between adjacent annual steps. Moving the CO₂ slider slower or faster shifts every date automatically, or removes a tipping point entirely if warming stays below its threshold.
+            </li>
+            <li>
+              <strong>4. Trigger Date vs. Full Collapse Timescale:</strong> The date marks when global warming <em>crosses the tipping threshold and commits the system</em>—not instantaneous collapse. Warm-water coral reefs and abrupt permafrost thaw unfold over years to decades, whereas ice-sheet collapse unfolds over centuries to millennia once committed.
+            </li>
+          </ul>
         </div>
 
         <!-- PAGE 4: 1-MILLION-YEAR PALEOCLIMATE SOURCES & RESOLUTION -->
@@ -8353,6 +8404,9 @@
     <div style="font-size: 0.68rem; color: var(--text-muted); margin: 2px 0 6px 0; font-family: ui-monospace, monospace;">
       * Thresholds are relative to 1850–1900 baseline (offset from 1750 curve by +0.12°C).
     </div>
+    <button type="button" class="tp-guide-btn" id="tpGuideLinkBtn">
+      📖 How is this date calculated? Read Guide Page 3 →
+    </button>
     <div class="tp-summary" id="tpCardSummary"></div>
     <div class="tp-links-section">
       <div class="tp-links-heading">Explainers &amp; Further Reading</div>
@@ -9429,8 +9483,11 @@
 
       function clampPopoverToViewport(el, left, top, pad = 10) {
         if (!el) return;
-        const vw = window.innerWidth;
-        const vh = window.innerHeight;
+        const vv = window.visualViewport;
+        const vw = vv ? Math.min(window.innerWidth, vv.width) : window.innerWidth;
+        const vh = vv ? Math.min(window.innerHeight, vv.height) : window.innerHeight;
+        el.style.maxHeight = `${Math.max(150, Math.floor(vh - pad * 2))}px`;
+        el.style.overflowY = "auto";
         const w = Math.min(el.offsetWidth || 340, vw - pad * 2);
         const h = Math.min(el.offsetHeight || 220, vh - pad * 2);
         const clampedLeft = Math.max(pad, Math.min(vw - w - pad, left));
@@ -9540,13 +9597,16 @@
           </div>
         `;
 
+        const wasOpen = (measTempPopoverEl.style.display === "block");
         measTempPopoverEl.style.display = "block";
-        measTempPopoverEl.scrollTop = 0;
-        const cardW = measTempPopoverEl.offsetWidth || 360;
-        const cardH = Math.min(measTempPopoverEl.offsetHeight || 210, window.innerHeight - 20);
-        let top = clientY - cardH - 14;
-        if (top < 10) top = clientY + 16;
-        clampPopoverToViewport(measTempPopoverEl, clientX - cardW / 2, top, 10);
+        if (!wasOpen) {
+          measTempPopoverEl.scrollTop = 0;
+          const cardW = measTempPopoverEl.offsetWidth || 360;
+          const cardH = Math.min(measTempPopoverEl.offsetHeight || 210, window.innerHeight - 20);
+          let top = clientY - cardH - 14;
+          if (top < 10) top = clientY + 16;
+          clampPopoverToViewport(measTempPopoverEl, clientX - cardW / 2, top, 10);
+        }
       }
 
       if (measTempPopoverEl) {
@@ -9610,13 +9670,16 @@
         cancelHideSafe350Popover();
         if (!safe350PopoverEl) return;
 
+        const wasOpen = (safe350PopoverEl.style.display === "block");
         safe350PopoverEl.style.display = "block";
-        safe350PopoverEl.scrollTop = 0;
-        const cardW = safe350PopoverEl.offsetWidth || 365;
-        const cardH = Math.min(safe350PopoverEl.offsetHeight || 195, window.innerHeight - 20);
-        let top = clientY - cardH - 14;
-        if (top < 10) top = clientY + 16;
-        clampPopoverToViewport(safe350PopoverEl, clientX - cardW / 2, top, 10);
+        if (!wasOpen) {
+          safe350PopoverEl.scrollTop = 0;
+          const cardW = safe350PopoverEl.offsetWidth || 365;
+          const cardH = Math.min(safe350PopoverEl.offsetHeight || 195, window.innerHeight - 20);
+          let top = clientY - cardH - 14;
+          if (top < 10) top = clientY + 16;
+          clampPopoverToViewport(safe350PopoverEl, clientX - cardW / 2, top, 10);
+        }
       }
 
       if (safe350PopoverEl) {
@@ -9728,17 +9791,20 @@
           zeffStatsEl.innerHTML = `Year ${Math.round(year)}: Escape Level ≈ <strong style="color: #ef4444;">${Math.round(zeffM).toLocaleString()} m</strong> (${(zeffM / 1000).toFixed(2)} km) · ${sign}${deltaZ} m vs. 1750`;
         }
 
+        const wasOpen = (zeffPopoverEl.style.display === "block");
         zeffPopoverEl.style.display = "block";
-        zeffPopoverEl.scrollTop = 0;
-        const cardW = zeffPopoverEl.offsetWidth || 365;
-        const cardH = Math.min(zeffPopoverEl.offsetHeight || 195, window.innerHeight - 20);
-        const r = anchorRect || (zeffBriefTooltipEl ? zeffBriefTooltipEl.getBoundingClientRect() : null);
-        const left = r ? (r.left + r.width / 2 - cardW / 2) : (lastZeffData.clientX - cardW / 2);
-        let top = r ? (r.top - cardH - 4) : (lastZeffData.clientY - cardH - 14);
-        if (top < 10) {
-          top = r ? (r.bottom + 4) : (lastZeffData.clientY + 16);
+        if (!wasOpen) {
+          zeffPopoverEl.scrollTop = 0;
+          const cardW = zeffPopoverEl.offsetWidth || 365;
+          const cardH = Math.min(zeffPopoverEl.offsetHeight || 195, window.innerHeight - 20);
+          const r = anchorRect || (zeffBriefTooltipEl ? zeffBriefTooltipEl.getBoundingClientRect() : null);
+          const left = r ? (r.left + r.width / 2 - cardW / 2) : (lastZeffData.clientX - cardW / 2);
+          let top = r ? (r.top - cardH - 4) : (lastZeffData.clientY - cardH - 14);
+          if (top < 10) {
+            top = r ? (r.bottom + 4) : (lastZeffData.clientY + 16);
+          }
+          clampPopoverToViewport(zeffPopoverEl, left, top, 10);
         }
-        clampPopoverToViewport(zeffPopoverEl, left, top, 10);
       }
 
       if (zeffBriefTooltipEl) {
@@ -9993,26 +10059,31 @@
         currentTpCrossYr = crossYr;
         const targetIdx = typeof preferredIdx === "number" ? preferredIdx : (activeTpIndexByThreshold[key] || 0);
 
-        if (activeTpGroupKey !== key || activeTpIndexByThreshold[key] !== targetIdx || tpCardEl.style.display !== "block") {
+        const wasOpen = (tpCardEl.style.display === "block");
+        const contentChanged = (!wasOpen || activeTpGroupKey !== key || activeTpIndexByThreshold[key] !== targetIdx);
+        if (contentChanged) {
           activeTpGroupKey = key;
           renderTippingPointCardContent(grp, targetIdx);
         }
 
         tpCardYearEl.textContent = `Reached: ~${Math.round(crossYr)} CE`;
         tpCardEl.style.display = "block";
-        tpCardEl.scrollTop = 0;
 
-        const vw = window.innerWidth;
-        const vh = window.innerHeight;
-        const cardW = Math.min(350, vw - 20);
-        const cardH = Math.min(tpCardEl.offsetHeight || 310, vh - 20);
+        if (contentChanged) {
+          tpCardEl.scrollTop = 0;
+          const vv = window.visualViewport;
+          const vw = vv ? Math.min(window.innerWidth, vv.width) : window.innerWidth;
+          const vh = vv ? Math.min(window.innerHeight, vv.height) : window.innerHeight;
+          const cardW = Math.min(350, vw - 20);
+          const cardH = Math.min(tpCardEl.offsetHeight || 310, vh - 20);
 
-        const left = vw < 600 ? ((vw - cardW) / 2) : (anchorViewportX - cardW / 2);
-        let top = anchorViewportY - cardH - 14;
-        if (top < 10) {
-          top = anchorViewportY + 22;
+          const left = vw < 600 ? ((vw - cardW) / 2) : (anchorViewportX - cardW / 2);
+          let top = anchorViewportY - cardH - 14;
+          if (top < 10) {
+            top = anchorViewportY + 22;
+          }
+          clampPopoverToViewport(tpCardEl, left, top, 10);
         }
-        clampPopoverToViewport(tpCardEl, left, top, 10);
       }
 
       function cancelHideTippingPointCard() {
@@ -10050,6 +10121,20 @@
         cancelHideTippingPointCard();
         tpCardEl.style.display = "none";
         activeTpGroupKey = null;
+      });
+      const tpGuideLinkBtn = document.getElementById("tpGuideLinkBtn");
+      if (tpGuideLinkBtn) {
+        tpGuideLinkBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (typeof openGuideToTippingDatesSection === "function") {
+            openGuideToTippingDatesSection();
+          }
+        });
+      }
+      [tpCardEl, measTempPopoverEl, safe350PopoverEl, zeffPopoverEl].forEach(pop => {
+        if (!pop) return;
+        pop.addEventListener("touchstart", (e) => { e.stopPropagation(); }, { passive: true });
+        pop.addEventListener("touchmove", (e) => { e.stopPropagation(); }, { passive: true });
       });
       document.addEventListener("mousedown", e => {
         if (sfPopoverEl && sfPopoverEl.style.display !== "none" && sfPopoverEl.style.display !== "" && !sfPopoverEl.contains(e.target)) {
@@ -19640,6 +19725,22 @@
           }
         }, 80);
       }
+
+      function openGuideToTippingDatesSection() {
+        if (tpCardEl) tpCardEl.style.display = "none";
+        tpCardPinned = false;
+        tpHoveringCard = false;
+        activeTpGroupKey = null;
+        if (modalOverlay) modalOverlay.style.display = "flex";
+        setDocPage("page-ebm");
+        setTimeout(() => {
+          const targetSec = document.getElementById("sec-tipping-point-dates");
+          if (targetSec) {
+            targetSec.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }, 80);
+      }
+      window.openGuideToTippingDatesSection = openGuideToTippingDatesSection;
 
       function openGuideTo350Section() {
         if (safe350PopoverEl) safe350PopoverEl.style.display = "none";

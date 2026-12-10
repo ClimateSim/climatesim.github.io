@@ -117,11 +117,11 @@
       desc: "Simulate CO₂ emissions or drawdown from -3.0 to +4.0 ppm/yr and inspect radiative forcing & warming."
     },
     {
-      title: "Climate Tipping Points (Greenland, AMOC, Permafrost, Amazon)",
-      page: "Warming Simulator",
+      title: "Climate Tipping Points (Greenland, AMOC, Permafrost, Amazon) & How Dates Are Calculated",
+      page: "Warming Simulator & Guide",
       url: "index.html#WarmingSim",
-      tags: "tipping points greenland ice sheet west antarctica amoc permafrost amazon rainforest boreal tundra coral reefs",
-      desc: "Peer-reviewed temperature thresholds and feedback loops on the 500-year warming curve."
+      tags: "tipping points greenland ice sheet west antarctica amoc permafrost amazon rainforest boreal tundra coral reefs crossing year date armstrong mckay 2022 1850 1900 baseline",
+      desc: "Peer-reviewed temperature thresholds on the 500-year warming curve plus Guide Page 3 explanation of how dynamic crossing dates are calculated."
     },
     {
       title: "1-Million-Year Paleoclimate Comparison (500-Year Warming Rate)",
