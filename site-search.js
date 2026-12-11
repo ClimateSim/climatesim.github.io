@@ -68,9 +68,16 @@
       desc: "Standalone plain-English guide explaining why our planet is warming and practical pathways to restore balance."
     },
     {
-      title: "UK Met Office Forecasts 2027 Hottest Year on Record (~+1.7°C) & Carbon Majors Record 35 Gt CO₂",
+      title: "UK Energy Resilience Strategy, Scottish Peatlands, Heat Pump Surge & IMO/IPCC Talks (11 Dec 2026)",
       page: "Climate News",
       url: "news.html",
+      tags: "uk energy resilience strategy desnz scotland peatland rspb heat pump boiler upgrade scheme 13000 imo shipping talks collapse ipcc rhs figs warming gardens",
+      desc: "Dec 10–11, 2026 dispatches: UK Energy Resilience Strategy, RSPB Scottish peatlands, surging UK heat pump grants, IMO/IPCC talks stalemate, and RHS climate gardening."
+    },
+    {
+      title: "UK Met Office Forecasts 2027 Hottest Year on Record (~+1.7°C) & Carbon Majors Record 35 Gt CO₂",
+      page: "Climate News Archive",
+      url: "news_archive/2026-12-10.html",
       tags: "met office 2027 hottest year record 1.7c el nino carbon majors influencemap 35 gt co2 coal gas 2025 new zealand high court unlawful emissions plan",
       desc: "Dec 9–10, 2026 dispatches: Met Office ~+1.7°C 2027 forecast, fossil majors hitting record 35 Gt CO₂ (gas +10%+, coal +7%), and NZ High Court net-zero ruling."
     },
@@ -911,7 +918,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = "site-search-index.js?v=7.10.77";
+    s.src = "site-search-index.js?v=7.10.78";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {
