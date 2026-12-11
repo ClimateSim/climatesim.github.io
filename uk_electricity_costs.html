@@ -673,7 +673,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">⚡ UK Power Market &amp; Grid Physics</span>
-          <span class="version-tag">v7.10.85</span>
+          <span class="version-tag">v7.10.86</span>
         </div>
         <nav class="nav-links-row" aria-label="Site navigation">
           <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
@@ -749,26 +749,27 @@
                   fill="rgba(244, 63, 94, 0.13)" stroke="#f43f5e" stroke-width="2" />
 
             <!-- Wind Turbines in Scotland -->
-            <g transform="translate(178, 82)">
-              <line x1="0" y1="0" x2="0" y2="34" stroke="#94a3b8" stroke-width="2.5" />
+            <g transform="translate(174, 62)">
+              <line x1="0" y1="0" x2="0" y2="26" stroke="#94a3b8" stroke-width="2.3" />
               <g class="turbine-blades" id="svgTurbine1">
-                <path d="M0,0 L-3,-20 L3,-20 Z" fill="#34d399" />
-                <path d="M0,0 L18,8 L15,13 Z" fill="#34d399" />
-                <path d="M0,0 L-18,8 L-15,13 Z" fill="#34d399" />
-                <circle cx="0" cy="0" r="3" fill="#fff" />
+                <path d="M0,0 L-2.6,-16 L2.6,-16 Z" fill="#34d399" />
+                <path d="M0,0 L14,6.5 L12,10.5 Z" fill="#34d399" />
+                <path d="M0,0 L-14,6.5 L-12,10.5 Z" fill="#34d399" />
+                <circle cx="0" cy="0" r="2.6" fill="#fff" />
               </g>
             </g>
-            <g transform="translate(222, 102)">
-              <line x1="0" y1="0" x2="0" y2="30" stroke="#94a3b8" stroke-width="2.2" />
+            <g transform="translate(216, 76)">
+              <line x1="0" y1="0" x2="0" y2="24" stroke="#94a3b8" stroke-width="2" />
               <g class="turbine-blades" id="svgTurbine2">
-                <path d="M0,0 L-2.5,-17 L2.5,-17 Z" fill="#38bdf8" />
-                <path d="M0,0 L15,7 L12,11 Z" fill="#38bdf8" />
-                <path d="M0,0 L-15,7 L-12,11 Z" fill="#38bdf8" />
-                <circle cx="0" cy="0" r="2.5" fill="#fff" />
+                <path d="M0,0 L-2.2,-14 L2.2,-14 Z" fill="#38bdf8" />
+                <path d="M0,0 L12.5,5.5 L10.5,9 Z" fill="#38bdf8" />
+                <path d="M0,0 L-12.5,5.5 L-10.5,9 Z" fill="#38bdf8" />
+                <circle cx="0" cy="0" r="2.2" fill="#fff" />
               </g>
             </g>
-            <!-- Scotland Wind Generation Label (Inside Scotland) -->
-            <text x="198" y="155" fill="#34d399" font-size="10" font-weight="800" font-family="monospace" text-anchor="middle" id="svgMapNorthWind">💨 Wind: -- GW</text>
+            <!-- Scotland Wind Generation & Curtailment Readouts (Centered Inside Scotland) -->
+            <text x="194" y="122" fill="#34d399" font-size="9.5" font-weight="800" font-family="monospace" text-anchor="middle" id="svgMapNorthWind">💨 Wind: -- GW</text>
+            <text x="194" y="137" fill="#fbbf24" font-size="8.6" font-weight="800" font-family="monospace" text-anchor="middle" id="svgMapNorthCurtail">Curtail: -- GW</text>
 
             <!-- GB Total Demand Readout (Centered Inside Middle UK Segment) -->
             <g text-anchor="middle">
@@ -1050,7 +1051,7 @@
         Live regional data via <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">NESO / National Energy System Operator Carbon Intensity API</a>. Bill structure calibrated to Ofgem Default Tariff Cap &amp; NESO constraint benchmarks.
       </div>
       <div>
-        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.85</strong></span>
+        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.86</strong></span>
       </div>
     </footer>
 
@@ -1441,6 +1442,17 @@
 
         const mapNorthWindEl = document.getElementById("svgMapNorthWind");
         if (mapNorthWindEl) mapNorthWindEl.textContent = `💨 Wind: ${gbW.toFixed(1)} GW`;
+        const mapNorthCurtailEl = document.getElementById("svgMapNorthCurtail");
+        if (mapNorthCurtailEl) {
+          const curtailGw = Math.max(0, nGen - nDem - state.pipeLimitGw);
+          if (curtailGw >= 0.1) {
+            mapNorthCurtailEl.textContent = `⛔ Curtail: ~${curtailGw.toFixed(1)} GW`;
+            mapNorthCurtailEl.setAttribute("fill", "#fbbf24");
+          } else {
+            mapNorthCurtailEl.textContent = `✓ Curtail: 0.0 GW`;
+            mapNorthCurtailEl.setAttribute("fill", state.eglOpen ? "#34d399" : "#94a3b8");
+          }
+        }
         const mapGbDemEl = document.getElementById("svgMapGbDemand");
         if (mapGbDemEl) mapGbDemEl.textContent = `${gbTot.toFixed(1)} GW`;
         const mapDemSubEl = document.getElementById("svgMapDemandSub");
@@ -1853,6 +1865,6 @@
       });
     }
   </script>
-  <script src="site-search.js?v=7.10.85" defer></script>
+  <script src="site-search.js?v=7.10.86" defer></script>
 </body>
 </html>
