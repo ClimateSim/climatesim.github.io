@@ -68,6 +68,13 @@
       desc: "Standalone plain-English guide explaining why our planet is warming and practical pathways to restore balance."
     },
     {
+      title: "China Is Past Peak Oil Demand (2025 Peak, ~8% Drop in 2026), Top Refiner Sinopec Says",
+      page: "Climate News",
+      url: "news.html#china-peak-oil-sinopec-2026",
+      tags: "china peak oil demand sinopec edri 2025 2026 8 percent drop ev electric vehicles nev gasoline diesel oilprice",
+      desc: "Dec 2026 Sinopec Economics & Development Research Institute outlook: China's oil demand peaked in 2025 (~5 years early) and fell ~8% in 2026 as EVs displace petrol and diesel."
+    },
+    {
       title: "UK Energy Resilience Strategy, Scottish Peatlands, Heat Pump Surge & IMO/IPCC Talks (11 Dec 2026)",
       page: "Climate News",
       url: "news.html",
@@ -527,6 +534,10 @@
     .cs-hamburger-btn[aria-expanded="true"]::after {
       opacity: 0 !important;
     }
+    header, .header-bar {
+      position: relative;
+      z-index: 1200;
+    }
     .cs-hamburger-btn:hover, .cs-hamburger-btn[aria-expanded="true"] {
       background: rgba(56, 189, 248, 0.18);
       border-color: #38bdf8;
@@ -918,7 +929,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = "site-search-index.js?v=7.10.82";
+    s.src = "site-search-index.js?v=7.10.83";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {
