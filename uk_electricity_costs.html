@@ -938,6 +938,10 @@
       margin-bottom: 9px;
       font-size: 0.82rem;
     }
+    .desktop-only-label { display: inline; }
+    @media (max-width: 768px) {
+      .desktop-only-label { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -948,7 +952,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">⚡ UK Power Market &amp; Grid Physics</span>
-          <span class="version-tag">v7.10.104</span>
+          <span class="version-tag">v7.10.105</span>
         </div>
         <nav class="nav-links-row" aria-label="Site navigation">
           <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
@@ -1399,6 +1403,7 @@
                 <path d="M 404,506 L 390,488" />
               </g>
               <!-- Animated supply flow streams (flow from hub -> GB coast; speed scales with live GW) -->
+              <path data-hub-cable="onshore-scotland" d="M 130,115 L 194,142" stroke="#34d399" stroke-width="2.6" class="supply-flow-anim" />
               <path data-hub-cable="offshore-moray" d="M 314,66 L 266,92" stroke="#34d399" stroke-width="2.6" class="supply-flow-anim" />
               <path data-hub-cable="offshore-forth" d="M 322,152 L 280,174" stroke="#34d399" stroke-width="2.6" class="supply-flow-anim" />
               <path data-hub-cable="offshore-dogger" d="M 366,264 L 318,266 M 366,278 L 348,316" stroke="#34d399" stroke-width="2.8" class="supply-flow-anim" />
@@ -1518,18 +1523,25 @@
 
             <!-- REGIONAL CLEAN ENERGY SOURCE HUBS (OFFSHORE WIND, NUCLEAR, SOLAR BELTS, HYDRO, BIOMASS) -->
             <g id="gbCleanSourceHubs">
+              <!-- 0. Onshore Wind: Scotland Fleet (~10.5 GW) -->
+              <g class="gb-source-hub" data-hub-id="onshore-scotland" tabindex="0" role="button" aria-label="Scottish Onshore Wind Fleet (~10.5 GW)">
+                <rect x="6" y="96" width="124" height="38" rx="7" fill="rgba(6, 30, 32, 0.95)" stroke="#10b981" stroke-width="1.6" />
+                <text x="68" y="110" fill="#6ee7b7" font-size="7.6" font-weight="800" font-family="monospace" text-anchor="middle">💨 SCOTLAND ONSHORE</text>
+                <text x="68" y="124" fill="#ffffff" font-size="8.2" font-weight="900" font-family="monospace" text-anchor="middle" data-hub-val="onshore-scotland">~10.5 GW cap</text>
+              </g>
+
               <!-- 1. Offshore Wind: Moray Firth & NE Scotland -->
               <g class="gb-source-hub" data-hub-id="offshore-moray" tabindex="0" role="button" aria-label="Moray Firth and NE Scotland Offshore Wind">
-                <rect x="314" y="44" width="122" height="36" rx="7" fill="rgba(6, 30, 32, 0.94)" stroke="#10b981" stroke-width="1.5" />
-                <text x="375" y="57" fill="#6ee7b7" font-size="7.8" font-weight="800" font-family="monospace" text-anchor="middle">💨 MORAY &amp; NE SCOT</text>
-                <text x="375" y="71" fill="#ffffff" font-size="8.2" font-weight="800" font-family="monospace" text-anchor="middle" data-hub-val="offshore-moray">~3.5 GW offshore</text>
+                <rect x="308" y="44" width="142" height="36" rx="7" fill="rgba(6, 30, 32, 0.94)" stroke="#10b981" stroke-width="1.5" />
+                <text x="379" y="57" fill="#6ee7b7" font-size="7.4" font-weight="800" font-family="monospace" text-anchor="middle">💨 MORAY &amp; NE<tspan class="desktop-only-label"> OFFSHORE</tspan></text>
+                <text x="379" y="71" fill="#ffffff" font-size="8.2" font-weight="800" font-family="monospace" text-anchor="middle" data-hub-val="offshore-moray">~3.5 GW</text>
               </g>
 
               <!-- 2. Offshore Wind: Firth of Forth & Berwick -->
               <g class="gb-source-hub" data-hub-id="offshore-forth" tabindex="0" role="button" aria-label="Firth of Forth Offshore Wind">
-                <rect x="322" y="132" width="118" height="36" rx="7" fill="rgba(6, 30, 32, 0.94)" stroke="#10b981" stroke-width="1.5" />
-                <text x="381" y="145" fill="#6ee7b7" font-size="7.8" font-weight="800" font-family="monospace" text-anchor="middle">💨 FIRTH OF FORTH</text>
-                <text x="381" y="159" fill="#ffffff" font-size="8.2" font-weight="800" font-family="monospace" text-anchor="middle" data-hub-val="offshore-forth">~2.5 GW offshore</text>
+                <rect x="314" y="132" width="140" height="36" rx="7" fill="rgba(6, 30, 32, 0.94)" stroke="#10b981" stroke-width="1.5" />
+                <text x="384" y="145" fill="#6ee7b7" font-size="7.4" font-weight="800" font-family="monospace" text-anchor="middle">💨 FIRTH OF FORTH<tspan class="desktop-only-label"> OFFSHORE</tspan></text>
+                <text x="384" y="159" fill="#ffffff" font-size="8.2" font-weight="800" font-family="monospace" text-anchor="middle" data-hub-val="offshore-forth">~2.5 GW</text>
               </g>
 
               <!-- 3. Offshore Wind: Dogger Bank & Humber (UK's Largest Cluster) -->
@@ -1682,7 +1694,7 @@
         Live regional data via <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">NESO / National Energy System Operator Carbon Intensity API</a>. Bill structure calibrated to Ofgem Default Tariff Cap &amp; NESO constraint benchmarks.
       </div>
       <div>
-        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.104</strong></span>
+        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.105</strong></span>
       </div>
     </footer>
 
@@ -2372,6 +2384,15 @@
       }
 
       const GB_CLEAN_HUBS = {
+        "onshore-scotland": {
+          name: "💨 Scottish Onshore Wind Fleet",
+          type: "Onshore Wind · Highlands, Southern Uplands & Islands",
+          color: "#34d399",
+          capGw: 10.5,
+          kind: "wind",
+          regionIds: [1, 2],
+          detail: "Over 10 GW of operational onshore wind across Scotland—including Whitelee, Clyde, Viking (Shetland), Stronelairg, and Highland/Borders wind farms—combining with ~6 GW of offshore zones for ~16.5 GW total Scottish wind capacity."
+        },
         "offshore-moray": {
           name: "💨 Moray Firth & NE Scotland Offshore Wind",
           type: "Offshore Wind Zone · North Sea",
@@ -3210,6 +3231,6 @@
       });
     }
   </script>
-  <script src="site-search.js?v=7.10.104" defer></script>
+  <script src="site-search.js?v=7.10.105" defer></script>
 </body>
 </html>
