@@ -190,6 +190,38 @@
       gap: 8px;
     }
 
+    /* Collapsible Cards (Panels 3–5 default hidden, expandable on clicking heading) */
+    .collapsible-card .card-header {
+      cursor: pointer;
+      user-select: none;
+      align-items: center;
+      transition: border-color 0.15s ease;
+    }
+    .collapsible-card .card-header:hover .card-title {
+      color: #7dd3fc;
+    }
+    .collapsible-card.is-collapsed .card-header {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom-color: transparent;
+    }
+    .collapsible-card.is-collapsed .collapsible-card-body,
+    .collapsible-card.is-collapsed .collapse-hide-when-closed {
+      display: none !important;
+    }
+    .collapse-hint {
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .live-pill {
       display: inline-flex;
       align-items: center;
@@ -844,7 +876,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">⚡ UK Power Market &amp; Grid Physics</span>
-          <span class="version-tag">v7.10.99</span>
+          <span class="version-tag">v7.10.100</span>
         </div>
         <nav class="nav-links-row" aria-label="Site navigation">
           <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
@@ -1169,20 +1201,24 @@
     </div>
 
     <!-- INTERNATIONAL STACKED BAR CHART: UK VS NEXT 6 MOST EXPENSIVE COUNTRIES -->
-    <section class="card" aria-label="International Household Electricity Price Components Comparison">
-      <div class="card-header">
+    <section class="card collapsible-card is-collapsed" id="intl-price-comparison" aria-label="International Household Electricity Price Components Comparison">
+      <div class="card-header" role="button" tabindex="0" aria-expanded="false">
         <div>
           <div class="card-title"><span>📊</span> UK vs. Top 6 Most Expensive &amp; Bottom 3 Cheapest EU Countries</div>
-          <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 3px;">
+          <p class="collapse-hide-when-closed" style="font-size: 0.78rem; color: var(--text-muted); margin-top: 3px;">
             All-in domestic electricity price per kWh (including amortised standing charges) split into Eurostat/Ofgem supply components. Tap or hover any country bar for exact figures.
           </p>
         </div>
-        <div class="scenario-bar" style="margin-bottom: 0;" role="group" aria-label="Unit toggle">
-          <button type="button" class="scenario-btn active" id="btnUnitPence" data-unit="p">p / kWh (GBP)</button>
-          <button type="button" class="scenario-btn" id="btnUnitEuro" data-unit="eur">€c / kWh (EUR)</button>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <div class="scenario-bar collapse-hide-when-closed" style="margin-bottom: 0;" role="group" aria-label="Unit toggle">
+            <button type="button" class="scenario-btn active" id="btnUnitPence" data-unit="p">p / kWh (GBP)</button>
+            <button type="button" class="scenario-btn" id="btnUnitEuro" data-unit="eur">€c / kWh (EUR)</button>
+          </div>
+          <span class="collapse-hint" aria-hidden="true">▸ Expand</span>
         </div>
       </div>
 
+      <div class="collapsible-card-body">
       <div class="intl-legend">
         <span class="intl-legend-item"><span class="intl-dot" style="background: #f43f5e;"></span> Energy &amp; Supply (Wholesale + Retail Margin)</span>
         <span class="intl-legend-item"><span class="intl-dot" style="background: #38bdf8;"></span> Network Costs (Transmission &amp; Distribution)</span>
@@ -1201,17 +1237,22 @@
       <p style="font-size: 0.74rem; color: var(--text-muted); margin-top: 10px; line-height: 1.45;">
         <strong>Footnote:</strong> This chart compares the <strong>United Kingdom</strong> (Ofgem Default Tariff Cap) against the <strong>top six most expensive</strong> (Germany, Belgium, Denmark, Ireland, Czechia, Italy) and <strong>bottom three cheapest</strong> (Bulgaria, Malta, Hungary) EU-27 countries in Eurostat's 2025 Band DC dataset (<code>nrg_pc_204_c</code>, 2,500–4,999 kWh/yr, including amortised standing charges; converted at £0.84 = €1). <em>*Ireland's net total reflects temporary government household electricity credits (~4.0p/kWh).</em>
       </p>
+      </div>
     </section>
 
     <!-- REGIONAL LIVE SNAPSHOT (14-REGION INTERACTIVE GB MAP) -->
-    <section class="card" id="gb-regional-map" aria-label="Live GB Regional Generation Mix Map">
-      <div class="card-header">
+    <section class="card collapsible-card is-collapsed" id="gb-regional-map" aria-label="Live GB Regional Generation Mix Map">
+      <div class="card-header" role="button" tabindex="0" aria-expanded="false">
         <div class="card-title"><span>🗺️</span> Live Great Britain Regional Mix Map (14 DNO Regions · North → South)</div>
-        <span style="font-size: 0.76rem; color: var(--text-muted);" id="regionalTimestamp">
-          <a href="https://www.neso.energy/data-portal/regional-carbon-intensity-forecast" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">Source: NESO Carbon Intensity API ↗</a>
-        </span>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <span class="collapse-hide-when-closed" style="font-size: 0.76rem; color: var(--text-muted);" id="regionalTimestamp">
+            <a href="https://www.neso.energy/data-portal/regional-carbon-intensity-forecast" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">Source: NESO Carbon Intensity API ↗</a>
+          </span>
+          <span class="collapse-hint" aria-hidden="true">▸ Expand</span>
+        </div>
       </div>
 
+      <div class="collapsible-card-body">
       <div class="regional-map-layout">
         <!-- Left: Interactive 14-Region Great Britain Choropleth Map -->
         <div class="regional-map-panel">
@@ -1364,13 +1405,16 @@
           </div>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- WHY ELECTRICITY COSTS WHAT IT DOES -->
-    <section class="card" aria-label="Structural Drivers of UK Electricity Prices">
-      <div class="card-header">
+    <section class="card collapsible-card is-collapsed" id="why-gas-prices" aria-label="Structural Drivers of UK Electricity Prices">
+      <div class="card-header" role="button" tabindex="0" aria-expanded="false">
         <div class="card-title"><span>🔍</span> Why Wind-Rich Britain Still Pays High Gas-Linked Prices</div>
+        <span class="collapse-hint" aria-hidden="true">▸ Expand</span>
       </div>
+      <div class="collapsible-card-body">
       <div class="insight-grid">
         <div class="insight-box" style="border-top: 3px solid var(--rose);">
           <h3>🔥 1. National Marginal Pricing</h3>
@@ -1388,6 +1432,7 @@
           <h3>🚢 4. Eastern Green Link HVDC Relief</h3>
           <p>Four subsea HVDC "electricity motorways" (<strong>EGL1–EGL4</strong>, 2 GW each) are under construction down the North Sea coast from Torness, Peterhead, and Aberdeen to Yorkshire and Lincolnshire—expanding North–South capacity to ~15+ GW by the early 2030s and slashing wind curtailment.</p>
         </div>
+      </div>
       </div>
     </section>
 
@@ -1410,7 +1455,7 @@
         Live regional data via <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">NESO / National Energy System Operator Carbon Intensity API</a>. Bill structure calibrated to Ofgem Default Tariff Cap &amp; NESO constraint benchmarks.
       </div>
       <div>
-        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.99</strong></span>
+        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.100</strong></span>
       </div>
     </footer>
 
@@ -2509,8 +2554,47 @@
     </div>
   </div>
 
-  <!-- PWA Service Worker Registration -->
+  <!-- Collapsible Panels & PWA Service Worker Registration -->
   <script>
+    (function initCollapsibleCards() {
+      function setCardExpanded(card, expanded) {
+        if (!card) return;
+        card.classList.toggle('is-collapsed', !expanded);
+        const header = card.querySelector(':scope > .card-header');
+        if (header) header.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        const hint = card.querySelector(':scope > .card-header .collapse-hint');
+        if (hint) hint.textContent = expanded ? '▾ Collapse' : '▸ Expand';
+      }
+
+      document.querySelectorAll('.collapsible-card').forEach(card => {
+        const header = card.querySelector(':scope > .card-header');
+        if (!header) return;
+        const toggle = () => setCardExpanded(card, card.classList.contains('is-collapsed'));
+        header.addEventListener('click', (e) => {
+          if (e.target.closest('a, button')) return;
+          toggle();
+        });
+        header.addEventListener('keydown', (e) => {
+          if (e.target.closest('a, button')) return;
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggle();
+          }
+        });
+      });
+
+      function expandHashTarget() {
+        const hashId = (window.location.hash || '').replace(/^#/, '');
+        if (!hashId) return;
+        const target = document.getElementById(hashId);
+        if (!target) return;
+        const card = target.classList.contains('collapsible-card') ? target : target.closest('.collapsible-card');
+        if (card) setCardExpanded(card, true);
+      }
+      expandHashTarget();
+      window.addEventListener('hashchange', expandHashTarget);
+    })();
+
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(err => {
@@ -2519,6 +2603,6 @@
       });
     }
   </script>
-  <script src="site-search.js?v=7.10.99" defer></script>
+  <script src="site-search.js?v=7.10.100" defer></script>
 </body>
 </html>
