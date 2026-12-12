@@ -673,7 +673,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">⚡ UK Power Market &amp; Grid Physics</span>
-          <span class="version-tag">v7.10.93</span>
+          <span class="version-tag">v7.10.94</span>
         </div>
         <nav class="nav-links-row" aria-label="Site navigation">
           <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
@@ -1067,7 +1067,7 @@
         Live regional data via <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">NESO / National Energy System Operator Carbon Intensity API</a>. Bill structure calibrated to Ofgem Default Tariff Cap &amp; NESO constraint benchmarks.
       </div>
       <div>
-        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.93</strong></span>
+        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.94</strong></span>
       </div>
     </footer>
 
@@ -1446,7 +1446,7 @@
 
       function renderDiagramState(state) {
         document.getElementById("svgNorthWind").textContent = `${Math.round(state.northWind)}% Wind`;
-        document.getElementById("svgNorthSub").textContent = `Intensity: ${Math.round(state.northIntensity)} g CO₂/kWh`;
+        document.getElementById("svgNorthSub").textContent = `Of Scot mix · ${Math.round(state.northIntensity)} g CO₂/kWh`;
 
         const gbTot = state.gbTotalGw ?? 35.0;
         const gbW = state.gbWindGw ?? (gbTot * (state.gbWind / 100));
@@ -1505,7 +1505,7 @@
         document.getElementById("svgNorthCurtail").setAttribute("fill", isBottlenecked ? "#fbbf24" : (isReverseFlow ? "#fda4af" : "#34d399"));
 
         document.getElementById("svgSouthGas").textContent = `${Math.round(state.southGas)}% Gas`;
-        document.getElementById("svgSouthSub").textContent = `Intensity: ${Math.round(state.southIntensity)} g CO₂/kWh`;
+        document.getElementById("svgSouthSub").textContent = `Of South mix · ${Math.round(state.southIntensity)} g CO₂/kWh`;
         document.getElementById("svgSouthOther").textContent = `Wind + Nuc + Imp: ${Math.round(state.southOther)}%`;
 
         const pipeBadgeEl = document.getElementById("svgPipeFlowBadge");
@@ -1533,8 +1533,8 @@
             ? `REVERSE (${flowSign}${Math.abs(pipeFlowGw).toFixed(1)} GW → Scot)`
             : (isBottlenecked ? "PIPE FULL → Gas runs in South" : `Flow: +${pipeFlowGw.toFixed(1)} / ${state.pipeLimitGw.toFixed(1)} GW (open)`));
         document.getElementById("svgPipeCost").textContent = state.eglOpen
-          ? "Est. Rate: ~£1.5M/day (-70%)"
-          : (isBottlenecked ? "Est. Rate: ~£8–£14M/day" : (isReverseFlow ? "Est. Rate: ~£0M/day (no wind surplus)" : "Est. Rate: ~£0–£1M/day (headroom)"));
+          ? "Post-EGL: ~£1.5M/day"
+          : (isBottlenecked ? "Est. Rate: ~£8–£14M/day" : (isReverseFlow ? "Est. Rate: ~£0M/day" : "Est. Rate: ~£0–£1M/day"));
         const curtailAnnualEl = document.getElementById("svgCurtailAnnual");
         if (curtailAnnualEl) {
           curtailAnnualEl.textContent = state.eglOpen
@@ -1963,6 +1963,6 @@
       });
     }
   </script>
-  <script src="site-search.js?v=7.10.93" defer></script>
+  <script src="site-search.js?v=7.10.94" defer></script>
 </body>
 </html>
