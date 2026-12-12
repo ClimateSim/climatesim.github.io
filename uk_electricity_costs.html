@@ -952,7 +952,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">⚡ UK Power Market &amp; Grid Physics</span>
-          <span class="version-tag">v7.10.105</span>
+          <span class="version-tag">v7.10.106</span>
         </div>
         <nav class="nav-links-row" aria-label="Site navigation">
           <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
@@ -1404,6 +1404,9 @@
               </g>
               <!-- Animated supply flow streams (flow from hub -> GB coast; speed scales with live GW) -->
               <path data-hub-cable="onshore-scotland" d="M 130,115 L 194,142" stroke="#34d399" stroke-width="2.6" class="supply-flow-anim" />
+              <path data-hub-cable="onshore-ni" d="M 130,201 L 160,204" stroke="#a855f7" stroke-width="2.2" class="supply-flow-anim" />
+              <path data-hub-cable="onshore-england" d="M 356,211 L 292,248" stroke="#34d399" stroke-width="2.4" class="supply-flow-anim" />
+              <path data-hub-cable="onshore-wales" d="M 124,385 L 182,388" stroke="#34d399" stroke-width="2.4" class="supply-flow-anim" />
               <path data-hub-cable="offshore-moray" d="M 314,66 L 266,92" stroke="#34d399" stroke-width="2.6" class="supply-flow-anim" />
               <path data-hub-cable="offshore-forth" d="M 322,152 L 280,174" stroke="#34d399" stroke-width="2.6" class="supply-flow-anim" />
               <path data-hub-cable="offshore-dogger" d="M 366,264 L 318,266 M 366,278 L 348,316" stroke="#34d399" stroke-width="2.8" class="supply-flow-anim" />
@@ -1528,6 +1531,27 @@
                 <rect x="6" y="96" width="124" height="38" rx="7" fill="rgba(6, 30, 32, 0.95)" stroke="#10b981" stroke-width="1.6" />
                 <text x="68" y="110" fill="#6ee7b7" font-size="7.6" font-weight="800" font-family="monospace" text-anchor="middle">💨 SCOTLAND ONSHORE</text>
                 <text x="68" y="124" fill="#ffffff" font-size="8.2" font-weight="900" font-family="monospace" text-anchor="middle" data-hub-val="onshore-scotland">~10.5 GW cap</text>
+              </g>
+
+              <!-- 0b. Onshore Wind: Northern Ireland (~1.3 GW, All-Island Grid via Moyle) -->
+              <g class="gb-source-hub" data-hub-id="onshore-ni" tabindex="0" role="button" aria-label="Northern Ireland Onshore Wind (~1.3 GW, linked via Moyle interconnector)">
+                <rect x="6" y="182" width="124" height="38" rx="7" fill="rgba(22, 16, 40, 0.95)" stroke="#a855f7" stroke-width="1.4" />
+                <text x="68" y="196" fill="#d8b4fe" font-size="7.5" font-weight="800" font-family="monospace" text-anchor="middle">💨 N. IRELAND ONSHORE</text>
+                <text x="68" y="210" fill="#ffffff" font-size="8.1" font-weight="800" font-family="monospace" text-anchor="middle" data-hub-val="onshore-ni">~1.3 GW cap</text>
+              </g>
+
+              <!-- 0c. Onshore Wind: England (~3.1 GW) -->
+              <g class="gb-source-hub" data-hub-id="onshore-england" tabindex="0" role="button" aria-label="England Onshore Wind (~3.1 GW)">
+                <rect x="356" y="192" width="132" height="38" rx="7" fill="rgba(6, 30, 32, 0.95)" stroke="#10b981" stroke-width="1.5" />
+                <text x="422" y="206" fill="#6ee7b7" font-size="7.5" font-weight="800" font-family="monospace" text-anchor="middle">💨 ENGLAND ONSHORE</text>
+                <text x="422" y="220" fill="#ffffff" font-size="8.1" font-weight="800" font-family="monospace" text-anchor="middle" data-hub-val="onshore-england">~3.1 GW cap</text>
+              </g>
+
+              <!-- 0d. Onshore Wind: Wales (~1.4 GW) -->
+              <g class="gb-source-hub" data-hub-id="onshore-wales" tabindex="0" role="button" aria-label="Wales Onshore Wind (~1.4 GW)">
+                <rect x="6" y="366" width="118" height="38" rx="7" fill="rgba(6, 30, 32, 0.95)" stroke="#10b981" stroke-width="1.5" />
+                <text x="65" y="380" fill="#6ee7b7" font-size="7.5" font-weight="800" font-family="monospace" text-anchor="middle">💨 WALES ONSHORE</text>
+                <text x="65" y="394" fill="#ffffff" font-size="8.1" font-weight="800" font-family="monospace" text-anchor="middle" data-hub-val="onshore-wales">~1.4 GW cap</text>
               </g>
 
               <!-- 1. Offshore Wind: Moray Firth & NE Scotland -->
@@ -1694,7 +1718,7 @@
         Live regional data via <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">NESO / National Energy System Operator Carbon Intensity API</a>. Bill structure calibrated to Ofgem Default Tariff Cap &amp; NESO constraint benchmarks.
       </div>
       <div>
-        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.105</strong></span>
+        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.106</strong></span>
       </div>
     </footer>
 
@@ -2392,6 +2416,33 @@
           kind: "wind",
           regionIds: [1, 2],
           detail: "Over 10 GW of operational onshore wind across Scotland—including Whitelee, Clyde, Viking (Shetland), Stronelairg, and Highland/Borders wind farms—combining with ~6 GW of offshore zones for ~16.5 GW total Scottish wind capacity."
+        },
+        "onshore-ni": {
+          name: "💨 Northern Ireland Onshore Wind",
+          type: "Onshore Wind · All-Island Irish Grid (linked via 500 MW Moyle)",
+          color: "#d8b4fe",
+          capGw: 1.3,
+          kind: "wind",
+          regionIds: [2],
+          detail: "~1.3 GW of operational onshore wind across Co. Tyrone, Antrim, Fermanagh & Londonderry. Operates on the all-island Irish SEM grid and exchanges surplus wind with Scotland via the 500 MW Moyle subsea HVDC interconnector."
+        },
+        "onshore-england": {
+          name: "💨 England Onshore Wind Fleet",
+          type: "Onshore Wind · Pennines, Cumbria, Yorkshire & East Midlands",
+          color: "#34d399",
+          capGw: 3.1,
+          kind: "wind",
+          regionIds: [3, 4, 5, 9],
+          detail: "~3.1 GW of operational onshore wind across England (concentrated in Northern England, Cumbria, Yorkshire and East Midlands)—historically constrained by the 2015–2024 English planning ban, now lifted."
+        },
+        "onshore-wales": {
+          name: "💨 Wales Onshore Wind Fleet",
+          type: "Onshore Wind · Mid & South Wales Uplands",
+          color: "#34d399",
+          capGw: 1.4,
+          kind: "wind",
+          regionIds: [6, 7],
+          detail: "~1.4 GW of operational onshore wind across Wales—including Pen y Cymoedd (228 MW), Clocaenog Forest, and Brechfa Forest—supplying Welsh & West Midlands demand."
         },
         "offshore-moray": {
           name: "💨 Moray Firth & NE Scotland Offshore Wind",
@@ -3231,6 +3282,6 @@
       });
     }
   </script>
-  <script src="site-search.js?v=7.10.105" defer></script>
+  <script src="site-search.js?v=7.10.106" defer></script>
 </body>
 </html>
