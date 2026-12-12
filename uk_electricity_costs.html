@@ -437,15 +437,90 @@
     /* REGIONAL MAP, INSPECTOR & TABLE */
     .regional-renewables-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-      gap: 8px;
+      grid-template-columns: minmax(0, 1fr) minmax(175px, 215px);
+      gap: 10px;
+      align-items: stretch;
       margin-bottom: 12px;
     }
+    .ren-group-box {
+      background: rgba(16, 185, 129, 0.06);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ren-group-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+    }
+    .ren-group-title-wrap {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+    }
+    .ren-group-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #34d399;
+    }
+    .ren-group-total-val {
+      font-family: var(--font-mono);
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #6ee7b7;
+    }
+    .ren-sub-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .ren-nuclear-box {
+      background: rgba(56, 189, 248, 0.06);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+    .ren-nonren-tag {
+      font-size: 0.58rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      border-radius: 4px;
+      padding: 1px 5px;
+      width: fit-content;
+    }
+    @media (max-width: 780px) {
+      .regional-renewables-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .ren-sub-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
     .ren-source-chip {
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.82);
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 8px;
-      padding: 7px 10px;
+      padding: 7px 9px;
       display: flex;
       flex-direction: column;
       gap: 2px;
@@ -952,7 +1027,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">⚡ UK Power Market &amp; Grid Physics</span>
-          <span class="version-tag">v7.10.106</span>
+          <span class="version-tag">v7.10.107</span>
         </div>
         <nav class="nav-links-row" aria-label="Site navigation">
           <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
@@ -1330,36 +1405,43 @@
 
       <div class="collapsible-card-body">
       <!-- Live GB Clean Energy Sources Outturn Strip (NESO Regional/National + Elexon BMRS) -->
-      <div class="regional-renewables-strip" id="regionalRenewablesStrip" aria-label="Live Great Britain renewable and nuclear generation by source">
-        <div class="ren-source-chip" style="border-left: 3px solid #10b981;">
-          <span class="ren-source-label">🌱 Renewables</span>
-          <span class="ren-source-val" style="color: #34d399;" id="renStripTotal">--%</span>
-          <span class="ren-source-sub" id="renStripTotalSub">Wind + Solar + Hydro + Bio</span>
+      <div class="regional-renewables-strip" id="regionalRenewablesStrip" aria-label="Live Great Britain total renewables breakdown and nuclear generation">
+        <div class="ren-group-box" role="region" aria-label="Total Renewables and constituent renewable sources">
+          <div class="ren-group-header">
+            <div class="ren-group-title-wrap">
+              <span class="ren-group-title">🌱 Total Renewables</span>
+              <span class="ren-group-total-val" id="renStripTotal">--%</span>
+            </div>
+            <span class="ren-source-sub" id="renStripTotalSub">Wind + Solar + Biomass + Hydro</span>
+          </div>
+          <div class="ren-sub-grid">
+            <div class="ren-source-chip" style="border-left: 3px solid #22c55e;">
+              <span class="ren-source-label">💨 Wind</span>
+              <span class="ren-source-val" style="color: #6ee7b7;" id="renStripWind">-- GW</span>
+              <span class="ren-source-sub" id="renStripWindSub">Offshore + Onshore</span>
+            </div>
+            <div class="ren-source-chip" style="border-left: 3px solid #facc15;">
+              <span class="ren-source-label">☀️ Solar PV</span>
+              <span class="ren-source-val" style="color: #fde047;" id="renStripSolar">-- GW</span>
+              <span class="ren-source-sub" id="renStripSolarSub">NESO / Sheffield PV_Live</span>
+            </div>
+            <div class="ren-source-chip" style="border-left: 3px solid #14b8a6;">
+              <span class="ren-source-label">🌿 Biomass</span>
+              <span class="ren-source-val" style="color: #5eead4;" id="renStripBiomass">-- GW</span>
+              <span class="ren-source-sub" id="renStripBiomassSub">Elexon BMRS metered</span>
+            </div>
+            <div class="ren-source-chip" style="border-left: 3px solid #06b6d4;">
+              <span class="ren-source-label">💧 Hydro</span>
+              <span class="ren-source-val" style="color: #67e8f9;" id="renStripHydro">-- GW</span>
+              <span class="ren-source-sub" id="renStripHydroSub">Run-of-river + pumped</span>
+            </div>
+          </div>
         </div>
-        <div class="ren-source-chip" style="border-left: 3px solid #22c55e;">
-          <span class="ren-source-label">💨 Wind</span>
-          <span class="ren-source-val" style="color: #6ee7b7;" id="renStripWind">-- GW</span>
-          <span class="ren-source-sub" id="renStripWindSub">Offshore + Onshore</span>
-        </div>
-        <div class="ren-source-chip" style="border-left: 3px solid #38bdf8;">
-          <span class="ren-source-label">⚛️ Nuclear</span>
-          <span class="ren-source-val" style="color: #7dd3fc;" id="renStripNuclear">-- GW</span>
+        <div class="ren-nuclear-box" role="region" aria-label="Nuclear generation (low-carbon, non-renewable)">
+          <span class="ren-source-label" style="color: #bae6fd;">⚛️ Nuclear</span>
+          <span class="ren-nonren-tag">Zero-Carbon · Non-Renewable</span>
+          <span class="ren-source-val" style="color: #7dd3fc; font-size: 1.04rem;" id="renStripNuclear">-- GW</span>
           <span class="ren-source-sub" id="renStripNuclearSub">4 active coastal stations</span>
-        </div>
-        <div class="ren-source-chip" style="border-left: 3px solid #facc15;">
-          <span class="ren-source-label">☀️ Solar PV</span>
-          <span class="ren-source-val" style="color: #fde047;" id="renStripSolar">-- GW</span>
-          <span class="ren-source-sub" id="renStripSolarSub">NESO / Sheffield PV_Live</span>
-        </div>
-        <div class="ren-source-chip" style="border-left: 3px solid #14b8a6;">
-          <span class="ren-source-label">🌿 Biomass</span>
-          <span class="ren-source-val" style="color: #5eead4;" id="renStripBiomass">-- GW</span>
-          <span class="ren-source-sub" id="renStripBiomassSub">Elexon BMRS metered</span>
-        </div>
-        <div class="ren-source-chip" style="border-left: 3px solid #06b6d4;">
-          <span class="ren-source-label">💧 Hydro</span>
-          <span class="ren-source-val" style="color: #67e8f9;" id="renStripHydro">-- GW</span>
-          <span class="ren-source-sub" id="renStripHydroSub">Run-of-river + pumped</span>
         </div>
       </div>
 
@@ -1718,7 +1800,7 @@
         Live regional data via <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">NESO / National Energy System Operator Carbon Intensity API</a>. Bill structure calibrated to Ofgem Default Tariff Cap &amp; NESO constraint benchmarks.
       </div>
       <div>
-        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.106</strong></span>
+        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.107</strong></span>
       </div>
     </footer>
 
@@ -2697,7 +2779,7 @@
 
         const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
         setTxt("renStripTotal", `${Math.round(totalRenPct)}% (${totalRenGw.toFixed(1)} GW)`);
-        setTxt("renStripTotalSub", isLive ? "Live GB renewable share" : `${state.label}`);
+        setTxt("renStripTotalSub", isLive ? "Wind + Solar + Biomass + Hydro · Live GB" : `Wind + Solar + Biomass + Hydro · ${state.label}`);
         setTxt("renStripWind", `${windGw.toFixed(1)} GW (${Math.round(windPct)}%)`);
         setTxt("renStripWindSub", isLive ? "Elexon BMRS + NESO" : "Simulated GB wind");
         setTxt("renStripNuclear", `${nucGw.toFixed(1)} GW (${Math.round(nucPct)}%)`);
@@ -3282,6 +3364,6 @@
       });
     }
   </script>
-  <script src="site-search.js?v=7.10.106" defer></script>
+  <script src="site-search.js?v=7.10.107" defer></script>
 </body>
 </html>
