@@ -530,6 +530,14 @@
       stroke-width: 2.2 !important;
       filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.55));
     }
+    @keyframes supplyFlow {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+    .supply-flow-anim {
+      stroke-dasharray: 6 6;
+      animation: supplyFlow var(--supply-dur, 1.0s) linear infinite;
+    }
     .gb-reg-shape {
       cursor: pointer;
       transition: fill 0.25s ease, fill-opacity 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease;
@@ -932,7 +940,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">⚡ UK Power Market &amp; Grid Physics</span>
-          <span class="version-tag">v7.10.102</span>
+          <span class="version-tag">v7.10.103</span>
         </div>
         <nav class="nav-links-row" aria-label="Site navigation">
           <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
@@ -1370,22 +1378,26 @@
             <text x="64" y="256" fill="#334155" font-size="8" font-weight="800" font-family="monospace" letter-spacing="1" text-anchor="middle" pointer-events="none">IRISH SEA</text>
             <text x="275" y="548" fill="#334155" font-size="8" font-weight="800" font-family="monospace" letter-spacing="1.2" text-anchor="middle" pointer-events="none">ENGLISH CHANNEL</text>
 
-            <!-- Offshore & Solar Subsea/Grid Landing Cables (drawn behind hubs & land) -->
-            <g id="gbSourceCables" fill="none" stroke-dasharray="4 3" stroke-width="1.8" pointer-events="none">
-              <!-- Moray Offshore -> N. Scotland -->
-              <path d="M 314,66 L 266,92" stroke="#10b981" stroke-opacity="0.7" />
-              <!-- Firth of Forth Offshore -> S. Scotland -->
-              <path d="M 322,152 L 280,174" stroke="#10b981" stroke-opacity="0.7" />
-              <!-- Dogger Bank & Humber -> NE Eng & Yorkshire -->
-              <path d="M 366,264 L 318,266 M 366,278 L 348,316" stroke="#10b981" stroke-opacity="0.75" />
-              <!-- East Anglia Offshore -> East England -->
-              <path d="M 418,360 L 404,392" stroke="#10b981" stroke-opacity="0.7" />
-              <!-- Irish Sea Offshore -> NW Eng & N. Wales -->
-              <path d="M 124,288 L 186,272 M 124,304 L 164,336" stroke="#10b981" stroke-opacity="0.7" />
-              <!-- SW Solar Belt -> SW / South Eng -->
-              <path d="M 120,476 L 188,484" stroke="#facc15" stroke-opacity="0.65" />
-              <!-- SE / East Solar Belt -> SE / South Eng -->
-              <path d="M 404,506 L 390,488" stroke="#facc15" stroke-opacity="0.65" />
+            <!-- Offshore & Solar Animated Subsea/Grid Supply Cables (drawn behind hubs & land) -->
+            <g id="gbSourceCables" fill="none" stroke-linecap="round" pointer-events="none">
+              <!-- Outer cable casings -->
+              <g stroke="rgba(148,163,184,0.28)" stroke-width="5">
+                <path d="M 314,66 L 266,92" />
+                <path d="M 322,152 L 280,174" />
+                <path d="M 366,264 L 318,266 M 366,278 L 348,316" />
+                <path d="M 418,360 L 404,392" />
+                <path d="M 124,288 L 186,272 M 124,304 L 164,336" />
+                <path d="M 120,476 L 188,484" />
+                <path d="M 404,506 L 390,488" />
+              </g>
+              <!-- Animated supply flow streams (flow from hub -> GB coast; speed scales with live GW) -->
+              <path data-hub-cable="offshore-moray" d="M 314,66 L 266,92" stroke="#34d399" stroke-width="2.6" class="supply-flow-anim" />
+              <path data-hub-cable="offshore-forth" d="M 322,152 L 280,174" stroke="#34d399" stroke-width="2.6" class="supply-flow-anim" />
+              <path data-hub-cable="offshore-dogger" d="M 366,264 L 318,266 M 366,278 L 348,316" stroke="#34d399" stroke-width="2.8" class="supply-flow-anim" />
+              <path data-hub-cable="offshore-eastanglia" d="M 418,360 L 404,392" stroke="#34d399" stroke-width="2.6" class="supply-flow-anim" />
+              <path data-hub-cable="offshore-irish" d="M 124,288 L 186,272 M 124,304 L 164,336" stroke="#34d399" stroke-width="2.6" class="supply-flow-anim" />
+              <path data-hub-cable="solar-sw" d="M 120,476 L 188,484" stroke="#facc15" stroke-width="2.6" class="supply-flow-anim" />
+              <path data-hub-cable="solar-se" d="M 404,506 L 390,488" stroke="#facc15" stroke-width="2.6" class="supply-flow-anim" />
             </g>
 
             <!-- 14 GB DNO Land Regions (shifted +36x, +4y to leave sea room on both coasts) -->
@@ -1662,7 +1674,7 @@
         Live regional data via <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">NESO / National Energy System Operator Carbon Intensity API</a>. Bill structure calibrated to Ofgem Default Tariff Cap &amp; NESO constraint benchmarks.
       </div>
       <div>
-        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.102</strong></span>
+        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.103</strong></span>
       </div>
     </footer>
 
@@ -2530,6 +2542,19 @@
               hubEl.style.opacity = liveGw >= hub.capGw * 0.15 ? "1" : "0.65";
             }
           }
+          const cableEl = document.querySelector(`#gbSourceCables [data-hub-cable="${hubId}"]`);
+          if (cableEl) {
+            const loadFrac = hub.capGw > 0 ? Math.max(0, Math.min(1, liveGw / hub.capGw)) : 0;
+            if (liveGw < 0.05) {
+              cableEl.style.animationPlayState = "paused";
+              cableEl.setAttribute("opacity", "0.22");
+            } else {
+              const durSec = Math.max(0.4, Math.min(1.8, 1.7 - loadFrac * 1.25));
+              cableEl.style.setProperty("--supply-dur", `${durSec.toFixed(2)}s`);
+              cableEl.style.animationPlayState = "running";
+              cableEl.setAttribute("opacity", (0.55 + loadFrac * 0.45).toFixed(2));
+            }
+          }
         });
       }
 
@@ -3177,6 +3202,6 @@
       });
     }
   </script>
-  <script src="site-search.js?v=7.10.102" defer></script>
+  <script src="site-search.js?v=7.10.103" defer></script>
 </body>
 </html>
