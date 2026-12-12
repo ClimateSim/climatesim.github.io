@@ -1027,7 +1027,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">⚡ UK Power Market &amp; Grid Physics</span>
-          <span class="version-tag">v7.10.107</span>
+          <span class="version-tag">v7.10.108</span>
         </div>
         <nav class="nav-links-row" aria-label="Site navigation">
           <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
@@ -1190,7 +1190,8 @@
               <circle cx="-8" cy="-16" r="5" fill="#f59e0b" class="gas-flame" id="svgGasFlame1" />
               <circle cx="8" cy="-21" r="6" fill="#f43f5e" class="gas-flame" id="svgGasFlame2" />
               <text x="0" y="42" fill="#fda4af" font-size="9.5" font-weight="800" font-family="monospace" text-anchor="middle" id="svgMapSouthGas">🔥 Gas: -- GW</text>
-              <text x="0" y="56" fill="#7dd3fc" font-size="8.8" font-weight="700" font-family="monospace" text-anchor="middle" id="svgMapSouthOther">⚛️ Nuc/Bio/Imp: -- GW</text>
+              <text x="0" y="56" fill="#7dd3fc" font-size="8.8" font-weight="700" font-family="monospace" text-anchor="middle" id="svgMapSouthOther">⚛️ Other: -- GW</text>
+              <text x="0" y="70" fill="#34d399" font-size="8.6" font-weight="800" font-family="monospace" text-anchor="middle" id="svgMapSouthWind">💨 E&amp;W Wind: -- GW</text>
             </g>
 
             <!-- INTERCONNECTOR CARDS, EGL1-4 BADGE & LEGEND -->
@@ -1267,7 +1268,7 @@
             </g>
 
             <!-- 2. Pipe Bottleneck Card (Clickable -> Opens B6 Boundary & Official NESO ETYS Info) -->
-            <g transform="translate(444, 238)" id="svgPipeCard" class="svg-card-clickable" tabindex="0" role="button" aria-label="North-South Pipe B6 Boundary: click for explanation and official NESO Scottish Boundaries link">
+            <g transform="translate(444, 212)" id="svgPipeCard" class="svg-card-clickable" tabindex="0" role="button" aria-label="North-South Pipe B6 Boundary: click for explanation and official NESO Scottish Boundaries link">
               <rect width="190" height="132" rx="10" fill="rgba(16, 25, 43, 0.94)" stroke="#f59e0b" stroke-width="1.5" />
               <text x="12" y="21" fill="#fbbf24" font-size="10.8" font-weight="800" font-family="system-ui">NORTH–SOUTH PIPE (B6)</text>
               <text x="178" y="21" fill="#38bdf8" font-size="11" font-weight="800" font-family="monospace" text-anchor="end">ⓘ</text>
@@ -1280,14 +1281,16 @@
             </g>
 
             <!-- 3. South Card -->
-            <g transform="translate(444, 384)">
-              <rect width="190" height="122" rx="10" fill="rgba(16, 25, 43, 0.94)" stroke="#f43f5e" stroke-width="1.5" />
-              <text x="12" y="22" fill="#fda4af" font-size="11" font-weight="800" font-family="system-ui">SOUTH (ENG &amp; WALES)</text>
-              <text x="12" y="42" fill="#ffffff" font-size="18" font-weight="900" font-family="monospace" id="svgSouthGas">--% Gas</text>
-              <text x="12" y="60" fill="#cbd5e1" font-size="10.2" font-family="system-ui" id="svgSouthSub">Intensity: -- g CO₂/kWh</text>
-              <text x="12" y="78" fill="#38bdf8" font-size="9.8" font-weight="700" font-family="monospace" id="svgSouthOther">Wind + Nuc + Imp: --%</text>
-              <text x="12" y="95" fill="#fecdd3" font-size="9.1" font-weight="700" font-family="monospace" id="svgSouthDem">Demand: -- GW</text>
-              <text x="12" y="110" fill="#fda4af" font-size="9.1" font-weight="700" font-family="monospace" id="svgSouthGasGw">Gas Generation: -- GW</text>
+            <g transform="translate(444, 358)">
+              <rect width="190" height="152" rx="10" fill="rgba(16, 25, 43, 0.94)" stroke="#f43f5e" stroke-width="1.5" />
+              <text x="12" y="20" fill="#fda4af" font-size="11" font-weight="800" font-family="system-ui">SOUTH (ENG &amp; WALES)</text>
+              <text x="12" y="40" fill="#ffffff" font-size="18" font-weight="900" font-family="monospace" id="svgSouthGas">--% Gas</text>
+              <text x="12" y="57" fill="#cbd5e1" font-size="10" font-family="system-ui" id="svgSouthSub">Intensity: -- g CO₂/kWh</text>
+              <text x="12" y="74" fill="#34d399" font-size="8.9" font-weight="800" font-family="monospace" id="svgSouthWind">💨 E&amp;W Wind: ~-- GW (--%)</text>
+              <text x="12" y="90" fill="#38bdf8" font-size="8.9" font-weight="700" font-family="monospace" id="svgSouthOther">⚛️ Nuc + Imp + Bio: --%</text>
+              <text x="12" y="107" fill="#fecdd3" font-size="9.0" font-weight="700" font-family="monospace" id="svgSouthDem">Demand: -- GW</text>
+              <text x="12" y="123" fill="#fda4af" font-size="9.0" font-weight="700" font-family="monospace" id="svgSouthGasGw">Gas Generation: -- GW</text>
+              <text x="12" y="139" fill="#94a3b8" font-size="8.1" font-family="system-ui">Incl. embedded onshore wind</text>
             </g>
           </svg>
         </div>
@@ -1800,7 +1803,7 @@
         Live regional data via <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">NESO / National Energy System Operator Carbon Intensity API</a>. Bill structure calibrated to Ofgem Default Tariff Cap &amp; NESO constraint benchmarks.
       </div>
       <div>
-        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.107</strong></span>
+        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.108</strong></span>
       </div>
     </footer>
 
@@ -2122,7 +2125,7 @@
         windy: {
           label: "Simulated High-Wind Night",
           northWind: 96, northIntensity: 8,
-          southGas: 42, southIntensity: 165, southOther: 58,
+          southGas: 42, southWind: 21, southIntensity: 165, southOther: 37,
           gbWind: 64, gbGas: 24, gbImports: 4, eglOpen: false, pipeLimitGw: 6.8,
           gbTotalGw: 28.5, gbWindGw: 18.2, gbGasGw: 6.8,
           northGenGw: 11.4, northDemandGw: 2.6, southDemandGw: 22.8,
@@ -2146,7 +2149,7 @@
         calm: {
           label: "Calm Winter Dünkelflaute Peak",
           northWind: 14, northIntensity: 180,
-          southGas: 68, southIntensity: 275, southOther: 32,
+          southGas: 68, southWind: 6, southIntensity: 275, southOther: 26,
           gbWind: 11, gbGas: 62, gbImports: 14, eglOpen: false, pipeLimitGw: 6.8,
           gbTotalGw: 44.0, gbWindGw: 4.8, gbGasGw: 27.3,
           northGenGw: 3.1, northDemandGw: 4.0, southDemandGw: 35.2,
@@ -2170,7 +2173,7 @@
         egl: {
           label: "Post-EGL1–4 HVDC Cables (2031)",
           northWind: 95, northIntensity: 6,
-          southGas: 12, southIntensity: 48, southOther: 88,
+          southGas: 12, southWind: 60, southIntensity: 48, southOther: 28,
           gbWind: 71, gbGas: 9, gbImports: 3, eglOpen: true, pipeLimitGw: 15.0,
           gbTotalGw: 34.0, gbWindGw: 24.1, gbGasGw: 3.1,
           northGenGw: 15.2, northDemandGw: 3.1, southDemandGw: 27.2,
@@ -2208,8 +2211,10 @@
         const gbOther = Math.max(0, gbTot - gbW - gbG);
         const nDem = state.northDemandGw ?? (gbTot * 0.09);
         const nWindGw = state.northWindGw ?? Math.max(0.2, gbW * 0.52);
+        const sWindGw = state.southWindGw ?? Math.max(0.1, gbW - nWindGw);
         const nGen = state.northGenGw ?? (nWindGw + 1.1);
         const sDem = state.southDemandGw ?? (gbTot * 0.80);
+        const sWindPct = state.southWind !== undefined ? state.southWind : Math.max(0, Math.min(100, (sWindGw / Math.max(1, sDem)) * 100));
 
         const rawFlowGw = nGen - nDem;
         const curtailGw = Math.max(0, rawFlowGw - state.pipeLimitGw);
@@ -2239,6 +2244,8 @@
         if (mapSouthGasEl) mapSouthGasEl.textContent = `🔥 Gas: ${gbG.toFixed(1)} GW`;
         const mapSouthOtherEl = document.getElementById("svgMapSouthOther");
         if (mapSouthOtherEl) mapSouthOtherEl.textContent = `⚛️ Other: ${gbOther.toFixed(1)} GW`;
+        const mapSouthWindEl = document.getElementById("svgMapSouthWind");
+        if (mapSouthWindEl) mapSouthWindEl.textContent = `💨 E&W Wind: ~${sWindGw.toFixed(1)} GW`;
 
         const nGenEl = document.getElementById("svgNorthGen");
         if (nGenEl) nGenEl.textContent = `Generation: ~${nGen.toFixed(1)} GW`;
@@ -2260,7 +2267,9 @@
 
         document.getElementById("svgSouthGas").textContent = `${Math.round(state.southGas)}% Gas`;
         document.getElementById("svgSouthSub").textContent = `Of South mix · ${Math.round(state.southIntensity)} g CO₂/kWh`;
-        document.getElementById("svgSouthOther").textContent = `Wind + Nuc + Imp: ${Math.round(state.southOther)}%`;
+        const sWindEl = document.getElementById("svgSouthWind");
+        if (sWindEl) sWindEl.textContent = `💨 E&W Wind: ~${sWindGw.toFixed(1)} GW (${Math.round(sWindPct)}%)`;
+        document.getElementById("svgSouthOther").textContent = `⚛️ Nuc + Imp + Bio: ${Math.round(state.southOther)}%`;
 
         const pipeBadgeEl = document.getElementById("svgPipeFlowBadge");
         const pipeBadgeRect = document.getElementById("svgPipeBadgeRect");
@@ -2781,7 +2790,7 @@
         setTxt("renStripTotal", `${Math.round(totalRenPct)}% (${totalRenGw.toFixed(1)} GW)`);
         setTxt("renStripTotalSub", isLive ? "Wind + Solar + Biomass + Hydro · Live GB" : `Wind + Solar + Biomass + Hydro · ${state.label}`);
         setTxt("renStripWind", `${windGw.toFixed(1)} GW (${Math.round(windPct)}%)`);
-        setTxt("renStripWindSub", isLive ? "Elexon BMRS + NESO" : "Simulated GB wind");
+        setTxt("renStripWindSub", isLive ? "Elexon + embedded onshore" : "Simulated GB wind");
         setTxt("renStripNuclear", `${nucGw.toFixed(1)} GW (${Math.round(nucPct)}%)`);
         setTxt("renStripNuclearSub", isLive ? "Elexon BMRS (4 stations)" : "Simulated GB nuclear");
         setTxt("renStripSolar", `${solarGw.toFixed(1)} GW (${solarPct.toFixed(1)}%)`);
@@ -3030,7 +3039,17 @@
           const northWind = avg(northRegs, r => getPerc(r.generationmix, "wind"));
           const northIntensity = avg(northRegs, r => r.intensity.forecast);
           const southGas = avg(southRegs, r => getPerc(r.generationmix, "gas"));
+          const southWind = avg(southRegs, r => getPerc(r.generationmix, "wind"));
           const southIntensity = avg(southRegs, r => r.intensity.forecast);
+
+          // Reconcile Elexon BMRS transmission-metered wind with NESO embedded-inclusive wind %
+          const nesoWindPct = getPerc(gbMix, "wind");
+          const nesoWindFrac = Math.min(0.85, Math.max(0, nesoWindPct / 100));
+          const embWindGw = (gbWindGw !== null && nesoWindFrac > 0 && (gbWindGw / gbTotalGw) < nesoWindFrac)
+            ? Math.min(6.5, Math.max(0, (nesoWindFrac * gbTotalGw - gbWindGw) / (1 - nesoWindFrac)))
+            : 0;
+          const adjGbTotalGw = gbTotalGw + embWindGw;
+          const adjGbWindGw = gbWindGw !== null ? (gbWindGw + embWindGw) : (adjGbTotalGw * nesoWindFrac);
 
           const orderedIds = [1, 2, 4, 3, 5, 6, 8, 9, 10, 7, 12, 13, 14, 11];
           const mappedRegions = orderedIds.map(id => regions.find(r => r.regionid === id)).filter(Boolean).map(r => ({
@@ -3052,31 +3071,32 @@
             northWind,
             northIntensity,
             southGas,
+            southWind,
             southIntensity,
-            southOther: Math.max(0, 100 - southGas),
-            gbWind: getPerc(gbMix, "wind"),
+            southOther: Math.max(0, 100 - southGas - southWind),
+            gbWind: nesoWindPct,
             gbGas: getPerc(gbMix, "gas"),
             gbImports: getPerc(gbMix, "imports"),
             gbRenewables: {
               isLive: true,
-              windPct: getPerc(gbMix, "wind"),
+              windPct: nesoWindPct,
               solarPct: getPerc(gbMix, "solar"),
               biomassPct: getPerc(gbMix, "biomass"),
               hydroPct: getPerc(gbMix, "hydro"),
               nuclearPct: getPerc(gbMix, "nuclear"),
-              windGw: gbWindGw !== null ? gbWindGw : (gbTotalGw * getPerc(gbMix, "wind") / 100),
-              solarGw: gbTotalGw * getPerc(gbMix, "solar") / 100,
-              biomassGw: gbBiomassGw !== null ? gbBiomassGw : (gbTotalGw * getPerc(gbMix, "biomass") / 100),
-              hydroGw: gbHydroGw !== null ? gbHydroGw : (gbTotalGw * getPerc(gbMix, "hydro") / 100),
-              nuclearGw: gbNuclearGw !== null ? gbNuclearGw : (gbTotalGw * getPerc(gbMix, "nuclear") / 100)
+              windGw: adjGbWindGw,
+              solarGw: adjGbTotalGw * getPerc(gbMix, "solar") / 100,
+              biomassGw: gbBiomassGw !== null ? gbBiomassGw : (adjGbTotalGw * getPerc(gbMix, "biomass") / 100),
+              hydroGw: gbHydroGw !== null ? gbHydroGw : (adjGbTotalGw * getPerc(gbMix, "hydro") / 100),
+              nuclearGw: gbNuclearGw !== null ? gbNuclearGw : (adjGbTotalGw * getPerc(gbMix, "nuclear") / 100)
             },
-            gbTotalGw,
+            gbTotalGw: adjGbTotalGw,
             icFlows,
-            gbWindGw: gbWindGw !== null ? gbWindGw : (gbTotalGw * getPerc(gbMix, "wind") / 100),
-            gbGasGw: gbGasGw !== null ? gbGasGw : (gbTotalGw * getPerc(gbMix, "gas") / 100),
-            northDemandGw: gbTotalGw * 0.09,
-            northGenGw: Math.max(1.2, (gbWindGw !== null ? gbWindGw : (gbTotalGw * getPerc(gbMix, "wind") / 100)) * 0.52 + 1.1),
-            southDemandGw: gbTotalGw * 0.80,
+            gbWindGw: adjGbWindGw,
+            gbGasGw: gbGasGw !== null ? gbGasGw : (adjGbTotalGw * getPerc(gbMix, "gas") / 100),
+            northDemandGw: adjGbTotalGw * 0.09,
+            northGenGw: Math.max(1.2, adjGbWindGw * 0.52 + 1.1),
+            southDemandGw: adjGbTotalGw * 0.80,
             eglOpen: false,
             pipeLimitGw: 6.8,
             regions: mappedRegions
@@ -3364,6 +3384,6 @@
       });
     }
   </script>
-  <script src="site-search.js?v=7.10.107" defer></script>
+  <script src="site-search.js?v=7.10.108" defer></script>
 </body>
 </html>
