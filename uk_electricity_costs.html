@@ -673,7 +673,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">⚡ UK Power Market &amp; Grid Physics</span>
-          <span class="version-tag">v7.10.92</span>
+          <span class="version-tag">v7.10.93</span>
         </div>
         <nav class="nav-links-row" aria-label="Site navigation">
           <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
@@ -1067,7 +1067,7 @@
         Live regional data via <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">NESO / National Energy System Operator Carbon Intensity API</a>. Bill structure calibrated to Ofgem Default Tariff Cap &amp; NESO constraint benchmarks.
       </div>
       <div>
-        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.92</strong></span>
+        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.93</strong></span>
       </div>
     </footer>
 
@@ -1453,14 +1453,22 @@
         const gbG = state.gbGasGw ?? (gbTot * (state.gbGas / 100));
         const gbOther = Math.max(0, gbTot - gbW - gbG);
         const nDem = state.northDemandGw ?? (gbTot * 0.09);
-        const nGen = state.northGenGw ?? Math.max(1.2, gbW * 0.52 + 1.1);
+        const nWindGw = state.northWindGw ?? Math.max(0.2, gbW * 0.52);
+        const nGen = state.northGenGw ?? (nWindGw + 1.1);
         const sDem = state.southDemandGw ?? (gbTot * 0.80);
 
+        const rawFlowGw = nGen - nDem;
+        const curtailGw = Math.max(0, rawFlowGw - state.pipeLimitGw);
+        const pipeFlowGw = Math.max(-state.pipeLimitGw, Math.min(state.pipeLimitGw, rawFlowGw));
+        const isReverseFlow = pipeFlowGw < -0.05;
+        const isBottlenecked = !state.eglOpen && rawFlowGw >= (state.pipeLimitGw * 0.92);
+        const flowSign = pipeFlowGw > 0.05 ? "+" : (pipeFlowGw < -0.05 ? "−" : "");
+        const flowArrow = isReverseFlow ? "▲" : "▼";
+
         const mapNorthWindEl = document.getElementById("svgMapNorthWind");
-        if (mapNorthWindEl) mapNorthWindEl.textContent = `💨 Wind: ${gbW.toFixed(1)} GW`;
+        if (mapNorthWindEl) mapNorthWindEl.textContent = `💨 Wind: ~${nWindGw.toFixed(1)} GW`;
         const mapNorthCurtailEl = document.getElementById("svgMapNorthCurtail");
         if (mapNorthCurtailEl) {
-          const curtailGw = Math.max(0, nGen - nDem - state.pipeLimitGw);
           if (curtailGw >= 0.1) {
             mapNorthCurtailEl.textContent = `⛔ Curtail: ~${curtailGw.toFixed(1)} GW`;
             mapNorthCurtailEl.setAttribute("fill", "#fbbf24");
@@ -1487,30 +1495,27 @@
         const sGasGwEl = document.getElementById("svgSouthGasGw");
         if (sGasGwEl) sGasGwEl.textContent = `Gas Generation: ~${gbG.toFixed(1)} GW`;
 
-        const isBottlenecked = state.northWind >= 65 && !state.eglOpen;
         document.getElementById("svgNorthCurtail").textContent = state.eglOpen
-          ? "Surplus exported via EGL1–4!"
-          : (isBottlenecked ? "EXCESS: Wind Curtailed" : "No curtailment (low wind)");
-        document.getElementById("svgNorthCurtail").setAttribute("fill", state.eglOpen ? "#34d399" : (isBottlenecked ? "#fbbf24" : "#94a3b8"));
+          ? `Exporting +${pipeFlowGw.toFixed(1)} GW (EGL1–4)`
+          : (isBottlenecked
+            ? `EXCESS: ~${curtailGw.toFixed(1)} GW Curtailed`
+            : (isReverseFlow
+              ? `Importing ${Math.abs(pipeFlowGw).toFixed(1)} GW (South)`
+              : `Exporting +${pipeFlowGw.toFixed(1)} GW South`));
+        document.getElementById("svgNorthCurtail").setAttribute("fill", isBottlenecked ? "#fbbf24" : (isReverseFlow ? "#fda4af" : "#34d399"));
 
         document.getElementById("svgSouthGas").textContent = `${Math.round(state.southGas)}% Gas`;
         document.getElementById("svgSouthSub").textContent = `Intensity: ${Math.round(state.southIntensity)} g CO₂/kWh`;
         document.getElementById("svgSouthOther").textContent = `Wind + Nuc + Imp: ${Math.round(state.southOther)}%`;
 
-        const rawFlowGw = nGen - nDem;
-        const pipeFlowGw = Math.max(-state.pipeLimitGw, Math.min(state.pipeLimitGw, rawFlowGw));
-        const isReverseFlow = pipeFlowGw < -0.05;
-        const flowSign = pipeFlowGw > 0.05 ? "+" : (pipeFlowGw < -0.05 ? "−" : "");
-        const flowArrow = isReverseFlow ? "▲" : "▼";
-
         const pipeBadgeEl = document.getElementById("svgPipeFlowBadge");
         const pipeBadgeRect = document.getElementById("svgPipeBadgeRect");
         if (pipeBadgeEl) {
           pipeBadgeEl.textContent = `FLOW: ${flowSign}${Math.abs(pipeFlowGw).toFixed(1)} GW ${flowArrow}`;
-          pipeBadgeEl.setAttribute("fill", isReverseFlow ? "#fda4af" : "#7dd3fc");
+          pipeBadgeEl.setAttribute("fill", isReverseFlow ? "#fda4af" : (isBottlenecked ? "#fde68a" : "#7dd3fc"));
         }
         if (pipeBadgeRect) {
-          pipeBadgeRect.setAttribute("stroke", isReverseFlow ? "#f43f5e" : "#38bdf8");
+          pipeBadgeRect.setAttribute("stroke", isReverseFlow ? "#f43f5e" : (isBottlenecked ? "#f59e0b" : "#38bdf8"));
         }
         const pipeArrowsEl = document.getElementById("svgPipeArrows");
         if (pipeArrowsEl) {
@@ -1526,10 +1531,10 @@
           ? `Flow: +${pipeFlowGw.toFixed(1)} GW (EGL1–4 open)`
           : (isReverseFlow
             ? `REVERSE (${flowSign}${Math.abs(pipeFlowGw).toFixed(1)} GW → Scot)`
-            : (isBottlenecked ? "PIPE FULL → Gas runs in South" : `Flow: +${pipeFlowGw.toFixed(1)} GW (headroom)`));
+            : (isBottlenecked ? "PIPE FULL → Gas runs in South" : `Flow: +${pipeFlowGw.toFixed(1)} / ${state.pipeLimitGw.toFixed(1)} GW (open)`));
         document.getElementById("svgPipeCost").textContent = state.eglOpen
           ? "Est. Rate: ~£1.5M/day (-70%)"
-          : (isBottlenecked ? "Est. Rate: ~£8–£14M/day" : "Est. Rate: ~£0–£1M/day");
+          : (isBottlenecked ? "Est. Rate: ~£8–£14M/day" : (isReverseFlow ? "Est. Rate: ~£0M/day (no wind surplus)" : "Est. Rate: ~£0–£1M/day (headroom)"));
         const curtailAnnualEl = document.getElementById("svgCurtailAnnual");
         if (curtailAnnualEl) {
           curtailAnnualEl.textContent = state.eglOpen
@@ -1958,6 +1963,6 @@
       });
     }
   </script>
-  <script src="site-search.js?v=7.10.92" defer></script>
+  <script src="site-search.js?v=7.10.93" defer></script>
 </body>
 </html>
