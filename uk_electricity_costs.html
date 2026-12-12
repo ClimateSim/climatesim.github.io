@@ -673,7 +673,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">⚡ UK Power Market &amp; Grid Physics</span>
-          <span class="version-tag">v7.10.90</span>
+          <span class="version-tag">v7.10.91</span>
         </div>
         <nav class="nav-links-row" aria-label="Site navigation">
           <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
@@ -801,11 +801,11 @@
             <path d="M 255,132 C 305,132 392,132 392,215 L 392,305 C 392,355 310,355 295,355"
                   fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.35" id="svgEglCable" />
             <!-- Clean Non-Overlapping EGL1-4 Badge below Pipe (Clickable) -->
-            <g id="svgEglLabel" class="svg-card-clickable" tabindex="0" role="button" aria-label="Eastern Green Links EGL1 to EGL4 subsea cables: click for details and official links" opacity="0.82">
+            <g id="svgEglLabel" class="svg-card-clickable" tabindex="0" role="button" aria-label="Eastern Green Links EGL1 to EGL4 subsea cables (planned and under construction): click for details and official links" opacity="0.92">
               <line x1="382" y1="350" x2="382" y2="378" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3 2" />
-              <rect x="318" y="378" width="106" height="31" rx="6" fill="rgba(11, 18, 32, 0.94)" stroke="#38bdf8" stroke-width="1.2" />
-              <text x="371" y="391" fill="#7dd3fc" font-size="8.5" font-family="monospace" font-weight="800" text-anchor="middle">EGL1–4 Subsea ⓘ</text>
-              <text x="371" y="403" fill="#94a3b8" font-size="7.8" font-family="system-ui" text-anchor="middle">+8 GW · Tap for info</text>
+              <rect id="svgEglRect" x="308" y="378" width="118" height="32" rx="6" fill="rgba(11, 18, 32, 0.94)" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="4 3" />
+              <text id="svgEglTitle" x="367" y="391" fill="#fde68a" font-size="8.2" font-family="monospace" font-weight="800" text-anchor="middle">🚧 EGL1–4 (PLANNED) ⓘ</text>
+              <text id="svgEglSub" x="367" y="403" fill="#94a3b8" font-size="7.6" font-family="system-ui" text-anchor="middle">+8 GW · Due 2029–32</text>
             </g>
 
             <!-- Connector Lines: Scotland -> Pipe Top, Pipe Bottom -> South -->
@@ -825,42 +825,56 @@
               <text x="0" y="56" fill="#7dd3fc" font-size="8.8" font-weight="700" font-family="monospace" text-anchor="middle" id="svgMapSouthOther">⚛️ Nuc/Bio/Imp: -- GW</text>
             </g>
 
-            <!-- SUBSEA HVDC INTERCONNECTORS (10.3 GW TOTAL GB CAPACITY — ALL CLICKABLE) -->
+            <!-- SUBSEA HVDC INTERCONNECTORS (10.3 GW TOTAL ACTIVE GB CAPACITY — ALL CLICKABLE) -->
             <g id="svgInterconnectors">
-              <!-- 1. Ireland / NI (Moyle + EWIC + Greenlink: 1.5 GW) -->
-              <path d="M 96,178 L 156,158 M 96,238 L 155,255" stroke="#a855f7" stroke-width="2.2" stroke-dasharray="5 4" class="pipe-flow-anim" />
-              <g id="svgIcIreland" class="svg-card-clickable" tabindex="0" role="button" aria-label="Ireland and Northern Ireland interconnectors: Moyle, EWIC, Greenlink. Click for details and official links.">
-                <rect x="10" y="182" width="94" height="54" rx="6" fill="rgba(16,25,43,0.92)" stroke="#a855f7" stroke-width="1.3" />
-                <text x="17" y="198" fill="#d8b4fe" font-size="9" font-weight="800" font-family="monospace">🇮🇪 IE / NI ⓘ</text>
+              <!-- 1. Ireland / NI (Moyle + EWIC + Greenlink: 1.5 GW — ACTIVE) -->
+              <path d="M 96,178 L 156,158 M 96,238 L 155,255" stroke="#a855f7" stroke-width="2.5" opacity="0.9" />
+              <g id="svgIcIreland" class="svg-card-clickable" tabindex="0" role="button" aria-label="Active Ireland and Northern Ireland interconnectors: Moyle, EWIC, Greenlink. Click for details and official links.">
+                <rect x="10" y="182" width="98" height="54" rx="6" fill="rgba(16,25,43,0.94)" stroke="#a855f7" stroke-width="1.4" />
+                <circle cx="19" cy="195" r="3" fill="#10b981" />
+                <text x="26" y="198" fill="#d8b4fe" font-size="8.8" font-weight="800" font-family="monospace">🇮🇪 IE / NI ⓘ</text>
                 <text x="17" y="212" fill="#e2e8f0" font-size="8.5" font-family="system-ui">Moyle · EWIC</text>
-                <text x="17" y="225" fill="#c084fc" font-size="8.5" font-weight="700" font-family="monospace">Greenlink 1.5GW</text>
+                <text x="17" y="225" fill="#c084fc" font-size="8.4" font-weight="700" font-family="monospace">Greenlink 1.5GW</text>
               </g>
 
-              <!-- 2. Norway (North Sea Link: 1.4 GW) -->
-              <path d="M 248,180 L 315,146" stroke="#a855f7" stroke-width="2.2" stroke-dasharray="5 4" class="pipe-flow-anim" />
-              <g id="svgIcNorway" class="svg-card-clickable" tabindex="0" role="button" aria-label="Norway North Sea Link interconnector (1.4 GW). Click for details and official link.">
-                <rect x="252" y="108" width="80" height="36" rx="6" fill="rgba(16,25,43,0.92)" stroke="#a855f7" stroke-width="1.3" />
-                <text x="258" y="122" fill="#d8b4fe" font-size="8.3" font-weight="800" font-family="monospace">🇳🇴 NORWAY ⓘ</text>
-                <text x="258" y="135" fill="#c084fc" font-size="8.3" font-weight="700" font-family="monospace">NSL 1.4 GW</text>
+              <!-- 2. Norway (North Sea Link: 1.4 GW — ACTIVE) -->
+              <path d="M 248,180 L 315,146" stroke="#a855f7" stroke-width="2.5" opacity="0.9" />
+              <g id="svgIcNorway" class="svg-card-clickable" tabindex="0" role="button" aria-label="Active Norway North Sea Link interconnector (1.4 GW). Click for details and official link.">
+                <rect x="248" y="108" width="84" height="36" rx="6" fill="rgba(16,25,43,0.94)" stroke="#a855f7" stroke-width="1.4" />
+                <circle cx="256" cy="119" r="2.8" fill="#10b981" />
+                <text x="263" y="122" fill="#d8b4fe" font-size="8.1" font-weight="800" font-family="monospace">🇳🇴 NORWAY ⓘ</text>
+                <text x="255" y="135" fill="#c084fc" font-size="8.3" font-weight="700" font-family="monospace">NSL 1.4 GW</text>
               </g>
 
-              <!-- 3. Denmark & Netherlands (Viking Link + BritNed: 2.4 GW) -->
-              <path d="M 285,255 L 330,270" stroke="#a855f7" stroke-width="2.2" stroke-dasharray="5 4" class="pipe-flow-anim" />
-              <path d="M 126,308 L 156,308" stroke="#a855f7" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.5" />
-              <g id="svgIcDkNl" class="svg-card-clickable" tabindex="0" role="button" aria-label="Denmark and Netherlands interconnectors: Viking Link and BritNed (2.4 GW). Click for details and official links.">
-                <rect x="14" y="286" width="114" height="44" rx="6" fill="rgba(16,25,43,0.92)" stroke="#a855f7" stroke-width="1.3" />
-                <text x="20" y="301" fill="#d8b4fe" font-size="8.5" font-weight="800" font-family="monospace">🇩🇰🇳🇱 DK + NL ⓘ</text>
+              <!-- 3. Denmark & Netherlands (Viking Link + BritNed: 2.4 GW — ACTIVE) -->
+              <path d="M 285,255 L 330,270" stroke="#a855f7" stroke-width="2.5" opacity="0.9" />
+              <path d="M 128,308 L 156,308" stroke="#a855f7" stroke-width="1.8" opacity="0.7" />
+              <g id="svgIcDkNl" class="svg-card-clickable" tabindex="0" role="button" aria-label="Active Denmark and Netherlands interconnectors: Viking Link and BritNed (2.4 GW). Click for details and official links.">
+                <rect x="14" y="286" width="116" height="44" rx="6" fill="rgba(16,25,43,0.94)" stroke="#a855f7" stroke-width="1.4" />
+                <circle cx="22" cy="298" r="3" fill="#10b981" />
+                <text x="29" y="301" fill="#d8b4fe" font-size="8.4" font-weight="800" font-family="monospace">🇩🇰🇳🇱 DK + NL ⓘ</text>
                 <text x="20" y="314" fill="#e2e8f0" font-size="8.5" font-family="system-ui">Viking + BritNed</text>
                 <text x="20" y="325" fill="#c084fc" font-size="8.5" font-weight="700" font-family="monospace">2.4 GW HVDC</text>
               </g>
 
-              <!-- 4. France & Belgium (IFA + IFA2 + ElecLink + Nemo: 5.0 GW) -->
-              <path d="M 272,414 L 325,454 M 302,402 L 348,432" stroke="#a855f7" stroke-width="2.6" stroke-dasharray="5 4" class="pipe-flow-anim" />
-              <g id="svgIcFrBe" class="svg-card-clickable" tabindex="0" role="button" aria-label="France and Belgium interconnectors: IFA, IFA2, ElecLink, Nemo Link (5.0 GW). Click for details and official links.">
-                <rect x="218" y="454" width="198" height="52" rx="6" fill="rgba(16,25,43,0.95)" stroke="#a855f7" stroke-width="1.4" />
-                <text x="226" y="470" fill="#d8b4fe" font-size="8.8" font-weight="800" font-family="monospace">🇫🇷🇧🇪 FRANCE + BELGIUM (5.0 GW) ⓘ</text>
+              <!-- 4. France & Belgium (IFA + IFA2 + ElecLink + Nemo: 5.0 GW — ACTIVE) -->
+              <path d="M 272,414 L 325,454 M 302,402 L 348,432" stroke="#a855f7" stroke-width="2.6" opacity="0.9" />
+              <g id="svgIcFrBe" class="svg-card-clickable" tabindex="0" role="button" aria-label="Active France and Belgium interconnectors: IFA, IFA2, ElecLink, Nemo Link (5.0 GW). Click for details and official links.">
+                <rect x="218" y="454" width="204" height="52" rx="6" fill="rgba(16,25,43,0.95)" stroke="#a855f7" stroke-width="1.4" />
+                <circle cx="227" cy="467" r="3" fill="#10b981" />
+                <text x="234" y="470" fill="#d8b4fe" font-size="8.6" font-weight="800" font-family="monospace">🇫🇷🇧🇪 FRANCE + BELGIUM (5.0 GW) ⓘ</text>
                 <text x="226" y="484" fill="#e2e8f0" font-size="8.5" font-family="system-ui">IFA · IFA2 · ElecLink · Nemo</text>
                 <text x="226" y="497" fill="#c084fc" font-size="8.5" font-weight="800" font-family="monospace" id="svgImportBadge">GB Imports: --% (10.3 GW cap)</text>
+              </g>
+
+              <!-- Compact Cable Status Legend (Bottom-Left) -->
+              <g transform="translate(10, 466)">
+                <rect width="194" height="40" rx="6" fill="rgba(11, 18, 32, 0.9)" stroke="rgba(148, 163, 184, 0.28)" stroke-width="1" />
+                <line x1="8" y1="14" x2="26" y2="14" stroke="#a855f7" stroke-width="2.5" />
+                <circle cx="33" cy="14" r="2.8" fill="#10b981" />
+                <text x="40" y="17" fill="#e2e8f0" font-size="8" font-weight="700" font-family="system-ui">Active Cable (10.3 GW live)</text>
+                <line x1="8" y1="29" x2="26" y2="29" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="4 3" />
+                <text x="31" y="32" fill="#fde68a" font-size="8" font-weight="700" font-family="system-ui">🚧 Planned / Building (EGL1–4)</text>
               </g>
             </g>
 
@@ -1053,7 +1067,7 @@
         Live regional data via <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">NESO / National Energy System Operator Carbon Intensity API</a>. Bill structure calibrated to Ofgem Default Tariff Cap &amp; NESO constraint benchmarks.
       </div>
       <div>
-        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.90</strong></span>
+        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.91</strong></span>
       </div>
     </footer>
 
@@ -1542,9 +1556,19 @@
         document.getElementById("svgGasFlame1").setAttribute("opacity", state.southGas > 5 ? "1" : "0.2");
         document.getElementById("svgGasFlame2").setAttribute("opacity", state.southGas > 5 ? "1" : "0.2");
 
-        document.getElementById("svgEglCable").setAttribute("opacity", state.eglOpen ? "0.95" : "0.42");
+        document.getElementById("svgEglCable").setAttribute("opacity", state.eglOpen ? "0.95" : "0.48");
         document.getElementById("svgEglCable").setAttribute("stroke-dasharray", state.eglOpen ? "none" : "5 5");
-        document.getElementById("svgEglLabel").setAttribute("opacity", state.eglOpen ? "1" : "0.82");
+        document.getElementById("svgEglLabel").setAttribute("opacity", state.eglOpen ? "1" : "0.92");
+        const eglRect = document.getElementById("svgEglRect");
+        const eglTitle = document.getElementById("svgEglTitle");
+        const eglSub = document.getElementById("svgEglSub");
+        if (eglRect && eglTitle && eglSub) {
+          eglRect.setAttribute("stroke", state.eglOpen ? "#10b981" : "#f59e0b");
+          eglRect.setAttribute("stroke-dasharray", state.eglOpen ? "none" : "4 3");
+          eglTitle.textContent = state.eglOpen ? "● EGL1–4 (ACTIVE) ⓘ" : "🚧 EGL1–4 (PLANNED) ⓘ";
+          eglTitle.setAttribute("fill", state.eglOpen ? "#34d399" : "#fde68a");
+          eglSub.textContent = state.eglOpen ? "+8 GW · Online (2031)" : "+8 GW · Due 2029–32";
+        }
         document.getElementById("svgPipePinch").setAttribute("opacity", state.eglOpen ? "0.2" : "1");
 
         document.getElementById("statGbWind").textContent = `${Math.round(state.gbWind)}%`;
@@ -1735,9 +1759,9 @@
           subtitle: "High-Voltage Direct Current (HVDC) subsea electricity motorways bypassing the B6 border bottleneck",
           summary: "Four 2 GW subsea HVDC cables under construction down the North Sea coast from Scotland to England—expanding North–South transfer capacity from ~6.8 GW to ~15+ GW by the early 2030s and slashing wind curtailment costs by ~75%.",
           items: [
-            { name: "Eastern Green Link 1 (EGL1 · 2.0 GW)", desc: "Torness (East Lothian, Scotland) → Hawthorn Pit (County Durham, England). Joint venture by SP Energy Networks & National Grid (~196 km, target 2029).", url: "https://www.easterngreenlink1.co.uk/", label: "easterngreenlink1.co.uk ↗" },
-            { name: "Eastern Green Link 2 (EGL2 · 2.0 GW)", desc: "Peterhead (Aberdeenshire, Scotland) → Drax (North Yorkshire, England). Joint venture by SSEN Transmission & National Grid (~505 km, target 2029).", url: "https://www.easterngreenlink2.co.uk/", label: "easterngreenlink2.co.uk ↗" },
-            { name: "Eastern Green Links 3 & 4 (EGL3 & EGL4 · 4.0 GW)", desc: "Two further 2 GW North Sea HVDC links from Peterhead & Fife/East Scotland to Lincolnshire & Norfolk (early 2030s).", url: "https://www.nationalgrid.com/electricity-transmission/network-and-infrastructure/infrastructure-projects/eastern-green-link-3-and-4", label: "National Grid EGL3 & EGL4 ↗" }
+            { status: "🚧 UNDER CONSTRUCTION (2029)", statusColor: "#fbbf24", name: "Eastern Green Link 1 (EGL1 · 2.0 GW)", desc: "Torness (East Lothian, Scotland) → Hawthorn Pit (County Durham, England). Joint venture by SP Energy Networks & National Grid (~196 km, target 2029).", url: "https://www.easterngreenlink1.co.uk/", label: "easterngreenlink1.co.uk ↗" },
+            { status: "🚧 UNDER CONSTRUCTION (2029)", statusColor: "#fbbf24", name: "Eastern Green Link 2 (EGL2 · 2.0 GW)", desc: "Peterhead (Aberdeenshire, Scotland) → Drax (North Yorkshire, England). Joint venture by SSEN Transmission & National Grid (~505 km, target 2029).", url: "https://www.easterngreenlink2.co.uk/", label: "easterngreenlink2.co.uk ↗" },
+            { status: "🗓️ PLANNED (EARLY 2030s)", statusColor: "#38bdf8", name: "Eastern Green Links 3 & 4 (EGL3 & EGL4 · 4.0 GW)", desc: "Two further 2 GW North Sea HVDC links from Peterhead & Fife/East Scotland to Lincolnshire & Norfolk (early 2030s).", url: "https://www.nationalgrid.com/electricity-transmission/network-and-infrastructure/infrastructure-projects/eastern-green-link-3-and-4", label: "National Grid EGL3 & EGL4 ↗" }
           ]
         },
         ireland: {
@@ -1745,9 +1769,9 @@
           subtitle: "Three bi-directional subsea HVDC cables linking Great Britain with the all-island Irish grid",
           summary: "Allow GB and Ireland to share surplus wind generation across the Irish Sea and smooth out local weather variations.",
           items: [
-            { name: "Moyle Interconnector (500 MW)", desc: "Auchencrosh (South Ayrshire, Scotland) ↔ Ballycronan More (Co. Antrim, Northern Ireland). Operated by Mutual Energy.", url: "https://www.mutual-energy.com/electricity-business/moyle-interconnector/", label: "mutual-energy.com (Moyle) ↗" },
-            { name: "East–West Interconnector / EWIC (500 MW)", desc: "Deeside (North Wales) ↔ Woodland (Co. Meath, Ireland). Operated by EirGrid.", url: "https://www.eirgrid.ie/grid/interconnectors/east-west-interconnector", label: "eirgrid.ie (EWIC) ↗" },
-            { name: "Greenlink Interconnector (500 MW)", desc: "Pembroke (West Wales) ↔ Great Island (Co. Wexford, Ireland). Privately developed subsea HVDC link commissioned in 2025.", url: "https://www.greenlink.ie/", label: "greenlink.ie ↗" }
+            { status: "● ACTIVE", statusColor: "#34d399", name: "Moyle Interconnector (500 MW)", desc: "Auchencrosh (South Ayrshire, Scotland) ↔ Ballycronan More (Co. Antrim, Northern Ireland). Operated by Mutual Energy.", url: "https://www.mutual-energy.com/electricity-business/moyle-interconnector/", label: "mutual-energy.com (Moyle) ↗" },
+            { status: "● ACTIVE", statusColor: "#34d399", name: "East–West Interconnector / EWIC (500 MW)", desc: "Deeside (North Wales) ↔ Woodland (Co. Meath, Ireland). Operated by EirGrid.", url: "https://www.eirgrid.ie/grid/interconnectors/east-west-interconnector", label: "eirgrid.ie (EWIC) ↗" },
+            { status: "● ACTIVE", statusColor: "#34d399", name: "Greenlink Interconnector (500 MW)", desc: "Pembroke (West Wales) ↔ Great Island (Co. Wexford, Ireland). Privately developed subsea HVDC link commissioned in 2025.", url: "https://www.greenlink.ie/", label: "greenlink.ie ↗" }
           ]
         },
         norway: {
@@ -1755,7 +1779,7 @@
           subtitle: "720 km subsea HVDC cable linking Great Britain to Norwegian hydro reservoirs",
           summary: "Acts like a giant rechargeable battery for GB: Britain exports cheap surplus wind to Norway when it's windy (letting Norway keep water stored behind its hydro dams), and imports zero-carbon Norwegian hydro when GB winds drop.",
           items: [
-            { name: "North Sea Link (1,400 MW)", desc: "Blyth (Northumberland, England) ↔ Kvilldal (Rogaland, Norway). Joint venture between National Grid and Statnett.", url: "https://www.northsealink.com/", label: "northsealink.com ↗" }
+            { status: "● ACTIVE", statusColor: "#34d399", name: "North Sea Link (1,400 MW)", desc: "Blyth (Northumberland, England) ↔ Kvilldal (Rogaland, Norway). Joint venture between National Grid and Statnett.", url: "https://www.northsealink.com/", label: "northsealink.com ↗" }
           ]
         },
         dknl: {
@@ -1763,8 +1787,8 @@
           subtitle: "Two high-capacity North Sea HVDC cables connecting GB to continental wind & power markets",
           summary: "Link Great Britain with Denmark's wind-rich grid and the Dutch/European wholesale power hub, helping balance North Sea wind diversity.",
           items: [
-            { name: "Viking Link (1,400 MW · Denmark)", desc: "Bicker Fen (Lincolnshire) ↔ Revsing (South Jutland, Denmark) — 765 km subsea/onshore HVDC cable by National Grid & Energinet.", url: "https://www.viking-link.com/", label: "viking-link.com ↗" },
-            { name: "BritNed (1,000 MW · Netherlands)", desc: "Isle of Grain (Kent) ↔ Maasvlakte (Rotterdam, Netherlands). 260 km subsea HVDC link by National Grid & TenneT.", url: "https://www.britned.com/", label: "britned.com ↗" }
+            { status: "● ACTIVE", statusColor: "#34d399", name: "Viking Link (1,400 MW · Denmark)", desc: "Bicker Fen (Lincolnshire) ↔ Revsing (South Jutland, Denmark) — 765 km subsea/onshore HVDC cable by National Grid & Energinet.", url: "https://www.viking-link.com/", label: "viking-link.com ↗" },
+            { status: "● ACTIVE", statusColor: "#34d399", name: "BritNed (1,000 MW · Netherlands)", desc: "Isle of Grain (Kent) ↔ Maasvlakte (Rotterdam, Netherlands). 260 km subsea HVDC link by National Grid & TenneT.", url: "https://www.britned.com/", label: "britned.com ↗" }
           ]
         },
         frbe: {
@@ -1772,9 +1796,9 @@
           subtitle: "Four cross-Channel HVDC links connecting Southern England to France's nuclear fleet & Belgium",
           summary: "Great Britain's largest interconnector corridor—frequently supplying low-carbon French nuclear power directly into Southern England's high-demand hub, or exporting surplus British wind to Europe.",
           items: [
-            { name: "IFA (2,000 MW) & IFA2 (1,000 MW · France)", desc: "Sellindge (Kent) ↔ Les Mandarins & Chilling (Hampshire) ↔ Tourbe (Normandy). Joint ventures between National Grid & RTE.", url: "https://ifa1interconnector.com/", label: "ifa1interconnector.com ↗" },
-            { name: "ElecLink (1,000 MW · France via Channel Tunnel)", desc: "Runs directly through the Channel Tunnel service tunnel between Folkestone (Kent) and Peuplingues (Calais). Owned by Getlink.", url: "https://www.eleclink.co.uk/", label: "eleclink.co.uk ↗" },
-            { name: "Nemo Link (1,000 MW · Belgium)", desc: "Richborough (Kent) ↔ Zeebrugge (Belgium). 140 km subsea HVDC link by National Grid & Elia.", url: "https://www.nemolink.co.uk/", label: "nemolink.co.uk ↗" }
+            { status: "● ACTIVE", statusColor: "#34d399", name: "IFA (2,000 MW) & IFA2 (1,000 MW · France)", desc: "Sellindge (Kent) ↔ Les Mandarins & Chilling (Hampshire) ↔ Tourbe (Normandy). Joint ventures between National Grid & RTE.", url: "https://ifa1interconnector.com/", label: "ifa1interconnector.com ↗" },
+            { status: "● ACTIVE", statusColor: "#34d399", name: "ElecLink (1,000 MW · France via Channel Tunnel)", desc: "Runs directly through the Channel Tunnel service tunnel between Folkestone (Kent) and Peuplingues (Calais). Owned by Getlink.", url: "https://www.eleclink.co.uk/", label: "eleclink.co.uk ↗" },
+            { status: "● ACTIVE", statusColor: "#34d399", name: "Nemo Link (1,000 MW · Belgium)", desc: "Richborough (Kent) ↔ Zeebrugge (Belgium). 140 km subsea HVDC link by National Grid & Elia.", url: "https://www.nemolink.co.uk/", label: "nemolink.co.uk ↗" }
           ]
         }
       };
@@ -1787,8 +1811,11 @@
         document.getElementById("icModalSubtitle").textContent = data.subtitle;
         document.getElementById("icModalSummary").textContent = data.summary;
         document.getElementById("icModalList").innerHTML = data.items.map(it => `
-          <div class="curtail-year-row" style="border-left-color: #a855f7;">
-            <div style="font-weight: 800; color: #fff; margin-bottom: 3px;">${it.name}</div>
+          <div class="curtail-year-row" style="border-left-color: ${it.statusColor || '#a855f7'};">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 4px;">
+              <strong style="color: #fff;">${it.name}</strong>
+              ${it.status ? `<span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; color: ${it.statusColor}; background: rgba(15,23,42,0.85); border: 1px solid ${it.statusColor}; border-radius: 999px; padding: 1px 7px;">${it.status}</span>` : ""}
+            </div>
             <div style="color: #cbd5e1; margin-bottom: 6px; line-height: 1.45;">${it.desc}</div>
             <a href="${it.url}" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; font-weight: 700; text-decoration: underline; font-size: 0.78rem;">🔗 Official Site: ${it.label}</a>
           </div>
@@ -1893,6 +1920,6 @@
       });
     }
   </script>
-  <script src="site-search.js?v=7.10.90" defer></script>
+  <script src="site-search.js?v=7.10.91" defer></script>
 </body>
 </html>
