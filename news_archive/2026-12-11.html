@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Climate News Archive: 11 December 2026 — ClimateSim</title>
+  <meta name="description" content="Archived ClimateSim News & Briefings edition from 11 December 2026: China Past Peak Oil (Sinopec), UK Energy Resilience Strategy & Scottish Peatlands, UK Heat Pump Surge, IMO/IPCC Talks, and RHS Climate Gardening." />
+  <link rel="icon" type="image/png" href="../icon-192.png" />
+  <style>
+    :root {
+      --bg: #030712;
+      --card-bg: rgba(15, 23, 42, 0.92);
+      --border: rgba(56, 189, 248, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, #0f172a 0%, #030712 65%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .header-bar {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.88));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .badge-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+    .nav-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .nav-btn:hover { background: rgba(56, 189, 248, 0.24); }
+    h1 { font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 800; }
+    h1 span { color: var(--cyan); }
+    .subtitle { font-size: 0.88rem; color: var(--text-muted); }
+    .news-feed { display: flex; flex-direction: column; gap: 18px; }
+    .news-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .news-date { font-family: var(--font-mono); font-weight: 700; color: #cbd5e1; }
+    .news-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag-chip {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+    }
+    .tag-chip.scotland { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.38); color: #6ee7b7; }
+    .tag-chip.warning { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.4); color: #fda4af; }
+    .news-headline { font-size: 1.15rem; font-weight: 800; line-height: 1.35; }
+    .news-headline a { color: #f8fafc; text-decoration: none; }
+    .news-headline a:hover { color: var(--cyan); text-decoration: underline; }
+    .news-summary { font-size: 0.88rem; color: #cbd5e1; }
+    .news-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+      font-size: 0.8rem;
+    }
+    .btn-primary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #e0f2fe;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 7px;
+    }
+    .btn-primary-link:hover { background: rgba(56, 189, 248, 0.28); color: #fff; }
+    .footer-box {
+      border-top: 1px solid rgba(56, 189, 248, 0.2);
+      padding-top: 18px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .footer-box a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-bar">
+      <div class="header-top">
+        <span class="badge-pill">📚 Archived Edition · 11 December 2026</span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="../news.html" class="nav-btn">← Back to Latest Climate News</a>
+          <a href="../index.html" class="nav-btn">🔬 Warming Simulator</a>
+        </div>
+      </div>
+      <h1>Climate News Archive: <span>11 December 2026</span></h1>
+      <p class="subtitle">
+        Archived edition preserving 5 dispatches (Sinopec China Peak Oil 2025, UK Energy Resilience Strategy &amp; Scottish Peatlands, UK Heat Pump Demand Surge, IMO/IPCC Talks Stalemate, and RHS Climate Gardening).
+      </p>
+    </header>
+
+    <main class="news-feed">
+      <article class="news-card" id="china-peak-oil-sinopec-2026" style="border-top: 3px solid var(--emerald);">
+        <div class="news-meta">
+          <span class="news-date">📅 December 2026 · OilPrice.com · Sinopec EDRI</span>
+          <div class="news-tags"><span class="tag-chip scotland">🇨🇳 China Peak Oil (2025)</span><span class="tag-chip">📉 −8% in 2026</span></div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://oilprice.com/Latest-Energy-News/World-News/China-Is-Past-Peak-Oil-Demand-Top-Refiner-Sinopec-Says.html" target="_blank" rel="noopener noreferrer">
+            China is past peak oil demand (~5 years early), top refiner Sinopec says ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Sinopec EDRI concluded China's oil demand peaked in 2025 (~5 years ahead of its 2030 target) and fell ~8% in 2026 as EVs rapidly displace petrol (−9.5%) and diesel (−12%).
+        </p>
+        <div class="news-actions">
+          <a href="https://oilprice.com/Latest-Energy-News/World-News/China-Is-Past-Peak-Oil-Demand-Top-Refiner-Sinopec-Says.html" target="_blank" rel="noopener noreferrer" class="btn-primary-link">📰 Read Report (OilPrice.com) ↗</a>
+        </div>
+      </article>
+
+      <article class="news-card" id="uk-energy-resilience-scot-peatland-2026" style="border-top: 3px solid var(--emerald);">
+        <div class="news-meta">
+          <span class="news-date">📅 10–11 December 2026 · DESNZ (gov.uk) &amp; RSPB / Co-op</span>
+          <div class="news-tags"><span class="tag-chip scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland &amp; GB</span><span class="tag-chip">⚡ Energy Resilience</span></div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.gov.uk/government/publications/energy-resilience-strategy/energy-resilience-strategy" target="_blank" rel="noopener noreferrer">
+            UK publishes Energy Resilience Strategy across Scotland &amp; GB alongside RSPB Scottish peatland restoration update ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          DESNZ set out updated energy-security and climate-adaptation frameworks across Scotland, England, and Wales, while Co-op &amp; RSPB reported expanding Scottish peatland restoration.
+        </p>
+        <div class="news-actions">
+          <a href="https://www.gov.uk/government/publications/energy-resilience-strategy/energy-resilience-strategy" target="_blank" rel="noopener noreferrer" class="btn-primary-link">🏛️ Energy Resilience Strategy (gov.uk) ↗</a>
+          <a href="https://www.co-operative.coop/media/news-releases/co-op-and-rspb-peatland-conservation-partnership-strengthens-climate-resilience-and-sees-nature-recovery-take-root" target="_blank" rel="noopener noreferrer" class="btn-primary-link">🌿 RSPB &amp; Co-op Peatlands ↗</a>
+        </div>
+      </article>
+
+      <article class="news-card" id="uk-heat-pump-surge-2026" style="border-top: 3px solid var(--cyan);">
+        <div class="news-meta">
+          <span class="news-date">📅 11 December 2026 · The Guardian</span>
+          <div class="news-tags"><span class="tag-chip">🔥 ~13,000 Grants/Month</span></div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/environment/2026/dec/11/heat-pump-grant-scheme-england-wales-may-run-out-money-industry-warns" target="_blank" rel="noopener noreferrer">
+            Surging UK heat pump demand (~13,000 grants/month) leaves Boiler Upgrade Scheme at risk of running out of funds ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Industry groups warned rapid household demand for heat pumps could exhaust the England &amp; Wales Boiler Upgrade Scheme early.
+        </p>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/environment/2026/dec/11/heat-pump-grant-scheme-england-wales-may-run-out-money-industry-warns" target="_blank" rel="noopener noreferrer" class="btn-primary-link">📰 Read Report (The Guardian) ↗</a>
+        </div>
+      </article>
+
+      <article class="news-card" id="imo-shipping-ipcc-stalemate-2026" style="border-top: 3px solid var(--rose);">
+        <div class="news-meta">
+          <span class="news-date">📅 10 December 2026 · The Guardian</span>
+          <div class="news-tags"><span class="tag-chip warning">🚢 Shipping Talks Collapse</span><span class="tag-chip">🌐 IPCC Stalemate</span></div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/environment/2026/dec/10/why-more-failed-talks-leave-a-sinking-feeling-about-the-state-of-our-seas" target="_blank" rel="noopener noreferrer">
+            IMO shipping-emissions talks collapse in London as IPCC hits deadlock in Addis Ababa ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Global shipping-levy negotiations at the IMO collapsed following COP31 while IPCC delegates hit a budget and timeline stalemate.
+        </p>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/environment/2026/dec/10/why-more-failed-talks-leave-a-sinking-feeling-about-the-state-of-our-seas" target="_blank" rel="noopener noreferrer" class="btn-primary-link">📰 Read Report (The Guardian) ↗</a>
+        </div>
+      </article>
+
+      <article class="news-card" id="rhs-warming-gardens-2026" style="border-top: 3px solid var(--amber);">
+        <div class="news-meta">
+          <span class="news-date">📅 11 December 2026 · The Guardian · RHS</span>
+          <div class="news-tags"><span class="tag-chip scotland">🌿 UK Climate Impacts</span></div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/environment/2026/dec/11/figs-night-time-gardening-climate-heats-royal-horticultural-society" target="_blank" rel="noopener noreferrer">
+            RHS report: Hotter, drier UK summers hit apples and pears as fig trees surge ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Traditional temperate fruit trees struggled under 2026 heatwaves and droughts while heat-loving figs and night-scented plants surged across Britain.
+        </p>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/environment/2026/dec/11/figs-night-time-gardening-climate-heats-royal-horticultural-society" target="_blank" rel="noopener noreferrer" class="btn-primary-link">📰 Read Report (The Guardian) ↗</a>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer-box">
+      <a href="../news.html">← Return to Live Climate News &amp; Archive</a> · <a href="../index.html">ClimateSim Home</a>
+    </footer>
+  </div>
+</body>
+</html>

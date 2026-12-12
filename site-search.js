@@ -68,9 +68,16 @@
       desc: "Standalone plain-English guide explaining why our planet is warming and practical pathways to restore balance."
     },
     {
-      title: "China Is Past Peak Oil Demand (2025 Peak, ~8% Drop in 2026), Top Refiner Sinopec Says",
+      title: "Carbon Brief/IEA: Global Fossil CO₂ Set to Dip ~0.5% in 2026, UK Neonics & Solid-Fuel Health Study (12 Dec 2026)",
       page: "Climate News",
-      url: "news.html#china-peak-oil-sinopec-2026",
+      url: "news.html",
+      tags: "carbon brief iea global fossil co2 fall 2026 electrification energy shock wildlife trusts neonicotinoids bees solid fuel wood burning stove lung function health",
+      desc: "Dec 11–12, 2026 dispatches: Carbon Brief/IEA 2026 emissions & electrification report, Wildlife Trusts neonicotinoid warning, and 19-year solid-fuel lung study."
+    },
+    {
+      title: "China Is Past Peak Oil Demand (2025 Peak, ~8% Drop in 2026), Top Refiner Sinopec Says",
+      page: "Climate News Archive",
+      url: "news_archive/2026-12-11.html#china-peak-oil-sinopec-2026",
       tags: "china peak oil demand sinopec edri 2025 2026 8 percent drop ev electric vehicles nev gasoline diesel oilprice",
       desc: "Dec 2026 Sinopec Economics & Development Research Institute outlook: China's oil demand peaked in 2025 (~5 years early) and fell ~8% in 2026 as EVs displace petrol and diesel."
     },
@@ -929,7 +936,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = "site-search-index.js?v=7.10.88";
+    s.src = "site-search-index.js?v=7.10.89";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {
