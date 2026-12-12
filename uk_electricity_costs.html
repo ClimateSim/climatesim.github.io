@@ -673,7 +673,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">⚡ UK Power Market &amp; Grid Physics</span>
-          <span class="version-tag">v7.10.95</span>
+          <span class="version-tag">v7.10.96</span>
         </div>
         <nav class="nav-links-row" aria-label="Site navigation">
           <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
@@ -805,24 +805,25 @@
             <path d="M 260,126 C 315,126 390,126 390,210 L 390,305 C 390,355 340,362 316,362"
                   fill="none" stroke="#38bdf8" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round" class="pipe-flow-anim" opacity="0" id="svgEglCable" />
 
-            <!-- THE NORTH-SOUTH PIPE (Center-Right Corridor, x=353..381, center x=367) -->
-            <!-- Top Pipe Flow Readout Badge -->
-            <rect x="292" y="61" width="114" height="20" rx="5" fill="#0b1220" stroke="#38bdf8" stroke-width="1.2" id="svgPipeBadgeRect" />
-            <text x="349" y="74.5" fill="#7dd3fc" font-size="8.8" font-weight="800" font-family="monospace" text-anchor="middle" id="svgPipeFlowBadge">FLOW: -- GW ▼</text>
+            <!-- THE NORTH-SOUTH PIPE (Center-Right Corridor, x=351..383, center x=367) -->
             <!-- Outer Pipe Casing -->
-            <rect x="353" y="86" width="28" height="270" rx="14" fill="rgba(15, 23, 42, 0.95)" stroke="rgba(148,163,184,0.65)" stroke-width="2.5" />
+            <rect x="351" y="86" width="32" height="270" rx="16" fill="rgba(15, 23, 42, 0.95)" stroke="rgba(148,163,184,0.65)" stroke-width="2.5" />
             <!-- Inner Glowing Pipe Fill (Always visible conduit) -->
-            <rect x="359" y="92" width="16" height="258" rx="8" fill="url(#pipeGrad)" opacity="0.22" />
+            <rect x="357" y="92" width="20" height="258" rx="10" fill="url(#pipeGrad)" opacity="0.22" />
             <!-- Inner Animated Flow Stream (userSpaceOnUse gradient so vertical line renders!) -->
-            <line x1="367" y1="96" x2="367" y2="346" stroke="url(#pipeGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="14 10" class="pipe-flow-anim" id="svgPipeFlow" />
+            <line x1="367" y1="96" x2="367" y2="346" stroke="url(#pipeGrad)" stroke-width="11" stroke-linecap="round" stroke-dasharray="14 10" class="pipe-flow-anim" id="svgPipeFlow" />
             <!-- Directional Chevrons inside Pipe (Flip to ▲ on Reverse Flow) -->
             <g fill="#ffffff" opacity="0.92" font-size="10" font-weight="900" font-family="monospace" text-anchor="middle" pointer-events="none" id="svgPipeArrows">
-              <text x="367" y="130">▼</text>
-              <text x="367" y="240">▼</text>
-              <text x="367" y="316">▼</text>
+              <text x="367" y="104">▼</text>
+              <text x="367" y="242">▼</text>
+              <text x="367" y="318">▼</text>
             </g>
+            <!-- Compact In-Pipe GW Flow Readout (centered inside pipe above B6 pinch) -->
+            <rect x="353" y="112" width="28" height="32" rx="8" fill="#0b1220" fill-opacity="0.94" stroke="#38bdf8" stroke-width="1.3" id="svgPipeBadgeRect" />
+            <text x="367" y="126" fill="#7dd3fc" font-size="9.2" font-weight="900" font-family="monospace" text-anchor="middle" id="svgPipeFlowBadge">--</text>
+            <text x="367" y="138" fill="#94a3b8" font-size="7.4" font-weight="800" font-family="monospace" text-anchor="middle" id="svgPipeFlowUnit">GW</text>
             <!-- Bottleneck Pinch / Valve at B6 Border -->
-            <path d="M 348,160 L 359,171 L 359,193 L 348,204 M 386,160 L 375,171 L 375,193 L 386,204"
+            <path d="M 346,160 L 357,171 L 357,193 L 346,204 M 388,160 L 377,171 L 377,193 L 388,204"
                   fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" id="svgPipePinch" />
 
             <!-- Gas Turbines (CCGT) & Southern Generation Sources (Inside South Segment) -->
@@ -1086,7 +1087,7 @@
         Live regional data via <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">NESO / National Energy System Operator Carbon Intensity API</a>. Bill structure calibrated to Ofgem Default Tariff Cap &amp; NESO constraint benchmarks.
       </div>
       <div>
-        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.95</strong></span>
+        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.96</strong></span>
       </div>
     </footer>
 
@@ -1529,9 +1530,13 @@
 
         const pipeBadgeEl = document.getElementById("svgPipeFlowBadge");
         const pipeBadgeRect = document.getElementById("svgPipeBadgeRect");
+        const pipeUnitEl = document.getElementById("svgPipeFlowUnit");
         if (pipeBadgeEl) {
-          pipeBadgeEl.textContent = `FLOW: ${flowSign}${Math.abs(pipeFlowGw).toFixed(1)} GW ${flowArrow}`;
+          pipeBadgeEl.textContent = `${isReverseFlow ? "−" : ""}${Math.abs(pipeFlowGw).toFixed(1)}`;
           pipeBadgeEl.setAttribute("fill", isReverseFlow ? "#fda4af" : (isBottlenecked ? "#fde68a" : "#7dd3fc"));
+        }
+        if (pipeUnitEl) {
+          pipeUnitEl.setAttribute("fill", isReverseFlow ? "#fda4af" : (isBottlenecked ? "#fbbf24" : "#94a3b8"));
         }
         if (pipeBadgeRect) {
           pipeBadgeRect.setAttribute("stroke", isReverseFlow ? "#f43f5e" : (isBottlenecked ? "#f59e0b" : "#38bdf8"));
@@ -1987,6 +1992,6 @@
       });
     }
   </script>
-  <script src="site-search.js?v=7.10.95" defer></script>
+  <script src="site-search.js?v=7.10.96" defer></script>
 </body>
 </html>
