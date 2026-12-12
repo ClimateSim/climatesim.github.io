@@ -603,6 +603,17 @@
       outline: none;
       transition: opacity 0.2s ease;
     }
+    .gb-source-hub text,
+    .gb-source-hub tspan {
+      pointer-events: none;
+    }
+    @keyframes inspFlash {
+      0% { box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.85), 0 0 18px rgba(52, 211, 153, 0.45); }
+      100% { box-shadow: none; }
+    }
+    .regional-inspector.is-flash {
+      animation: inspFlash 0.75s ease-out;
+    }
     .gb-source-hub:hover rect,
     .gb-source-hub:hover circle,
     .gb-source-hub:focus-visible rect,
@@ -1027,7 +1038,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">⚡ UK Power Market &amp; Grid Physics</span>
-          <span class="version-tag">v7.10.109</span>
+          <span class="version-tag">v7.10.110</span>
         </div>
         <nav class="nav-links-row" aria-label="Site navigation">
           <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
@@ -1610,8 +1621,8 @@
             <g id="gbCleanSourceHubs">
               <!-- 0. On-Land Wind: Scotland (~10.5 GW, placed inside Scotland landmass) -->
               <g class="gb-source-hub" data-hub-id="onshore-scotland" tabindex="0" role="button" aria-label="Scottish Onshore Wind Fleet (~10.5 GW)">
-                <rect x="176" y="130" width="90" height="20" rx="6" fill="rgba(6, 30, 32, 0.92)" stroke="#34d399" stroke-width="1.4" />
-                <text x="221" y="143" fill="#ffffff" font-size="7.3" font-weight="900" font-family="monospace" text-anchor="middle">💨 <tspan data-hub-val="onshore-scotland">~10.5 GW</tspan></text>
+                <rect x="175" y="129" width="92" height="22" rx="6" fill="rgba(6, 30, 32, 0.94)" stroke="#34d399" stroke-width="1.5" />
+                <text x="221" y="143" fill="#ffffff" font-size="7.4" font-weight="900" font-family="monospace" text-anchor="middle">💨 <tspan data-hub-val="onshore-scotland">~10.5 GW</tspan></text>
               </g>
 
               <!-- 0b. Wind: Northern Ireland (~1.3 GW, linked via Moyle interconnector) -->
@@ -1623,14 +1634,14 @@
 
               <!-- 0c. On-Land Wind: England (~3.1 GW, placed inside Northern England / Pennines) -->
               <g class="gb-source-hub" data-hub-id="onshore-england" tabindex="0" role="button" aria-label="England Onshore Wind (~3.1 GW)">
-                <rect x="238" y="286" width="84" height="19" rx="6" fill="rgba(6, 30, 32, 0.92)" stroke="#34d399" stroke-width="1.4" />
-                <text x="280" y="298.5" fill="#ffffff" font-size="7.2" font-weight="900" font-family="monospace" text-anchor="middle">💨 <tspan data-hub-val="onshore-england">~3.1 GW</tspan></text>
+                <rect x="237" y="285" width="86" height="22" rx="6" fill="rgba(6, 30, 32, 0.94)" stroke="#34d399" stroke-width="1.5" />
+                <text x="280" y="299" fill="#ffffff" font-size="7.3" font-weight="900" font-family="monospace" text-anchor="middle">💨 <tspan data-hub-val="onshore-england">~3.1 GW</tspan></text>
               </g>
 
               <!-- 0d. On-Land Wind: Wales (~1.4 GW, placed inside Mid-Wales) -->
               <g class="gb-source-hub" data-hub-id="onshore-wales" tabindex="0" role="button" aria-label="Wales Onshore Wind (~1.4 GW)">
-                <rect x="154" y="376" width="82" height="19" rx="6" fill="rgba(6, 30, 32, 0.92)" stroke="#34d399" stroke-width="1.4" />
-                <text x="195" y="388.5" fill="#ffffff" font-size="7.2" font-weight="900" font-family="monospace" text-anchor="middle">💨 <tspan data-hub-val="onshore-wales">~1.4 GW</tspan></text>
+                <rect x="153" y="375" width="84" height="22" rx="6" fill="rgba(6, 30, 32, 0.94)" stroke="#34d399" stroke-width="1.5" />
+                <text x="195" y="389" fill="#ffffff" font-size="7.3" font-weight="900" font-family="monospace" text-anchor="middle">💨 <tspan data-hub-val="onshore-wales">~1.4 GW</tspan></text>
               </g>
 
               <!-- 1. Offshore Wind: Moray Firth & NE Scotland -->
@@ -1797,7 +1808,7 @@
         Live regional data via <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">NESO / National Energy System Operator Carbon Intensity API</a>. Bill structure calibrated to Ofgem Default Tariff Cap &amp; NESO constraint benchmarks.
       </div>
       <div>
-        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.109</strong></span>
+        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.110</strong></span>
       </div>
     </footer>
 
@@ -2948,21 +2959,50 @@
         selectRegionalMapItem(activeRegionId);
       }
 
+      function revealRegionalInspector() {
+        const insp = document.getElementById("regionalInspector");
+        if (!insp) return;
+        insp.classList.remove("is-flash");
+        void insp.offsetWidth;
+        insp.classList.add("is-flash");
+        const rect = insp.getBoundingClientRect();
+        if (rect.top < 0 || rect.bottom > (window.innerHeight || document.documentElement.clientHeight)) {
+          insp.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+
+      const canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+
       document.querySelectorAll("#gbRegionalMapSvg .gb-reg-shape").forEach(shape => {
         const rid = Number(shape.dataset.regionId);
-        shape.addEventListener("mouseenter", () => selectRegionalMapItem(rid));
-        shape.addEventListener("click", () => selectRegionalMapItem(rid));
+        if (canHover) shape.addEventListener("mouseenter", () => selectRegionalMapItem(rid));
+        shape.addEventListener("click", () => {
+          selectRegionalMapItem(rid);
+          revealRegionalInspector();
+        });
         shape.addEventListener("keydown", e => {
-          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectRegionalMapItem(rid); }
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectRegionalMapItem(rid);
+            revealRegionalInspector();
+          }
         });
       });
 
       document.querySelectorAll("#gbRegionalMapSvg .gb-source-hub").forEach(hubEl => {
         const hid = hubEl.dataset.hubId;
-        hubEl.addEventListener("mouseenter", () => selectCleanSourceHub(hid));
-        hubEl.addEventListener("click", () => selectCleanSourceHub(hid));
+        if (canHover) hubEl.addEventListener("mouseenter", () => selectCleanSourceHub(hid));
+        hubEl.addEventListener("click", e => {
+          e.stopPropagation();
+          selectCleanSourceHub(hid);
+          revealRegionalInspector();
+        });
         hubEl.addEventListener("keydown", e => {
-          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectCleanSourceHub(hid); }
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectCleanSourceHub(hid);
+            revealRegionalInspector();
+          }
         });
       });
 
@@ -3378,6 +3418,6 @@
       });
     }
   </script>
-  <script src="site-search.js?v=7.10.109" defer></script>
+  <script src="site-search.js?v=7.10.110" defer></script>
 </body>
 </html>
