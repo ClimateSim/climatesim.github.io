@@ -673,7 +673,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">⚡ UK Power Market &amp; Grid Physics</span>
-          <span class="version-tag">v7.10.91</span>
+          <span class="version-tag">v7.10.92</span>
         </div>
         <nav class="nav-links-row" aria-label="Site navigation">
           <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
@@ -797,12 +797,11 @@
             <!-- Bottleneck Pinch / Valve at B6 Border -->
             <path d="M 330,162 L 341,173 L 341,195 L 330,206 M 368,162 L 357,173 L 357,195 L 368,206"
                   fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" id="svgPipePinch" />
-            <!-- Secondary Subsea HVDC EGL1-4 Bypass Cable (Eastern Green Links) -->
+            <!-- Secondary Subsea HVDC EGL1-4 Bypass Cable (Hidden unless Post-EGL1-4 scenario active) -->
             <path d="M 255,132 C 305,132 392,132 392,215 L 392,305 C 392,355 310,355 295,355"
-                  fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.35" id="svgEglCable" />
+                  fill="none" stroke="#38bdf8" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round" class="pipe-flow-anim" opacity="0" id="svgEglCable" />
             <!-- Clean Non-Overlapping EGL1-4 Badge below Pipe (Clickable) -->
             <g id="svgEglLabel" class="svg-card-clickable" tabindex="0" role="button" aria-label="Eastern Green Links EGL1 to EGL4 subsea cables (planned and under construction): click for details and official links" opacity="0.92">
-              <line x1="382" y1="350" x2="382" y2="378" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3 2" />
               <rect id="svgEglRect" x="308" y="378" width="118" height="32" rx="6" fill="rgba(11, 18, 32, 0.94)" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="4 3" />
               <text id="svgEglTitle" x="367" y="391" fill="#fde68a" font-size="8.2" font-family="monospace" font-weight="800" text-anchor="middle">🚧 EGL1–4 (PLANNED) ⓘ</text>
               <text id="svgEglSub" x="367" y="403" fill="#94a3b8" font-size="7.6" font-family="system-ui" text-anchor="middle">+8 GW · Due 2029–32</text>
@@ -825,40 +824,43 @@
               <text x="0" y="56" fill="#7dd3fc" font-size="8.8" font-weight="700" font-family="monospace" text-anchor="middle" id="svgMapSouthOther">⚛️ Nuc/Bio/Imp: -- GW</text>
             </g>
 
-            <!-- SUBSEA HVDC INTERCONNECTORS (10.3 GW TOTAL ACTIVE GB CAPACITY — ALL CLICKABLE) -->
+            <!-- SUBSEA HVDC INTERCONNECTORS (10.3 GW TOTAL ACTIVE GB CAPACITY — ANIMATED FLOW PIPES) -->
             <g id="svgInterconnectors">
               <!-- 1. Ireland / NI (Moyle + EWIC + Greenlink: 1.5 GW — ACTIVE) -->
-              <path d="M 96,178 L 156,158 M 96,238 L 155,255" stroke="#a855f7" stroke-width="2.5" opacity="0.9" />
+              <path d="M 106,196 L 156,178 M 106,226 L 155,248" fill="none" stroke="rgba(148,163,184,0.4)" stroke-width="7.5" stroke-linecap="round" />
+              <path id="svgIcFlowIreland" d="M 106,196 L 156,178 M 106,226 L 155,248" fill="none" stroke="#a855f7" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 7" class="pipe-flow-anim" />
               <g id="svgIcIreland" class="svg-card-clickable" tabindex="0" role="button" aria-label="Active Ireland and Northern Ireland interconnectors: Moyle, EWIC, Greenlink. Click for details and official links.">
-                <rect x="10" y="182" width="98" height="54" rx="6" fill="rgba(16,25,43,0.94)" stroke="#a855f7" stroke-width="1.4" />
+                <rect x="10" y="182" width="100" height="56" rx="6" fill="rgba(16,25,43,0.94)" stroke="#a855f7" stroke-width="1.4" />
                 <circle cx="19" cy="195" r="3" fill="#10b981" />
-                <text x="26" y="198" fill="#d8b4fe" font-size="8.8" font-weight="800" font-family="monospace">🇮🇪 IE / NI ⓘ</text>
-                <text x="17" y="212" fill="#e2e8f0" font-size="8.5" font-family="system-ui">Moyle · EWIC</text>
-                <text x="17" y="225" fill="#c084fc" font-size="8.4" font-weight="700" font-family="monospace">Greenlink 1.5GW</text>
+                <text x="26" y="198" fill="#d8b4fe" font-size="8.6" font-weight="800" font-family="monospace">🇮🇪 IE / NI ⓘ</text>
+                <text x="17" y="212" fill="#e2e8f0" font-size="8.2" font-family="system-ui">Moyle·EWIC·Grn</text>
+                <text x="17" y="228" fill="#c084fc" font-size="8.2" font-weight="800" font-family="monospace" id="svgIcValIreland">1.5 GW cap</text>
               </g>
 
               <!-- 2. Norway (North Sea Link: 1.4 GW — ACTIVE) -->
-              <path d="M 248,180 L 315,146" stroke="#a855f7" stroke-width="2.5" opacity="0.9" />
+              <path d="M 290,144 L 248,180" fill="none" stroke="rgba(148,163,184,0.4)" stroke-width="7.5" stroke-linecap="round" />
+              <path id="svgIcFlowNorway" d="M 290,144 L 248,180" fill="none" stroke="#a855f7" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 7" class="pipe-flow-anim" />
               <g id="svgIcNorway" class="svg-card-clickable" tabindex="0" role="button" aria-label="Active Norway North Sea Link interconnector (1.4 GW). Click for details and official link.">
-                <rect x="248" y="108" width="84" height="36" rx="6" fill="rgba(16,25,43,0.94)" stroke="#a855f7" stroke-width="1.4" />
-                <circle cx="256" cy="119" r="2.8" fill="#10b981" />
-                <text x="263" y="122" fill="#d8b4fe" font-size="8.1" font-weight="800" font-family="monospace">🇳🇴 NORWAY ⓘ</text>
-                <text x="255" y="135" fill="#c084fc" font-size="8.3" font-weight="700" font-family="monospace">NSL 1.4 GW</text>
+                <rect x="246" y="106" width="88" height="40" rx="6" fill="rgba(16,25,43,0.94)" stroke="#a855f7" stroke-width="1.4" />
+                <circle cx="254" cy="118" r="2.8" fill="#10b981" />
+                <text x="261" y="121" fill="#d8b4fe" font-size="8.1" font-weight="800" font-family="monospace">🇳🇴 NORWAY ⓘ</text>
+                <text x="253" y="136" fill="#c084fc" font-size="8.1" font-weight="800" font-family="monospace" id="svgIcValNorway">NSL 1.4 GW</text>
               </g>
 
               <!-- 3. Denmark & Netherlands (Viking Link + BritNed: 2.4 GW — ACTIVE) -->
-              <path d="M 285,255 L 330,270" stroke="#a855f7" stroke-width="2.5" opacity="0.9" />
-              <path d="M 128,308 L 156,308" stroke="#a855f7" stroke-width="1.8" opacity="0.7" />
+              <path d="M 130,308 L 156,308" fill="none" stroke="rgba(148,163,184,0.4)" stroke-width="7.5" stroke-linecap="round" />
+              <path id="svgIcFlowDkNl" d="M 130,308 L 156,308" fill="none" stroke="#a855f7" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 7" class="pipe-flow-anim" />
               <g id="svgIcDkNl" class="svg-card-clickable" tabindex="0" role="button" aria-label="Active Denmark and Netherlands interconnectors: Viking Link and BritNed (2.4 GW). Click for details and official links.">
-                <rect x="14" y="286" width="116" height="44" rx="6" fill="rgba(16,25,43,0.94)" stroke="#a855f7" stroke-width="1.4" />
+                <rect x="14" y="286" width="118" height="46" rx="6" fill="rgba(16,25,43,0.94)" stroke="#a855f7" stroke-width="1.4" />
                 <circle cx="22" cy="298" r="3" fill="#10b981" />
                 <text x="29" y="301" fill="#d8b4fe" font-size="8.4" font-weight="800" font-family="monospace">🇩🇰🇳🇱 DK + NL ⓘ</text>
-                <text x="20" y="314" fill="#e2e8f0" font-size="8.5" font-family="system-ui">Viking + BritNed</text>
-                <text x="20" y="325" fill="#c084fc" font-size="8.5" font-weight="700" font-family="monospace">2.4 GW HVDC</text>
+                <text x="20" y="314" fill="#e2e8f0" font-size="8.2" font-family="system-ui">Viking + BritNed</text>
+                <text x="20" y="326" fill="#c084fc" font-size="8.2" font-weight="800" font-family="monospace" id="svgIcValDkNl">2.4 GW cap</text>
               </g>
 
               <!-- 4. France & Belgium (IFA + IFA2 + ElecLink + Nemo: 5.0 GW — ACTIVE) -->
-              <path d="M 272,414 L 325,454 M 302,402 L 348,432" stroke="#a855f7" stroke-width="2.6" opacity="0.9" />
+              <path d="M 325,454 L 272,414 M 348,454 L 302,402" fill="none" stroke="rgba(148,163,184,0.4)" stroke-width="8" stroke-linecap="round" />
+              <path id="svgIcFlowFrBe" d="M 325,454 L 272,414 M 348,454 L 302,402" fill="none" stroke="#a855f7" stroke-width="4.2" stroke-linecap="round" stroke-dasharray="8 7" class="pipe-flow-anim" />
               <g id="svgIcFrBe" class="svg-card-clickable" tabindex="0" role="button" aria-label="Active France and Belgium interconnectors: IFA, IFA2, ElecLink, Nemo Link (5.0 GW). Click for details and official links.">
                 <rect x="218" y="454" width="204" height="52" rx="6" fill="rgba(16,25,43,0.95)" stroke="#a855f7" stroke-width="1.4" />
                 <circle cx="227" cy="467" r="3" fill="#10b981" />
@@ -870,11 +872,9 @@
               <!-- Compact Cable Status Legend (Bottom-Left) -->
               <g transform="translate(10, 466)">
                 <rect width="194" height="40" rx="6" fill="rgba(11, 18, 32, 0.9)" stroke="rgba(148, 163, 184, 0.28)" stroke-width="1" />
-                <line x1="8" y1="14" x2="26" y2="14" stroke="#a855f7" stroke-width="2.5" />
-                <circle cx="33" cy="14" r="2.8" fill="#10b981" />
-                <text x="40" y="17" fill="#e2e8f0" font-size="8" font-weight="700" font-family="system-ui">Active Cable (10.3 GW live)</text>
-                <line x1="8" y1="29" x2="26" y2="29" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="4 3" />
-                <text x="31" y="32" fill="#fde68a" font-size="8" font-weight="700" font-family="system-ui">🚧 Planned / Building (EGL1–4)</text>
+                <line x1="8" y1="14" x2="26" y2="14" stroke="#a855f7" stroke-width="3.5" stroke-dasharray="5 4" />
+                <text x="31" y="17" fill="#e2e8f0" font-size="8" font-weight="700" font-family="system-ui">Purple → GB (Import) · Green ← Export</text>
+                <text x="10" y="32" fill="#fde68a" font-size="8" font-weight="700" font-family="system-ui">🚧 Dashed badge = Planned (EGL1–4)</text>
               </g>
             </g>
 
@@ -1067,7 +1067,7 @@
         Live regional data via <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">NESO / National Energy System Operator Carbon Intensity API</a>. Bill structure calibrated to Ofgem Default Tariff Cap &amp; NESO constraint benchmarks.
       </div>
       <div>
-        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.91</strong></span>
+        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.92</strong></span>
       </div>
     </footer>
 
@@ -1556,8 +1556,7 @@
         document.getElementById("svgGasFlame1").setAttribute("opacity", state.southGas > 5 ? "1" : "0.2");
         document.getElementById("svgGasFlame2").setAttribute("opacity", state.southGas > 5 ? "1" : "0.2");
 
-        document.getElementById("svgEglCable").setAttribute("opacity", state.eglOpen ? "0.95" : "0.48");
-        document.getElementById("svgEglCable").setAttribute("stroke-dasharray", state.eglOpen ? "none" : "5 5");
+        document.getElementById("svgEglCable").setAttribute("opacity", state.eglOpen ? "0.95" : "0");
         document.getElementById("svgEglLabel").setAttribute("opacity", state.eglOpen ? "1" : "0.92");
         const eglRect = document.getElementById("svgEglRect");
         const eglTitle = document.getElementById("svgEglTitle");
@@ -1570,6 +1569,36 @@
           eglSub.textContent = state.eglOpen ? "+8 GW · Online (2031)" : "+8 GW · Due 2029–32";
         }
         document.getElementById("svgPipePinch").setAttribute("opacity", state.eglOpen ? "0.2" : "1");
+
+        // Update animated interconnector pipe flow directions & live GW readouts
+        const icFlows = state.icFlows || (
+          state.gbWind > 60
+            ? { ireland: -0.6, norway: -1.1, dknl: -0.8, frbe: 0.4 }
+            : { ireland: 0.3, norway: 1.1, dknl: 1.4, frbe: 3.4 }
+        );
+        [
+          ["svgIcFlowIreland", "svgIcValIreland", icFlows.ireland, "1.5 GW"],
+          ["svgIcFlowNorway", "svgIcValNorway", icFlows.norway, "1.4 GW"],
+          ["svgIcFlowDkNl", "svgIcValDkNl", icFlows.dknl, "2.4 GW"],
+          ["svgIcFlowFrBe", null, icFlows.frbe, "5.0 GW"]
+        ].forEach(([flowId, valId, gw, capLabel]) => {
+          const lineEl = document.getElementById(flowId);
+          const val = Number(gw) || 0;
+          const isExport = val < -0.05;
+          if (lineEl) {
+            lineEl.setAttribute("stroke", isExport ? "#34d399" : "#a855f7");
+            lineEl.style.animationDirection = isExport ? "reverse" : "normal";
+            lineEl.setAttribute("opacity", Math.abs(val) < 0.03 ? "0.25" : "0.95");
+          }
+          if (valId) {
+            const txtEl = document.getElementById(valId);
+            if (txtEl) {
+              const sign = val > 0.05 ? "+" : (val < -0.05 ? "−" : "");
+              txtEl.textContent = `${sign}${Math.abs(val).toFixed(1)} GW ${isExport ? "← GB" : "→ GB"}`;
+              txtEl.setAttribute("fill", isExport ? "#34d399" : "#c084fc");
+            }
+          }
+        });
 
         document.getElementById("statGbWind").textContent = `${Math.round(state.gbWind)}%`;
         document.getElementById("statGbGas").textContent = `${Math.round(state.gbGas)}%`;
@@ -1617,18 +1646,26 @@
           let gbTotalGw = 36.0;
           let gbWindGw = null;
           let gbGasGw = null;
+          let icFlows = null;
           if (elexonRes && elexonRes.ok) {
             try {
               const exJson = await elexonRes.json();
               if (Array.isArray(exJson) && exJson.length) {
+                const byFuel = (types) => exJson.filter(r => types.includes(r.fuelType)).reduce((acc, r) => acc + (Number(r.currentUsage) || 0), 0);
                 const totalMw = exJson.reduce((acc, row) => acc + Math.max(0, Number(row.currentUsage) || 0), 0);
-                const windMw = exJson.filter(r => r.fuelType === "WIND").reduce((acc, r) => acc + Math.max(0, Number(r.currentUsage) || 0), 0);
-                const gasMw = exJson.filter(r => r.fuelType === "CCGT" || r.fuelType === "OCGT").reduce((acc, r) => acc + Math.max(0, Number(r.currentUsage) || 0), 0);
+                const windMw = Math.max(0, byFuel(["WIND"]));
+                const gasMw = Math.max(0, byFuel(["CCGT", "OCGT"]));
                 if (totalMw > 5000) {
                   gbTotalGw = totalMw / 1000;
                   gbWindGw = windMw / 1000;
                   gbGasGw = gasMw / 1000;
                 }
+                icFlows = {
+                  ireland: byFuel(["INTIRL", "INTEW", "INTGRNL"]) / 1000,
+                  norway: byFuel(["INTNSL"]) / 1000,
+                  dknl: byFuel(["INTVKL", "INTNED"]) / 1000,
+                  frbe: byFuel(["INTFR", "INTIFA2", "INTELEC", "INTNEM"]) / 1000
+                };
               }
             } catch (_) {}
           }
@@ -1667,6 +1704,7 @@
             gbGas: getPerc(gbMix, "gas"),
             gbImports: getPerc(gbMix, "imports"),
             gbTotalGw,
+            icFlows,
             gbWindGw: gbWindGw !== null ? gbWindGw : (gbTotalGw * getPerc(gbMix, "wind") / 100),
             gbGasGw: gbGasGw !== null ? gbGasGw : (gbTotalGw * getPerc(gbMix, "gas") / 100),
             northDemandGw: gbTotalGw * 0.09,
@@ -1920,6 +1958,6 @@
       });
     }
   </script>
-  <script src="site-search.js?v=7.10.91" defer></script>
+  <script src="site-search.js?v=7.10.92" defer></script>
 </body>
 </html>
