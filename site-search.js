@@ -131,10 +131,10 @@
       desc: "CCC assessment of Scotland's Third National Adaptation Plan (SNAP3): 400,000+ homes at flood risk, 2,600 ha Cairngorms fire, 12/26 indicators on track (0 in health)."
     },
     {
-      title: "UK Retail Electricity Costs & North–South Grid Bottleneck",
-      page: "UK Electricity Costs",
+      title: "UK Retail Electricity Prices & North–South Grid Bottleneck",
+      page: "UK Electricity Prices",
       url: "uk_electricity_costs.html",
-      tags: "uk electricity costs retail bill ofgem price cap wholesale gas marginal pricing b6 boundary constraint curtailment wind scotland north south pipe egl",
+      tags: "uk electricity prices costs retail bill ofgem price cap wholesale gas marginal pricing b6 boundary constraint curtailment wind scotland north south pipe egl",
       desc: "Interactive Ofgem retail electricity bill breakdown plus live Great Britain North–South pipe diagram showing excess Scottish wind vs Southern gas turbines."
     },
     {
@@ -936,7 +936,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = "site-search-index.js?v=7.10.89";
+    s.src = "site-search-index.js?v=7.10.90";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {
@@ -1368,7 +1368,7 @@
           { label: "🛢️ Carbon Budgets", href: "index.html#CarbonBudgets", btnId: "btnModeBudgets", color: "#fbbf24" },
           { label: "🏭 Greenhouse Gas Sources", href: "index.html#GHGSources", btnId: "btnModeSources", color: "#fb923c" },
           { label: "🇬🇧 UK Dünkelflaute", href: "index.html#dunkel", btnId: "btnModeDunkel", color: "#38bdf8" },
-          { label: "💷 UK Electricity Costs", href: "uk_electricity_costs.html", color: "#fbbf24" },
+          { label: "💷 UK Electricity Prices", href: "uk_electricity_costs.html", color: "#fbbf24" },
           { label: "💡 Energy Solutions", href: "index.html#EnergySolutions", btnId: "btnModeSolutions", color: "#34d399" },
           { label: "📊 Impacts", href: "uk_climate_impacts_500_years.html", color: "#fbbf24" },
           { label: "🌍 Pale Blue Dot", href: "we_only_have_one_pale_blue_dot.html", color: "#34d399" },
