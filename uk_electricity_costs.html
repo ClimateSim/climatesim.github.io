@@ -674,7 +674,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">⚡ UK Power Market &amp; Grid Physics</span>
-          <span class="version-tag">v7.10.97</span>
+          <span class="version-tag">v7.10.98</span>
         </div>
         <nav class="nav-links-row" aria-label="Site navigation">
           <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
@@ -1088,7 +1088,7 @@
         Live regional data via <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">NESO / National Energy System Operator Carbon Intensity API</a>. Bill structure calibrated to Ofgem Default Tariff Cap &amp; NESO constraint benchmarks.
       </div>
       <div>
-        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.97</strong></span>
+        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.98</strong></span>
       </div>
     </footer>
 
@@ -1641,7 +1641,14 @@
         const impBadge = document.getElementById("svgImportBadge");
         if (impBadge) impBadge.textContent = `GB Imports: ${impVal}% (10.3 GW)`;
         document.getElementById("statSplit").textContent = `${Math.round(state.northWind)}% N / ${Math.round(state.southGas)}% S`;
-        document.getElementById("statSplitSub").textContent = state.label;
+        const splitSubEl = document.getElementById("statSplitSub");
+        if (splitSubEl) {
+          if (state.label === "Live NESO Regional Feed") {
+            splitSubEl.innerHTML = `<a href="https://www.neso.energy/data-portal/regional-carbon-intensity-forecast" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline; text-underline-offset: 2px;">Live NESO Regional Feed ↗</a>`;
+          } else {
+            splitSubEl.textContent = state.label;
+          }
+        }
 
         const regGrid = document.getElementById("regionalGrid");
         regGrid.innerHTML = state.regions.map(r => {
@@ -1993,6 +2000,6 @@
       });
     }
   </script>
-  <script src="site-search.js?v=7.10.97" defer></script>
+  <script src="site-search.js?v=7.10.98" defer></script>
 </body>
 </html>
