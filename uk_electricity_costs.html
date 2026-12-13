@@ -1038,7 +1038,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">⚡ UK Power Market &amp; Grid Physics</span>
-          <span class="version-tag">v7.10.113</span>
+          <span class="version-tag">v7.10.114</span>
         </div>
         <nav class="nav-links-row" aria-label="Site navigation">
           <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
@@ -1815,7 +1815,7 @@
         Live regional data via <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">NESO / National Energy System Operator Carbon Intensity API</a>. Bill structure calibrated to Ofgem Default Tariff Cap &amp; NESO constraint benchmarks.
       </div>
       <div>
-        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.113</strong></span>
+        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.114</strong></span>
       </div>
     </footer>
 
@@ -2323,7 +2323,9 @@
         const pipeBadgeRect = document.getElementById("svgPipeBadgeRect");
         const pipeUnitEl = document.getElementById("svgPipeFlowUnit");
         if (pipeBadgeEl) {
-          pipeBadgeEl.textContent = `${isReverseFlow ? "−" : ""}${Math.abs(pipeFlowGw).toFixed(1)}`;
+          const badgeTxt = `${isReverseFlow ? "−" : ""}${Math.abs(pipeFlowGw).toFixed(1)}`;
+          pipeBadgeEl.textContent = badgeTxt;
+          pipeBadgeEl.setAttribute("font-size", badgeTxt.length >= 4 ? "7.6" : "9.2");
           pipeBadgeEl.setAttribute("fill", isReverseFlow ? "#fda4af" : (isBottlenecked ? "#fde68a" : "#7dd3fc"));
         }
         if (pipeUnitEl) {
@@ -2359,7 +2361,7 @@
           curtailAnnualEl.textContent = isH2
             ? "60–100 TWh H₂ caverns (~£0/yr)"
             : (state.eglOpen
-              ? "Post-EGL: ~£0.5bn/yr (-75%)"
+              ? "~£0.5bn/yr (75% lower)"
               : "2026 YTD: £2.0bn+ (~£65/home)");
         }
         const statCurtailEl = document.getElementById("statCurtailCost");
@@ -3469,6 +3471,6 @@
       });
     }
   </script>
-  <script src="site-search.js?v=7.10.113" defer></script>
+  <script src="site-search.js?v=7.10.114" defer></script>
 </body>
 </html>
