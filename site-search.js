@@ -103,6 +103,27 @@
       desc: "Daily Scotland, Central Belt, Edinburgh & Lothians climate dispatches plus clickable expandable archived editions."
     },
     {
+      title: "Edinburgh & Lothians Historic Infrastructure & Flash-Flood Vulnerability (13 Dec 2026)",
+      page: "Climate News",
+      url: "news.html#edinburgh-lothians-flood-resilience-2026",
+      tags: "edinburgh lothians scotland flash flood drainage vikki thompson university of edinburgh prosper ccc roundtable resilience adaptation",
+      desc: "Univ. of Edinburgh climate scientist Dr. Vikki Thompson & Prosper–CCC roundtable warn Edinburgh & Lothians historic infrastructure is unprepared for heavier flash floods."
+    },
+    {
+      title: "IPCC Narrowly Averts Financial Precipice with Partial 2027 Budget Compromise (Dec 2026)",
+      page: "Climate News",
+      url: "news.html#ipcc-2027-budget-compromise-2026",
+      tags: "ipcc budget 2027 jim skea ar7 seventh assessment cycle singapore carbon brief debriefed climate science funding",
+      desc: "Governments narrowly agreed a partial 2027 IPCC budget ('severe compromise' per Chair Jim Skea), deferring AR7 schedule decisions to March 2027 in Singapore."
+    },
+    {
+      title: "IEA Chief Fatih Birol: Chasing New Oil & Gas Supplies Shows 'Stockholm Syndrome' (Dec 2026)",
+      page: "Climate News",
+      url: "news.html#iea-birol-stockholm-syndrome-2026",
+      tags: "iea fatih birol stockholm syndrome fossil fuels oil gas imports homegrown renewables electrification energy security",
+      desc: "IEA Executive Director Fatih Birol urges fossil-importing nations to invest in homegrown renewables, electrification, and efficiency rather than locking in new oil and gas."
+    },
+    {
       title: "AMOC Collapse Is an 'Existential Threat', Says Iceland's Climate Minister (9 Dec 2026)",
       page: "Climate News Archive",
       url: "news_archive/2026-12-09-edition-1.html#amoc-iceland-2026",
@@ -936,7 +957,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = "site-search-index.js?v=7.10.111";
+    s.src = "site-search-index.js?v=7.10.112";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {

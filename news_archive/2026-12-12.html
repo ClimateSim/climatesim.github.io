@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Climate News Archive: 12 December 2026 — ClimateSim</title>
+  <meta name="description" content="Archived ClimateSim News & Briefings edition from 12 December 2026: Carbon Brief & IEA 2026 CO2 dip and electrification surge, UK bee-killing neonicotinoids emergency approvals, and 19-year study on solid-fuel home heating and lung health." />
+  <link rel="icon" type="image/png" href="../icon-192.png" />
+  <style>
+    :root {
+      --bg: #030712;
+      --card-bg: rgba(15, 23, 42, 0.92);
+      --border: rgba(56, 189, 248, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, #0f172a 0%, #030712 65%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .header-bar {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.88));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .badge-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+    .nav-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .nav-btn:hover { background: rgba(56, 189, 248, 0.24); }
+    h1 { font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 800; }
+    h1 span { color: var(--cyan); }
+    .subtitle { font-size: 0.88rem; color: var(--text-muted); }
+    .news-feed { display: flex; flex-direction: column; gap: 18px; }
+    .news-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .news-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag-chip {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+    }
+    .tag-chip.scotland { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.38); color: #a7f3d0; }
+    .tag-chip.warning { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.4); color: #fde68a; }
+    .news-headline { font-size: 1.15rem; font-weight: 800; line-height: 1.35; }
+    .news-headline a { color: #f8fafc; text-decoration: none; }
+    .news-headline a:hover { color: var(--cyan); text-decoration: underline; }
+    .news-summary { font-size: 0.9rem; color: #cbd5e1; }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .stat-pill {
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-left: 3px solid var(--cyan);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+    .stat-pill-val { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 800; }
+    .stat-pill-lbl { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .news-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.2);
+    }
+    .btn-primary-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .btn-primary-link:hover { background: rgba(56, 189, 248, 0.25); }
+    .related-links a { font-size: 0.78rem; color: #7dd3fc; text-decoration: none; font-weight: 600; }
+    .related-links a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    footer a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-bar">
+      <div class="header-top">
+        <span class="badge-pill">📚 Archived Edition · 12 December 2026</span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="../news.html" class="nav-btn">← Back to Latest Climate News</a>
+          <a href="../index.html" class="nav-btn">🔬 Warming Simulator</a>
+        </div>
+      </div>
+      <h1>Climate News Archive: <span>12 December 2026</span></h1>
+      <p class="subtitle">
+        3 archived dispatches from ClimateSim's daily climate check: Carbon Brief &amp; IEA 2026 CO₂ dip &amp; electrification surge, UK neonicotinoid emergency approvals, and a 19-year study linking solid-fuel heating to faster lung decline.
+      </p>
+    </header>
+
+    <main class="news-feed">
+
+      <!-- ARCHIVED STORY 1 -->
+      <article class="news-card" style="border-top: 3px solid var(--emerald);">
+        <div class="news-meta">
+          <span>📅 December 2026 · Carbon Brief &amp; International Energy Agency (IEA)</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">📉 Global CO₂ −0.5% (2026 est.)</span>
+            <span class="tag-chip">⚡ Electrification Surge</span>
+            <span class="tag-chip">🛢️ Energy Security Shock</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.carbonbrief.org/analysis-global-fossil-fuel-emissions-set-to-fall-in-2026-amid-hormuz-crisis" target="_blank" rel="noopener noreferrer">
+            Carbon Brief &amp; IEA: Global fossil CO₂ set to dip ~0.5% in 2026 as energy shock 'turbocharges' electrification ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Fresh analysis by <strong>Carbon Brief</strong> and the <strong>International Energy Agency (IEA)</strong> finds that geopolitical supply disruptions—described by the IEA as the <em>"largest energy shock in history"</em>—are actively <strong>turbocharging global electrification</strong> and domestic clean-energy deployment. Carbon Brief projects global fossil-fuel CO₂ emissions to edge down by roughly <strong>0.5% in 2026</strong>, as structural declines in oil and gas use (led by China's EV boom) outweigh localized coal spikes.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #10b981;">
+            <div class="stat-pill-val" style="color: #34d399;">~−0.5% CO₂ (2026)</div>
+            <div class="stat-pill-lbl">Carbon Brief projection for global fossil-fuel CO₂ emissions in 2026</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #38bdf8;">
+            <div class="stat-pill-val" style="color: #38bdf8;">Electrification Boom</div>
+            <div class="stat-pill-lbl">Energy-security shocks accelerating EVs, heat pumps, solar &amp; storage</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a href="https://www.carbonbrief.org/analysis-global-fossil-fuel-emissions-set-to-fall-in-2026-amid-hormuz-crisis" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.14); color: #a7f3d0;">📊 Carbon Brief 2026 CO₂ Analysis ↗</a>
+            <a href="https://www.carbonbrief.org/iea-largest-energy-shock-in-history-is-turbocharging-electrification" target="_blank" rel="noopener noreferrer" class="btn-primary-link">⚡ IEA Electrification Report ↗</a>
+          </div>
+          <div class="related-links">
+            <a href="../index.html#EnergySolutions">💡 Clean Energy Solutions →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 2 -->
+      <article class="news-card" style="border-top: 3px solid var(--amber);">
+        <div class="news-meta">
+          <span>📅 12 December 2026 · The Guardian · The Wildlife Trusts</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">🐝 Pollinator &amp; Nature Risk</span>
+            <span class="tag-chip scotland">🇬🇧 UK Pesticide Policy</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/environment/2026/dec/12/bee-killing-pesticides-uk-being-approved-wildlife-trusts" target="_blank" rel="noopener noreferrer">
+            Wildlife Trusts warn bee-killing neonicotinoid pesticides still being approved in UK despite 'complete ban' ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Conservationists and legal campaigners raised the alarm over transparency gaps in the UK government's promised "complete ban" on bee-harming neonicotinoids—revealing emergency authorisations (including <em>Insyst SG</em> for sugar beet) continue to be granted for compounds outside the core ban, adding pressure on already climate-stressed UK pollinators and ecosystems.
+        </p>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/environment/2026/dec/12/bee-killing-pesticides-uk-being-approved-wildlife-trusts" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.14); color: #fde68a;">📰 Read Report (The Guardian) ↗</a>
+          <div class="related-links">
+            <a href="../national_emergency_briefing.html">🚨 National Emergency Briefing →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 3 -->
+      <article class="news-card" style="border-top: 3px solid var(--rose);">
+        <div class="news-meta">
+          <span>📅 11 December 2026 · The Guardian · 19-Year Longitudinal Health Study (~20,000 Adults)</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">🫁 Clean Air &amp; Health</span>
+            <span class="tag-chip">🏡 Clean Heat Co-Benefits</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/environment/2026/dec/11/wood-burning-stoveolder-people-heat-solid-fuel-lung-function" target="_blank" rel="noopener noreferrer">
+            19-year study of ~20,000 older adults links wood-burning &amp; solid-fuel home heating to faster lung decline ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          A major 19-year longitudinal study tracking nearly <strong>20,000 older adults in England</strong> found significantly faster declines in lung function among households using solid-fuel heating (such as wood-burning stoves and coal)—underscoring the immediate indoor and neighbourhood health co-benefits of transitioning homes to zero-combustion electric heat pumps.
+        </p>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/environment/2026/dec/11/wood-burning-stoveolder-people-heat-solid-fuel-lung-function" target="_blank" rel="noopener noreferrer" class="btn-primary-link">📰 Read Report (The Guardian) ↗</a>
+          <div class="related-links">
+            <a href="../what_can_i_do.html">🌱 Heat Pumps &amp; Personal Carbon Dial →</a>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <footer>
+      Archived from <a href="../news.html">ClimateSim Climate News &amp; Briefings</a> · <a href="../index.html">climatesim.org</a>
+    </footer>
+  </div>
+</body>
+</html>
