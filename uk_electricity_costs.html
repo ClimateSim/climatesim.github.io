@@ -1038,7 +1038,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">⚡ UK Power Market &amp; Grid Physics</span>
-          <span class="version-tag">v7.10.112</span>
+          <span class="version-tag">v7.10.113</span>
         </div>
         <nav class="nav-links-row" aria-label="Site navigation">
           <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
@@ -1075,6 +1075,7 @@
           <button type="button" class="scenario-btn" data-mode="windy">💨 High-Wind Bottleneck</button>
           <button type="button" class="scenario-btn" data-mode="calm">🌫️ Calm Winter Peak</button>
           <button type="button" class="scenario-btn" data-mode="egl">🚢 Post-EGL1–4 Cables (2031)</button>
+          <button type="button" class="scenario-btn" data-mode="h2storage">⛽ Massive Storage (H₂ Caverns)</button>
         </div>
 
         <div class="uk-diagram-wrap">
@@ -1328,6 +1329,11 @@
             <div class="mini-stat-val" style="color: var(--amber);" id="statCurtailCost">£2.0bn+</div>
             <div class="mini-stat-sub" id="statCurtailSub">~£65/yr per UK household</div>
           </div>
+        </div>
+
+        <div style="margin-top: 10px; padding: 9px 12px; background: rgba(56, 189, 248, 0.07); border: 1px solid rgba(56, 189, 248, 0.26); border-radius: 8px; font-size: 0.78rem; color: #cbd5e1; line-height: 1.45; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;">
+          <span>🔬 <strong>Long-Duration Storage Evidence:</strong> Why the UK needs 60–100 TWh of hydrogen salt caverns to absorb surplus wind and eliminate fossil gas during wind droughts:</span>
+          <a href="index.html#llewellyn-smith" style="color: #7dd3fc; font-weight: 700; text-decoration: underline; white-space: nowrap;">Large-Scale Electricity Storage (Llewellyn Smith, 2023) ↗</a>
         </div>
       </section>
 
@@ -1809,7 +1815,7 @@
         Live regional data via <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">NESO / National Energy System Operator Carbon Intensity API</a>. Bill structure calibrated to Ofgem Default Tariff Cap &amp; NESO constraint benchmarks.
       </div>
       <div>
-        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.112</strong></span>
+        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.113</strong></span>
       </div>
     </footer>
 
@@ -2199,6 +2205,30 @@
             { regionid: 14, shortname: "South East England", dnoregion: "UKPN South East", wind: 55, gas: 16, nuclear: 12, solar: 4, biomass: 5, hydro: 0, imports: 8, intensity: 64 },
             { regionid: 11, shortname: "South West England", dnoregion: "NGED South West", wind: 58, gas: 16, nuclear: 14, solar: 4, biomass: 5, hydro: 0, imports: 3, intensity: 64 }
           ]
+        },
+        h2storage: {
+          label: "Massive H₂ Salt-Cavern Storage (60–100 TWh)",
+          northWind: 96, northIntensity: 4,
+          southGas: 0, southWind: 68, southIntensity: 12, southOther: 32,
+          gbWind: 78, gbGas: 0, gbImports: 2, eglOpen: false, h2Storage: true, pipeLimitGw: 6.8,
+          gbTotalGw: 35.0, gbWindGw: 27.3, gbGasGw: 0.0, h2StoredGw: 5.2, h2DispatchGw: 4.8,
+          northGenGw: 14.8, northDemandGw: 3.1, southDemandGw: 28.0,
+          regions: [
+            { regionid: 1, shortname: "North Scotland", dnoregion: "SSEN North", wind: 100, gas: 0, nuclear: 0, solar: 0, biomass: 0, hydro: 0, imports: 0, intensity: 0 },
+            { regionid: 2, shortname: "South Scotland", dnoregion: "SP Distribution", wind: 92, gas: 0, nuclear: 8, solar: 0, biomass: 0, hydro: 0, imports: 0, intensity: 2 },
+            { regionid: 4, shortname: "North East England", dnoregion: "NPG North East", wind: 88, gas: 0, nuclear: 10, solar: 0, biomass: 2, hydro: 0, imports: 0, intensity: 6 },
+            { regionid: 3, shortname: "North West England", dnoregion: "ENW", wind: 80, gas: 0, nuclear: 18, solar: 0, biomass: 2, hydro: 0, imports: 0, intensity: 8 },
+            { regionid: 5, shortname: "Yorkshire", dnoregion: "NPG Yorkshire", wind: 82, gas: 0, nuclear: 0, solar: 2, biomass: 16, hydro: 0, imports: 0, intensity: 18 },
+            { regionid: 6, shortname: "North Wales & Merseyside", dnoregion: "SP Manweb", wind: 80, gas: 0, nuclear: 14, solar: 2, biomass: 2, hydro: 2, imports: 0, intensity: 8 },
+            { regionid: 8, shortname: "West Midlands", dnoregion: "NGED West Midlands", wind: 74, gas: 0, nuclear: 14, solar: 4, biomass: 6, hydro: 0, imports: 2, intensity: 14 },
+            { regionid: 9, shortname: "East Midlands", dnoregion: "NGED East Midlands", wind: 76, gas: 0, nuclear: 10, solar: 4, biomass: 8, hydro: 0, imports: 2, intensity: 15 },
+            { regionid: 10, shortname: "East England", dnoregion: "UKPN East", wind: 76, gas: 0, nuclear: 14, solar: 5, biomass: 3, hydro: 0, imports: 2, intensity: 10 },
+            { regionid: 7, shortname: "South Wales", dnoregion: "NGED South Wales", wind: 72, gas: 0, nuclear: 14, solar: 4, biomass: 8, hydro: 0, imports: 2, intensity: 16 },
+            { regionid: 12, shortname: "South England", dnoregion: "SSEN South", wind: 70, gas: 0, nuclear: 16, solar: 6, biomass: 5, hydro: 0, imports: 3, intensity: 12 },
+            { regionid: 13, shortname: "London", dnoregion: "UKPN London", wind: 70, gas: 0, nuclear: 16, solar: 5, biomass: 5, hydro: 0, imports: 4, intensity: 12 },
+            { regionid: 14, shortname: "South East England", dnoregion: "UKPN South East", wind: 68, gas: 0, nuclear: 16, solar: 6, biomass: 5, hydro: 0, imports: 5, intensity: 13 },
+            { regionid: 11, shortname: "South West England", dnoregion: "NGED South West", wind: 72, gas: 0, nuclear: 16, solar: 6, biomass: 4, hydro: 0, imports: 2, intensity: 11 }
+          ]
         }
       };
 
@@ -2223,10 +2253,12 @@
         const sWindPct = state.southWind !== undefined ? state.southWind : Math.max(0, Math.min(100, (sWindGw / Math.max(1, sDem)) * 100));
 
         const rawFlowGw = nGen - nDem;
-        const curtailGw = Math.max(0, rawFlowGw - state.pipeLimitGw);
+        const isH2 = !!state.h2Storage;
+        const h2AbsorbGw = isH2 ? Math.max(0, rawFlowGw - state.pipeLimitGw) : 0;
+        const curtailGw = isH2 ? 0 : Math.max(0, rawFlowGw - state.pipeLimitGw);
         const pipeFlowGw = Math.max(-state.pipeLimitGw, Math.min(state.pipeLimitGw, rawFlowGw));
         const isReverseFlow = pipeFlowGw < -0.05;
-        const isBottlenecked = !state.eglOpen && rawFlowGw >= (state.pipeLimitGw * 0.92);
+        const isBottlenecked = !state.eglOpen && !isH2 && rawFlowGw >= (state.pipeLimitGw * 0.92);
         const flowSign = pipeFlowGw > 0.05 ? "+" : (pipeFlowGw < -0.05 ? "−" : "");
         const flowArrow = isReverseFlow ? "▲" : "▼";
 
@@ -2234,7 +2266,10 @@
         if (mapNorthWindEl) mapNorthWindEl.textContent = `💨 Wind: ~${nWindGw.toFixed(1)} GW`;
         const mapNorthCurtailEl = document.getElementById("svgMapNorthCurtail");
         if (mapNorthCurtailEl) {
-          if (curtailGw >= 0.1) {
+          if (isH2) {
+            mapNorthCurtailEl.textContent = `⛽ To H₂: ~${h2AbsorbGw.toFixed(1)} GW`;
+            mapNorthCurtailEl.setAttribute("fill", "#38bdf8");
+          } else if (curtailGw >= 0.1) {
             mapNorthCurtailEl.textContent = `⛔ Curtail: ~${curtailGw.toFixed(1)} GW`;
             mapNorthCurtailEl.setAttribute("fill", "#fbbf24");
           } else {
@@ -2245,9 +2280,12 @@
         const mapGbDemEl = document.getElementById("svgMapGbDemand");
         if (mapGbDemEl) mapGbDemEl.textContent = `${gbTot.toFixed(1)} GW`;
         const mapDemSubEl = document.getElementById("svgMapDemandSub");
-        if (mapDemSubEl) mapDemSubEl.textContent = currentMode === "live" ? "Live GB load" : state.label.split(" ")[0] + " scenario";
+        if (mapDemSubEl) mapDemSubEl.textContent = currentMode === "live" ? "Live GB load" : (isH2 ? "60–100 TWh H₂ caverns" : state.label.split(" ")[0] + " scenario");
         const mapSouthGasEl = document.getElementById("svgMapSouthGas");
-        if (mapSouthGasEl) mapSouthGasEl.textContent = `🔥 Gas: ${gbG.toFixed(1)} GW`;
+        if (mapSouthGasEl) {
+          mapSouthGasEl.textContent = isH2 ? `⛽ H₂ Caverns: ~${(state.h2DispatchGw || 4.8).toFixed(1)} GW` : `🔥 Gas: ${gbG.toFixed(1)} GW`;
+          mapSouthGasEl.setAttribute("fill", isH2 ? "#38bdf8" : "#fda4af");
+        }
         const mapSouthOtherEl = document.getElementById("svgMapSouthOther");
         if (mapSouthOtherEl) mapSouthOtherEl.textContent = `⚛️ Other: ${gbOther.toFixed(1)} GW`;
         const mapSouthWindEl = document.getElementById("svgMapSouthWind");
@@ -2260,22 +2298,26 @@
         const sDemEl = document.getElementById("svgSouthDem");
         if (sDemEl) sDemEl.textContent = `Demand: ~${sDem.toFixed(1)} GW`;
         const sGasGwEl = document.getElementById("svgSouthGasGw");
-        if (sGasGwEl) sGasGwEl.textContent = `Gas Generation: ~${gbG.toFixed(1)} GW`;
+        if (sGasGwEl) sGasGwEl.textContent = isH2 ? `Fossil Gas: 0.0 GW (H₂ backup)` : `Gas Generation: ~${gbG.toFixed(1)} GW`;
 
-        document.getElementById("svgNorthCurtail").textContent = state.eglOpen
-          ? `Exporting +${pipeFlowGw.toFixed(1)} GW (EGL1–4)`
-          : (isBottlenecked
-            ? `EXCESS: ~${curtailGw.toFixed(1)} GW Curtailed`
-            : (isReverseFlow
-              ? `Importing ${Math.abs(pipeFlowGw).toFixed(1)} GW (South)`
-              : `Exporting +${pipeFlowGw.toFixed(1)} GW South`));
-        document.getElementById("svgNorthCurtail").setAttribute("fill", isBottlenecked ? "#fbbf24" : (isReverseFlow ? "#fda4af" : "#34d399"));
+        document.getElementById("svgNorthCurtail").textContent = isH2
+          ? `Stored as H₂: ~${h2AbsorbGw.toFixed(1)} GW (0 curt)`
+          : (state.eglOpen
+            ? `Exporting +${pipeFlowGw.toFixed(1)} GW (EGL1–4)`
+            : (isBottlenecked
+              ? `EXCESS: ~${curtailGw.toFixed(1)} GW Curtailed`
+              : (isReverseFlow
+                ? `Importing ${Math.abs(pipeFlowGw).toFixed(1)} GW (South)`
+                : `Exporting +${pipeFlowGw.toFixed(1)} GW South`)));
+        document.getElementById("svgNorthCurtail").setAttribute("fill", isH2 ? "#38bdf8" : (isBottlenecked ? "#fbbf24" : (isReverseFlow ? "#fda4af" : "#34d399")));
 
-        document.getElementById("svgSouthGas").textContent = `${Math.round(state.southGas)}% Gas`;
+        document.getElementById("svgSouthGas").textContent = isH2 ? `0% Fossil Gas` : `${Math.round(state.southGas)}% Gas`;
         document.getElementById("svgSouthSub").textContent = `Of South mix · ${Math.round(state.southIntensity)} g CO₂/kWh`;
         const sWindEl = document.getElementById("svgSouthWind");
         if (sWindEl) sWindEl.textContent = `💨 E&W Wind: ~${sWindGw.toFixed(1)} GW (${Math.round(sWindPct)}%)`;
-        document.getElementById("svgSouthOther").textContent = `⚛️ Nuc + Imp + Bio: ${Math.round(state.southOther)}%`;
+        document.getElementById("svgSouthOther").textContent = isH2
+          ? `⛽ H₂ + Nuc + Bio: ${Math.round(state.southOther)}%`
+          : `⚛️ Nuc + Imp + Bio: ${Math.round(state.southOther)}%`;
 
         const pipeBadgeEl = document.getElementById("svgPipeFlowBadge");
         const pipeBadgeRect = document.getElementById("svgPipeBadgeRect");
@@ -2300,27 +2342,35 @@
         }
 
         document.getElementById("svgPipeCap").textContent = `Limit: ~${state.pipeLimitGw.toFixed(1)} GW`;
-        document.getElementById("svgPipeState").textContent = state.eglOpen
-          ? `Flow: +${pipeFlowGw.toFixed(1)} GW (EGL1–4 open)`
-          : (isReverseFlow
-            ? `REVERSE (${flowSign}${Math.abs(pipeFlowGw).toFixed(1)} GW → Scot)`
-            : (isBottlenecked ? "PIPE FULL → Gas runs in South" : `Flow: +${pipeFlowGw.toFixed(1)} / ${state.pipeLimitGw.toFixed(1)} GW (open)`));
-        document.getElementById("svgPipeCost").textContent = state.eglOpen
-          ? "Post-EGL: ~£1.5M/day"
-          : (isBottlenecked ? "Est. Rate: ~£8–£14M/day" : (isReverseFlow ? "Est. Rate: ~£0M/day" : "Est. Rate: ~£0–£1M/day"));
+        document.getElementById("svgPipeState").textContent = isH2
+          ? `Surplus → H₂ Caverns (0 curtailed)`
+          : (state.eglOpen
+            ? `Flow: +${pipeFlowGw.toFixed(1)} GW (EGL1–4 open)`
+            : (isReverseFlow
+              ? `REVERSE (${flowSign}${Math.abs(pipeFlowGw).toFixed(1)} GW → Scot)`
+              : (isBottlenecked ? "PIPE FULL → Gas runs in South" : `Flow: +${pipeFlowGw.toFixed(1)} / ${state.pipeLimitGw.toFixed(1)} GW (open)`)));
+        document.getElementById("svgPipeCost").textContent = isH2
+          ? "With H₂ Caverns: ~£0M/day"
+          : (state.eglOpen
+            ? "Post-EGL: ~£1.5M/day"
+            : (isBottlenecked ? "Est. Rate: ~£8–£14M/day" : (isReverseFlow ? "Est. Rate: ~£0M/day" : "Est. Rate: ~£0–£1M/day")));
         const curtailAnnualEl = document.getElementById("svgCurtailAnnual");
         if (curtailAnnualEl) {
-          curtailAnnualEl.textContent = state.eglOpen
-            ? "Post-EGL: ~£0.5bn/yr (-75%)"
-            : "2026 YTD: £2.0bn+ (~£65/home)";
+          curtailAnnualEl.textContent = isH2
+            ? "60–100 TWh H₂ caverns (~£0/yr)"
+            : (state.eglOpen
+              ? "Post-EGL: ~£0.5bn/yr (-75%)"
+              : "2026 YTD: £2.0bn+ (~£65/home)");
         }
         const statCurtailEl = document.getElementById("statCurtailCost");
         const statCurtailSubEl = document.getElementById("statCurtailSub");
         if (statCurtailEl && statCurtailSubEl) {
-          statCurtailEl.textContent = state.eglOpen ? "~£0.5bn/yr" : "£2.0bn+ YTD";
-          statCurtailSubEl.textContent = state.eglOpen
-            ? "EGL1–4 cuts curtailment ~75%"
-            : (isBottlenecked ? "~£8–14M/day active bottleneck" : "2026 record (~£65/yr per home)");
+          statCurtailEl.textContent = isH2 ? "~£0/yr" : (state.eglOpen ? "~£0.5bn/yr" : "£2.0bn+ YTD");
+          statCurtailSubEl.textContent = isH2
+            ? "Surplus wind stored in H₂ caverns"
+            : (state.eglOpen
+              ? "EGL1–4 cuts curtailment ~75%"
+              : (isBottlenecked ? "~£8–14M/day active bottleneck" : "2026 record (~£65/yr per home)"));
         }
 
         // Animation speeds
@@ -3419,6 +3469,6 @@
       });
     }
   </script>
-  <script src="site-search.js?v=7.10.112" defer></script>
+  <script src="site-search.js?v=7.10.113" defer></script>
 </body>
 </html>
