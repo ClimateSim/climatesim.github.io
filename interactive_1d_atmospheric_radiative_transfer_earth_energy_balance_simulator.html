@@ -2618,6 +2618,112 @@
       color: var(--cyan);
       background: rgba(0, 229, 255, 0.1);
     }
+    .paleo-toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding: 6px 10px;
+      background: rgba(5, 8, 15, 0.65);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      border-radius: 6px;
+    }
+    .paleo-seg-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .paleo-seg-label {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .paleo-seg-group {
+      display: inline-flex;
+      background: #070d17;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .paleo-zoom-btn, .paleo-win-btn {
+      background: transparent;
+      border: none;
+      border-right: 1px solid rgba(51, 65, 85, 0.65);
+      color: #94a3b8;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: ui-monospace, monospace;
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s;
+      white-space: nowrap;
+    }
+    .paleo-zoom-btn:last-child, .paleo-win-btn:last-child {
+      border-right: none;
+    }
+    .paleo-zoom-btn:hover, .paleo-win-btn:hover {
+      background: rgba(148, 163, 184, 0.12);
+      color: #e2e8f0;
+    }
+    .paleo-zoom-btn.active {
+      background: rgba(0, 229, 255, 0.18);
+      color: var(--cyan);
+    }
+    .paleo-win-btn.active {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--emerald);
+    }
+    .paleo-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+      font-size: 0.72rem;
+    }
+    .paleo-res-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.1);
+      color: #a7f3d0;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .paleo-res-badge.is-smoothed {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fde68a;
+    }
+    .paleo-kbd-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.75);
+      color: #94a3b8;
+      font-family: ui-monospace, monospace;
+      font-size: 0.68rem;
+      white-space: nowrap;
+    }
+    .paleo-kbd-hint kbd {
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 3px;
+      padding: 0 4px;
+      color: #e2e8f0;
+      font-size: 0.67rem;
+    }
     .paleo-canvas-box {
       background: #05080f;
       border: 1px solid var(--border);
@@ -3007,7 +3113,7 @@
           <div style="min-width: 0; flex: 1;">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.118</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.119</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.38; margin-top: 2px; overflow-wrap: anywhere;" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -5105,7 +5211,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.118</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.119</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5463,31 +5569,31 @@
       <div class="modal-header" style="padding: 12px 22px; background: #080e1a;">
         <div>
           <div class="modal-title" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-            <span>🔍 500-Year Warming Rate vs. 1,000,000 Years of Paleoclimate History</span>
-            <span class="badge badge-cyan">Illustrative Reconstruction (Glacial–Interglacial Stages)</span>
+            <span id="paleoModalTitle">🔍 500-Year Warming Rate vs. 1,000,000 Years of Paleoclimate History</span>
+            <span class="badge badge-cyan">Multi-Resolution Reconstruction (PAGES2k · WAIS · EPICA · LR04)</span>
             <button id="openPaleoDocsLinkBtn" style="background: rgba(16, 185, 129, 0.15); border: 1px solid var(--emerald); color: var(--emerald); padding: 2px 9px; border-radius: 4px; font-size: 0.72rem; font-weight: 700; cursor: pointer;">
               📖 Data Sources & Resolution Docs →
             </button>
           </div>
-          <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px;">
-            Scroll through the last 1,000,000 years in 500-year windows to compare natural prehistoric climate change rates against the modern 1750–2250 CE trajectory.
+          <div id="paleoModalSubtitle" style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px;">
+            Scroll or use cursor keys to inspect 500-year, 250-year, or 100-year windows across the last 1,000,000 years against modern warming.
           </div>
         </div>
         <button id="closePaleoModalBtn" style="background: none; border: none; color: #fff; font-size: 1.6rem; cursor: pointer; line-height: 1;">&times;</button>
       </div>
 
       <div class="paleo-body">
-        <!-- Top Overview Strip: 1,000,000 Years Timeline + Scrollbar -->
+        <!-- Top Overview Strip: 1,000,000 Years Timeline + Resolution Controls + Scrollbar -->
         <div class="paleo-controls-bar">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
             <div style="font-size: 0.8rem; font-weight: 700; color: #e2e8f0;">
-              1. Select or Scroll Any 500-Year Window Across the Last 1,000,000 Years:
+              <span id="paleoSelectHeading">1. Select or Scroll Any 500-Year Window Across the Last 1,000,000 Years:</span>
               <span id="paleoWindowLabel" style="color: var(--emerald); font-family: ui-monospace, monospace; margin-left: 6px;">15,000 to 14,500 yrs BP</span>
             </div>
-            <div style="display: flex; align-items: center; gap: 12px; font-size: 0.75rem;">
+            <div style="display: flex; align-items: center; gap: 12px; font-size: 0.75rem; flex-wrap: wrap;">
               <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; color: var(--cyan); font-weight: 600;">
                 <input type="radio" name="paleoPlotMode" value="relative" checked>
-                Overlay Relative Change (ΔT & ΔCO₂ over 500 yrs — compares slope/speed)
+                <span id="paleoRelRadioText">Overlay Relative Change (ΔT &amp; ΔCO₂ over 500 yrs — compares slope/speed)</span>
               </label>
               <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; color: var(--text-muted); font-weight: 600;">
                 <input type="radio" name="paleoPlotMode" value="absolute">
@@ -5496,32 +5602,72 @@
             </div>
           </div>
 
-          <!-- 1,000,000-Year Context Overview Canvas (Click or drag anywhere on it) -->
-          <div class="paleo-canvas-box" style="height: 115px; cursor: ew-resize;" title="Click or drag to scrub through 1,000,000 years of ice age cycles">
+          <!-- Resolution Switches: Overview Zoom + Comparison Window -->
+          <div class="paleo-toolbar-row">
+            <div class="paleo-seg-wrap">
+              <span class="paleo-seg-label">Timeline Zoom:</span>
+              <div class="paleo-seg-group" role="group" aria-label="Overview timeline zoom">
+                <button type="button" class="paleo-zoom-btn active" data-ov-span="1000000">1M yr</button>
+                <button type="button" class="paleo-zoom-btn" data-ov-span="400000">400k yr</button>
+                <button type="button" class="paleo-zoom-btn" data-ov-span="150000">150k yr</button>
+                <button type="button" class="paleo-zoom-btn" data-ov-span="25000">25k yr</button>
+                <button type="button" class="paleo-zoom-btn" data-ov-span="5000">5k yr</button>
+              </div>
+            </div>
+            <div class="paleo-seg-wrap">
+              <span class="paleo-seg-label">Compare Window:</span>
+              <div class="paleo-seg-group" role="group" aria-label="Comparison window width">
+                <button type="button" class="paleo-win-btn active" data-win-yr="500">500 yr</button>
+                <button type="button" class="paleo-win-btn" data-win-yr="250">250 yr</button>
+                <button type="button" class="paleo-win-btn" data-win-yr="100">100 yr</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Epoch Proxy Resolution Transparency Badge + Keyboard Navigation Hint -->
+          <div class="paleo-meta-strip">
+            <div id="paleoResolutionBadge" class="paleo-res-badge">
+              Proxy resolution: ~50–200 yr (Kaufman Temp12k / WAIS Divide Ice Core)
+            </div>
+            <div class="paleo-kbd-hint" title="Use keyboard arrow keys while this window is open">
+              <span>⌨️</span>
+              <kbd>←</kbd><kbd>→</kbd><span>scrub</span>
+              <span>·</span>
+              <kbd>Shift</kbd><span>fast</span>
+              <span>·</span>
+              <kbd>↑</kbd><kbd>↓</kbd><span>zoom</span>
+              <span>·</span>
+              <kbd>Esc</kbd><span>close</span>
+            </div>
+          </div>
+
+          <!-- Context Overview Canvas (Click or drag anywhere on it) -->
+          <div class="paleo-canvas-box" style="height: 118px; cursor: ew-resize;" title="Click or drag to scrub through the visible timeline viewport">
             <canvas id="paleoOverviewCanvas"></canvas>
           </div>
 
-          <!-- Fine Scrollbar Slider (-1,000,000 to -500 years BP) -->
+          <!-- Fine Scrollbar Slider (-1,000,000 to -window years BP) -->
           <div style="display: flex; align-items: center; gap: 12px;">
-            <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; color: var(--text-muted); white-space: nowrap;">1,000,000 yrs BP</span>
+            <span id="paleoSliderMinLabel" style="font-size: 0.72rem; font-family: ui-monospace, monospace; color: var(--text-muted); white-space: nowrap;">1,000,000 yrs BP</span>
             <input type="range" id="paleoScrollSlider" min="-1000000" max="-500" step="100" value="-15000" style="flex: 1;">
-            <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; color: var(--text-muted); white-space: nowrap;">Pre-Industrial (500 BP)</span>
+            <span id="paleoSliderMaxLabel" style="font-size: 0.72rem; font-family: ui-monospace, monospace; color: var(--text-muted); white-space: nowrap;">Pre-Industrial (500 BP)</span>
           </div>
 
           <!-- Notable Paleoclimate Epoch Quick-Jump Buttons -->
           <div class="epoch-presets">
-            <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 700; margin-right: 4px;">Notable 500-Yr Windows:</span>
-            <button class="epoch-btn active" data-kyr="-15000">⚡ Fastest Natural Deglaciation (Termination I · 15,000 BP)</button>
+            <span id="paleoPresetsTitle" style="font-size: 0.72rem; color: var(--text-muted); font-weight: 700; margin-right: 4px;">Notable Windows:</span>
+            <button class="epoch-btn active" data-kyr="-15000">⚡ Termination I Bølling (15,000 BP)</button>
             <button class="epoch-btn" data-kyr="-11700">🌊 Younger Dryas Exit (11,700 BP)</button>
+            <button class="epoch-btn" data-kyr="-8500">🧊 8.2k Cooling Event (8,500 BP)</button>
             <button class="epoch-btn" data-kyr="-6000">🏛️ Holocene Optimum (6,000 BP)</button>
             <button class="epoch-btn" data-kyr="-21000">❄️ Last Glacial Maximum (21,000 BP)</button>
-            <button class="epoch-btn" data-kyr="-128000">☀️ Eemian Interglacial Peak (128,000 BP)</button>
-            <button class="epoch-btn" data-kyr="-428000">🔥 Termination V Super-Deglaciation (428,000 BP)</button>
-            <button class="epoch-btn" data-kyr="-850000">🪨 Mid-Pleistocene 41k-yr Cycle (850,000 BP)</button>
+            <button class="epoch-btn" data-kyr="-128000">☀️ Eemian Interglacial (128,000 BP)</button>
+            <button class="epoch-btn" data-kyr="-428000">🔥 Termination V (428,000 BP)</button>
+            <button class="epoch-btn" data-kyr="-850000">🪨 Mid-Pleistocene 41k (850,000 BP)</button>
           </div>
         </div>
 
-        <!-- Main Pop-Out 500-Year Comparison Chart -->
+        <!-- Main Pop-Out Comparison Chart -->
         <div class="paleo-canvas-box" style="height: 350px;">
           <canvas id="paleoCompareCanvas"></canvas>
         </div>
@@ -5529,20 +5675,20 @@
         <!-- Quantitative Rate Comparison Strip -->
         <div class="paleo-metrics-strip">
           <div class="stat-card" style="padding: 10px 14px;">
-            <div class="stat-header"><span>Selected Prehistoric 500-Yr Window</span><span class="badge badge-emerald">Paleoclimate Record</span></div>
+            <div class="stat-header"><span id="paleoStatHeaderTitle">Selected Prehistoric 500-Yr Window</span><span class="badge badge-emerald">Paleoclimate Record</span></div>
             <div class="stat-value" id="paleoStatChange" style="color: var(--emerald); font-size: 1.25rem;">-- <span style="font-size: 0.78rem; color: var(--text-muted);">per 500 yrs</span></div>
             <div class="stat-sub" id="paleoStatSub">Computing...</div>
           </div>
           <div class="stat-card" style="padding: 10px 14px;">
-            <div class="stat-header"><span>Modern Simulated Trajectory (1750–2250 CE)</span><span class="badge badge-rose">Anthropogenic</span></div>
+            <div class="stat-header"><span id="modernStatHeaderTitle">Modern Simulated Trajectory (1750–2250 CE)</span><span class="badge badge-rose">Anthropogenic</span></div>
             <div class="stat-value" id="modernStatChange" style="color: var(--rose); font-size: 1.25rem;">-- <span style="font-size: 0.78rem; color: var(--text-muted);">over 500 yrs</span></div>
             <div class="stat-sub" id="modernStatSub">Computing...</div>
           </div>
           <div class="stat-card" style="padding: 10px 14px; border-color: rgba(0, 229, 255, 0.4);">
             <div class="stat-header"><span>Speed / Rate Multiplier</span><span class="badge badge-cyan">Slope Ratio</span></div>
             <div class="stat-value" id="ratioStatValue" style="color: var(--cyan); font-size: 1.25rem;">--</div>
-            <div class="stat-sub" id="ratioStatSub">Modern century warming rate vs. selected prehistoric 500-yr window</div>
-            <div style="font-size: 0.68rem; color: var(--text-muted); margin-top: 4px; line-height: 1.2;">* Note: Paleo proxies are smoothed at 20–500 yr resolution, so the "× faster" figure is a lower-resolution baseline comparison.</div>
+            <div class="stat-sub" id="ratioStatSub">Modern century warming rate vs. selected prehistoric window</div>
+            <div id="ratioStatNote" style="font-size: 0.68rem; color: var(--text-muted); margin-top: 4px; line-height: 1.2;">* Note: Paleo proxies are smoothed at epoch-dependent resolution, so the "× faster" figure is a smoothed baseline comparison.</div>
           </div>
         </div>
       </div>
@@ -5584,7 +5730,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.118</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.119</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -19922,76 +20068,210 @@
       // =========================================================================
       // POP-OUT PALEOCLIMATE 1-MILLION-YEAR / 500-YEAR RATE COMPARATOR ENGINE
       // =========================================================================
-      // Empirical Paleoclimate Keyframes (EPICA Dome C 800k, Lisiecki & Raymo LR04 1000k, Shakun/Temp12k)
-      // Year is negative years Before Present (BP, where 0 = 1750 Pre-Industrial baseline)
+      // Empirical Paleoclimate Keyframes (PAGES2k / Temp12k Holocene, Shakun / WAIS Termination I,
+      // EPICA Dome C 800k ice core, Lisiecki & Raymo LR04 1000k benthic stack)
+      // Year is negative years Before Present (BP, where 0 = 1750 CE Pre-Industrial baseline)
       // dt = Global Mean Surface Temperature anomaly (°C relative to 1750 baseline)
       // co2 = Atmospheric CO2 concentration (ppm from ice core bubbles / boron isotopes)
       const paleoKeyframes = [
-        { yr: -1000000, dt: -3.6, co2: 215 },
-        { yr: -960000,  dt: -0.6, co2: 262 }, // MIS 25 Interglacial
-        { yr: -920000,  dt: -4.2, co2: 198 },
-        { yr: -890000,  dt: -1.4, co2: 248 },
-        { yr: -850000,  dt: -4.4, co2: 195 }, // Mid-Pleistocene Transition
-        { yr: -841000,  dt: -0.8, co2: 260 },
-        { yr: -790000,  dt: -0.2, co2: 268 }, // MIS 19 Interglacial
-        { yr: -750000,  dt: -4.8, co2: 188 },
-        { yr: -710000,  dt: -1.2, co2: 245 }, // MIS 17
-        { yr: -670000,  dt: -5.5, co2: 182 }, // MIS 16 Glacial Maximum
-        { yr: -620000,  dt: -0.5, co2: 262 }, // MIS 15 Interglacial
-        { yr: -580000,  dt: -3.8, co2: 205 },
-        { yr: -530000,  dt: -4.9, co2: 190 }, // MIS 14
-        { yr: -490000,  dt: -0.6, co2: 256 }, // MIS 13
-        { yr: -440000,  dt: -5.8, co2: 182 }, // MIS 12 Severe Glacial
-        { yr: -428000,  dt: -4.5, co2: 198 }, // Termination V onset
-        { yr: -423000,  dt: -1.1, co2: 265 }, // Termination V rapid rise
-        { yr: -410000,  dt: +0.9, co2: 284 }, // MIS 11 Super-Interglacial Peak
-        { yr: -395000,  dt: +0.2, co2: 274 },
-        { yr: -350000,  dt: -5.3, co2: 186 }, // MIS 10 Glacial
-        { yr: -335000,  dt: -2.5, co2: 235 }, // Termination IV
-        { yr: -325000,  dt: +1.1, co2: 295 }, // MIS 9 Interglacial Peak
-        { yr: -300000,  dt: -3.6, co2: 210 },
-        { yr: -260000,  dt: -5.2, co2: 185 }, // MIS 8 Glacial
-        { yr: -242000,  dt: +0.4, co2: 276 }, // MIS 7e Interglacial
-        { yr: -220000,  dt: -3.2, co2: 212 },
-        { yr: -200000,  dt: -0.8, co2: 258 }, // MIS 7a
-        { yr: -150000,  dt: -5.7, co2: 183 }, // MIS 6 Penultimate Glacial Maximum
-        { yr: -135000,  dt: -4.8, co2: 192 }, // Termination II onset
-        { yr: -129000,  dt: -0.5, co2: 268 }, // Termination II rapid warming
-        { yr: -125000,  dt: +1.4, co2: 287 }, // Eemian (MIS 5e) Interglacial Peak
-        { yr: -115000,  dt: -0.8, co2: 262 }, // End of Eemian
-        { yr: -105000,  dt: -2.8, co2: 232 }, // MIS 5d
-        { yr: -95000,   dt: -1.6, co2: 245 }, // MIS 5c
-        { yr: -82000,   dt: -1.9, co2: 240 }, // MIS 5a
-        { yr: -65000,   dt: -5.1, co2: 194 }, // MIS 4 Glacial
-        { yr: -45000,   dt: -4.2, co2: 205 }, // MIS 3 Dansgaard-Oeschger Fluctuations
-        { yr: -30000,   dt: -5.2, co2: 190 },
-        { yr: -21000,   dt: -6.0, co2: 182 }, // Last Glacial Maximum (LGM)
-        { yr: -18000,   dt: -5.6, co2: 188 },
-        { yr: -15500,   dt: -4.4, co2: 212 }, // Termination I (Bølling-Allerød onset)
-        { yr: -14500,   dt: -3.7, co2: 228 }, // Termination I Bølling Warming Pulse (~0.35°C / 500 yr)
-        { yr: -12900,   dt: -3.9, co2: 236 }, // Younger Dryas (global mean cooling ~0.2°C)
-        { yr: -11700,   dt: -3.1, co2: 250 }, // Younger Dryas exit / Holocene transition
-        { yr: -9000,    dt: -1.2, co2: 262 },
-        { yr: -6000,    dt: +0.4, co2: 268 }, // Holocene Thermal Maximum
-        { yr: -3000,    dt: +0.1, co2: 274 },
-        { yr: -1000,    dt: +0.05, co2: 279 }, // Medieval Warm Period
-        { yr: -300,     dt: -0.15, co2: 276 }, // Little Ice Age
-        { yr: 0,        dt: 0.0,  co2: 278 }  // 1750 Pre-Industrial Baseline
+        // --- 1,000,000 to 800,000 BP: Mid-Pleistocene Transition (LR04 41k-yr obliquity cycles) ---
+        { yr: -1000000, dt: -3.60, co2: 215 },
+        { yr: -985000,  dt: -2.40, co2: 234 },
+        { yr: -970000,  dt: -1.10, co2: 254 },
+        { yr: -960000,  dt: -0.60, co2: 262 }, // MIS 25 Interglacial
+        { yr: -945000,  dt: -2.10, co2: 236 },
+        { yr: -932000,  dt: -3.50, co2: 210 },
+        { yr: -920000,  dt: -4.20, co2: 198 }, // MIS 24 Glacial
+        { yr: -905000,  dt: -2.60, co2: 226 },
+        { yr: -890000,  dt: -1.40, co2: 248 }, // MIS 23 Interglacial
+        { yr: -875000,  dt: -2.80, co2: 222 },
+        { yr: -862000,  dt: -3.90, co2: 204 },
+        { yr: -850000,  dt: -4.40, co2: 195 }, // MIS 22 Mid-Pleistocene Transition
+        { yr: -845000,  dt: -2.50, co2: 228 },
+        { yr: -841000,  dt: -0.80, co2: 260 }, // MIS 21 Interglacial
+        { yr: -825000,  dt: -2.90, co2: 220 },
+        { yr: -810000,  dt: -4.10, co2: 199 }, // MIS 20 Glacial
+        { yr: -800000,  dt: -2.10, co2: 236 },
+
+        // --- 800,000 to 140,000 BP: EPICA Dome C 800k Ice Core (MIS 19 to MIS 6) ---
+        { yr: -790000,  dt: -0.20, co2: 268 }, // MIS 19 Interglacial (Holocene orbital analogue)
+        { yr: -780000,  dt: -1.50, co2: 244 },
+        { yr: -768000,  dt: -3.40, co2: 212 },
+        { yr: -750000,  dt: -4.80, co2: 188 }, // MIS 18 Glacial
+        { yr: -735000,  dt: -3.90, co2: 204 },
+        { yr: -722000,  dt: -2.40, co2: 226 },
+        { yr: -710000,  dt: -1.20, co2: 245 }, // MIS 17 Interglacial
+        { yr: -695000,  dt: -2.90, co2: 218 },
+        { yr: -682000,  dt: -4.60, co2: 194 },
+        { yr: -670000,  dt: -5.50, co2: 182 }, // MIS 16 Severe Glacial Maximum
+        { yr: -655000,  dt: -4.70, co2: 194 },
+        { yr: -640000,  dt: -3.10, co2: 220 },
+        { yr: -628000,  dt: -1.30, co2: 250 },
+        { yr: -620000,  dt: -0.50, co2: 262 }, // MIS 15 Interglacial
+        { yr: -605000,  dt: -1.90, co2: 238 },
+        { yr: -592000,  dt: -2.80, co2: 222 },
+        { yr: -580000,  dt: -3.80, co2: 205 },
+        { yr: -565000,  dt: -2.30, co2: 232 }, // MIS 15a
+        { yr: -548000,  dt: -3.90, co2: 204 },
+        { yr: -530000,  dt: -4.90, co2: 190 }, // MIS 14 Glacial
+        { yr: -515000,  dt: -3.20, co2: 218 },
+        { yr: -502000,  dt: -1.60, co2: 242 },
+        { yr: -490000,  dt: -0.60, co2: 256 }, // MIS 13 Lukewarm Interglacial
+        { yr: -478000,  dt: -1.80, co2: 238 },
+        { yr: -465000,  dt: -3.60, co2: 210 },
+        { yr: -452000,  dt: -5.10, co2: 189 },
+        { yr: -440000,  dt: -5.80, co2: 182 }, // MIS 12 Severe Glacial Maximum
+        { yr: -433000,  dt: -5.30, co2: 188 },
+        { yr: -428000,  dt: -4.50, co2: 198 }, // Termination V onset
+        { yr: -425500,  dt: -2.80, co2: 232 },
+        { yr: -423000,  dt: -1.10, co2: 265 }, // Termination V rapid rise
+        { yr: -418000,  dt: +0.20, co2: 277 },
+        { yr: -410000,  dt: +0.90, co2: 284 }, // MIS 11 Super-Interglacial Peak
+        { yr: -402000,  dt: +0.65, co2: 280 },
+        { yr: -395000,  dt: +0.20, co2: 274 },
+        { yr: -385000,  dt: -1.40, co2: 250 },
+        { yr: -372000,  dt: -3.30, co2: 218 },
+        { yr: -360000,  dt: -4.70, co2: 194 },
+        { yr: -350000,  dt: -5.30, co2: 186 }, // MIS 10 Glacial
+        { yr: -342000,  dt: -4.50, co2: 198 },
+        { yr: -335000,  dt: -2.50, co2: 235 }, // Termination IV
+        { yr: -330000,  dt: -0.40, co2: 272 },
+        { yr: -325000,  dt: +1.10, co2: 295 }, // MIS 9 Interglacial Peak
+        { yr: -318000,  dt: -0.60, co2: 266 },
+        { yr: -310000,  dt: -2.20, co2: 235 },
+        { yr: -300000,  dt: -3.60, co2: 210 },
+        { yr: -288000,  dt: -3.10, co2: 218 },
+        { yr: -275000,  dt: -4.40, co2: 196 },
+        { yr: -260000,  dt: -5.20, co2: 185 }, // MIS 8 Glacial
+        { yr: -250000,  dt: -4.10, co2: 202 },
+        { yr: -246000,  dt: -2.00, co2: 238 }, // Termination III
+        { yr: -242000,  dt: +0.40, co2: 276 }, // MIS 7e Interglacial Peak
+        { yr: -235000,  dt: -1.30, co2: 248 },
+        { yr: -228000,  dt: -2.50, co2: 224 },
+        { yr: -220000,  dt: -3.20, co2: 212 }, // MIS 7d cool trough
+        { yr: -212000,  dt: -1.40, co2: 246 }, // MIS 7c
+        { yr: -206000,  dt: -1.90, co2: 238 },
+        { yr: -200000,  dt: -0.80, co2: 258 }, // MIS 7a Interglacial Sub-Peak
+        { yr: -190000,  dt: -2.40, co2: 230 },
+        { yr: -178000,  dt: -3.90, co2: 206 },
+        { yr: -165000,  dt: -4.90, co2: 192 },
+        { yr: -150000,  dt: -5.70, co2: 183 }, // MIS 6 Penultimate Glacial Maximum
+        { yr: -142000,  dt: -5.40, co2: 186 },
+
+        // --- 140,000 to 22,000 BP: Last Interglacial (Eemian) & Last Glacial Cycle (MIS 5e–2) ---
+        { yr: -135000,  dt: -4.80, co2: 192 }, // Termination II onset
+        { yr: -133000,  dt: -3.60, co2: 214 },
+        { yr: -131000,  dt: -2.10, co2: 242 },
+        { yr: -129000,  dt: -0.50, co2: 268 }, // Termination II rapid warming
+        { yr: -127500,  dt: +0.85, co2: 280 },
+        { yr: -125000,  dt: +1.40, co2: 287 }, // Eemian (MIS 5e) Interglacial Peak
+        { yr: -122000,  dt: +1.05, co2: 282 },
+        { yr: -119000,  dt: +0.35, co2: 274 },
+        { yr: -115000,  dt: -0.80, co2: 262 }, // End of Eemian
+        { yr: -110000,  dt: -2.10, co2: 244 },
+        { yr: -105000,  dt: -2.80, co2: 232 }, // MIS 5d
+        { yr: -100000,  dt: -2.10, co2: 240 },
+        { yr: -95000,   dt: -1.60, co2: 245 }, // MIS 5c Interstadial
+        { yr: -91000,   dt: -2.40, co2: 234 },
+        { yr: -88000,   dt: -2.90, co2: 226 }, // MIS 5b
+        { yr: -85000,   dt: -2.30, co2: 234 },
+        { yr: -82000,   dt: -1.90, co2: 240 }, // MIS 5a
+        { yr: -76000,   dt: -3.10, co2: 222 },
+        { yr: -71000,   dt: -4.30, co2: 204 },
+        { yr: -65000,   dt: -5.10, co2: 194 }, // MIS 4 Glacial
+        { yr: -60000,   dt: -4.70, co2: 198 },
+        { yr: -56000,   dt: -4.10, co2: 208 }, // MIS 3 DO-16/17 mild rebound
+        { yr: -52000,   dt: -4.60, co2: 200 },
+        { yr: -48000,   dt: -4.00, co2: 209 }, // DO-12/14
+        { yr: -45000,   dt: -4.20, co2: 205 }, // MIS 3 Dansgaard-Oeschger Fluctuations
+        { yr: -42000,   dt: -4.75, co2: 198 },
+        { yr: -38000,   dt: -4.05, co2: 208 }, // DO-8 interstadial
+        { yr: -35000,   dt: -4.65, co2: 198 },
+        { yr: -32500,   dt: -4.35, co2: 202 }, // DO-5/6
+        { yr: -30000,   dt: -5.20, co2: 190 }, // Heinrich Stadial 3
+        { yr: -27500,   dt: -5.45, co2: 187 },
+        { yr: -24500,   dt: -5.85, co2: 184 }, // Heinrich Stadial 2
+
+        // --- 22,000 to 11,000 BP: Last Glacial Maximum & Termination I (Shakun 2012 / WAIS / NGRIP) ---
+        { yr: -22000,   dt: -5.95, co2: 183 },
+        { yr: -21000,   dt: -6.00, co2: 182 }, // Last Glacial Maximum (LGM)
+        { yr: -20000,   dt: -5.92, co2: 183 },
+        { yr: -19000,   dt: -5.80, co2: 185 },
+        { yr: -18000,   dt: -5.60, co2: 188 }, // Deglaciation onset
+        { yr: -17200,   dt: -5.35, co2: 194 }, // Heinrich Stadial 1 early
+        { yr: -16500,   dt: -5.05, co2: 200 },
+        { yr: -15800,   dt: -4.65, co2: 208 },
+        { yr: -15500,   dt: -4.40, co2: 212 }, // Pre-Bølling warming
+        { yr: -15000,   dt: -4.25, co2: 218 }, // Termination I (Bølling-Allerød onset)
+        { yr: -14700,   dt: -4.05, co2: 223 },
+        { yr: -14500,   dt: -3.70, co2: 228 }, // Bølling Warming Pulse (~+0.55°C / 500 yr)
+        { yr: -14200,   dt: -3.65, co2: 230 }, // Meltwater Pulse 1A
+        { yr: -14000,   dt: -3.82, co2: 231 }, // Older Dryas brief cool dip
+        { yr: -13600,   dt: -3.55, co2: 234 }, // Allerød warm interstadial
+        { yr: -13200,   dt: -3.50, co2: 236 },
+        { yr: -12900,   dt: -3.90, co2: 236 }, // Younger Dryas onset (global cooling ~0.4°C)
+        { yr: -12500,   dt: -3.98, co2: 238 }, // Younger Dryas trough
+        { yr: -12100,   dt: -3.72, co2: 243 },
+        { yr: -11700,   dt: -3.10, co2: 250 }, // Younger Dryas rapid exit / Holocene start
+        { yr: -11500,   dt: -2.62, co2: 254 }, // Early Holocene rapid rebound (~+0.48°C / 200 yr)
+        { yr: -11200,   dt: -2.25, co2: 257 },
+
+        // --- 11,000 to 0 BP: Holocene High-Resolution Record (Kaufman Temp12k / PAGES2k) ---
+        { yr: -10800,   dt: -1.95, co2: 259 },
+        { yr: -10400,   dt: -1.65, co2: 260 },
+        { yr: -10000,   dt: -1.40, co2: 261 },
+        { yr: -9500,    dt: -1.10, co2: 262 },
+        { yr: -9000,    dt: -0.75, co2: 262 },
+        { yr: -8600,    dt: -0.30, co2: 261 },
+        { yr: -8400,    dt: -0.15, co2: 261 },
+        { yr: -8200,    dt: -0.52, co2: 260 }, // 8.2k Cooling Event (Lake Agassiz outburst)
+        { yr: -8000,    dt: -0.12, co2: 261 },
+        { yr: -7700,    dt: +0.12, co2: 262 },
+        { yr: -7200,    dt: +0.26, co2: 264 },
+        { yr: -6600,    dt: +0.36, co2: 266 },
+        { yr: -6000,    dt: +0.40, co2: 268 }, // Holocene Thermal Maximum
+        { yr: -5500,    dt: +0.35, co2: 269 },
+        { yr: -5000,    dt: +0.28, co2: 270 },
+        { yr: -4500,    dt: +0.22, co2: 271 },
+        { yr: -4200,    dt: +0.10, co2: 272 }, // 4.2k Event (aridification / mild cooling)
+        { yr: -3800,    dt: +0.18, co2: 273 },
+        { yr: -3400,    dt: +0.14, co2: 273 },
+        { yr: -3000,    dt: +0.10, co2: 274 }, // Neoglacial cooling trend
+        { yr: -2600,    dt: +0.04, co2: 275 },
+        { yr: -2200,    dt: +0.06, co2: 277 },
+        { yr: -1800,    dt: +0.10, co2: 279 }, // Roman Warm Period (~50 BCE)
+        { yr: -1500,    dt: -0.02, co2: 278 },
+        { yr: -1200,    dt: -0.11, co2: 277 }, // Late Antique Little Ice Age (~550 CE)
+        { yr: -1000,    dt: +0.05, co2: 279 }, // Medieval Climate Anomaly (~750–1050 CE)
+        { yr: -800,     dt: +0.07, co2: 280 }, // MCA peak (~950 CE)
+        { yr: -600,     dt: -0.02, co2: 279 },
+        { yr: -450,     dt: -0.10, co2: 277 }, // Little Ice Age onset (~1300 CE)
+        { yr: -300,     dt: -0.15, co2: 276 }, // Little Ice Age (~1450 CE)
+        { yr: -150,     dt: -0.19, co2: 275 }, // Maunder Minimum (~1600 CE)
+        { yr: -75,      dt: -0.10, co2: 277 }, // Late LIA recovery (~1675 CE)
+        { yr: 0,        dt: 0.00,  co2: 278 }  // 1750 CE Pre-Industrial Baseline
       ];
 
       function getPaleoAtYear(yrBP) {
         const clamped = Math.max(-1000000, Math.min(0, yrBP));
-        for (let i = 0; i < paleoKeyframes.length - 1; i++) {
-          const k1 = paleoKeyframes[i];
-          const k2 = paleoKeyframes[i + 1];
-          if (clamped >= k1.yr && clamped <= k2.yr) {
+        // Binary search over strictly sorted paleoKeyframes
+        let lo = 0;
+        let hi = paleoKeyframes.length - 2;
+        while (lo <= hi) {
+          const mid = (lo + hi) >> 1;
+          const k1 = paleoKeyframes[mid];
+          const k2 = paleoKeyframes[mid + 1];
+          if (clamped < k1.yr) {
+            hi = mid - 1;
+          } else if (clamped > k2.yr) {
+            lo = mid + 1;
+          } else {
             const span = k2.yr - k1.yr;
             const u = span === 0 ? 0 : (clamped - k1.yr) / span;
             // Smooth cosine-blended interpolation between benchmark keyframes
             const smoothU = 0.5 - 0.5 * Math.cos(u * Math.PI);
             const baseDt = k1.dt + (0.65 * u + 0.35 * smoothU) * (k2.dt - k1.dt);
             const baseCo2 = k1.co2 + (0.65 * u + 0.35 * smoothU) * (k2.co2 - k1.co2);
-
             return {
               yr: clamped,
               dt: baseDt,
@@ -20103,17 +20383,242 @@
 
       let paleoStartYrBP = -15000; // Default to Fastest Natural Deglaciation (Termination I)
       let paleoPlotMode = "relative"; // "relative" (rate/slope comparison) or "absolute"
+      const PALEO_OVERVIEW_SPANS = [1000000, 400000, 150000, 25000, 5000];
+      let paleoOverviewSpanYr = 1000000;
+      let paleoOverviewMinBP = -1000000;
+      let paleoOverviewMaxBP = 0;
+      let paleoWindowYr = 500; // Comparison window width: 500, 250, or 100 years
 
       function formatBP(yrBP) {
         return `${Math.abs(Math.round(yrBP)).toLocaleString()} yrs BP`;
       }
 
+      function formatOverviewTickBP(yrBP) {
+        if (Math.abs(yrBP) < 1) return "Present";
+        const absYr = Math.abs(Math.round(yrBP));
+        if (absYr >= 1000) {
+          const k = absYr / 1000;
+          return `${Number.isInteger(k) ? k : k.toFixed(1)}k BP`;
+        }
+        return `${absYr} BP`;
+      }
+
+      function getModernWindowConfig(winYr) {
+        if (winYr === 100) return { startYr: 1958, endYr: 2058, label: "1958–2058 CE" };
+        if (winYr === 250) return { startYr: 1850, endYr: 2100, label: "1850–2100 CE" };
+        return { startYr: 1750, endYr: 2250, label: "1750–2250 CE" };
+      }
+
+      function interpolateModernAtYear(fullSeries, targetYr) {
+        if (!fullSeries || fullSeries.length === 0) return { calYr: targetYr, dt: 0, co2: CO2_BASE };
+        if (targetYr <= fullSeries[0].calYr) return { calYr: targetYr, dt: fullSeries[0].dt, co2: fullSeries[0].co2 };
+        const last = fullSeries[fullSeries.length - 1];
+        if (targetYr >= last.calYr) return { calYr: targetYr, dt: last.dt, co2: last.co2 };
+        for (let i = 0; i < fullSeries.length - 1; i++) {
+          const a = fullSeries[i];
+          const b = fullSeries[i + 1];
+          if (targetYr >= a.calYr && targetYr <= b.calYr) {
+            const span = b.calYr - a.calYr;
+            const u = span === 0 ? 0 : (targetYr - a.calYr) / span;
+            return {
+              calYr: targetYr,
+              dt: a.dt + u * (b.dt - a.dt),
+              co2: a.co2 + u * (b.co2 - a.co2)
+            };
+          }
+        }
+        return { calYr: targetYr, dt: last.dt, co2: last.co2 };
+      }
+
+      function getModernWindowSeries(fullSeries, winYr) {
+        const cfg = getModernWindowConfig(winYr);
+        const startPt = interpolateModernAtYear(fullSeries, cfg.startYr);
+        const endPt = interpolateModernAtYear(fullSeries, cfg.endYr);
+        const slice = [{ offsetYr: 0, calYr: cfg.startYr, dt: startPt.dt, co2: startPt.co2 }];
+        fullSeries.forEach(pt => {
+          if (pt.calYr > cfg.startYr && pt.calYr < cfg.endYr) {
+            slice.push({ offsetYr: pt.calYr - cfg.startYr, calYr: pt.calYr, dt: pt.dt, co2: pt.co2 });
+          }
+        });
+        slice.push({ offsetYr: winYr, calYr: cfg.endYr, dt: endPt.dt, co2: endPt.co2 });
+        return { cfg, slice };
+      }
+
+      function getPaleoEpochResolutionInfo(startYrBP, winYr) {
+        const midBP = startYrBP + winYr / 2;
+        if (midBP >= -2000) {
+          return {
+            dataset: "PAGES2k / Tree-Ring & Speleothem Composites",
+            resLabel: "~10–50 yr",
+            smoothed: false,
+            note: "Sub-century proxy spacing resolves 100–500 yr windows well."
+          };
+        }
+        if (midBP >= -22000) {
+          const smoothed = winYr < 200;
+          return {
+            dataset: "Kaufman Temp12k / Shakun / WAIS Divide Ice Core",
+            resLabel: "~50–200 yr",
+            smoothed,
+            note: smoothed ? "100-yr window is finer than typical ~200 yr proxy spacing (smoothly interpolated)." : "Resolves abrupt deglacial shifts (Bølling, Younger Dryas, 8.2k)."
+          };
+        }
+        if (midBP >= -140000) {
+          const smoothed = winYr < 400;
+          return {
+            dataset: "EPICA Dome C / NGRIP Ice Cores",
+            resLabel: "~150–400 yr (gas-diffusion smoothed)",
+            smoothed,
+            note: smoothed ? `${winYr}-yr window is finer than deep ice-core gas-diffusion smoothing (~150–400 yr).` : "Captures millennial glacial–interglacial shifts (Eemian, DO events)."
+          };
+        }
+        if (midBP >= -800000) {
+          const smoothed = winYr <= 500;
+          return {
+            dataset: "EPICA Dome C 800-kyr Ice Core",
+            resLabel: "~300–800 yr (deep ice thinning)",
+            smoothed,
+            note: winYr < 500 ? `${winYr}-yr window is smoothed interpolation below deep-ice temporal spacing.` : "Deep ice diffusion smooths sub-500-yr variability."
+          };
+        }
+        return {
+          dataset: "Lisiecki & Raymo LR04 Marine Benthic Stack",
+          resLabel: "~1,000–2,500 yr (sediment bioturbation)",
+          smoothed: true,
+          note: `${winYr}-yr window is interpolated across ~1–2.5 kyr ocean-sediment proxy spacing.`
+        };
+      }
+
+      function getPaleoScrubStep(spanYr) {
+        if (spanYr <= 5000) return 50;
+        if (spanYr <= 25000) return 100;
+        if (spanYr <= 150000) return 500;
+        if (spanYr <= 400000) return 1000;
+        return 1000;
+      }
+
+      function getPaleoArrowStep(spanYr) {
+        if (spanYr <= 5000) return 100;
+        if (spanYr <= 25000) return 500;
+        if (spanYr <= 150000) return 2000;
+        if (spanYr <= 400000) return 5000;
+        return 10000;
+      }
+
+      function centerOverviewOnSelection() {
+        if (paleoOverviewSpanYr >= 1000000) {
+          paleoOverviewMinBP = -1000000;
+          paleoOverviewMaxBP = 0;
+          return;
+        }
+        const center = paleoStartYrBP + paleoWindowYr / 2;
+        let minBP = Math.round(center - paleoOverviewSpanYr / 2);
+        let maxBP = minBP + paleoOverviewSpanYr;
+        if (maxBP > 0) {
+          maxBP = 0;
+          minBP = -paleoOverviewSpanYr;
+        }
+        if (minBP < -1000000) {
+          minBP = -1000000;
+          maxBP = -1000000 + paleoOverviewSpanYr;
+        }
+        paleoOverviewMinBP = minBP;
+        paleoOverviewMaxBP = maxBP;
+      }
+
+      function ensureSelectionVisibleInOverview() {
+        if (paleoOverviewSpanYr >= 1000000) {
+          paleoOverviewMinBP = -1000000;
+          paleoOverviewMaxBP = 0;
+          return;
+        }
+        const margin = Math.round(paleoOverviewSpanYr * 0.08);
+        if (paleoStartYrBP < paleoOverviewMinBP + margin) {
+          paleoOverviewMinBP = Math.max(-1000000, paleoStartYrBP - margin);
+          paleoOverviewMaxBP = paleoOverviewMinBP + paleoOverviewSpanYr;
+        } else if (paleoStartYrBP + paleoWindowYr > paleoOverviewMaxBP - margin) {
+          paleoOverviewMaxBP = Math.min(0, paleoStartYrBP + paleoWindowYr + margin);
+          paleoOverviewMinBP = paleoOverviewMaxBP - paleoOverviewSpanYr;
+        }
+      }
+
+      function syncPaleoSliderBounds() {
+        const minSlider = paleoOverviewMinBP;
+        const maxSlider = Math.min(-paleoWindowYr, paleoOverviewMaxBP - paleoWindowYr);
+        const step = getPaleoScrubStep(paleoOverviewSpanYr);
+        paleoScrollSlider.min = String(minSlider);
+        paleoScrollSlider.max = String(Math.max(minSlider, maxSlider));
+        paleoScrollSlider.step = String(step);
+        paleoStartYrBP = Math.max(-1000000, Math.min(-paleoWindowYr, paleoStartYrBP));
+        paleoScrollSlider.value = String(paleoStartYrBP);
+        const minLbl = document.getElementById("paleoSliderMinLabel");
+        const maxLbl = document.getElementById("paleoSliderMaxLabel");
+        if (minLbl) minLbl.textContent = formatBP(minSlider);
+        if (maxLbl) {
+          maxLbl.textContent = paleoOverviewMaxBP === 0
+            ? `Pre-Industrial (${paleoWindowYr} BP)`
+            : formatBP(paleoOverviewMaxBP);
+        }
+      }
+
+      function syncPaleoEpochButtons() {
+        document.querySelectorAll(".epoch-btn").forEach(b => {
+          b.classList.toggle("active", parseInt(b.dataset.kyr, 10) === paleoStartYrBP);
+        });
+      }
+
+      function setPaleoOverviewSpan(newSpanYr) {
+        paleoOverviewSpanYr = newSpanYr;
+        document.querySelectorAll(".paleo-zoom-btn").forEach(b => {
+          b.classList.toggle("active", parseInt(b.dataset.ovSpan, 10) === paleoOverviewSpanYr);
+        });
+        centerOverviewOnSelection();
+        syncPaleoSliderBounds();
+        drawPaleoComparator();
+      }
+
+      function setPaleoWindowYr(newWinYr) {
+        paleoWindowYr = newWinYr;
+        if (paleoStartYrBP > -paleoWindowYr) paleoStartYrBP = -paleoWindowYr;
+        document.querySelectorAll(".paleo-win-btn").forEach(b => {
+          b.classList.toggle("active", parseInt(b.dataset.winYr, 10) === paleoWindowYr);
+        });
+        ensureSelectionVisibleInOverview();
+        syncPaleoSliderBounds();
+        drawPaleoComparator();
+      }
+
       function drawPaleoComparator() {
         if (paleoModalOverlay.style.display !== "flex") return;
 
+        // Clamp start year for current comparison window and keep UI controls synced
+        paleoStartYrBP = Math.max(-1000000, Math.min(-paleoWindowYr, paleoStartYrBP));
+        syncPaleoSliderBounds();
+
+        // Update dynamic window-width titles & proxy resolution transparency badge
+        const modernCfg = getModernWindowConfig(paleoWindowYr);
+        const titleEl = document.getElementById("paleoModalTitle");
+        if (titleEl) titleEl.textContent = `🔍 ${paleoWindowYr}-Year Warming Rate vs. 1,000,000 Years of Paleoclimate History`;
+        const selHeadEl = document.getElementById("paleoSelectHeading");
+        if (selHeadEl) selHeadEl.textContent = `1. Select or Scroll Any ${paleoWindowYr}-Year Window Across the Last 1,000,000 Years:`;
+        const relRadEl = document.getElementById("paleoRelRadioText");
+        if (relRadEl) relRadEl.textContent = `Overlay Relative Change (ΔT & ΔCO₂ over ${paleoWindowYr} yrs — compares slope/speed)`;
+        const pStatHeadEl = document.getElementById("paleoStatHeaderTitle");
+        if (pStatHeadEl) pStatHeadEl.textContent = `Selected Prehistoric ${paleoWindowYr}-Yr Window`;
+        const mStatHeadEl = document.getElementById("modernStatHeaderTitle");
+        if (mStatHeadEl) mStatHeadEl.textContent = `Modern Simulated Trajectory (${modernCfg.label})`;
+
+        const resInfo = getPaleoEpochResolutionInfo(paleoStartYrBP, paleoWindowYr);
+        const resBadge = document.getElementById("paleoResolutionBadge");
+        if (resBadge) {
+          resBadge.classList.toggle("is-smoothed", resInfo.smoothed);
+          const icon = resInfo.smoothed ? "⚠️" : "🔬";
+          resBadge.textContent = `${icon} Proxy resolution: ${resInfo.resLabel} (${resInfo.dataset}) — ${resInfo.note}`;
+        }
+
         const dpr = window.devicePixelRatio || 1;
 
-        // 1. DRAW TOP 1,000,000-YEAR OVERVIEW CANVAS
+        // 1. DRAW TOP CONTEXT OVERVIEW CANVAS (DYNAMICALLY ZOOMED VIEWPORT)
         const ovRect = paleoOverviewCanvas.getBoundingClientRect();
         if (ovRect.width > 0 && ovRect.height > 0) {
           if (paleoOverviewCanvas.width !== ovRect.width * dpr || paleoOverviewCanvas.height !== ovRect.height * dpr) {
@@ -20127,11 +20632,14 @@
           const oh = ovRect.height;
           oCtx.clearRect(0, 0, ow, oh);
 
-          const padL = 46, padR = 46, padT = 16, padB = 22;
+          const padL = 46, padR = 46, padT = 18, padB = 22;
           const gw = ow - padL - padR;
           const gh = oh - padT - padB;
+          const ovMin = paleoOverviewMinBP;
+          const ovMax = paleoOverviewMaxBP;
+          const ovSpan = Math.max(1000, ovMax - ovMin);
 
-          function bpToX(bp) { return padL + ((bp - (-1000000)) / 1000000) * gw; }
+          function bpToX(bp) { return padL + ((bp - ovMin) / ovSpan) * gw; }
           function dtToOvY(dt) { return padT + gh - ((dt - (-6.8)) / 9.5) * gh; }
 
           // Zero pre-industrial baseline
@@ -20148,66 +20656,101 @@
           oCtx.fillText(" 0°C", 8, zY + 3);
           oCtx.fillText("-6°C", 8, dtToOvY(-6) + 3);
 
-          // X-axis 100,000-year ticks
-          for (let kyr = -1000000; kyr <= 0; kyr += 100000) {
+          // Adaptive X-axis ticks based on active overview zoom span
+          const tickStep = ovSpan >= 900000 ? 100000
+            : ovSpan >= 350000 ? 50000
+            : ovSpan >= 100000 ? 25000
+            : ovSpan >= 20000 ? 5000
+            : 1000;
+          const firstTick = Math.ceil(ovMin / tickStep) * tickStep;
+          for (let kyr = firstTick; kyr <= ovMax; kyr += tickStep) {
             const x = bpToX(kyr);
+            if (x < padL - 2 || x > ow - padR + 2) continue;
             oCtx.strokeStyle = "rgba(148, 163, 184, 0.25)";
             oCtx.beginPath(); oCtx.moveTo(x, padT); oCtx.lineTo(x, padT + gh); oCtx.stroke();
             oCtx.fillStyle = "#94a3b8";
             oCtx.font = "9px ui-monospace, monospace";
             oCtx.textAlign = "center";
-            const label = kyr === 0 ? "Present" : `${Math.abs(kyr / 1000)}k BP`;
-            oCtx.fillText(label, x, oh - 6);
+            oCtx.fillText(formatOverviewTickBP(kyr), x, oh - 6);
           }
           oCtx.textAlign = "left";
 
-          // Plot 1,000,000-year Temperature Reconstruction (Emerald)
+          // Plot Temperature Reconstruction across visible viewport (pixel-dense sampling)
           oCtx.strokeStyle = "#10b981";
-          oCtx.lineWidth = 1.4;
+          oCtx.lineWidth = 1.6;
           oCtx.beginPath();
-          for (let bp = -1000000; bp <= 0; bp += 1000) {
+          const numSamples = Math.max(240, Math.round(gw));
+          for (let i = 0; i <= numSamples; i++) {
+            const bp = ovMin + (i / numSamples) * ovSpan;
             const pt = getPaleoAtYear(bp);
             const x = bpToX(bp);
             const y = dtToOvY(pt.dt);
-            if (bp === -1000000) oCtx.moveTo(x, y); else oCtx.lineTo(x, y);
+            if (i === 0) oCtx.moveTo(x, y); else oCtx.lineTo(x, y);
           }
           oCtx.stroke();
 
-          // Modern Anthropogenic Spike at the right edge (0 BP)
-          const modX = bpToX(0);
-          oCtx.strokeStyle = "#f43f5e";
-          oCtx.lineWidth = 2.5;
-          oCtx.beginPath();
-          oCtx.moveTo(modX, dtToOvY(0));
-          oCtx.lineTo(modX, dtToOvY(2.2));
-          oCtx.stroke();
+          // Subtle keyframe dots when zoomed down to <= 25k yr so users can see actual proxy anchor density
+          if (ovSpan <= 25000) {
+            oCtx.fillStyle = "rgba(16, 185, 129, 0.72)";
+            for (let i = 0; i < paleoKeyframes.length; i++) {
+              const kf = paleoKeyframes[i];
+              if (kf.yr >= ovMin && kf.yr <= ovMax) {
+                oCtx.beginPath();
+                oCtx.arc(bpToX(kf.yr), dtToOvY(kf.dt), 2.1, 0, Math.PI * 2);
+                oCtx.fill();
+              }
+            }
+          }
 
-          // Highlight Selected 500-Year Window Marker on the 1M-year timeline
-          const winX = bpToX(paleoStartYrBP);
-          const markerW = Math.max(6, (500 / 1000000) * gw);
+          // Modern Anthropogenic Spike at the right edge (only when 0 BP is inside viewport)
+          if (ovMax >= 0) {
+            const modX = bpToX(0);
+            oCtx.strokeStyle = "#f43f5e";
+            oCtx.lineWidth = 2.5;
+            oCtx.beginPath();
+            oCtx.moveTo(modX, dtToOvY(0));
+            oCtx.lineTo(modX, dtToOvY(2.2));
+            oCtx.stroke();
+          }
+
+          // Highlight Selected Window [paleoStartYrBP, paleoStartYrBP + paleoWindowYr]
+          const winX1 = bpToX(paleoStartYrBP);
+          const winX2 = bpToX(paleoStartYrBP + paleoWindowYr);
+          const rawW = winX2 - winX1;
+          const markerW = Math.max(6, rawW);
+          const markerLeft = rawW >= 6 ? winX1 : ((winX1 + winX2) / 2 - markerW / 2);
           oCtx.fillStyle = "rgba(0, 229, 255, 0.28)";
           oCtx.strokeStyle = "#00e5ff";
           oCtx.lineWidth = 1.8;
-          oCtx.fillRect(winX - markerW / 2, padT, markerW, gh);
-          oCtx.strokeRect(winX - markerW / 2, padT, markerW, gh);
+          oCtx.fillRect(markerLeft, padT, markerW, gh);
+          oCtx.strokeRect(markerLeft, padT, markerW, gh);
 
-          // Callout tag on overview
+          // Callout tag on overview (positioned to the left of the selected window where space permits)
           const selPt = getPaleoAtYear(paleoStartYrBP);
-          const tagStr = `${formatBP(paleoStartYrBP)} (${selPt.dt >= 0 ? "+" : ""}${selPt.dt.toFixed(1)}°C)`;
+          const tagStr = `${formatBP(paleoStartYrBP)} (${selPt.dt >= 0 ? "+" : ""}${selPt.dt.toFixed(2)}°C)`;
           oCtx.font = "bold 9px ui-monospace, monospace";
           const tw = oCtx.measureText(tagStr).width + 10;
-          const tx = Math.max(padL + 2, Math.min(ow - padR - tw - 2, winX - tw / 2));
-          oCtx.fillStyle = "rgba(11, 19, 32, 0.92)";
+          let tx = markerLeft - tw - 6;
+          if (tx < padL + 2) tx = Math.min(ow - padR - tw - 2, markerLeft + markerW + 6);
+          oCtx.fillStyle = "rgba(11, 19, 32, 0.94)";
           oCtx.strokeStyle = "#00e5ff";
           oCtx.lineWidth = 1;
           oCtx.beginPath(); oCtx.roundRect(tx, padT + 2, tw, 15, 3); oCtx.fill(); oCtx.stroke();
           oCtx.fillStyle = "#00e5ff";
           oCtx.fillText(tagStr, tx + 5, padT + 12);
 
+          // Zoom span indicator top-right inside overview
+          const zoomLabel = ovSpan >= 1000000 ? "View: 1M yr" : `View: ${Math.round(ovSpan / 1000)}k yr (${formatOverviewTickBP(ovMin)} – ${formatOverviewTickBP(ovMax)})`;
+          oCtx.font = "bold 9px ui-monospace, monospace";
+          oCtx.fillStyle = "rgba(148, 163, 184, 0.85)";
+          oCtx.textAlign = "right";
+          oCtx.fillText(zoomLabel, ow - padR - 4, padT - 5);
+          oCtx.textAlign = "left";
+
           oCtx.restore();
         }
 
-        // 2. DRAW MAIN 500-YEAR OVERLAY COMPARISON CHART
+        // 2. DRAW MAIN COMPARISON OVERLAY CHART (500 / 250 / 100 YR WINDOW)
         const cmpRect = paleoCompareCanvas.getBoundingClientRect();
         if (cmpRect.width > 0 && cmpRect.height > 0) {
           if (paleoCompareCanvas.width !== cmpRect.width * dpr || paleoCompareCanvas.height !== cmpRect.height * dpr) {
@@ -20230,44 +20773,50 @@
           cCtx.strokeStyle = "rgba(51, 65, 85, 0.65)";
           cCtx.strokeRect(padL, padT, gw, gh);
 
-          // Sample 500-year paleoclimate slice (every 5 years from paleoStartYrBP to paleoStartYrBP + 500)
+          // Sample paleoclimate slice across paleoWindowYr (adaptive fine step)
+          const sampleStep = paleoWindowYr === 100 ? 1 : (paleoWindowYr === 250 ? 2.5 : 5);
           const paleoSlice = [];
-          for (let offset = 0; offset <= 500; offset += 5) {
-            const p = getPaleoAtYear(paleoStartYrBP + offset);
-            paleoSlice.push({ offsetYr: offset, dt: p.dt, co2: p.co2 });
+          for (let offset = 0; offset <= paleoWindowYr + 0.001; offset += sampleStep) {
+            const clampedOff = Math.min(paleoWindowYr, offset);
+            const p = getPaleoAtYear(paleoStartYrBP + clampedOff);
+            paleoSlice.push({ offsetYr: clampedOff, dt: p.dt, co2: p.co2 });
           }
           const p0 = paleoSlice[0];
           const pEnd = paleoSlice[paleoSlice.length - 1];
 
-          const modernSeries = getModern500YrSeries();
+          const fullModernSeries = getModern500YrSeries();
+          const { cfg: modCfg, slice: modernSeries } = getModernWindowSeries(fullModernSeries, paleoWindowYr);
           const m0 = modernSeries[0];
           const mEnd = modernSeries[modernSeries.length - 1];
           let activePaleoTip = null;
 
           const isRel = paleoPlotMode === "relative";
           // Y-axis scales:
-          // Relative mode: -0.6°C to +4.6°C (5.2°C span); CO2 change: -50 to +750 ppm
-          // Absolute mode: -6.5°C to +4.5°C (11.0°C span); CO2 absolute: 160 to 1050 ppm
+          // Relative mode: -0.6°C to +4.6°C (or tighter -0.6°C to +3.2°C for 100-yr window so subtle paleo changes are clearer!)
+          const maxModRelDt = Math.max(...modernSeries.map(p => p.dt - m0.dt), 1.5);
           const minTemp = isRel ? -0.6 : -6.5;
-          const maxTemp = isRel ? 4.6 : 4.5;
+          const maxTemp = isRel ? (paleoWindowYr === 100 ? Math.max(3.2, Math.ceil(maxModRelDt + 0.4)) : 4.6) : 4.5;
           const minCo2 = isRel ? -50 : 160;
-          const maxCo2 = isRel ? 750 : 1050;
+          const maxCo2 = isRel ? (paleoWindowYr === 100 ? 350 : 750) : 1050;
 
-          function offsetToX(off) { return padL + (off / 500) * gw; }
+          function offsetToX(off) { return padL + (off / paleoWindowYr) * gw; }
           function tempToY(t) { return padT + gh - ((t - minTemp) / (maxTemp - minTemp)) * gh; }
           function co2ToCmpY(c) { return padT + gh - ((c - minCo2) / (maxCo2 - minCo2)) * gh; }
 
           // Chart Title & Mode Header
           cCtx.fillStyle = "#ffffff";
-          cCtx.font = "bold 14px system-ui, sans-serif";
+          cCtx.font = gw < 560 ? "bold 11.5px system-ui, sans-serif" : "bold 13.5px system-ui, sans-serif";
           const chartHeading = isRel
-            ? `500-YEAR RATE-OF-CHANGE OVERLAY: Modern (1750–2250 CE) vs. Prehistoric (${formatBP(paleoStartYrBP)} – ${formatBP(paleoStartYrBP + 500)})`
-            : `ABSOLUTE ANOMALY COMPARISON: Modern (1750–2250 CE) vs. Prehistoric (${formatBP(paleoStartYrBP)} – ${formatBP(paleoStartYrBP + 500)})`;
+            ? `${paleoWindowYr}-YEAR RATE-OF-CHANGE OVERLAY: Modern (${modCfg.label}) vs. Prehistoric (${formatBP(paleoStartYrBP)} – ${formatBP(paleoStartYrBP + paleoWindowYr)})`
+            : `ABSOLUTE ANOMALY (${paleoWindowYr} YRS): Modern (${modCfg.label}) vs. Prehistoric (${formatBP(paleoStartYrBP)} – ${formatBP(paleoStartYrBP + paleoWindowYr)})`;
           cCtx.fillText(chartHeading, padL, padT - 12);
 
           // Horizontal Temperature Gridlines (Left Y-Axis)
-          const tempTicks = isRel ? [-0.5, 0.0, 1.0, 2.0, 3.0, 4.0] : [-6.0, -4.0, -2.0, 0.0, 2.0, 4.0];
+          const tempTicks = isRel
+            ? (maxTemp <= 3.5 ? [-0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0] : [-0.5, 0.0, 1.0, 2.0, 3.0, 4.0])
+            : [-6.0, -4.0, -2.0, 0.0, 2.0, 4.0];
           tempTicks.forEach(tVal => {
+            if (tVal < minTemp || tVal > maxTemp) return;
             const y = tempToY(tVal);
             cCtx.strokeStyle = tVal === 0 ? "rgba(255, 255, 255, 0.28)" : "rgba(148, 163, 184, 0.14)";
             cCtx.beginPath(); cCtx.moveTo(padL, y); cCtx.lineTo(padL + gw, y); cCtx.stroke();
@@ -20278,7 +20827,9 @@
           });
 
           // Right Y-Axis CO2 Ticks (Purple)
-          const co2Ticks = isRel ? [0, 150, 300, 450, 600, 750] : [200, 400, 600, 800, 1000];
+          const co2Ticks = isRel
+            ? (maxCo2 <= 360 ? [0, 50, 100, 150, 200, 250, 300, 350] : [0, 150, 300, 450, 600, 750])
+            : [200, 400, 600, 800, 1000];
           co2Ticks.forEach(cVal => {
             const y = co2ToCmpY(cVal);
             if (y >= padT && y <= padT + gh) {
@@ -20289,25 +20840,28 @@
             }
           });
 
-          // Bottom X-Axis: 0 to 500 Years Elapsed in Window (Two-tier clean labels: Calendar Year + offset)
-          const step = gw < 520 ? 100 : 50;
-          for (let off = 0; off <= 500; off += step) {
+          // Bottom X-Axis: 0 to paleoWindowYr Elapsed (Two-tier clean labels: Calendar Year + offset)
+          const xStep = paleoWindowYr === 100
+            ? (gw < 520 ? 20 : 10)
+            : (paleoWindowYr === 250 ? (gw < 520 ? 50 : 25) : (gw < 520 ? 100 : 50));
+          const majorMod = paleoWindowYr === 100 ? 20 : (paleoWindowYr === 250 ? 50 : 100);
+          for (let off = 0; off <= paleoWindowYr; off += xStep) {
             const x = offsetToX(off);
-            const isCentury = off % 100 === 0 || off === 500;
-            cCtx.strokeStyle = isCentury ? "rgba(148, 163, 184, 0.45)" : "rgba(148, 163, 184, 0.22)";
+            const isMajor = off % majorMod === 0 || off === paleoWindowYr;
+            cCtx.strokeStyle = isMajor ? "rgba(148, 163, 184, 0.45)" : "rgba(148, 163, 184, 0.22)";
             cCtx.beginPath();
             cCtx.moveTo(x, padT + gh);
-            cCtx.lineTo(x, padT + gh + (isCentury ? 5 : 3));
+            cCtx.lineTo(x, padT + gh + (isMajor ? 5 : 3));
             cCtx.stroke();
 
-            // Row 1: Calendar Year (always fits cleanly without horizontal overlap)
-            cCtx.fillStyle = isCentury ? "#cbd5e1" : "#94a3b8";
+            // Row 1: Calendar Year
+            cCtx.fillStyle = isMajor ? "#cbd5e1" : "#94a3b8";
             cCtx.font = "bold 9px ui-monospace, monospace";
             cCtx.textAlign = "center";
-            cCtx.fillText(`${1750 + off}`, x, padT + gh + 13);
+            cCtx.fillText(`${modCfg.startYr + off}`, x, padT + gh + 13);
 
-            // Row 2: Subdued offset year indicator
-            if (gw >= 580 || isCentury) {
+            // Row 2: Subdued elapsed offset indicator
+            if (gw >= 580 || isMajor) {
               cCtx.fillStyle = "#64748b";
               cCtx.font = "8px ui-monospace, monospace";
               cCtx.fillText(`+${off}y`, x, padT + gh + 22);
@@ -20315,12 +20869,13 @@
           }
           cCtx.textAlign = "left";
 
-          // 1958 Keeling & 2026 Reference Markers (Clean labels without "+year" clutter)
+          // 1958 Keeling & 2026 Reference Markers (when strictly inside active modern window)
           [
-            { off: 208, label: "1958 Keeling", tooltip: "When Charles David Keeling began continuous direct atmospheric CO2 flask sampling at Mauna Loa, transitioning science from ice-core proxy data to direct instrumental monitoring." },
-            { off: 276, label: "2026", tooltip: "Present-day observational benchmark (+1.26°C anomaly, 427 ppm CO2), dividing instrumental history from future warming trajectories." }
+            { calYr: 1958, label: "1958 Keeling", tooltip: "When Charles David Keeling began continuous direct atmospheric CO2 flask sampling at Mauna Loa, transitioning science from ice-core proxy data to direct instrumental monitoring." },
+            { calYr: 2026, label: "2026", tooltip: "Present-day observational benchmark (+1.26°C anomaly, 427 ppm CO2), dividing instrumental history from future warming trajectories." }
           ].forEach(mk => {
-            const mx = offsetToX(mk.off);
+            if (mk.calYr <= modCfg.startYr || mk.calYr >= modCfg.endYr) return;
+            const mx = offsetToX(mk.calYr - modCfg.startYr);
             cCtx.strokeStyle = "rgba(245, 158, 11, 0.45)";
             cCtx.setLineDash([3, 3]);
             cCtx.beginPath(); cCtx.moveTo(mx, padT); cCtx.lineTo(mx, padT + gh); cCtx.stroke();
@@ -20335,7 +20890,6 @@
             cCtx.fillText(mk.label, 0, 0);
             cCtx.restore();
 
-            // Hover tooltip over vertical dashed line or rotated label in pop-out chart
             const isOverMarker = paleoMousePos && paleoMousePos.active && (
               (Math.abs(paleoMousePos.x - mx) <= 12 && paleoMousePos.y >= padT && paleoMousePos.y <= padT + gh) ||
               (paleoMousePos.x >= mx - 24 && paleoMousePos.x <= mx + 6 && paleoMousePos.y >= padT + 80 && paleoMousePos.y <= padT + 185)
@@ -20360,7 +20914,7 @@
           });
           cCtx.stroke();
 
-          // --- PLOT 2: Prehistoric 500-Yr CO2 Curve (Dashed Light Purple) ---
+          // --- PLOT 2: Prehistoric CO2 Curve (Dashed Light Purple) ---
           cCtx.strokeStyle = "rgba(192, 132, 252, 0.65)";
           cCtx.lineWidth = 1.6;
           cCtx.setLineDash([4, 4]);
@@ -20388,10 +20942,10 @@
             cCtx.stroke();
           }
 
-          // Tipping points removed from 1-million year comparison chart to prevent screen crowding
+          // Tipping points omitted on comparator chart to prevent visual crowding
           paleoChartTpHitboxes = [];
 
-          // --- PLOT 4: Selected Prehistoric 500-Yr Temperature Curve (Bright Emerald) ---
+          // --- PLOT 4: Selected Prehistoric Temperature Curve (Bright Emerald) ---
           cCtx.strokeStyle = "#10b981";
           cCtx.lineWidth = 3.0;
           cCtx.beginPath();
@@ -20403,45 +20957,90 @@
           });
           cCtx.stroke();
 
-          // End-of-window Callout Badges at +500 yr
+          // End-of-window Callout Badge (positioned to the left of right edge)
           const paleoNetDt = pEnd.dt - p0.dt;
           const paleoEndY = tempToY(isRel ? paleoNetDt : pEnd.dt);
           cCtx.fillStyle = "rgba(11, 19, 32, 0.92)";
           cCtx.strokeStyle = "#10b981";
           cCtx.lineWidth = 1.2;
-          const pLabel = `Prehistoric ΔT: ${paleoNetDt >= 0 ? "+" : ""}${paleoNetDt.toFixed(2)}°C / 500yr`;
+          const pLabel = `Prehistoric ΔT: ${paleoNetDt >= 0 ? "+" : ""}${paleoNetDt.toFixed(2)}°C / ${paleoWindowYr}yr`;
           cCtx.font = "bold 10px ui-monospace, monospace";
           const ptw = cCtx.measureText(pLabel).width + 12;
+          const badgeY = Math.max(padT + 6, Math.min(padT + gh - 24, paleoEndY - 22));
           cCtx.beginPath();
-          cCtx.roundRect(padL + gw - ptw - 8, Math.max(padT + 6, Math.min(padT + gh - 24, paleoEndY - 22)), ptw, 18, 4);
+          cCtx.roundRect(padL + gw - ptw - 8, badgeY, ptw, 18, 4);
           cCtx.fill(); cCtx.stroke();
           cCtx.fillStyle = "#10b981";
-          cCtx.fillText(pLabel, padL + gw - ptw - 2, Math.max(padT + 6, Math.min(padT + gh - 24, paleoEndY - 22)) + 13);
+          cCtx.fillText(pLabel, padL + gw - ptw - 2, badgeY + 13);
 
           // Legend Box Inside Top-Left of Comparison Chart
-          const lw = Math.min(285, gw - 20);
+          const lw = Math.min(310, gw - 20);
           const lx = padL + 10, ly = padT + 8;
-          const lh = gw < 460 ? 58 : 76;
+          const lh = gw < 460 ? 58 : 74;
           cCtx.fillStyle = "rgba(11, 19, 32, 0.92)";
           cCtx.strokeStyle = "rgba(51, 65, 85, 0.8)";
           cCtx.lineWidth = 1;
           cCtx.beginPath(); cCtx.roundRect(lx, ly, lw, lh, 5); cCtx.fill(); cCtx.stroke();
 
           cCtx.font = "bold 10px system-ui, sans-serif";
-          // Row 1
           cCtx.fillStyle = "#f43f5e";
-          cCtx.fillText("━━ Modern Surface ΔT (1750–2250 CE)", lx + 10, ly + 16);
-          // Row 2
+          cCtx.fillText(`━━ Modern Surface ΔT (${modCfg.label})`, lx + 10, ly + 16);
           cCtx.fillStyle = "#10b981";
-          cCtx.fillText(`━━ Prehistoric 500-Yr ΔT (${formatBP(paleoStartYrBP)})`, lx + 10, ly + 32);
-          // Row 3
+          cCtx.fillText(`━━ Prehistoric ${paleoWindowYr}-Yr ΔT (${formatBP(paleoStartYrBP)})`, lx + 10, ly + 32);
           cCtx.fillStyle = "#c084fc";
           cCtx.fillText("━━ Modern CO₂   ╌╌ Prehistoric CO₂", lx + 10, ly + 48);
-          // Row 4 (shown when sufficient height/width)
           if (gw >= 460) {
-            cCtx.fillStyle = "#94a3b8";
+            cCtx.fillStyle = resInfo.smoothed ? "#fbbf24" : "#94a3b8";
             cCtx.font = "9px system-ui, sans-serif";
-            cCtx.fillText("Note: Ice core resolution is ~20–100 yr (0–120k BP) & ~200–500 yr (deep ice)", lx + 10, ly + 66);
+            cCtx.fillText(`Epoch proxy spacing: ${resInfo.resLabel}`, lx + 10, ly + 65);
+          }
+
+          // Interactive Hover Crosshair Readout (positioned to the left of crosshair)
+          const isInsidePlot = paleoMousePos && paleoMousePos.active &&
+            paleoMousePos.x >= padL && paleoMousePos.x <= padL + gw &&
+            paleoMousePos.y >= padT && paleoMousePos.y <= padT + gh;
+          if (isInsidePlot && !activePaleoTip) {
+            const hoverOff = Math.max(0, Math.min(paleoWindowYr, ((paleoMousePos.x - padL) / gw) * paleoWindowYr));
+            const hx = offsetToX(hoverOff);
+            const hMod = interpolateModernAtYear(fullModernSeries, modCfg.startYr + hoverOff);
+            const hPal = getPaleoAtYear(paleoStartYrBP + hoverOff);
+            const hModVal = isRel ? (hMod.dt - m0.dt) : hMod.dt;
+            const hPalVal = isRel ? (hPal.dt - p0.dt) : hPal.dt;
+            const hModCo2 = isRel ? (hMod.co2 - m0.co2) : hMod.co2;
+            const hPalCo2 = isRel ? (hPal.co2 - p0.co2) : hPal.co2;
+
+            cCtx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+            cCtx.lineWidth = 1;
+            cCtx.setLineDash([2, 3]);
+            cCtx.beginPath(); cCtx.moveTo(hx, padT); cCtx.lineTo(hx, padT + gh); cCtx.stroke();
+            cCtx.setLineDash([]);
+
+            // Highlight dots on both curves
+            cCtx.fillStyle = hMod.calYr <= 1958 ? "#f59e0b" : "#f43f5e";
+            cCtx.beginPath(); cCtx.arc(hx, tempToY(hModVal), 4, 0, Math.PI * 2); cCtx.fill();
+            cCtx.fillStyle = "#10b981";
+            cCtx.beginPath(); cCtx.arc(hx, tempToY(hPalVal), 4, 0, Math.PI * 2); cCtx.fill();
+
+            const line0 = `+${Math.round(hoverOff)} yr into window`;
+            const line1 = `Modern (${Math.round(hMod.calYr)} CE): ${hModVal >= 0 ? "+" : ""}${hModVal.toFixed(2)}°C · ${isRel && hModCo2 >= 0 ? "+" : ""}${Math.round(hModCo2)} ppm`;
+            const line2 = `Paleo (${Math.abs(Math.round(hPal.yr)).toLocaleString()} BP): ${hPalVal >= 0 ? "+" : ""}${hPalVal.toFixed(2)}°C · ${isRel && hPalCo2 >= 0 ? "+" : ""}${hPalCo2.toFixed(1)} ppm`;
+            cCtx.font = "bold 9.5px ui-monospace, monospace";
+            const tipW = Math.max(cCtx.measureText(line1).width, cCtx.measureText(line2).width) + 18;
+            const tipH = 54;
+            let tipX = hx - tipW - 12;
+            if (tipX < padL + 6) tipX = Math.min(padL + gw - tipW - 6, hx + 12);
+            const tipY = Math.max(padT + 8, Math.min(padT + gh - tipH - 8, paleoMousePos.y - tipH / 2));
+
+            cCtx.fillStyle = "rgba(7, 13, 23, 0.95)";
+            cCtx.strokeStyle = "rgba(0, 229, 255, 0.55)";
+            cCtx.lineWidth = 1.1;
+            cCtx.beginPath(); cCtx.roundRect(tipX, tipY, tipW, tipH, 5); cCtx.fill(); cCtx.stroke();
+            cCtx.fillStyle = "#94a3b8";
+            cCtx.fillText(line0, tipX + 9, tipY + 14);
+            cCtx.fillStyle = "#fda4af";
+            cCtx.fillText(line1, tipX + 9, tipY + 30);
+            cCtx.fillStyle = "#6ee7b7";
+            cCtx.fillText(line2, tipX + 9, tipY + 45);
           }
 
           // Check Tipping Point Hitboxes on Pop-Out Chart
@@ -20463,7 +21062,7 @@
             scheduleHideTippingPointCard(180);
           }
 
-          // Render interactive tooltip ON TOP of all curves and legends with 100% solid opaque background
+          // Render interactive marker tooltip ON TOP of all curves and legends (prefer left of cursor)
           if (activePaleoTip) {
             cCtx.font = "10px system-ui, -apple-system, sans-serif";
             const maxTipW = 280;
@@ -20483,11 +21082,10 @@
 
             const boxW = Math.min(maxTipW + 20, 300);
             const boxH = lines.length * 14 + 14;
-            let tipBx = paleoMousePos.x + 12;
-            let tipBy = Math.max(padT + 10, paleoMousePos.y - boxH / 2);
-            if (tipBx + boxW > cw - 10) tipBx = paleoMousePos.x - boxW - 12;
+            let tipBx = paleoMousePos.x - boxW - 14;
+            if (tipBx < padL + 6) tipBx = Math.min(cw - boxW - 10, paleoMousePos.x + 12);
+            const tipBy = Math.max(padT + 10, Math.min(padT + gh - boxH - 8, paleoMousePos.y - boxH / 2));
 
-            // 100% solid opaque fill so no underlying curves bleed through
             cCtx.fillStyle = "#070d17";
             cCtx.strokeStyle = activePaleoTip.stroke;
             cCtx.lineWidth = 1.4;
@@ -20502,31 +21100,36 @@
             });
           }
 
-          paleoCompareCanvas.style.cursor = (activePaleoTip || hoveredPaleoTp) ? "pointer" : "default";
+          paleoCompareCanvas.style.cursor = (activePaleoTip || hoveredPaleoTp) ? "pointer" : (isInsidePlot ? "crosshair" : "default");
 
           cCtx.restore();
 
-          // Update Bottom Quantitative Stat Cards
+          // Update Bottom Quantitative Stat Cards (100% mathematically congruent rates)
           const paleoNetCo2 = pEnd.co2 - p0.co2;
-          const paleoRatePerCentury = paleoNetDt / 5.0;
+          const windowCenturies = paleoWindowYr / 100.0;
+          const paleoRatePerCentury = paleoNetDt / windowCenturies;
           const modNetDt = mEnd.dt - m0.dt;
           const modNetCo2 = mEnd.co2 - m0.co2;
-          // Peak modern century warming rate (1958 to 2058)
-          const pt1958 = modernSeries.find(p => p.calYr >= 1958) || modernSeries[0];
-          const pt2058 = modernSeries.find(p => p.calYr >= 2058) || mEnd;
+          // Peak modern century warming rate (1958 to 2058 CE)
+          const pt1958 = interpolateModernAtYear(fullModernSeries, 1958);
+          const pt2058 = interpolateModernAtYear(fullModernSeries, 2058);
           const modCenturyRate = pt2058.dt - pt1958.dt;
 
-          document.getElementById("paleoWindowLabel").textContent = `${formatBP(paleoStartYrBP)} to ${formatBP(paleoStartYrBP + 500)}`;
-          document.getElementById("paleoStatChange").innerHTML = `${paleoNetDt >= 0 ? "+" : ""}${paleoNetDt.toFixed(2)} °C <span style="font-size: 0.78rem; color: var(--text-muted);">per 500 yrs</span>`;
+          document.getElementById("paleoWindowLabel").textContent = `${formatBP(paleoStartYrBP)} to ${formatBP(paleoStartYrBP + paleoWindowYr)}`;
+          document.getElementById("paleoStatChange").innerHTML = `${paleoNetDt >= 0 ? "+" : ""}${paleoNetDt.toFixed(2)} °C <span style="font-size: 0.78rem; color: var(--text-muted);">per ${paleoWindowYr} yrs</span>`;
           document.getElementById("paleoStatSub").textContent = `Avg rate: ${paleoRatePerCentury >= 0 ? "+" : ""}${paleoRatePerCentury.toFixed(3)} °C/century · CO₂ change: ${paleoNetCo2 >= 0 ? "+" : ""}${paleoNetCo2.toFixed(1)} ppm`;
 
-          document.getElementById("modernStatChange").innerHTML = `${modNetDt >= 0 ? "+" : ""}${modNetDt.toFixed(2)} °C <span style="font-size: 0.78rem; color: var(--text-muted);">over 500 yrs</span>`;
-          document.getElementById("modernStatSub").textContent = `Modern rate (1958–2058): +${modCenturyRate.toFixed(2)} °C/century · CO₂ change: ${modNetCo2 >= 0 ? "+" : ""}${Math.round(modNetCo2)} ppm`;
+          document.getElementById("modernStatChange").innerHTML = `${modNetDt >= 0 ? "+" : ""}${modNetDt.toFixed(2)} °C <span style="font-size: 0.78rem; color: var(--text-muted);">over ${paleoWindowYr} yrs</span>`;
+          document.getElementById("modernStatSub").textContent = `Modern century rate (1958–2058): +${modCenturyRate.toFixed(2)} °C/century · CO₂ change: ${modNetCo2 >= 0 ? "+" : ""}${Math.round(modNetCo2)} ppm`;
 
           const absPaleoRate = Math.max(0.005, Math.abs(paleoRatePerCentury));
           const speedRatio = Math.round(Math.abs(modCenturyRate) / absPaleoRate);
           document.getElementById("ratioStatValue").textContent = `~${speedRatio.toLocaleString()}× Faster`;
-          document.getElementById("ratioStatSub").textContent = `Modern century warming rate (+${modCenturyRate.toFixed(2)}°C/100yr) vs. selected prehistoric window`;
+          document.getElementById("ratioStatSub").textContent = `Modern (+${modCenturyRate.toFixed(2)}°C/100yr) vs. prehistoric (${paleoRatePerCentury >= 0 ? "+" : ""}${paleoRatePerCentury.toFixed(3)}°C/100yr)`;
+          const ratioNote = document.getElementById("ratioStatNote");
+          if (ratioNote) {
+            ratioNote.textContent = `* Epoch proxy spacing is ${resInfo.resLabel}; ratio compares modern century slope against smoothed prehistoric change.`;
+          }
         }
       }
 
@@ -20563,9 +21166,7 @@
 
       paleoScrollSlider.addEventListener("input", e => {
         paleoStartYrBP = parseInt(e.target.value, 10);
-        document.querySelectorAll(".epoch-btn").forEach(b => {
-          b.classList.toggle("active", parseInt(b.dataset.kyr, 10) === paleoStartYrBP);
-        });
+        syncPaleoEpochButtons();
         drawPaleoComparator();
       });
 
@@ -20573,9 +21174,22 @@
         btn.addEventListener("click", () => {
           document.querySelectorAll(".epoch-btn").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
-          paleoStartYrBP = parseInt(btn.dataset.kyr, 10);
-          paleoScrollSlider.value = paleoStartYrBP;
+          paleoStartYrBP = Math.min(-paleoWindowYr, parseInt(btn.dataset.kyr, 10));
+          centerOverviewOnSelection();
+          syncPaleoSliderBounds();
           drawPaleoComparator();
+        });
+      });
+
+      document.querySelectorAll(".paleo-zoom-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          setPaleoOverviewSpan(parseInt(btn.dataset.ovSpan, 10));
+        });
+      });
+
+      document.querySelectorAll(".paleo-win-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          setPaleoWindowYr(parseInt(btn.dataset.winYr, 10));
         });
       });
 
@@ -20586,31 +21200,92 @@
         });
       });
 
-      // Allow clicking or dragging directly on the 1,000,000-year overview canvas to scrub the 500-year window
+      // Allow clicking or dragging directly on the overview canvas (mouse + touch) within the active zoomed viewport
       let isDraggingOverview = false;
-      function scrubOverviewFromEvent(e) {
+      function scrubOverviewFromClientX(clientX) {
         const rect = paleoOverviewCanvas.getBoundingClientRect();
         const padL = 46, padR = 46;
-        const gw = rect.width - padL - padR;
-        const frac = Math.max(0, Math.min(1, (e.clientX - rect.left - padL) / gw));
-        const rawYr = -1000000 + frac * 1000000;
-        paleoStartYrBP = Math.max(-1000000, Math.min(-500, Math.round(rawYr / 100) * 100));
-        paleoScrollSlider.value = paleoStartYrBP;
-        document.querySelectorAll(".epoch-btn").forEach(b => {
-          b.classList.toggle("active", parseInt(b.dataset.kyr, 10) === paleoStartYrBP);
-        });
+        const gw = Math.max(1, rect.width - padL - padR);
+        const frac = Math.max(0, Math.min(1, (clientX - rect.left - padL) / gw));
+        const rawYr = paleoOverviewMinBP + frac * (paleoOverviewMaxBP - paleoOverviewMinBP);
+        const snap = getPaleoScrubStep(paleoOverviewSpanYr);
+        const maxValidStart = Math.min(-paleoWindowYr, paleoOverviewMaxBP - paleoWindowYr);
+        paleoStartYrBP = Math.max(paleoOverviewMinBP, Math.min(maxValidStart, Math.round(rawYr / snap) * snap));
+        paleoScrollSlider.value = String(paleoStartYrBP);
+        syncPaleoEpochButtons();
         drawPaleoComparator();
       }
       paleoOverviewCanvas.addEventListener("mousedown", e => {
         isDraggingOverview = true;
-        scrubOverviewFromEvent(e);
+        scrubOverviewFromClientX(e.clientX);
       });
       window.addEventListener("mousemove", e => {
-        if (isDraggingOverview) scrubOverviewFromEvent(e);
+        if (isDraggingOverview) scrubOverviewFromClientX(e.clientX);
       });
       window.addEventListener("mouseup", () => {
         isDraggingOverview = false;
       });
+      paleoOverviewCanvas.addEventListener("touchstart", e => {
+        if (e.touches && e.touches.length > 0) {
+          isDraggingOverview = true;
+          scrubOverviewFromClientX(e.touches[0].clientX);
+          e.preventDefault();
+        }
+      }, { passive: false });
+      paleoOverviewCanvas.addEventListener("touchmove", e => {
+        if (isDraggingOverview && e.touches && e.touches.length > 0) {
+          scrubOverviewFromClientX(e.touches[0].clientX);
+          e.preventDefault();
+        }
+      }, { passive: false });
+      window.addEventListener("touchend", () => {
+        isDraggingOverview = false;
+      });
+
+      // Keyboard cursor navigation while 1-Million-Year Paleoclimate Comparator modal is open
+      window.addEventListener("keydown", e => {
+        if (paleoModalOverlay.style.display !== "flex") return;
+        const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+        const isTextInput = tag === "TEXTAREA" || tag === "SELECT" ||
+          (tag === "INPUT" && e.target !== paleoScrollSlider && e.target.type !== "radio" && e.target.type !== "button");
+        if (isTextInput) return;
+
+        if (e.key === "Escape") {
+          e.preventDefault();
+          paleoModalOverlay.style.display = "none";
+          return;
+        }
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          e.preventDefault();
+          const baseStep = getPaleoArrowStep(paleoOverviewSpanYr);
+          const step = e.altKey ? Math.max(25, Math.round(baseStep / 10)) : (e.shiftKey ? baseStep * 5 : baseStep);
+          const dir = e.key === "ArrowRight" ? 1 : -1;
+          paleoStartYrBP = Math.max(-1000000, Math.min(-paleoWindowYr, paleoStartYrBP + dir * step));
+          ensureSelectionVisibleInOverview();
+          syncPaleoSliderBounds();
+          syncPaleoEpochButtons();
+          drawPaleoComparator();
+          return;
+        }
+        if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+          e.preventDefault();
+          const curIdx = PALEO_OVERVIEW_SPANS.indexOf(paleoOverviewSpanYr);
+          const nextIdx = e.key === "ArrowUp"
+            ? Math.min(PALEO_OVERVIEW_SPANS.length - 1, curIdx + 1)
+            : Math.max(0, curIdx - 1);
+          if (nextIdx !== curIdx) setPaleoOverviewSpan(PALEO_OVERVIEW_SPANS[nextIdx]);
+          return;
+        }
+        if (e.key === "Home" || e.key === "End") {
+          e.preventDefault();
+          paleoStartYrBP = e.key === "Home" ? -1000000 : -paleoWindowYr;
+          centerOverviewOnSelection();
+          syncPaleoSliderBounds();
+          syncPaleoEpochButtons();
+          drawPaleoComparator();
+        }
+      });
+
       window.addEventListener("resize", () => {
         if (paleoModalOverlay.style.display === "flex") drawPaleoComparator();
       });
@@ -21743,6 +22418,6 @@
       }
     })();
   </script>
-  <script src="site-search.js?v=7.10.118" defer></script>
+  <script src="site-search.js?v=7.10.119" defer></script>
 </body>
 </html>
