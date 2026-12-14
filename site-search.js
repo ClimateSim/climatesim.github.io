@@ -103,6 +103,27 @@
       desc: "Daily Scotland, Central Belt, Edinburgh & Lothians climate dispatches plus clickable expandable archived editions."
     },
     {
+      title: "Scotland Restricts Major Data Centres to Brownfield Sites Amid Surge of 6 Applications (14 Dec 2026)",
+      page: "Climate News",
+      url: "news.html#scotland-data-centres-brownfield-2026",
+      tags: "scotland central belt data centres hannah mary goodlad planning brownfield grid electricity demand north sea oil boom stv",
+      desc: "Scottish Planning Minister compares six major data centre applications to the 1970s North Sea oil boom and restricts new large-scale sites strictly to brownfield land."
+    },
+    {
+      title: "November 2026 First Month Above +2.0 °C & Total Global CO₂ Reaches 43.3 Gt (Dec 2026)",
+      page: "Climate News",
+      url: "news.html#november-2026-2c-global-carbon-43gt",
+      tags: "november 2026 2c pre-industrial global carbon project 43.3 gt fossil co2 deforestation land use warming record",
+      desc: "November 2026 became the first calendar month on record above +2.0 °C pre-industrial while rising land-use emissions pushed total 2026 global CO₂ to ~43.3 Gt."
+    },
+    {
+      title: "IEA December Oil Market Report: Global Supply Plunges 2.3M bpd (Dec 2026)",
+      page: "Climate News",
+      url: "news.html#iea-oil-market-report-dec-2026",
+      tags: "iea oil market report december 2026 2.3 million bpd supply shock middle east russia shipping energy security",
+      desc: "IEA documents a 2.3 million bpd plunge in global oil supply in November amid infrastructure and shipping attacks, underscoring fossil-import fragility."
+    },
+    {
       title: "Edinburgh & Lothians Historic Infrastructure & Flash-Flood Vulnerability (13 Dec 2026)",
       page: "Climate News",
       url: "news.html#edinburgh-lothians-flood-resilience-2026",
@@ -957,7 +978,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = "site-search-index.js?v=7.10.117";
+    s.src = "site-search-index.js?v=7.10.118";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {
