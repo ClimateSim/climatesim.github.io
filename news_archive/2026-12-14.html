@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Climate News Archive: 14 December 2026 — ClimateSim</title>
+  <meta name="description" content="Archived ClimateSim News & Briefings edition from 14 December 2026: Scotland brownfield-only data centre rules, November 2026 first +2.0C month & 43.3 Gt CO2, and IEA December Oil Market Report." />
+  <link rel="icon" type="image/png" href="../icon-192.png" />
+  <style>
+    :root {
+      --bg: #030712;
+      --card-bg: rgba(15, 23, 42, 0.92);
+      --border: rgba(56, 189, 248, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, #0f172a 0%, #030712 65%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .header-bar {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.88));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .badge-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+    .nav-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .nav-btn:hover { background: rgba(56, 189, 248, 0.24); }
+    h1 { font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 800; }
+    h1 span { color: var(--cyan); }
+    .subtitle { font-size: 0.88rem; color: var(--text-muted); }
+    .news-feed { display: flex; flex-direction: column; gap: 18px; }
+    .news-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .news-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag-chip {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+    }
+    .tag-chip.scotland { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.38); color: #a7f3d0; }
+    .tag-chip.warning { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.4); color: #fde68a; }
+    .news-headline { font-size: 1.15rem; font-weight: 800; line-height: 1.35; }
+    .news-headline a { color: #f8fafc; text-decoration: none; }
+    .news-headline a:hover { color: var(--cyan); text-decoration: underline; }
+    .news-summary { font-size: 0.9rem; color: #cbd5e1; }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .stat-pill {
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-left: 3px solid var(--cyan);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+    .stat-pill-val { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 800; }
+    .stat-pill-lbl { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .news-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.2);
+    }
+    .btn-primary-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .btn-primary-link:hover { background: rgba(56, 189, 248, 0.25); }
+    .related-links a { font-size: 0.78rem; color: #7dd3fc; text-decoration: none; font-weight: 600; }
+    .related-links a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    footer a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-bar">
+      <div class="header-top">
+        <span class="badge-pill">📚 Archived Edition · 14 December 2026</span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="../news.html" class="nav-btn">← Back to Latest Climate News</a>
+          <a href="../index.html" class="nav-btn">🔬 Warming Simulator</a>
+        </div>
+      </div>
+      <h1>Climate News Archive: <span>14 December 2026</span></h1>
+      <p class="subtitle">
+        3 archived dispatches from ClimateSim's daily climate check: Scotland's brownfield-only rules for six major data centre applications, November 2026 crossing +2.0 °C pre-industrial (43.3 Gt total CO₂), and the IEA December Oil Market Report (−2.3M bpd supply plunge).
+      </p>
+    </header>
+
+    <main class="news-feed">
+
+      <!-- ARCHIVED STORY 1 -->
+      <article class="news-card" style="border-top: 3px solid var(--emerald);">
+        <div class="news-meta">
+          <span>📅 13 December 2026 · STV News · Scottish Government</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland &amp; Central Belt</span>
+            <span class="tag-chip warning">⚡ Grid &amp; Planning Scrutiny</span>
+            <span class="tag-chip">🏛️ Brownfield-Only Rule</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://news.stv.tv/politics/six-data-centre-planning-applications-in-the-scottish-system-says-goodlad" target="_blank" rel="noopener noreferrer">
+            Scotland's Planning Minister compares surge of six major data centre applications to 1970s oil boom — restricts new sites to brownfield land ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Scottish Planning Minister <strong>Hannah Mary Goodlad</strong> confirmed six major data centre applications are now in Scotland's planning system—comparing the wave of AI and cloud infrastructure demand to the 1970s North Sea oil boom. Amid grid-capacity and environmental footprint scrutiny across the Central Belt and wider Scotland, ministers have called in live applications and restricted new large-scale developments strictly to <strong>brownfield sites</strong>.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #10b981;">
+            <div class="stat-pill-val" style="color: #34d399;">6 Live Applications</div>
+            <div class="stat-pill-lbl">Major data centre proposals called in for national grid &amp; climate scrutiny</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #38bdf8;">
+            <div class="stat-pill-val" style="color: #38bdf8;">Brownfield Only</div>
+            <div class="stat-pill-lbl">New large-scale developments restricted to previously developed sites</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://news.stv.tv/politics/six-data-centre-planning-applications-in-the-scottish-system-says-goodlad" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.14); color: #a7f3d0;">📰 Read Report (STV News) ↗</a>
+          <div class="related-links">
+            <a href="../uk_electricity_costs.html">💷 UK Electricity Prices &amp; Grid →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 2 -->
+      <article class="news-card" style="border-top: 3px solid var(--rose);">
+        <div class="news-meta">
+          <span>📅 December 2026 · The National · Global Carbon Project</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">🌡️ First +2.0 °C Month</span>
+            <span class="tag-chip">🌍 43.3 Gt Total CO₂ (2026)</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.thenational.scot/news/26804487.november-hottest-record-global-emissions-reach-new-heights/" target="_blank" rel="noopener noreferrer">
+            November 2026 becomes first month on record to cross +2.0 °C above pre-industrial levels as total global CO₂ reaches 43.3 Gt ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          New global climate tracking shows <strong>November 2026</strong> became the first calendar month on record with a global average temperature crossing <strong>+2.0 °C above pre-industrial levels</strong>. Alongside the temperature milestone, <strong>Global Carbon Project</strong> analysis shows that even as global fossil-fuel CO₂ edges down slightly (~0.4% to 38.2 Gt), rising land-use and deforestation emissions push total 2026 CO₂ emissions to an estimated <strong>43.3 billion tonnes</strong>.
+        </p>
+        <div class="news-actions">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a href="https://www.thenational.scot/news/26804487.november-hottest-record-global-emissions-reach-new-heights/" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(244, 63, 94, 0.5); background: rgba(244, 63, 94, 0.14); color: #fecdd3;">📰 Read Report (The National) ↗</a>
+            <a href="https://www.sciencedaily.com/releases/2026/12/261208005303.htm" target="_blank" rel="noopener noreferrer" class="btn-primary-link">📊 Global Carbon Project Summary ↗</a>
+          </div>
+          <div class="related-links">
+            <a href="../index.html">🔬 1D Warming Simulator →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 3 -->
+      <article class="news-card" style="border-top: 3px solid var(--amber);">
+        <div class="news-meta">
+          <span>📅 December 2026 · International Energy Agency (IEA)</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">🛢️ −2.3M bpd Oil Shock</span>
+            <span class="tag-chip">⚡ Energy Security</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.iea.org/reports/oil-market-report-december-2026" target="_blank" rel="noopener noreferrer">
+            IEA December Oil Market Report: Global oil supply plunges 2.3 million bpd amid Middle East &amp; Russia infrastructure attacks ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          The <strong>International Energy Agency's December 2026 Oil Market Report</strong> documents a sharp <strong>2.3 million barrel-per-day drop</strong> in global oil supplies in November (down to 103.1 million bpd) driven by intensifying attacks on energy infrastructure and shipping—prompting the IEA to trim its 2027 supply outlook and underscoring the economic fragility of fossil-fuel import dependence compared with domestic renewables and electrification.
+        </p>
+        <div class="news-actions">
+          <a href="https://www.iea.org/reports/oil-market-report-december-2026" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.14); color: #fde68a;">📊 Read IEA Oil Market Report ↗</a>
+          <div class="related-links">
+            <a href="../index.html#EnergySolutions">💡 Clean Energy Solutions →</a>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <footer>
+      Archived from <a href="../news.html">ClimateSim Climate News &amp; Briefings</a> · <a href="../index.html">climatesim.org</a>
+    </footer>
+  </div>
+</body>
+</html>

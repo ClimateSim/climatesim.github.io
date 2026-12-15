@@ -103,6 +103,27 @@
       desc: "Daily Scotland, Central Belt, Edinburgh & Lothians climate dispatches plus clickable expandable archived editions."
     },
     {
+      title: "East Lothian Berwick Bank Offshore Wind: National Trust for Scotland 40,000+ Seabird Warning (14 Dec 2026)",
+      page: "Climate News",
+      url: "news.html#east-lothian-berwick-bank-nts-2026",
+      tags: "east lothian firth of forth berwick bank offshore wind national trust for scotland seabirds puffins kittiwakes gannets st abbs head biodiversity",
+      desc: "National Trust for Scotland warns the proposed 307-turbine Berwick Bank offshore wind farm off East Lothian could cut seabird populations by 40,000+."
+    },
+    {
+      title: "UK Met Office: Spring-Like 15–17 °C Mid-December Warmth via Foehn Effect (15 Dec 2026)",
+      page: "Climate News",
+      url: "news.html#uk-december-2026-foehn-warmth",
+      tags: "uk met office december 2026 unseasonably warm 17c foehn effect scotland edinburgh lothians wales mild winter",
+      desc: "Subtropical south-westerly airflow and the Foehn effect bring spring-like 15–17 °C mid-December warmth across northern Scotland, Wales, and eastern England."
+    },
+    {
+      title: "Saxony-Anhalt Far-Right Gains Prompt European Wind Investment Reassessment (14 Dec 2026)",
+      page: "Climate News",
+      url: "news.html#germany-saxony-anhalt-wind-investment-2026",
+      tags: "clean energy wire germany saxony-anhalt afd far right wind power renewables investment europe policy",
+      desc: "Political shifts in Germany's key Saxony-Anhalt wind hub prompt renewable developers to reassess multi-million euro clean-energy investments."
+    },
+    {
       title: "Why Climate Models Underestimate the Risk of Extreme Weather (Inside Climate News, 14 Dec 2026)",
       page: "Climate News",
       url: "news.html#inside-climate-news-extremes-underestimated-2026",
@@ -985,7 +1006,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = "site-search-index.js?v=7.10.120";
+    s.src = "site-search-index.js?v=7.10.121";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {
