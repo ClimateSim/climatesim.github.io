@@ -323,7 +323,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">Media Silence &amp; Delay</span>
-          <span class="version-tag">v7.10.122</span>
+          <span class="version-tag">v7.10.123</span>
         </div>
         <nav class="nav-links-row">
           <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
@@ -379,7 +379,7 @@
     <!-- PANEL 2: COLLAPSED BY DEFAULT -->
     <section class="panel-card cs-panel cs-panel-collapsed" id="science-beyond-dispute" style="border-top: 3px solid var(--cyan);">
       <div class="cs-panel-header" style="margin-bottom: 12px;">
-        <h2 id="sixty-years-of-verified-physics"><span>🔬</span> The Science Is Beyond Dispute: Nearly 60 Years of Verified Maths</h2>
+        <h2 id="sixty-years-of-verified-physics"><span>🔬</span> The Science Is Beyond Dispute: <span class="keeling-years">68</span> Years of Verified Maths</h2>
       </div>
       <div class="cs-panel-body">
         <p>
@@ -387,7 +387,7 @@
         </p>
 
         <div class="quote-highlight cyan">
-          <strong>Nearly Six Decades of Empirical Agreement:</strong> For nearly sixty years, the radiative transfer maths of <strong>IPCC AR6</strong> reproduces observed global warming with remarkable accuracy. When a physical equation matches six decades of real-world measurements, it is very difficult to argue that the same physics will suddenly lose accuracy in the future.
+          <strong><span class="keeling-decades-title">Nearly Seven Decades</span> of Empirical Agreement:</strong> For <span class="keeling-years">68</span> years (since 1958), the radiative transfer maths of <strong>IPCC AR6</strong> reproduces observed global warming with remarkable accuracy. When a physical equation matches <span class="keeling-decades-lower">nearly seven decades</span> of real-world measurements, it is very difficult to argue that the same physics will suddenly lose accuracy in the future.
         </div>
 
         <div class="action-links">
@@ -530,11 +530,30 @@
         <a href="what_can_i_do.html" class="footer-link">🌱 What Can I Do?</a>
       </div>
       <div>
-        <span>ClimateSim Evidence &amp; Public Understanding · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.122</strong></span>
+        <span>ClimateSim Evidence &amp; Public Understanding · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.123</strong></span>
       </div>
     </footer>
   </div>
 
+  <script>
+    (function () {
+      const yrs = Math.max(68, new Date().getFullYear() - 1958);
+      const words = { 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine', 10: 'Ten' };
+      const rem = yrs % 10;
+      const baseDec = Math.floor(yrs / 10);
+      let decTitle;
+      if (rem >= 8) {
+        decTitle = `Nearly ${words[baseDec + 1] || (baseDec + 1)} Decades`;
+      } else if (rem === 0) {
+        decTitle = `${words[baseDec] || baseDec} Decades`;
+      } else {
+        decTitle = `Over ${words[baseDec] || baseDec} Decades`;
+      }
+      document.querySelectorAll('.keeling-years').forEach(el => { el.textContent = String(yrs); });
+      document.querySelectorAll('.keeling-decades-title').forEach(el => { el.textContent = decTitle; });
+      document.querySelectorAll('.keeling-decades-lower').forEach(el => { el.textContent = decTitle.toLowerCase(); });
+    })();
+  </script>
   <!-- PWA Service Worker Registration -->
   <script>
     if ('serviceWorker' in navigator) {
@@ -545,6 +564,6 @@
       });
     }
   </script>
-  <script src="site-search.js?v=7.10.122" defer></script>
+  <script src="site-search.js?v=7.10.123" defer></script>
 </body>
 </html>
