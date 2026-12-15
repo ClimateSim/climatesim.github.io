@@ -103,6 +103,13 @@
       desc: "Daily Scotland, Central Belt, Edinburgh & Lothians climate dispatches plus clickable expandable archived editions."
     },
     {
+      title: "Why Climate Models Underestimate the Risk of Extreme Weather (Inside Climate News, 14 Dec 2026)",
+      page: "Climate News",
+      url: "news.html#inside-climate-news-extremes-underestimated-2026",
+      tags: "inside climate news bob berwyn extreme weather underestimated climate models blind spots heatwaves regional extremes risk",
+      desc: "Inside Climate News (14 Dec 2026): New scientific research highlights how global climate models systematically underestimate regional heatwaves and extreme weather risks."
+    },
+    {
       title: "Scotland Restricts Major Data Centres to Brownfield Sites Amid Surge of 6 Applications (14 Dec 2026)",
       page: "Climate News",
       url: "news.html#scotland-data-centres-brownfield-2026",
@@ -978,7 +985,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = "site-search-index.js?v=7.10.119";
+    s.src = "site-search-index.js?v=7.10.120";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {
