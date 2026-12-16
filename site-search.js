@@ -103,6 +103,27 @@
       desc: "Daily Scotland, Central Belt, Edinburgh & Lothians climate dispatches plus clickable expandable archived editions."
     },
     {
+      title: "BP Exits UK North Sea Oil & Gas After 60+ Years in $3.6bn Sale to Serica Energy (16 Dec 2026)",
+      page: "Climate News",
+      url: "news.html#bp-exits-uk-north-sea-2026",
+      tags: "bp north sea oil gas exit serica energy 3.6 billion 2.7 billion scotland shetland clair etap glen lyon decommissioning transition",
+      desc: "BP agrees to sell its remaining UK North Sea oil and gas fields (ETAP, Glen Lyon, Clair, Clair Ridge) to Serica Energy for up to $3.6bn, ending 60+ years of direct operations."
+    },
+    {
+      title: "Britain's 10-Year Energy Plan & Scotland's Decade of Renewable Delivery (The Scotsman, 16 Dec 2026)",
+      page: "Climate News",
+      url: "news.html#scotland-10-year-renewables-delivery-2026",
+      tags: "scotland renewable energy 10 year plan grid connection ofgem transmission charges pumped hydro tidal offshore wind cfd scotsman",
+      desc: "Scottish renewable industry leaders urge grid queue reform, fairer Ofgem transmission charges, and delivery across wind, tidal, and pumped-storage hydro."
+    },
+    {
+      title: "Inside Climate News: Scaling Proven Nature-Based & Clean-Energy Climate Solutions (15 Dec 2026)",
+      page: "Climate News",
+      url: "news.html#inside-climate-news-pull-off-solutions-2026",
+      tags: "inside climate news climate solutions nature based mangroves clean energy adaptation mitigation",
+      desc: "Inside Climate News examines how proven nature-based and clean-energy solutions are cutting emissions and vulnerability where policy and community investment align."
+    },
+    {
       title: "East Lothian Berwick Bank Offshore Wind: National Trust for Scotland 40,000+ Seabird Warning (14 Dec 2026)",
       page: "Climate News",
       url: "news.html#east-lothian-berwick-bank-nts-2026",
@@ -1006,7 +1027,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = "site-search-index.js?v=7.10.125";
+    s.src = "site-search-index.js?v=7.10.126";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {
