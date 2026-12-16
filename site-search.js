@@ -974,15 +974,21 @@
     </div>
   `;
 
+  const IS_SUBDIR = /\/(news_archive|share)\//i.test(window.location.pathname);
+  const ROOT_PREFIX = IS_SUBDIR ? "../" : "";
+
   function getCurrentPageItems() {
     const items = [];
     const seen = new Set();
-    document.querySelectorAll("h1, h2, h3, .card-title").forEach(el => {
-      const text = el.textContent.replace(/\s+/g, " ").trim();
+    document.querySelectorAll("h1, h2, h3, h4, .card-title, .section-title, .panel-title, .podcast-title, .news-headline").forEach(el => {
+      if (el.closest(".cs-search-modal, #csSearchBackdrop, #csSharePopover")) return;
+      const clone = el.cloneNode(true);
+      clone.querySelectorAll(".cs-heading-hash-link, .dunkel-hash-label, .h1-link-hint, .cs-hdr-link-cue").forEach(n => n.remove());
+      const text = clone.textContent.replace(/\s+/g, " ").trim();
       if (!text || text.length < 4 || seen.has(text)) return;
       seen.add(text);
-      const idEl = el.closest("[id]") || el;
-      const anchor = idEl && idEl.id ? "#" + idEl.id : "";
+      const anchorId = el.dataset.csAnchorId || el.id || (el.closest("[id]") && el.closest("[id]").id) || "";
+      const anchor = anchorId ? "#" + anchorId : "";
       items.push({
         title: text,
         page: "On This Page",
@@ -1018,7 +1024,7 @@
       window.location.hash = "#" + targetHash;
       window.dispatchEvent(new HashChangeEvent("hashchange"));
     } else {
-      window.location.href = item.url;
+      window.location.href = (IS_SUBDIR && !/^(\.\.\/|\/|https?:)/i.test(item.url)) ? (ROOT_PREFIX + item.url) : item.url;
     }
   }
 
@@ -1027,7 +1033,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = "site-search-index.js?v=7.10.126";
+    s.src = ROOT_PREFIX + "site-search-index.js?v=7.10.127";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {
@@ -1163,7 +1169,8 @@
 
   function getPreviewBaseDir() {
     if (window.location.protocol && window.location.protocol.startsWith("http")) {
-      return window.location.origin + window.location.pathname.replace(/[^/]*$/, "");
+      const dir = window.location.pathname.replace(/[^/]*$/, "");
+      return window.location.origin + (IS_SUBDIR ? dir.replace(/(news_archive|share)\/$/i, "") : dir);
     }
     return "https://climatesim.org/";
   }
@@ -1486,7 +1493,7 @@
             });
           } else {
             el = document.createElement("a");
-            el.href = item.href;
+            el.href = ROOT_PREFIX + item.href;
             el.setAttribute("data-cs-href", item.href.toLowerCase());
           }
           el.className = "cs-menu-item";
@@ -1502,7 +1509,7 @@
             if (guideBtn) guideBtn.click();
           });
         } else {
-          guideEl.href = "index.html?guide=1";
+          guideEl.href = ROOT_PREFIX + "index.html?guide=1";
         }
         guideEl.className = "cs-guide-menu-btn";
         guideEl.textContent = "📖 Guide & Proofs";
@@ -1747,6 +1754,56 @@
           border-left: 1px solid rgba(255, 255, 255, 0.14);
           padding-left: 6px;
         }
+        .cs-heading-hash-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 3px;
+          margin-left: 7px;
+          padding: 1px 6px;
+          border-radius: 5px;
+          border: 1px solid rgba(56, 189, 248, 0.24);
+          background: rgba(56, 189, 248, 0.07);
+          color: rgba(56, 189, 248, 0.78) !important;
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+          font-size: 0.72rem;
+          font-weight: 800;
+          line-height: 1.3;
+          text-decoration: none !important;
+          vertical-align: middle;
+          cursor: pointer;
+          transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+          flex-shrink: 0;
+        }
+        .cs-heading-hash-link:hover,
+        .cs-heading-hash-link:focus-visible,
+        h2:hover > .cs-heading-hash-link,
+        h3:hover > .cs-heading-hash-link,
+        h4:hover > .cs-heading-hash-link,
+        .card-title:hover > .cs-heading-hash-link,
+        .section-title:hover > .cs-heading-hash-link,
+        .panel-title:hover > .cs-heading-hash-link,
+        .podcast-title:hover > .cs-heading-hash-link,
+        .day-date:hover > .cs-heading-hash-link {
+          color: #38bdf8 !important;
+          background: rgba(56, 189, 248, 0.18);
+          border-color: rgba(56, 189, 248, 0.55);
+        }
+        .cs-heading-hash-link.copied {
+          color: #34d399 !important;
+          background: rgba(16, 185, 129, 0.22);
+          border-color: rgba(52, 211, 153, 0.65);
+        }
+        [data-cs-anchor-id], [id] {
+          scroll-margin-top: 22px;
+        }
+        @keyframes csHashFlash {
+          0% { box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.55); background-color: rgba(56, 189, 248, 0.12); }
+          100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+        }
+        .cs-hash-target-flash {
+          border-radius: 6px;
+          animation: csHashFlash 1.8s ease-out;
+        }
       `;
       document.head.appendChild(st);
     }
@@ -1803,41 +1860,61 @@
       });
     }
 
-    // Expand panel if URL hash targets an element inside a collapsed .cs-panel
-    function expandPanelForHash() {
-      const hash = (window.location.hash || "").replace(/^#/, "");
-      if (!hash) return;
-      const target = document.getElementById(hash);
-      if (!target) return;
-      const parentPanel = target.closest(".cs-panel");
-      if (parentPanel && parentPanel.classList.contains("cs-panel-collapsed")) {
-        setPanelExpanded(parentPanel, true);
-      }
-      setTimeout(() => {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 60);
-    }
-    if (window.location.hash) expandPanelForHash();
-    window.addEventListener("hashchange", expandPanelForHash);
-
-    // 3. Subheading Anchor IDs & Hover / Long-Click Popup
+    // 3. Universal Heading Anchor IDs, Inline Direct # Links & Hover / Long-Click Popup
     const usedIds = new Set(Array.from(document.querySelectorAll("[id]")).map(el => el.id));
+    const boundOwnerIds = new Set();
+
     function slugify(text) {
       return (text || "")
         .toLowerCase()
+        .replace(/↗|→|🔗|#/g, "")
         .replace(/[^a-z0-9\s-]/g, "")
         .trim()
         .replace(/\s+/g, "-")
         .replace(/-+/g, "-")
-        .slice(0, 48) || "section";
+        .slice(0, 52) || "section";
     }
 
-    const subheadings = Array.from(document.querySelectorAll("h2, h3, .section-title, .panel-title, .podcast-title"))
-      .filter(el => !el.closest(".cs-search-modal, .impact-event-modal, .sub-modal, #csSearchBackdrop, #impactEventModalBackdrop"));
+    function getCleanHeadingText(el) {
+      const clone = el.cloneNode(true);
+      clone.querySelectorAll(".cs-heading-hash-link, .dunkel-hash-label, .h1-link-hint, .cs-hdr-link-cue").forEach(n => n.remove());
+      return clone.textContent.replace(/\s+/g, " ").trim();
+    }
+
+    function buildDirectUrlForAnchor(anchorId) {
+      const previewUrl = getPreviewUrlForHash(anchorId);
+      if (previewUrl) return previewUrl;
+      const base = (window.location.protocol && window.location.protocol.startsWith("http"))
+        ? `${window.location.origin}${window.location.pathname}${window.location.search}`
+        : `https://climatesim.org/${window.location.pathname.split("/").pop() || "index.html"}`;
+      return `${base}#${anchorId}`;
+    }
+
+    const subheadings = Array.from(document.querySelectorAll(
+      "h2, h3, h4, .section-title, .panel-title, .podcast-title, .podcast-card-title, .card-title, .day-date, .news-headline"
+    )).filter(el =>
+      !el.closest(".cs-search-modal, .impact-event-modal, .sub-modal, #csSearchBackdrop, #impactEventModalBackdrop, #csSharePopover, .modal-header") &&
+      getCleanHeadingText(el).length > 0
+    );
 
     subheadings.forEach((el) => {
-      if (!el.id) {
-        let base = slugify(el.textContent);
+      let anchorId = el.id;
+      if (!anchorId) {
+        const owner = el.closest("article[id], .news-card[id], .podcast-card[id], .day-group[id], section[id]");
+        const canUseOwner = owner && owner.id && !boundOwnerIds.has(owner.id) && (
+          owner.tagName === "ARTICLE" ||
+          owner.classList.contains("news-card") ||
+          owner.classList.contains("podcast-card") ||
+          owner.classList.contains("day-group") ||
+          el.tagName === "H2"
+        );
+        if (canUseOwner) {
+          anchorId = owner.id;
+          boundOwnerIds.add(anchorId);
+        }
+      }
+      if (!anchorId) {
+        let base = slugify(getCleanHeadingText(el));
         let candidate = base;
         let n = 2;
         while (usedIds.has(candidate)) {
@@ -1845,8 +1922,111 @@
         }
         el.id = candidate;
         usedIds.add(candidate);
+        anchorId = candidate;
+      }
+      el.dataset.csAnchorId = anchorId;
+
+      // Inject visible clickable direct # link right beside every heading (unless already present)
+      if (!el.querySelector(":scope > .cs-heading-hash-link, .dunkel-hash-label")) {
+        const hashLink = document.createElement("a");
+        hashLink.className = "cs-heading-hash-link";
+        hashLink.href = `#${anchorId}`;
+        hashLink.textContent = "#";
+        hashLink.setAttribute("aria-label", `Copy direct link #${anchorId}`);
+        hashLink.title = `Direct link: #${anchorId} (click to copy)`;
+        hashLink.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const url = buildDirectUrlForAnchor(anchorId);
+          try {
+            history.replaceState(null, "", `#${anchorId}`);
+          } catch (_) {}
+          copyTextWithFallback(url, () => {
+            hashLink.textContent = "✓";
+            hashLink.classList.add("copied");
+            setTimeout(() => {
+              hashLink.textContent = "#";
+              hashLink.classList.remove("copied");
+            }, 1400);
+          });
+        });
+        el.appendChild(hashLink);
+      } else {
+        const existingLbl = el.querySelector(".dunkel-hash-label");
+        if (existingLbl && !existingLbl.dataset.csBound) {
+          existingLbl.dataset.csBound = "1";
+          existingLbl.style.cursor = "pointer";
+          existingLbl.style.opacity = "0.85";
+          existingLbl.title = `Click to copy direct link #${anchorId}`;
+          existingLbl.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const url = buildDirectUrlForAnchor(anchorId);
+            try {
+              history.replaceState(null, "", `#${anchorId}`);
+            } catch (_) {}
+            copyTextWithFallback(url, () => {
+              const orig = existingLbl.textContent;
+              existingLbl.textContent = "✓ Copied";
+              setTimeout(() => { existingLbl.textContent = orig; }, 1400);
+            });
+          });
+        }
       }
     });
+
+    // Expand parent view / Guide modal / collapsed panel / <details> when URL hash targets ANY heading
+    function expandPanelForHash() {
+      const hash = decodeURIComponent((window.location.hash || "").replace(/^#/, "")).trim();
+      if (!hash) return;
+      const target = document.getElementById(hash) || document.querySelector(`[data-cs-anchor-id="${CSS.escape ? CSS.escape(hash) : hash}"]`);
+      if (!target) return;
+
+      // Auto-activate simulator tab view if target lives inside a specific index.html view
+      const viewBtnMap = [
+        ["#dunkelView", "btnModeDunkel"],
+        ["#budgetsView", "btnModeBudgets"],
+        ["#sourcesView", "btnModeSources"],
+        ["#solutionsView", "btnModeSolutions"]
+      ];
+      for (const [viewSel, btnId] of viewBtnMap) {
+        if (target.closest(viewSel)) {
+          const modeBtn = document.getElementById(btnId);
+          if (modeBtn && !modeBtn.classList.contains("active")) modeBtn.click();
+          break;
+        }
+      }
+
+      // Auto-open Guide modal if target lives inside a .doc-page
+      const docPage = target.closest(".doc-page");
+      if (docPage && docPage.id) {
+        const modal = document.getElementById("modalOverlay");
+        if (modal) modal.style.display = "flex";
+        if (typeof window.setDocPage === "function") window.setDocPage(docPage.id);
+      }
+
+      // Auto-expand collapsed .cs-panel
+      const parentPanel = target.closest(".cs-panel");
+      if (parentPanel && parentPanel.classList.contains("cs-panel-collapsed")) {
+        setPanelExpanded(parentPanel, true);
+      }
+
+      // Auto-open enclosing <details>
+      let det = target.closest("details");
+      while (det) {
+        det.open = true;
+        det = det.parentElement ? det.parentElement.closest("details") : null;
+      }
+
+      setTimeout(() => {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.classList.remove("cs-hash-target-flash");
+        void target.offsetWidth;
+        target.classList.add("cs-hash-target-flash");
+      }, 90);
+    }
+    if (window.location.hash) expandPanelForHash();
+    window.addEventListener("hashchange", expandPanelForHash);
 
     const popup = document.createElement("div");
     popup.id = "csAnchorPopup";
@@ -1873,11 +2053,12 @@
     }
 
     function showAnchorPopup(targetEl, autoHideMs = 0) {
-      if (!targetEl || !targetEl.id) return;
+      const anchorId = targetEl && (targetEl.dataset.csAnchorId || targetEl.id);
+      if (!targetEl || !anchorId) return;
       clearTimeout(hideTimer);
       activeHeading = targetEl;
-      const previewUrl = getPreviewUrlForHash(targetEl.id);
-      popup.querySelector(".cs-anchor-hash").textContent = previewUrl ? ("🔗 " + CS_SHARE_CARD_MAP["#" + targetEl.id]) : (`#${targetEl.id}`);
+      const previewUrl = getPreviewUrlForHash(anchorId);
+      popup.querySelector(".cs-anchor-hash").textContent = previewUrl ? ("🔗 " + CS_SHARE_CARD_MAP["#" + anchorId]) : (`#${anchorId}`);
       popup.querySelector(".cs-anchor-copy").textContent = previewUrl ? "Copy preview URL" : "Copy link";
       positionPopup(targetEl);
       if (autoHideMs > 0) {
@@ -1900,11 +2081,11 @@
     popup.addEventListener("mouseleave", () => scheduleHidePopup(180));
     popup.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (!activeHeading || !activeHeading.id) return;
-      const previewUrl = getPreviewUrlForHash(activeHeading.id);
-      const url = previewUrl || `${window.location.origin}${window.location.pathname}${window.location.search}#${activeHeading.id}`;
+      const anchorId = activeHeading && (activeHeading.dataset.csAnchorId || activeHeading.id);
+      if (!activeHeading || !anchorId) return;
+      const url = buildDirectUrlForAnchor(anchorId);
       try {
-        history.replaceState(null, "", `#${activeHeading.id}`);
+        history.replaceState(null, "", `#${anchorId}`);
       } catch (_) {}
       copyTextWithFallback(url);
       popup.querySelector(".cs-anchor-copy").textContent = "✓ Copied!";
