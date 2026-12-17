@@ -103,6 +103,13 @@
       desc: "Daily Scotland, Central Belt, Edinburgh & Lothians climate dispatches plus clickable expandable archived editions."
     },
     {
+      title: "George Monbiot: Andy Burnham, Net Zero & Fossil-Fuel Lobby 'Bridge' Talking Points (16 Dec 2026)",
+      page: "Climate News",
+      url: "news.html#monbiot-burnham-fossil-fuel-lobby-2026",
+      tags: "george monbiot andy burnham net zero fossil fuel lobby transition bridge north sea jackdaw rosebank guardian uk policy",
+      desc: "George Monbiot (The Guardian, 16 Dec 2026): Critiques the fossil-fuel 'transition bridge' narrative around UK net zero and North Sea oil and gas decisions."
+    },
+    {
       title: "UK Met Office: 2026 'Virtually Certain' to Be UK's Warmest Year on Record (17 Dec 2026)",
       page: "Climate News",
       url: "news.html#uk-met-office-2026-warmest-year",
@@ -1054,7 +1061,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = ROOT_PREFIX + "site-search-index.js?v=7.10.128";
+    s.src = ROOT_PREFIX + "site-search-index.js?v=7.10.129";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {
