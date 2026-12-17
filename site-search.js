@@ -103,6 +103,27 @@
       desc: "Daily Scotland, Central Belt, Edinburgh & Lothians climate dispatches plus clickable expandable archived editions."
     },
     {
+      title: "UK Met Office: 2026 'Virtually Certain' to Be UK's Warmest Year on Record (17 Dec 2026)",
+      page: "Climate News",
+      url: "news.html#uk-met-office-2026-warmest-year",
+      tags: "uk met office 2026 warmest year on record england wales scotland 2025 top 5 since 2022 top 10 since 2006 warming trend",
+      desc: "Provisional Met Office data confirms 2026 will break 2025's record as the UK's warmest year on record; 4 of the UK's top 5 warmest years occurred since 2022."
+    },
+    {
+      title: "NHS Scotland Climate & Sustainability Report 2026: Building Emissions −37%, Anaesthetics −89% (17 Dec 2026)",
+      page: "Climate News",
+      url: "news.html#nhs-scotland-climate-sustainability-2026",
+      tags: "nhs scotland climate emergency sustainability report 2026 gov.scot building emissions 37 percent volatile anaesthetics 89 percent ev fleet",
+      desc: "Scottish Government report (17 Dec 2026): NHS Scotland cut building energy emissions 37% since 2015/16 and volatile anaesthetic emissions ~89%."
+    },
+    {
+      title: "IEA: Global Coal Demand Hits Record 8.9 Billion Tonnes in 2026 Amid Middle East LNG Shocks (Dec 2026)",
+      page: "Climate News",
+      url: "news.html#iea-coal-record-8-9-billion-tonnes-2026",
+      tags: "iea coal 2026 8.9 billion tonnes record sixth year middle east lng crisis india japan germany south korea fossil fuels",
+      desc: "IEA forecasts global coal consumption reaching a record 8.9 billion tonnes in 2026 for a sixth straight year as LNG disruptions push importers back onto coal."
+    },
+    {
       title: "BP Exits UK North Sea Oil & Gas After 60+ Years in $3.6bn Sale to Serica Energy (16 Dec 2026)",
       page: "Climate News",
       url: "news.html#bp-exits-uk-north-sea-2026",
@@ -1033,7 +1054,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = ROOT_PREFIX + "site-search-index.js?v=7.10.127";
+    s.src = ROOT_PREFIX + "site-search-index.js?v=7.10.128";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {

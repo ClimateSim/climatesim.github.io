@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Climate News Archive: 16 December 2026 — ClimateSim</title>
+  <meta name="description" content="Archived ClimateSim News & Briefings edition from 16 December 2026: BP exits UK North Sea oil & gas in $3.6bn deal, Scotland's 10-year renewable energy delivery push, and Inside Climate News on scaling climate solutions." />
+  <link rel="icon" type="image/png" href="../icon-192.png" />
+  <style>
+    :root {
+      --bg: #030712;
+      --card-bg: rgba(15, 23, 42, 0.92);
+      --border: rgba(56, 189, 248, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, #0f172a 0%, #030712 65%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .header-bar {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.88));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .badge-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+    .nav-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .nav-btn:hover { background: rgba(56, 189, 248, 0.24); }
+    h1 { font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 800; }
+    h1 span { color: var(--cyan); }
+    .subtitle { font-size: 0.88rem; color: var(--text-muted); }
+    .news-feed { display: flex; flex-direction: column; gap: 18px; }
+    .news-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .news-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag-chip {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+    }
+    .tag-chip.scotland { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.38); color: #a7f3d0; }
+    .tag-chip.warning { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.4); color: #fde68a; }
+    .news-headline { font-size: 1.15rem; font-weight: 800; line-height: 1.35; }
+    .news-headline a { color: #f8fafc; text-decoration: none; }
+    .news-headline a:hover { color: var(--cyan); text-decoration: underline; }
+    .news-summary { font-size: 0.9rem; color: #cbd5e1; }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .stat-pill {
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-left: 3px solid var(--cyan);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+    .stat-pill-val { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 800; }
+    .stat-pill-lbl { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .news-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.2);
+    }
+    .btn-primary-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .btn-primary-link:hover { background: rgba(56, 189, 248, 0.25); }
+    .related-links a { font-size: 0.78rem; color: #7dd3fc; text-decoration: none; font-weight: 600; }
+    .related-links a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    footer a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-bar">
+      <div class="header-top">
+        <span class="badge-pill">📚 Archived Edition · 16 December 2026</span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="../news.html" class="nav-btn">← Back to Latest Climate News</a>
+          <a href="../index.html" class="nav-btn">🔬 Warming Simulator</a>
+        </div>
+      </div>
+      <h1>Climate News Archive: <span>16 December 2026</span></h1>
+      <p class="subtitle">
+        3 archived dispatches from ClimateSim's daily climate check: BP's historic $3.6bn exit from UK North Sea oil &amp; gas after 60+ years, Scotland's 10-year renewable energy delivery push, and Inside Climate News on scaling proven climate solutions.
+      </p>
+    </header>
+
+    <main class="news-feed">
+
+      <!-- ARCHIVED STORY 1 -->
+      <article class="news-card" style="border-top: 3px solid var(--amber);">
+        <div class="news-meta">
+          <span>📅 15 December 2026 · The Guardian · The Scotsman</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland &amp; North Sea</span>
+            <span class="tag-chip warning">🛢️ Historic $3.6bn Exit</span>
+            <span class="tag-chip">⚡ Energy Transition</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/business/2026/dec/14/bp-deal--exit-north-sea-oil-serica-energy" target="_blank" rel="noopener noreferrer">
+            BP exits UK North Sea oil &amp; gas after 60+ years in $3.6bn (£2.7bn) sale to Serica Energy ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          In a watershed moment for Scotland and the UK's energy basin, <strong>BP</strong> agreed to sell its remaining UK North Sea oil and gas operations—including ETAP, Glen Lyon, Clair, and Clair Ridge west of Shetland—to <strong>Serica Energy</strong> for up to <strong>$3.6 billion (£2.7bn)</strong>. Roughly 1,100 staff and ~$1.3bn in decommissioning provisions will transfer as BP ends more than six decades of direct North Sea production.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #f59e0b;">
+            <div class="stat-pill-val" style="color: #fbbf24;">$3.6bn (£2.7bn)</div>
+            <div class="stat-pill-lbl">Sale of ETAP, Glen Lyon, Clair &amp; Clair Ridge to Serica Energy</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #38bdf8;">
+            <div class="stat-pill-val" style="color: #38bdf8;">60+ Years Ended</div>
+            <div class="stat-pill-lbl">~1,100 staff &amp; ~$1.3bn decommissioning provisions transferring</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/business/2026/dec/14/bp-deal--exit-north-sea-oil-serica-energy" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.14); color: #fde68a;">📰 Read Report (The Guardian) ↗</a>
+          <div class="related-links">
+            <a href="../uk_electricity_costs.html">💷 UK Electricity Prices &amp; Gas Link →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 2 -->
+      <article class="news-card" style="border-top: 3px solid var(--emerald);">
+        <div class="news-meta">
+          <span>📅 15 December 2026 · The Scotsman</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland Clean Energy</span>
+            <span class="tag-chip">⚡ Grid &amp; Pumped Hydro</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.scotsman.com/news/scottish-news/britains-10-year-plan-should-herald-a-decade-of-delivery-for-the-renewable-energy-industry-9507909" target="_blank" rel="noopener noreferrer">
+            Britain's 10-year energy plan must herald a 'decade of delivery' for Scotland's wind, tidal &amp; pumped-hydro industry ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Scottish renewable industry leaders urged UK and Scottish policymakers to turn Britain's 10-year decarbonisation plan into a decade of real delivery—aligning grid connection queues, reforming Ofgem transmission charges that penalise Scottish generators, and backing offshore/onshore wind, tidal stream, and pumped-storage hydro across Scotland.
+        </p>
+        <div class="news-actions">
+          <a href="https://www.scotsman.com/news/scottish-news/britains-10-year-plan-should-herald-a-decade-of-delivery-for-the-renewable-energy-industry-9507909" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.14); color: #a7f3d0;">📰 Read Report (The Scotsman) ↗</a>
+          <div class="related-links">
+            <a href="../uk_electricity_costs.html#gb-regional-map">🗺️ GB Regional Wind Map →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 3 -->
+      <article class="news-card" style="border-top: 3px solid var(--cyan);">
+        <div class="news-meta">
+          <span>📅 15 December 2026 · Inside Climate News</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">🌱 Climate Solutions</span>
+            <span class="tag-chip">🌊 Nature-Based Adaptation</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://insideclimatenews.org/news/15122026/we-can-pull-off-climate-solutions/" target="_blank" rel="noopener noreferrer">
+            Inside Climate News: Why proven nature-based &amp; clean-energy solutions can still bend the emissions curve ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Highlighting real-world progress from coastal mangrove restoration and regional water/land management to rapid clean-power deployment, <strong>Inside Climate News</strong> examines how scalable, proven climate solutions are already cutting vulnerability and emissions where policy and community investment align.
+        </p>
+        <div class="news-actions">
+          <a href="https://insideclimatenews.org/news/15122026/we-can-pull-off-climate-solutions/" target="_blank" rel="noopener noreferrer" class="btn-primary-link">📰 Read Feature (Inside Climate News) ↗</a>
+          <div class="related-links">
+            <a href="../what_can_i_do.html">🌱 What Can I Do? →</a>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <footer>
+      Archived from <a href="../news.html">ClimateSim Climate News &amp; Briefings</a> · <a href="../index.html">climatesim.org</a>
+    </footer>
+  </div>
+  <script src="../site-search.js?v=7.10.128" defer></script>
+</body>
+</html>
