@@ -103,6 +103,13 @@
       desc: "Daily Scotland, Central Belt, Edinburgh & Lothians climate dispatches plus clickable expandable archived editions."
     },
     {
+      title: "UK Food Supply 'Perfect Storm': Public Accounts Committee Urgent Warning (16 Dec 2026)",
+      page: "Climate News",
+      url: "news.html#pac-uk-food-supply-perfect-storm-2026",
+      tags: "public accounts committee pac parliament uk food supply perfect storm alarmingly exposed defra sfi sustainable farming incentive droughts floods food security",
+      desc: "UK Parliament PAC report (16 Dec 2026): Warns Britain is 'alarmingly exposed' to climate-driven harvest shocks and lacks tested food supply contingency plans."
+    },
+    {
       title: "George Monbiot: Andy Burnham, Net Zero & Fossil-Fuel Lobby 'Bridge' Talking Points (16 Dec 2026)",
       page: "Climate News",
       url: "news.html#monbiot-burnham-fossil-fuel-lobby-2026",
@@ -1061,7 +1068,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = ROOT_PREFIX + "site-search-index.js?v=7.10.129";
+    s.src = ROOT_PREFIX + "site-search-index.js?v=7.10.130";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {
