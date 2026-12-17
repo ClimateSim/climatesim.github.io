@@ -103,6 +103,13 @@
       desc: "Daily Scotland, Central Belt, Edinburgh & Lothians climate dispatches plus clickable expandable archived editions."
     },
     {
+      title: "National Gas Project Union: 1,500-Mile UK Hydrogen Backbone & Salt Cavern Storage",
+      page: "Climate News",
+      url: "news.html#national-gas-project-union-hydrogen-backbone",
+      tags: "national gas project union energising britain hydrogen backbone 1500 miles pipelines repurposed grangemouth teesside humber hynet salt caverns storage east yorkshire cheshire dorset",
+      desc: "National Gas's Project Union aims to repurpose Britain's high-pressure gas pipelines into a 1,500-mile hydrogen backbone linking Grangemouth, GB industrial clusters, and salt-cavern storage."
+    },
+    {
       title: "UK Food Supply 'Perfect Storm': Public Accounts Committee Urgent Warning (16 Dec 2026)",
       page: "Climate News",
       url: "news.html#pac-uk-food-supply-perfect-storm-2026",
@@ -1068,7 +1075,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = ROOT_PREFIX + "site-search-index.js?v=7.10.130";
+    s.src = ROOT_PREFIX + "site-search-index.js?v=7.10.131";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {
