@@ -1043,7 +1043,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">⚡ UK Power Market &amp; Grid Physics</span>
-          <span class="version-tag">v7.10.132</span>
+          <span class="version-tag">v7.10.133</span>
         </div>
         <nav class="nav-links-row" aria-label="Site navigation">
           <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
@@ -1505,7 +1505,7 @@
                 <path d="M 314,66 L 266,92" />
                 <path d="M 322,152 L 280,174" />
                 <path d="M 366,264 L 318,266 M 366,278 L 348,316" />
-                <path d="M 418,360 L 404,392" />
+                <path d="M 392,360 L 386,380 M 418,360 L 404,392" />
                 <path d="M 124,288 L 186,272 M 124,304 L 164,336" />
                 <path d="M 120,476 L 188,484" />
                 <path d="M 404,506 L 390,488" />
@@ -1515,7 +1515,7 @@
               <path data-hub-cable="offshore-moray" d="M 314,66 L 266,92" stroke="#34d399" stroke-width="2.6" class="supply-flow-anim" />
               <path data-hub-cable="offshore-forth" d="M 322,152 L 280,174" stroke="#34d399" stroke-width="2.6" class="supply-flow-anim" />
               <path data-hub-cable="offshore-dogger" d="M 366,264 L 318,266 M 366,278 L 348,316" stroke="#34d399" stroke-width="2.8" class="supply-flow-anim" />
-              <path data-hub-cable="offshore-eastanglia" d="M 418,360 L 404,392" stroke="#34d399" stroke-width="2.6" class="supply-flow-anim" />
+              <path data-hub-cable="offshore-eastanglia" d="M 392,360 L 386,380 M 418,360 L 404,392" stroke="#34d399" stroke-width="2.8" class="supply-flow-anim" />
               <path data-hub-cable="offshore-irish" d="M 124,288 L 186,272 M 124,304 L 164,336" stroke="#34d399" stroke-width="2.6" class="supply-flow-anim" />
               <path data-hub-cable="solar-sw" d="M 120,476 L 188,484" stroke="#facc15" stroke-width="2.6" class="supply-flow-anim" />
               <path data-hub-cable="solar-se" d="M 404,506 L 390,488" stroke="#facc15" stroke-width="2.6" class="supply-flow-anim" />
@@ -1677,11 +1677,11 @@
                 <text x="429" y="274" fill="#ffffff" font-size="8.4" font-weight="900" font-family="monospace" text-anchor="middle" data-hub-val="offshore-dogger">~7.5 GW offshore</text>
               </g>
 
-              <!-- 4. Offshore Wind: East Anglia & Southern North Sea -->
-              <g class="gb-source-hub" data-hub-id="offshore-eastanglia" tabindex="0" role="button" aria-label="East Anglia and Thames Offshore Wind">
-                <rect x="384" y="322" width="108" height="38" rx="7" fill="rgba(6, 30, 32, 0.94)" stroke="#10b981" stroke-width="1.5" />
-                <text x="438" y="335" fill="#6ee7b7" font-size="7.6" font-weight="800" font-family="monospace" text-anchor="middle">💨 EAST ANGLIA</text>
-                <text x="438" y="349" fill="#ffffff" font-size="8.2" font-weight="800" font-family="monospace" text-anchor="middle" data-hub-val="offshore-eastanglia">~4.2 GW offshore</text>
+              <!-- 4. Offshore Wind: East Anglia, Norfolk & Southern North Sea (incl. Hornsea 3 & East Anglia Three) -->
+              <g class="gb-source-hub" data-hub-id="offshore-eastanglia" tabindex="0" role="button" aria-label="East Anglia, Norfolk and Thames Offshore Wind including Hornsea 3 and East Anglia Three">
+                <rect x="366" y="320" width="126" height="40" rx="7" fill="rgba(6, 30, 32, 0.95)" stroke="#10b981" stroke-width="1.7" />
+                <text x="429" y="334" fill="#6ee7b7" font-size="7.5" font-weight="800" font-family="monospace" text-anchor="middle">💨 EAST ANGLIA &amp; H3</text>
+                <text x="429" y="348" fill="#ffffff" font-size="8.4" font-weight="900" font-family="monospace" text-anchor="middle" data-hub-val="offshore-eastanglia">~8.5 GW offshore</text>
               </g>
 
               <!-- 5. Offshore Wind: Irish Sea (Liverpool Bay & Cumbria) -->
@@ -1820,7 +1820,7 @@
         Live regional data via <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">NESO / National Energy System Operator Carbon Intensity API</a>. Bill structure calibrated to Ofgem Default Tariff Cap &amp; NESO constraint benchmarks.
       </div>
       <div>
-        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.132</strong></span>
+        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.10.133</strong></span>
       </div>
     </footer>
 
@@ -2620,21 +2620,21 @@
         },
         "offshore-dogger": {
           name: "💨 Dogger Bank & Humber Offshore Wind",
-          type: "Offshore Wind Zone · UK's Largest Cluster",
+          type: "Offshore Wind Zone · Central North Sea",
           color: "#34d399",
           capGw: 7.5,
           kind: "wind",
           regionIds: [4, 5],
-          detail: "Hornsea 1 & 2, Dogger Bank A–C, Triton Knoll & Humber Gateway in the central North Sea — landing directly into Yorkshire and Teesside south of the B6 bottleneck."
+          detail: "Hornsea 1 & 2, Dogger Bank A–C, Triton Knoll & Humber Gateway in the central North Sea — landing directly into Yorkshire and Teesside south of the B6 bottleneck (note: Hornsea 3 lands further south in Norfolk under East Anglia)."
         },
         "offshore-eastanglia": {
-          name: "💨 East Anglia & Thames Offshore Wind",
-          type: "Offshore Wind Zone · Southern North Sea",
+          name: "💨 East Anglia, Norfolk & Thames Offshore Wind",
+          type: "Offshore Wind Zone · Southern North Sea (Dec 2026: Hornsea 3 & East Anglia Three first power)",
           color: "#34d399",
-          capGw: 4.2,
+          capGw: 8.5,
           kind: "wind",
           regionIds: [10, 14],
-          detail: "East Anglia ONE/THREE, London Array, Greater Gabbard, Galloper & Sheringham Shoal feeding East England, London and the South East directly."
+          detail: "Britain's largest offshore landing zone (~8.5 GW once fully ramped): Hornsea 3 (2.9 GW, first power Dec 2026 → Weybourne / Norwich Main, Norfolk) and East Anglia Three (1.2→1.4 GW, first power Dec 2026 → Bawdsey / Bramford, Suffolk) join East Anglia ONE, London Array, Greater Gabbard, Galloper & Sheringham Shoal — though East Anglia–London grid bottlenecks (highlighted by Octopus Energy) still constrain peak wind flows."
         },
         "offshore-irish": {
           name: "💨 Irish Sea Offshore Wind",
@@ -2750,7 +2750,7 @@
         }
         // Offshore wind hub: scale installed capGw by national wind load factor weighted by adjacent region wind %
         const gbWindGw = r.windGw !== undefined && r.windGw !== null ? r.windGw : (state && state.gbWindGw) || 8.0;
-        const baseCf = Math.max(0.05, Math.min(0.88, gbWindGw / 30.0));
+        const baseCf = Math.max(0.05, Math.min(0.88, gbWindGw / 34.0));
         const adjRegs = (latestRegionsList || []).filter(x => hub.regionIds.includes(x.regionid));
         const adjWind = adjRegs.length ? adjRegs.reduce((a, b) => a + (b.wind || 0), 0) / adjRegs.length : 40;
         const gbWindPct = Math.max(10, r.windPct || (state && state.gbWind) || 30);
@@ -3504,6 +3504,6 @@
       });
     }
   </script>
-  <script src="site-search.js?v=7.10.132" defer></script>
+  <script src="site-search.js?v=7.10.133" defer></script>
 </body>
 </html>
