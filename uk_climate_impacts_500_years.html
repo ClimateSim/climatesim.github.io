@@ -464,6 +464,38 @@
     .legend-gradient-bar.hot30 {
       background: linear-gradient(to right, #1e293b, #fbbf24, #f97316, #ef4444, #7f1d1d);
     }
+    .legend-gradient-bar.xmas {
+      background: linear-gradient(to right, #f8fafc, #7dd3fc, #0284c7, #334155, #f59e0b, #dc2626);
+    }
+    .legend-gradient-bar.snowfall {
+      background: linear-gradient(to right, #f8fafc, #bae6fd, #38bdf8, #0369a1, #334155, #78350f);
+    }
+    .stripe-hash-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: #94a3b8;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+      padding: 2px 8px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .stripe-hash-pill:hover {
+      color: #e2e8f0;
+      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(56, 189, 248, 0.12);
+    }
+    .stripe-hash-pill.active {
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.65);
+      background: rgba(56, 189, 248, 0.16);
+    }
 
     /* SCRUBBER & CURRENT EVENT CALLOUT CARD */
     .event-inspector-card {
@@ -1438,7 +1470,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">Chronology of Extremes</span>
-          <span class="version-tag">v7.10.133</span>
+          <span class="version-tag">v7.10.135</span>
         </div>
         <nav class="nav-links-row">
           <a href="earth_heat_trap.html" class="nav-btn nav-btn-home">← Earth's Heat Trap</a>
@@ -1480,15 +1512,32 @@
       <!-- METRIC SWITCH, TIMEFRAME SELECTOR & IMPACT FILTER (ALIGNED GRID) -->
       <div class="stripes-controls-grid">
         <label for="selectStripeMetric" class="stripes-control-label">Metric:</label>
-        <div class="controls-row">
+        <div class="controls-row" style="align-items: center; gap: 8px; flex-wrap: wrap;">
           <select id="selectStripeMetric" class="stripes-select" aria-label="Climate Metric Switch">
             <option value="temperature">🌡️ Temperature Stripes</option>
             <option value="rainfall">🌧️ UK Rainfall Stripes</option>
             <option value="wind">💨 Storm Wind Stripes</option>
             <option value="enso">🌊 El Niño / ENSO Stripes</option>
             <option value="frost">❄️ UK Air Frost Days Stripes (1931–2025)</option>
+            <option value="snowfall">🌨️ UK Annual Snowfall Stripes (1940–2025)</option>
             <option value="hot30">🔥 CET Days ≥ 30°C Stripes (1878–2025)</option>
+            <option value="xmas">🎄 White Christmases &amp; 25 Dec Temp (1772–2025)</option>
           </select>
+          <a id="stripeMetricHashBtn" href="#temperature-stripes" title="Click to copy direct # link for the selected chart" style="display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 5px 10px; text-decoration: none; white-space: nowrap;">
+            <span id="stripeMetricHashText">#temperature-stripes</span>
+            <span id="stripeMetricHashCopy" style="color: #94a3b8; font-size: 0.66rem; border-left: 1px solid rgba(255,255,255,0.14); padding-left: 6px;">Copy</span>
+          </a>
+        </div>
+        <span class="stripes-control-label" style="font-size: 0.68rem; color: #64748b;">Direct #:</span>
+        <div class="controls-row" id="stripeHashPillsRow" style="gap: 5px; flex-wrap: wrap;">
+          <a class="stripe-hash-pill active" data-mode="temperature" href="#temperature-stripes">🌡️ #temperature-stripes</a>
+          <a class="stripe-hash-pill" data-mode="rainfall" href="#rainfall-stripes">🌧️ #rainfall-stripes</a>
+          <a class="stripe-hash-pill" data-mode="wind" href="#storm-wind-stripes">💨 #storm-wind-stripes</a>
+          <a class="stripe-hash-pill" data-mode="enso" href="#enso-stripes">🌊 #enso-stripes</a>
+          <a class="stripe-hash-pill" data-mode="frost" href="#frost-days-stripes">❄️ #frost-days-stripes</a>
+          <a class="stripe-hash-pill" data-mode="snowfall" href="#snowfall-stripes">🌨️ #snowfall-stripes</a>
+          <a class="stripe-hash-pill" data-mode="hot30" href="#hot-30c-stripes">🔥 #hot-30c-stripes</a>
+          <a class="stripe-hash-pill" data-mode="xmas" href="#white-christmas-stripes">🎄 #white-christmas-stripes</a>
         </div>
 
         <label for="selectStripeTimeframe" class="stripes-control-label">Timeframe:</label>
@@ -2242,6 +2291,48 @@
       </div>
     </section>
 
+    <!-- COLLAPSIBLE PANEL: WHITE CHRISTMASES & 25 DEC TEMPERATURE RECORD (1772-2025) -->
+    <section id="white-christmases" class="projections-section cs-panel cs-panel-collapsed">
+      <div class="cs-panel-header">
+        <h2 class="section-title" style="margin: 0;"><span>🎄</span> White Christmases &amp; Christmas Day Temperatures (1772–2025)</h2>
+        <button type="button" class="cs-panel-toggle-btn" aria-expanded="false"><span class="cs-panel-chevron">▾</span><span class="cs-panel-toggle-label">Show</span></button>
+      </div>
+      <div class="cs-panel-body" style="margin-top: 14px;">
+        <p style="font-size: 0.88rem; color: #cbd5e1; line-height: 1.55; margin: 0 0 12px 0;">
+          The UK Met Office tracks official <strong>White Christmases since 1960</strong>, distinguishing between <em>falling snow</em> (just one snowflake anywhere in the UK on 25 December — roughly half of all years) and <em>widespread lying snow</em> (&gt;40% of stations reporting snow on the ground at 9:00 AM — only <strong>four times since 1960</strong>: <strong>1981</strong>, <strong>1995</strong>, <strong>2009</strong>, and the record <strong>2010</strong> at 83%). To look much further back, the longest continuous instrumental Christmas Day record on Earth — the <strong>Met Office HadCET 25 December daily mean series (1772–2025)</strong> — shows why snowy, Dickensian Christmases are rapidly disappearing.
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 12px;">
+          <div style="background: rgba(15,23,42,0.7); border: 1px solid rgba(125,211,252,0.28); border-radius: 8px; padding: 10px 12px;">
+            <div style="font-size: 0.7rem; color: #7dd3fc; font-weight: 700; text-transform: uppercase;">1772–1900 (Little Ice Age)</div>
+            <div style="font-size: 1.25rem; font-weight: 800; color: #fff; font-family: var(--font-mono);">2.72 °C</div>
+            <div style="font-size: 0.72rem; color: #94a3b8;">59/129 days ≤ 2°C (45.7%) · 29 ≤ 0°C</div>
+          </div>
+          <div style="background: rgba(15,23,42,0.7); border: 1px solid rgba(148,163,184,0.25); border-radius: 8px; padding: 10px 12px;">
+            <div style="font-size: 0.7rem; color: #cbd5e1; font-weight: 700; text-transform: uppercase;">1961–1990 Baseline</div>
+            <div style="font-size: 1.25rem; font-weight: 800; color: #fff; font-family: var(--font-mono);">4.22 °C</div>
+            <div style="font-size: 0.72rem; color: #94a3b8;">10/30 days ≤ 2°C (33.3%) · 5 ≤ 0°C</div>
+          </div>
+          <div style="background: rgba(15,23,42,0.7); border: 1px solid rgba(251,191,36,0.32); border-radius: 8px; padding: 10px 12px;">
+            <div style="font-size: 0.7rem; color: #fbbf24; font-weight: 700; text-transform: uppercase;">2011–2025 Mean</div>
+            <div style="font-size: 1.25rem; font-weight: 800; color: #fbbf24; font-family: var(--font-mono);">6.71 °C</div>
+            <div style="font-size: 0.72rem; color: #94a3b8;">+3.99 °C vs 1772–1900 · 0 days ≤ 0°C</div>
+          </div>
+          <div style="background: rgba(15,23,42,0.7); border: 1px solid rgba(244,63,94,0.35); border-radius: 8px; padding: 10px 12px;">
+            <div style="font-size: 0.7rem; color: #fda4af; font-weight: 700; text-transform: uppercase;">Extremes (1772–2025)</div>
+            <div style="font-size: 0.96rem; font-weight: 800; color: #fff; font-family: var(--font-mono); margin-top: 2px;">1796: −10.8°C · 2023: +10.7°C</div>
+            <div style="font-size: 0.72rem; color: #94a3b8;">Widespread snow: 1981, 1995, 2009, 2010</div>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+          <button type="button" class="event-source-link" style="cursor: pointer; border-color: rgba(125,211,252,0.5); color: #7dd3fc; background: rgba(56,189,248,0.12);" onclick="window.location.hash='#white-christmas-stripes'; document.getElementById('climate-stripes').scrollIntoView({behavior:'smooth', block:'start'});">
+            🎄 Open White Christmases Stripes Chart ↑
+          </button>
+          <a href="https://www.metoffice.gov.uk/weather/learn-about/weather/types-of-weather/snow/white-christmas" target="_blank" rel="noopener noreferrer" class="event-source-link gov">🏛️ Met Office: Official White Christmas Records ↗</a>
+          <a href="https://www.metoffice.gov.uk/hadobs/hadcet/data/meantemp_daily_totals.txt" target="_blank" rel="noopener noreferrer" class="event-source-link">📊 HadCET Daily Series (1772–present) ↗</a>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION: SNOW IN SCOTLAND (1940-2025) INTERACTIVE MAP PANEL -->
     <section id="snow-in-scotland" class="projections-section cs-panel cs-panel-collapsed">
       <div class="cs-panel-header">
@@ -2616,7 +2707,7 @@
         <a href="snow_in_scotland.html" class="footer-link" style="color: #7dd3fc;">❄️ Snow in Scotland</a>
       </div>
       <div>
-        <span>Calibrated empirical physics and historical climatology. <strong style="color: #38bdf8; font-family: var(--font-mono);">v7.10.133</strong></span>
+        <span>Calibrated empirical physics and historical climatology. <strong style="color: #38bdf8; font-family: var(--font-mono);">v7.10.135</strong></span>
       </div>
     </footer>
 
@@ -3037,6 +3128,59 @@
       // 2. DOM Elements
       const canvas = document.getElementById("stripesCanvas");
       const canvasWrap = document.getElementById("canvasWrap");
+      // UK 5-City Mean Annual Snowfall (cm/yr) & Snow Days (>=0.5 cm/day), 1940-2025 (86 years)
+      // Cities: London, Birmingham, Edinburgh, Inverness, Cardiff
+      // Source: Copernicus / ECMWF ERA5 Reanalysis via Open-Meteo Historical Weather API
+      const UK_SNOWFALL_CM_1940_2025 = [
+        35.6, 46.2, 43.7, 10.3, 13.9, 28.5, 12.2, 41.9, 21.8, 22.7, 20.4, 33.7, 37.6, 15.9, 33.4, 43.0,
+        28.4, 11.7, 35.5, 10.2, 30.5, 23.5, 37.8, 41.6, 22.6, 41.0, 33.2, 18.8, 53.6, 43.8, 43.2, 21.4,
+        19.6, 24.5, 18.8, 17.4, 26.3, 31.3, 60.3, 64.9, 35.6, 52.0, 44.3, 26.4, 34.6, 42.1, 37.5, 26.3,
+        22.4, 16.9, 27.2, 19.9, 14.9, 25.2, 32.3, 36.4, 37.4,  9.6, 23.7, 25.8, 17.2, 33.4, 10.1, 11.1,
+        13.6, 18.2, 11.9, 16.2, 22.0, 31.9, 54.6, 22.0, 21.1, 43.8, 11.5, 17.3, 13.6, 23.2, 30.1, 13.1,
+        12.2, 26.0, 15.6, 17.3, 16.4, 12.8
+      ];
+      const UK_SNOWDAYS_1940_2025 = [
+        12.0, 19.4, 16.8,  6.0,  6.4,  9.0,  6.8, 20.4,  9.8,  9.2, 10.4, 15.0, 17.0,  6.6, 14.2, 18.4,
+        14.0,  5.4, 14.4,  5.0, 11.0,  8.0, 15.8, 18.6, 10.8, 17.4, 13.2,  8.8, 20.0, 20.0, 17.4, 10.8,
+         8.4,  9.4,  8.8,  8.6, 13.4, 11.2, 22.0, 26.6, 14.2, 19.8, 10.8, 15.2, 13.8, 15.8, 14.6, 11.2,
+         8.6,  6.8,  9.8,  8.4,  5.2, 12.4, 13.8, 14.6, 14.2,  5.2,  8.0, 11.0,  8.0, 10.4,  4.6,  5.2,
+         7.6,  9.0,  4.2,  5.6, 11.8, 15.0, 19.2,  8.8,  8.6, 18.4,  5.8, 11.4,  7.6,  7.8, 11.0,  6.8,
+         5.2, 13.6,  7.6,  7.8,  7.0,  7.4
+      ];
+
+      // Official Met Office HadCET Daily Mean Temperature on 25 December (1772-2025, 254 years)
+      // Source: https://www.metoffice.gov.uk/hadobs/hadcet/data/meantemp_daily_totals.txt
+      const XMAS_CET_1772_2025 = [
+        -4.0, 3.3, 2.0, 4.8, 1.9, 3.6, 6.0, -5.1, 1.0, 6.9, 6.4, 0.7, 0.6, -0.3, -2.4, 0.7, 5.5, 5.8, 5.9, 3.5,
+        0.9, 5.1, -1.3, 5.5, -10.8, 0.8, -3.7, -0.5, 4.1, 6.2, 0.4, 9.0, 1.7, 1.9, 9.4, 3.1, -1.6, 2.6, 5.5, 0.5,
+        0.0, 8.1, 1.1, -0.8, 3.0, -0.4, 1.0, -0.8, -0.3, 3.5, 0.5, 7.8, 10.4, 7.0, 7.2, 9.0, 4.7, -0.9, -6.6, -0.7,
+        7.5, 3.0, 5.5, -3.2, -0.9, 8.6, 1.6, 4.2, -4.4, 3.6, 5.1, 8.4, 0.1, 4.1, -1.9, 3.0, 5.7, 1.0, 3.8, 2.2,
+        8.2, -1.7, 6.7, 5.1, 0.2, 7.7, 5.9, 2.9, -0.8, 0.6, 6.7, 8.1, 0.7, 7.1, 6.6, 3.3, 5.1, 0.2, -4.3, 5.3,
+        8.5, 7.3, -0.5, 6.2, 0.3, 0.8, -6.3, 1.0, 1.5, 3.9, 5.7, 5.5, 1.6, 3.4, 2.8, 1.0, 4.2, 4.5, -1.9, -2.3,
+        -2.2, 7.1, 7.5, 0.4, 4.6, 0.5, 6.5, 3.1, 7.4, 2.0, 6.5, 3.8, -0.4, 5.4, 0.8, 2.8, 1.6, 3.8, 6.3, 4.6,
+        7.0, 4.3, 0.3, 6.7, 3.2, 2.6, 2.0, 3.2, 9.2, 5.0, 4.9, 0.0, 7.8, 0.4, 3.5, 3.5, 6.5, 6.8, 4.9, 9.4,
+        4.5, 2.7, 6.2, 4.2, 5.9, 5.2, 0.7, 2.9, 2.4, 9.1, 5.1, 5.4, -1.9, 6.7, 3.7, 8.0, 2.0, 6.8, 1.3, 5.2,
+        5.1, 5.2, 6.5, 7.5, 0.4, 3.3, 3.7, 5.9, 6.1, -2.6, -3.6, 1.0, 0.0, 4.1, 1.3, 6.7, 2.0, 5.3, -0.1, 7.5,
+        3.7, 4.0, 7.3, 6.8, 1.9, 8.5, 5.9, 0.7, 5.8, -0.8, 8.0, 10.3, 3.4, 4.0, 5.8, 7.3, 9.2, 8.3, 4.8, 4.8,
+        -0.7, 1.2, 4.1, -0.4, 1.6, 8.4, 6.2, 4.6, 2.8, 4.4, 8.8, 9.0, 1.6, 2.6, 3.9, 5.7, 5.7, 2.3, -5.9, 8.1,
+        7.0, 4.7, 5.2, 8.1, 9.5, 9.7, 4.4, 5.4, 1.8, 5.4, 8.0, 10.7, 8.6, 4.0
+      ];
+      // Official Met Office UK White Christmas landmarks (1960-2025)
+      // widespread: >40% of UK stations reported snow lying on the ground at 9am (only 4 times since 1960)
+      // technical: official falling snow observed somewhere in the UK on 25 Dec (recent confirmed years)
+      const WHITE_XMAS_OFFICIAL = {
+        1981: { type: "widespread", note: "Widespread lying snow (>40% of UK stations at 9am)" },
+        1995: { type: "widespread", note: "Widespread lying snow (>40% of UK stations at 9am)" },
+        2009: { type: "widespread", note: "Widespread lying snow (>40% of UK stations; falling snow in all 4 UK nations)" },
+        2010: { type: "widespread", note: "All-time modern record: 83% of UK stations had snow on the ground at 9am" },
+        2020: { type: "technical", note: "Official technical White Christmas (falling snow at 6% of stations)" },
+        2021: { type: "technical", note: "Official technical White Christmas (localized snow in England, Wales & Scotland)" },
+        2022: { type: "technical", note: "Official technical White Christmas (falling snow at 9% of stations)" },
+        2023: { type: "technical", note: "Official technical White Christmas (11% of stations, mainly Scotland) — also warmest HadCET 25 Dec (+10.7°C)" },
+        2024: { type: "none", note: "No official White Christmas (mild, cloudy & settled across the UK)" },
+        2025: { type: "technical", note: "Official technical White Christmas (chilly easterly; isolated wintry flurries)" }
+      };
+
       const tooltip = document.getElementById("stripeTooltip");
       const ttYear = document.getElementById("ttYear");
       const ttAnomaly = document.getElementById("ttAnomaly");
@@ -3145,6 +3289,32 @@
         return "#7f1d1d";
       }
 
+      // Color Palette for Christmas Day (25 Dec) HadCET temp (icy white/blue <=0°C -> cool slate -> warm amber/crimson)
+      function getXmasColor(tempC) {
+        if (tempC <= -3.0) return "#f8fafc";
+        if (tempC <= -1.0) return "#e0f2fe";
+        if (tempC <= 0.5)  return "#bae6fd";
+        if (tempC <= 2.0)  return "#7dd3fc";
+        if (tempC <= 3.5)  return "#0284c7";
+        if (tempC <= 5.0)  return "#334155";
+        if (tempC <= 6.5)  return "#78350f";
+        if (tempC <= 8.0)  return "#d97706";
+        if (tempC <= 9.5)  return "#ef4444";
+        return "#991b1b";
+      }
+
+      // Color Palette for UK Annual Snowfall (cm/yr): snowy white/ice blue (high) -> cool slate -> warm dark amber (low)
+      function getSnowfallColor(cm) {
+        if (cm >= 52) return "#f8fafc";
+        if (cm >= 42) return "#e0f2fe";
+        if (cm >= 34) return "#bae6fd";
+        if (cm >= 27) return "#38bdf8";
+        if (cm >= 21) return "#0369a1";
+        if (cm >= 16) return "#334155";
+        if (cm >= 12) return "#78350f";
+        return "#92400e";
+      }
+
       function getVisibleData() {
         let startYear = 1500;
         if (currentRange === "instrumental") startYear = 1659;
@@ -3154,8 +3324,14 @@
         if (currentStripeMode === "frost") {
           return CET_DATA.filter(d => d.y >= Math.max(startYear, 1931) && d.y <= 2025);
         }
+        if (currentStripeMode === "snowfall") {
+          return CET_DATA.filter(d => d.y >= Math.max(startYear, 1940) && d.y <= 2025);
+        }
         if (currentStripeMode === "hot30") {
           return CET_DATA.filter(d => d.y >= Math.max(startYear, 1878) && d.y <= 2025);
+        }
+        if (currentStripeMode === "xmas") {
+          return CET_DATA.filter(d => d.y >= Math.max(startYear, 1772) && d.y <= 2025);
         }
         if (currentStripeMode === "rainfall" || currentStripeMode === "wind" || currentStripeMode === "enso") {
           return CET_DATA.filter(d => d.y >= startYear && d.y <= 2025);
@@ -3196,13 +3372,33 @@
           } else if (currentStripeMode === "frost") {
             const frostDays = UK_AIRFROST_1931_2025[item.y - 1931] ?? 64.5;
             ctx.fillStyle = getFrostColor(frostDays);
+          } else if (currentStripeMode === "snowfall") {
+            const snowCm = UK_SNOWFALL_CM_1940_2025[item.y - 1940] ?? 33.6;
+            ctx.fillStyle = getSnowfallColor(snowCm);
           } else if (currentStripeMode === "hot30") {
             const hotDays = CET_HOT30_1878_2025[item.y - 1878] ?? 0;
             ctx.fillStyle = getHot30Color(hotDays);
+          } else if (currentStripeMode === "xmas") {
+            const xmasT = XMAS_CET_1772_2025[item.y - 1772] ?? 4.22;
+            ctx.fillStyle = getXmasColor(xmasT);
           } else {
             ctx.fillStyle = getStripeColor(item.a);
           }
           ctx.fillRect(x, 0, w, rect.height);
+
+          // Highlight official Met Office UK White Christmas years (1960–2025)
+          if (currentStripeMode === "xmas") {
+            const wx = WHITE_XMAS_OFFICIAL[item.y];
+            if (wx && wx.type === "widespread") {
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(x, 0, Math.max(w, 3), 12);
+              ctx.fillStyle = "rgba(255, 255, 255, 0.22)";
+              ctx.fillRect(x, 0, Math.max(w, 2), rect.height);
+            } else if (wx && wx.type === "technical") {
+              ctx.fillStyle = "#7dd3fc";
+              ctx.fillRect(x, 0, Math.max(w, 2), 7);
+            }
+          }
 
           // If filter is active and this item does not match, dim it
           if (!itemMatchesImpactFilter(item)) {
@@ -3253,15 +3449,17 @@
           const isRain = currentStripeMode === "rainfall";
           const isEnso = currentStripeMode === "enso";
           const isFrost = currentStripeMode === "frost";
+          const isSnowfall = currentStripeMode === "snowfall";
           const isHot30 = currentStripeMode === "hot30";
+          const isXmas = currentStripeMode === "xmas";
           const arr = isTemp
             ? CET_DATA.map(d => d.a)
-            : (isRain ? UK_RAIN_MM : (isEnso ? ENSO_NINO34 : (isFrost ? UK_AIRFROST_1931_2025 : (isHot30 ? CET_HOT30_1878_2025 : UK_WIND_MPH))));
-          const arrStartYr = isFrost ? 1931 : (isHot30 ? 1878 : 1500);
-          const instStartYear = isTemp ? 1659 : (isRain ? 1766 : (isEnso ? 1871 : (isFrost ? 1931 : (isHot30 ? 1878 : 1969))));
-          const yMinVal = isTemp ? -2.2 : (isRain ? 840 : (isEnso ? -2.2 : (isFrost ? 30 : (isHot30 ? 0 : 74))));
-          const yMaxVal = isTemp ? 2.0 : (isRain ? 1300 : (isEnso ? 2.8 : (isFrost ? 95 : (isHot30 ? 3.5 : 110))));
-          const baseVal = isTemp ? 0.0 : (isRain ? 1084.1 : (isEnso ? 0.0 : (isFrost ? 64.5 : (isHot30 ? 0.53 : 88.0))));
+            : (isRain ? UK_RAIN_MM : (isEnso ? ENSO_NINO34 : (isFrost ? UK_AIRFROST_1931_2025 : (isSnowfall ? UK_SNOWFALL_CM_1940_2025 : (isHot30 ? CET_HOT30_1878_2025 : (isXmas ? XMAS_CET_1772_2025 : UK_WIND_MPH))))));
+          const arrStartYr = isFrost ? 1931 : (isSnowfall ? 1940 : (isHot30 ? 1878 : (isXmas ? 1772 : 1500)));
+          const instStartYear = isTemp ? 1659 : (isRain ? 1766 : (isEnso ? 1871 : (isFrost ? 1931 : (isSnowfall ? 1940 : (isHot30 ? 1878 : (isXmas ? 1960 : 1969))))));
+          const yMinVal = isTemp ? -2.2 : (isRain ? 840 : (isEnso ? -2.2 : (isFrost ? 30 : (isSnowfall ? 5 : (isHot30 ? 0 : (isXmas ? -2.5 : 74))))));
+          const yMaxVal = isTemp ? 2.0 : (isRain ? 1300 : (isEnso ? 2.8 : (isFrost ? 95 : (isSnowfall ? 68 : (isHot30 ? 3.5 : (isXmas ? 9.5 : 110))))));
+          const baseVal = isTemp ? 0.0 : (isRain ? 1084.1 : (isEnso ? 0.0 : (isFrost ? 64.5 : (isSnowfall ? 33.6 : (isHot30 ? 0.53 : (isXmas ? 4.22 : 88.0))))));
           const padTop = 22;
           const padBot = 18;
           const plotH = Math.max(40, rect.height - padTop - padBot);
@@ -3283,7 +3481,7 @@
 
             const boundText = isTemp
               ? "1659 Instrumental (HadCET) ▶"
-              : (isRain ? "1766 Instrumental (HadEWP) ▶" : (isEnso ? "1871 Instrumental (ONI / ERSSTv5) ▶" : "1969 Anemometer Record ▶"));
+              : (isRain ? "1766 Instrumental (HadEWP) ▶" : (isEnso ? "1871 Instrumental (ONI / ERSSTv5) ▶" : (isXmas ? "1960 Met Office White Xmas Tracking ▶" : "1969 Anemometer Record ▶")));
             ctx.font = "700 10px ui-monospace, SFMono-Regular, Menlo, monospace";
             const bw = ctx.measureText(boundText).width + 12;
             const badgeX = Math.min(rect.width - bw - 8, bx + 6);
@@ -3313,7 +3511,7 @@
           // Baseline label pill on left
           const baseLabel = isTemp
             ? "1961–90 Mean: 9.46°C"
-            : (isRain ? "1961–90 Mean: 1,084 mm" : (isEnso ? "ENSO Neutral: 0.0°C (Niño 3.4)" : (isFrost ? "1961–90 Mean: 64.5 frost days/yr" : (isHot30 ? "1961–90 Mean: 0.53 days/yr ≥30°C" : "Mean Gust: ~88 mph"))));
+            : (isRain ? "1961–90 Mean: 1,084 mm" : (isEnso ? "ENSO Neutral: 0.0°C (Niño 3.4)" : (isFrost ? "1961–90 Mean: 64.5 frost days/yr" : (isSnowfall ? "1961–90 Mean: 33.6 cm/yr" : (isHot30 ? "1961–90 Mean: 0.53 days/yr ≥30°C" : (isXmas ? "1961–90 25 Dec Mean: 4.22°C" : "Mean Gust: ~88 mph"))))));
           ctx.font = "700 10px ui-monospace, SFMono-Regular, Menlo, monospace";
           const bW = ctx.measureText(baseLabel).width + 12;
           ctx.fillStyle = "rgba(9, 14, 23, 0.78)";
@@ -3487,17 +3685,41 @@
           const f5 = getRollingMean5(UK_AIRFROST_1931_2025, fIdx, 0);
           const f5Str = f5 !== null ? ` · 5-yr mean: ${f5.toFixed(1)} days` : "";
           ttAnomaly.textContent = `UK Air Frosts: ${frostDays.toFixed(1)} days (${dSign}${diff.toFixed(1)} vs 1961–90)${f5Str}`;
+        } else if (currentStripeMode === "snowfall" && item.y >= 1940 && item.y <= 2025) {
+          const sIdx = item.y - 1940;
+          const snowCm = UK_SNOWFALL_CM_1940_2025[sIdx];
+          const snowDays = UK_SNOWDAYS_1940_2025[sIdx];
+          const pct = Math.round(((snowCm - 33.6) / 33.6) * 100);
+          const pSign = pct >= 0 ? "+" : "";
+          const s5 = getRollingMean5(UK_SNOWFALL_CM_1940_2025, sIdx, 0);
+          const s5Str = s5 !== null ? ` · 5-yr mean: ${s5.toFixed(1)} cm` : "";
+          ttAnomaly.textContent = `UK Snowfall: ${snowCm.toFixed(1)} cm (${pSign}${pct}% vs 1961–90) · ${snowDays.toFixed(1)} snow days${s5Str}`;
         } else if (currentStripeMode === "hot30" && item.y >= 1878 && item.y <= 2025) {
           const hIdx = item.y - 1878;
           const hotDays = CET_HOT30_1878_2025[hIdx];
           const h5 = getRollingMean5(CET_HOT30_1878_2025, hIdx, 0);
           const h5Str = h5 !== null ? ` · 5-yr mean: ${h5.toFixed(2)} days/yr` : "";
           ttAnomaly.textContent = `CET Days ≥ 30°C: ${hotDays} ${hotDays === 1 ? "day" : "days"}${h5Str}`;
+        } else if (currentStripeMode === "xmas" && item.y >= 1772 && item.y <= 2025) {
+          const xIdx = item.y - 1772;
+          const xmasT = XMAS_CET_1772_2025[xIdx];
+          const diff = xmasT - 4.22;
+          const dSign = diff >= 0 ? "+" : "";
+          const x5 = getRollingMean5(XMAS_CET_1772_2025, xIdx, 0);
+          const x5Str = x5 !== null ? ` · 5-yr mean: ${x5.toFixed(1)}°C` : "";
+          const snowFlag = xmasT <= 0.0 ? "❄️ Freezing" : (xmasT <= 2.0 ? "🌨️ Snow-capable" : "");
+          ttAnomaly.textContent = `25 Dec HadCET: ${xmasT.toFixed(1)}°C (${dSign}${diff.toFixed(1)}°C vs 1961–90)${x5Str}${snowFlag ? " · " + snowFlag : ""}`;
         } else {
           ttAnomaly.textContent = `CET: ${cetTemp}°C (${sign}${item.a.toFixed(1)}°C vs 1961–90)`;
         }
 
-        if (item.title) {
+        const wxInfo = currentStripeMode === "xmas" ? WHITE_XMAS_OFFICIAL[item.y] : null;
+        if (wxInfo) {
+          const wxCol = wxInfo.type === "widespread" ? "#ffffff" : (wxInfo.type === "technical" ? "#7dd3fc" : "#94a3b8");
+          const wxLbl = wxInfo.type === "widespread" ? "❄️ Official Widespread White Christmas" : (wxInfo.type === "technical" ? "🌨️ Technical White Christmas" : "🌧️ Green / Mild Christmas");
+          ttEvent.innerHTML = `<strong style="color: ${wxCol};">${wxLbl}:</strong> ${wxInfo.note}`;
+          ttEvent.style.display = "block";
+        } else if (item.title) {
           ttEvent.innerHTML = `<strong style="color: #fbbf24;">${item.title}:</strong> ${item.desc}`;
           ttEvent.style.display = "block";
           updateInspector(item);
@@ -3623,7 +3845,7 @@
 
       function updateMetricUI() {
         if (legendGradientBar) {
-          legendGradientBar.classList.remove("rainfall", "wind", "frost", "hot30");
+          legendGradientBar.classList.remove("rainfall", "wind", "frost", "snowfall", "hot30", "xmas");
         }
         if (currentStripeMode === "rainfall") {
           if (stripesHeadingIcon) stripesHeadingIcon.textContent = "🌧️";
@@ -3660,6 +3882,15 @@
           if (legendMaxLabel) legendMaxLabel.textContent = "Mildest (~32 days)";
           if (legendGradientBar) legendGradientBar.classList.add("frost");
           if (legendBaselineLabel) legendBaselineLabel.innerHTML = "Baseline: <strong>1961–1990 Mean (64.5 days/yr)</strong> · 2016–2025 avg: <strong>47.5 days/yr (-26%)</strong>";
+        } else if (currentStripeMode === "snowfall") {
+          if (stripesHeadingIcon) stripesHeadingIcon.textContent = "🌨️";
+          if (stripesHeadingText) stripesHeadingText.textContent = "UK Annual Snowfall Stripes: ERA5 5-City Mean (1940–2025)";
+          if (stripesPopoverTitle) stripesPopoverTitle.textContent = "🌨️ UK Annual Snowfall Dataset (Copernicus / ECMWF ERA5, 1940–2025)";
+          if (stripesPopoverBody) stripesPopoverBody.textContent = "1940–2025: Annual snowfall accumulation (cm/yr) averaged across 5 representative UK cities spanning South to North (London, Birmingham, Edinburgh, Inverness, Cardiff) from Copernicus / ECMWF ERA5 Reanalysis via Open-Meteo. UK 5-city snowfall dropped 46% from 33.6 cm/yr (1961–1990) to 18.0 cm/yr (2016–2025): London −52%, Cardiff −58%, Inverness −50%, Edinburgh −40%, Birmingham −36%.";
+          if (legendMinLabel) legendMinLabel.textContent = "Snowiest (~65 cm/yr)";
+          if (legendMaxLabel) legendMaxLabel.textContent = "Least Snowy (~10 cm/yr)";
+          if (legendGradientBar) legendGradientBar.classList.add("snowfall");
+          if (legendBaselineLabel) legendBaselineLabel.innerHTML = "1961–90 Mean: <strong>33.6 cm/yr</strong> · 2016–2025 avg: <strong>18.0 cm/yr (−46%)</strong> · White = snowier, brown = less snow";
         } else if (currentStripeMode === "hot30") {
           if (stripesHeadingIcon) stripesHeadingIcon.textContent = "🔥";
           if (stripesHeadingText) stripesHeadingText.textContent = "Central England Days ≥ 30°C Stripes: HadCET (1878–2025)";
@@ -3669,6 +3900,15 @@
           if (legendMaxLabel) legendMaxLabel.textContent = "7–9 Days ≥ 30°C";
           if (legendGradientBar) legendGradientBar.classList.add("hot30");
           if (legendBaselineLabel) legendBaselineLabel.innerHTML = "1878–1990 Mean: <strong>0.27 days/yr</strong> · 2016–2025 avg: <strong>1.70 days/yr (6.3×)</strong>";
+        } else if (currentStripeMode === "xmas") {
+          if (stripesHeadingIcon) stripesHeadingIcon.textContent = "🎄";
+          if (stripesHeadingText) stripesHeadingText.textContent = "White Christmases & 25 Dec Temperature: HadCET (1772–2025)";
+          if (stripesPopoverTitle) stripesPopoverTitle.textContent = "🎄 Met Office HadCET 25 Dec (1772–2025) & White Christmas Records";
+          if (stripesPopoverBody) stripesPopoverBody.textContent = "1772–2025: Official Met Office Hadley Centre HadCET 25 December daily mean temperature (254 years — longest continuous instrumental Christmas Day record on Earth). White markers highlight the 4 official Met Office widespread lying-snow White Christmases since 1960 (>40% of UK stations at 9am): 1981, 1995, 2009 & 2010 (record 83%). Light-blue markers show recent confirmed falling-snow years (2020–2023, 2025).";
+          if (legendMinLabel) legendMinLabel.textContent = "Freezing / Snowy (≤ −2°C)";
+          if (legendMaxLabel) legendMaxLabel.textContent = "Very Mild (+10.7°C)";
+          if (legendGradientBar) legendGradientBar.classList.add("xmas");
+          if (legendBaselineLabel) legendBaselineLabel.innerHTML = "1961–90 Mean: <strong>4.22°C</strong> · 1772–1900: <strong>2.72°C</strong> · 2011–2025: <strong>6.71°C</strong> · White top = widespread snow (1981, 1995, 2009, 2010)";
         } else {
           if (stripesHeadingIcon) stripesHeadingIcon.textContent = "📊";
           if (stripesHeadingText) stripesHeadingText.textContent = "Ed Hawkins Warming Stripes: UK (1500–2025)";
@@ -3686,8 +3926,24 @@
         "wind": "storm-wind-stripes",
         "enso": "enso-stripes",
         "frost": "frost-days-stripes",
-        "hot30": "hot-30c-stripes"
+        "snowfall": "snowfall-stripes",
+        "hot30": "hot-30c-stripes",
+        "xmas": "white-christmas-stripes"
       };
+
+      function syncStripeHashControls(mode) {
+        const hash = `#${STRIPE_HASH_MAP[mode] || "temperature-stripes"}`;
+        const btn = document.getElementById("stripeMetricHashBtn");
+        const txt = document.getElementById("stripeMetricHashText");
+        if (btn) {
+          btn.setAttribute("href", hash);
+          btn.title = `Click to copy direct link ${hash}`;
+        }
+        if (txt) txt.textContent = hash;
+        document.querySelectorAll(".stripe-hash-pill").forEach(pill => {
+          pill.classList.toggle("active", pill.dataset.mode === mode);
+        });
+      }
 
       function activateStripeMode(mode, updateHash = false, scrollToChart = false) {
         if (!STRIPE_HASH_MAP[mode]) return;
@@ -3695,6 +3951,7 @@
         if (metricSel && metricSel.value !== mode) metricSel.value = mode;
         currentStripeMode = mode;
         updateMetricUI();
+        syncStripeHashControls(mode);
         hideTooltip();
         if (updateHash && window.location.hash !== `#${STRIPE_HASH_MAP[mode]}`) {
           history.replaceState(null, "", `#${STRIPE_HASH_MAP[mode]}`);
@@ -3721,8 +3978,14 @@
         } else if (token === "frost-days-stripes" || token === "frost-stripes" || token === "frost") {
           activateStripeMode("frost", false, scrollToChart);
           return true;
+        } else if (token === "snowfall-stripes" || token === "snow-stripes" || token === "snowfall" || token === "snow") {
+          activateStripeMode("snowfall", false, scrollToChart);
+          return true;
         } else if (token === "hot-30c-stripes" || token === "hot30-stripes" || token === "hot30" || token === "30c") {
           activateStripeMode("hot30", false, scrollToChart);
+          return true;
+        } else if (token === "white-christmas-stripes" || token === "white-christmases" || token === "white-christmas" || token === "christmas" || token === "xmas") {
+          activateStripeMode("xmas", false, scrollToChart);
           return true;
         } else if (token === "temperature-stripes" || token === "temperature") {
           activateStripeMode("temperature", false, scrollToChart);
@@ -3737,6 +4000,48 @@
           activateStripeMode(metricSelectEl.value, true, false);
         });
       }
+
+      const stripeMetricHashBtn = document.getElementById("stripeMetricHashBtn");
+      if (stripeMetricHashBtn) {
+        stripeMetricHashBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const hash = `#${STRIPE_HASH_MAP[currentStripeMode] || "temperature-stripes"}`;
+          const fullUrl = `${window.location.origin}${window.location.pathname}${window.location.search}${hash}`;
+          try { history.replaceState(null, "", hash); } catch (_) {}
+          const copyLbl = document.getElementById("stripeMetricHashCopy");
+          const done = () => {
+            if (copyLbl) {
+              copyLbl.textContent = "✓ Copied";
+              copyLbl.style.color = "#34d399";
+              setTimeout(() => { copyLbl.textContent = "Copy"; copyLbl.style.color = "#94a3b8"; }, 1400);
+            }
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(fullUrl).then(done).catch(done);
+          } else {
+            done();
+          }
+        });
+      }
+
+      document.querySelectorAll(".stripe-hash-pill").forEach(pill => {
+        pill.addEventListener("click", (e) => {
+          e.preventDefault();
+          const mode = pill.dataset.mode;
+          if (!mode) return;
+          activateStripeMode(mode, true, false);
+          const fullUrl = `${window.location.origin}${window.location.pathname}${window.location.search}#${STRIPE_HASH_MAP[mode]}`;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(fullUrl).catch(() => {});
+          }
+          const copyLbl = document.getElementById("stripeMetricHashCopy");
+          if (copyLbl) {
+            copyLbl.textContent = "✓ Copied";
+            copyLbl.style.color = "#34d399";
+            setTimeout(() => { copyLbl.textContent = "Copy"; copyLbl.style.color = "#94a3b8"; }, 1400);
+          }
+        });
+      });
 
       window.addEventListener("hashchange", () => applyMetricFromUrl(true));
 
@@ -4936,6 +5241,6 @@
       }
     })();
   </script>
-  <script src="site-search.js?v=7.10.133" defer></script>
+  <script src="site-search.js?v=7.10.135" defer></script>
 </body>
 </html>
