@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Climate News Archive: 17 December 2026 — ClimateSim</title>
+  <meta name="description" content="Archived ClimateSim News &amp; Briefings edition from 17 December 2026: National Gas Project Union 1,500-mile H2 backbone, UK Parliament PAC food supply warning, George Monbiot on fossil-fuel 'bridge' myths, Met Office UK warmest year on record (2026), NHS Scotland −37% emissions, and IEA 8.9 Gt global coal record." />
+  <link rel="icon" type="image/png" href="../icon-192.png" />
+  <style>
+    :root {
+      --bg: #030712;
+      --card-bg: rgba(15, 23, 42, 0.92);
+      --border: rgba(56, 189, 248, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, #0f172a 0%, #030712 65%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .header-bar {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.88));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .badge-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+    }
+    .nav-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .nav-btn:hover { background: rgba(56, 189, 248, 0.24); }
+    h1 { font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 800; }
+    h1 span { color: var(--cyan); }
+    .subtitle { font-size: 0.88rem; color: var(--text-muted); }
+    .news-feed { display: flex; flex-direction: column; gap: 18px; }
+    .news-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .news-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag-chip {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+    }
+    .tag-chip.scotland { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.38); color: #a7f3d0; }
+    .tag-chip.warning { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.4); color: #fde68a; }
+    .news-headline { font-size: 1.15rem; font-weight: 800; line-height: 1.35; }
+    .news-headline a { color: #f8fafc; text-decoration: none; }
+    .news-headline a:hover { color: var(--cyan); text-decoration: underline; }
+    .news-summary { font-size: 0.9rem; color: #cbd5e1; }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .stat-pill {
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-left: 3px solid var(--cyan);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+    .stat-pill-val { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 800; }
+    .stat-pill-lbl { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .news-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.2);
+    }
+    .btn-primary-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .btn-primary-link:hover { background: rgba(56, 189, 248, 0.25); }
+    .related-links a { font-size: 0.78rem; color: #7dd3fc; text-decoration: none; font-weight: 600; }
+    .related-links a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    footer a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-bar">
+      <div class="header-top">
+        <span class="badge-pill">📚 Archived Edition · 17 December 2026</span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="../news.html" class="nav-btn">← Back to Latest Climate News</a>
+          <a href="../index.html" class="nav-btn">🔬 Warming Simulator</a>
+        </div>
+      </div>
+      <h1>Climate News Archive: <span>17 December 2026</span></h1>
+      <p class="subtitle">
+        6 archived dispatches from ClimateSim's 17 December 2026 edition: National Gas Project Union hydrogen backbone, UK Parliament PAC food-supply warning, George Monbiot on fossil-fuel 'bridge' myths, UK Met Office confirming 2026 as the UK's warmest year on record, NHS Scotland −37% building emissions, and the IEA's 8.9 Gt global coal record.
+      </p>
+    </header>
+
+    <main class="news-feed">
+
+      <!-- ARCHIVED STORY 1: NATIONAL GAS PROJECT UNION -->
+      <article class="news-card" id="national-gas-project-union-hydrogen-backbone" style="border-top: 3px solid var(--cyan);">
+        <div class="news-meta">
+          <span>📅 17 December 2026 · National Gas · UK Hydrogen Backbone</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Grangemouth &amp; GB Clusters</span>
+            <span class="tag-chip">⛽ 1,500-Mile H₂ Backbone</span>
+            <span class="tag-chip">🪨 Salt Cavern Storage</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.nationalgas.com/future-energy/hydrogen/project-union-energising-britain" target="_blank" rel="noopener noreferrer">
+            National Gas Project Union: Repurposing Britain's gas transmission grid into a 1,500-mile hydrogen backbone linking Grangemouth, industrial clusters &amp; salt caverns ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          <strong>National Gas's Project Union</strong> plans to repurpose sections of Great Britain's existing high-pressure gas transmission network (alongside new dedicated pipelines) into a <strong>1,500-mile (~2,400 km) national hydrogen backbone</strong>. Connecting major hubs including <strong>Grangemouth, Teesside, the Humber, and HyNet</strong> directly to large-scale underground <strong>salt-cavern storage</strong> (East Yorkshire, Cheshire, and South Dorset) is key to absorbing surplus Scottish wind and backing up the UK grid during winter wind droughts.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #38bdf8;">
+            <div class="stat-pill-val" style="color: #38bdf8;">~1,500 Miles</div>
+            <div class="stat-pill-lbl">Repurposed + new high-pressure pipelines forming GB's hydrogen backbone</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #10b981;">
+            <div class="stat-pill-val" style="color: #34d399;">Salt Cavern Links</div>
+            <div class="stat-pill-lbl">Connecting Grangemouth &amp; GB clusters to East Yorkshire, Cheshire &amp; Dorset caverns</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.nationalgas.com/future-energy/hydrogen/project-union-energising-britain" target="_blank" rel="noopener noreferrer" class="btn-primary-link">
+            ⛽ Read National Gas Project Union Overview ↗
+          </a>
+          <div class="related-links">
+            <a href="../index.html#llewellyn-smith">🔬 Royal Society H₂ Storage Study →</a>
+            <span style="color: var(--text-muted); margin: 0 6px;">·</span>
+            <a href="../uk_electricity_costs.html">💷 Massive H₂ Storage View →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 2: UK PARLIAMENT PAC FOOD SUPPLY -->
+      <article class="news-card" id="pac-uk-food-supply-perfect-storm-2026" style="border-top: 3px solid var(--amber);">
+        <div class="news-meta">
+          <span>📅 16 December 2026 · UK Parliament Public Accounts Committee (PAC)</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">🌾 UK Food Security Alert</span>
+            <span class="tag-chip scotland">🇬🇧 'Alarmingly Exposed'</span>
+            <span class="tag-chip">🌧️ Climate &amp; Supply Shocks</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://committees.parliament.uk/committee/127/public-accounts-committee/news/219791/uk-food-supply-perfect-storm-pac-report-sends-up-urgent-flare-for-government/" target="_blank" rel="noopener noreferrer">
+            UK food supply 'perfect storm': Public Accounts Committee sends up urgent flare for government ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          In its report <em>Resilience of the UK's food supply to disruptions</em>, Parliament's cross-party <strong>Public Accounts Committee (PAC)</strong> warns that Britain is <strong>"alarmingly exposed"</strong> as an island nation—with farmers hit by a "perfect storm" of climate-driven droughts and floods alongside energy and fertiliser shocks, while Defra lacks an overarching food strategy or tested emergency contingency plans. MPs demanded full, tested supply-chain contingency plans by the end of <strong>2027</strong>.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #f59e0b;">
+            <div class="stat-pill-val" style="color: #fbbf24;">'Alarmingly Exposed'</div>
+            <div class="stat-pill-lbl">Cross-party MPs warn UK lacks overarching food-disruption contingency plans</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #f43f5e;">
+            <div class="stat-pill-val" style="color: #fda4af;">Climate + Supply Shocks</div>
+            <div class="stat-pill-lbl">Floods, droughts, energy/fertiliser spikes &amp; cyber risks squeezing UK farms</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://committees.parliament.uk/committee/127/public-accounts-committee/news/219791/uk-food-supply-perfect-storm-pac-report-sends-up-urgent-flare-for-government/" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.14); color: #fde68a;">
+            🏛️ Read Official PAC Summary (Parliament.uk) ↗
+          </a>
+          <div class="related-links">
+            <a href="../national_emergency_briefing.html">🚨 National Emergency Briefing (Food Security) →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 3: GEORGE MONBIOT GUARDIAN COLUMN -->
+      <article class="news-card" id="monbiot-burnham-fossil-fuel-lobby-2026" style="border-top: 3px solid var(--cyan);">
+        <div class="news-meta">
+          <span>📅 16 December 2026 · The Guardian (George Monbiot)</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">🇬🇧 UK Energy &amp; Net Zero</span>
+            <span class="tag-chip warning">🛢️ Fossil-Fuel 'Bridge' Myth</span>
+            <span class="tag-chip">🏛️ North Sea Policy</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/commentisfree/2026/dec/16/andy-burnham-net-zero-fossil-fuel-lobby" target="_blank" rel="noopener noreferrer">
+            George Monbiot: If Andy Burnham is so smart, why is he parroting talking points from the fossil fuel lobby? ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Writing in <strong>The Guardian</strong>, George Monbiot challenges Prime Minister Andy Burnham's framing of fossil fuels as a "pragmatic bridge" to net zero—calling the decades-old "transition bridge" narrative a recycled fossil-fuel-lobby myth amid ongoing UK controversies over North Sea oil and gas approvals (including Jackdaw and Rosebank) and clean-energy funding.
+        </p>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/commentisfree/2026/dec/16/andy-burnham-net-zero-fossil-fuel-lobby" target="_blank" rel="noopener noreferrer" class="btn-primary-link">
+            📰 Read Column (The Guardian) ↗
+          </a>
+          <div class="related-links">
+            <a href="../denialism.html">🛡️ Climate Delay &amp; Lobby Myths →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 4: UK MET OFFICE 2026 WARMEST YEAR -->
+      <article class="news-card" id="uk-met-office-2026-warmest-year" style="border-top: 3px solid var(--rose);">
+        <div class="news-meta">
+          <span>📅 16–17 December 2026 · UK Met Office</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">🌡️ UK Warmest Year on Record</span>
+            <span class="tag-chip scotland">🇬🇧 4 of Top 5 Since 2022</span>
+            <span class="tag-chip">📈 All Top 10 Since 2006</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2026/2026-will-be-the-uks-warmest-year-on-record" target="_blank" rel="noopener noreferrer">
+            UK Met Office: 2026 is 'virtually certain' to be the UK's warmest year on record — breaking 2025's record just one year later ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Provisional <strong>UK Met Office</strong> figures confirm that <strong>2026 will surpass 2025</strong> to become the warmest year in the UK observational record, with England shattering its previous annual high by a wide margin and Wales also tracking a new record. Met Office scientists underscored how fossil-fuel warming is loading the dice: <strong>four of the UK's five warmest years on record have occurred since 2022</strong>, and all ten warmest years have happened since 2006.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #f43f5e;">
+            <div class="stat-pill-val" style="color: #fda4af;">#1 Warmest UK Year</div>
+            <div class="stat-pill-lbl">2026 provisionally breaks the UK record set just last year (2025)</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #f59e0b;">
+            <div class="stat-pill-val" style="color: #fbbf24;">4 of Top 5 Since 2022</div>
+            <div class="stat-pill-lbl">Every single one of the UK's top 10 warmest years occurred since 2006</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2026/2026-will-be-the-uks-warmest-year-on-record" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(244, 63, 94, 0.5); background: rgba(244, 63, 94, 0.14); color: #fecdd3;">
+            🌡️ Read Official Met Office Release ↗
+          </a>
+          <div class="related-links">
+            <a href="../uk_climate_impacts_500_years.html">📊 UK Temperature &amp; Impacts →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 5: NHS SCOTLAND REPORT 2026 -->
+      <article class="news-card" id="nhs-scotland-climate-sustainability-2026" style="border-top: 3px solid var(--emerald);">
+        <div class="news-meta">
+          <span>📅 17 December 2026 · Scottish Government (gov.scot) · NHS Scotland</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland &amp; NHS Boards</span>
+            <span class="tag-chip">📉 −37% Building Emissions</span>
+            <span class="tag-chip">🏥 −89% Anaesthetic Gas</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.gov.scot/publications/nhs-scotland-climate-emergency-sustainability-annual-report-2026-executive-summary/" target="_blank" rel="noopener noreferrer">
+            NHS Scotland Climate &amp; Sustainability Annual Report 2026: Building emissions down 37% and volatile anaesthetic emissions cut 89% ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Published by the <strong>Scottish Government</strong>, the <em>NHS Scotland Climate Emergency and Sustainability Annual Report 2026</em> documents major real-world decarbonisation across Scottish health boards—including a <strong>37% cut in building energy emissions</strong> since 2015/16, an <strong>~89% drop in high-GWP volatile anaesthetic emissions</strong>, and accelerating electric-vehicle fleet transitions across Scotland.
+        </p>
+        <div class="news-actions">
+          <a href="https://www.gov.scot/publications/nhs-scotland-climate-emergency-sustainability-annual-report-2026-executive-summary/" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.14); color: #a7f3d0;">
+            🏛️ Read Report (gov.scot) ↗
+          </a>
+          <div class="related-links">
+            <a href="../what_can_i_do.html">🌱 UK Decarbonisation Actions →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 6: IEA COAL RECORD -->
+      <article class="news-card" id="iea-coal-record-8-9-billion-tonnes-2026" style="border-top: 3px solid var(--amber);">
+        <div class="news-meta">
+          <span>📅 December 2026 · International Energy Agency (IEA)</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">🏭 8.9 Gt Coal Record</span>
+            <span class="tag-chip">⚡ LNG &amp; Energy Security</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.newagebd.net/post/power-energy/327248/middle-east-war-driving-coal-consumption-to-new-record-in-2026-iea" target="_blank" rel="noopener noreferrer">
+            IEA: Global coal demand hits record 8.9 billion tonnes in 2026 for sixth straight year amid Middle East LNG shocks ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          New <strong>International Energy Agency (IEA)</strong> forecasts show global coal consumption reaching an all-time high of <strong>8.9 billion tonnes in 2026</strong>—a sixth consecutive annual record—as Middle East conflict and tight liquefied natural gas (LNG) markets force major importers including India, Japan, Germany, and South Korea to lean back on coal power.
+        </p>
+        <div class="news-actions">
+          <a href="https://www.newagebd.net/post/power-energy/327248/middle-east-war-driving-coal-consumption-to-new-record-in-2026-iea" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.14); color: #fde68a;">
+            📰 Read IEA Coal Forecast Coverage ↗
+          </a>
+          <div class="related-links">
+            <a href="../index.html#CarbonBudgets">🛢️ Carbon Budgets &amp; Fossil Fuels →</a>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <footer>
+      Archived from <a href="../news.html">ClimateSim Climate News &amp; Briefings</a> · <a href="../index.html">climatesim.org</a>
+    </footer>
+  </div>
+  <script src="../site-search.js?v=7.10.132" defer></script>
+</body>
+</html>

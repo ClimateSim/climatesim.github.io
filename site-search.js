@@ -103,44 +103,72 @@
       desc: "Daily Scotland, Central Belt, Edinburgh & Lothians climate dispatches plus clickable expandable archived editions."
     },
     {
-      title: "National Gas Project Union: 1,500-Mile UK Hydrogen Backbone & Salt Cavern Storage",
+      title: "UK Offshore Wind: Hornsea 3 & East Anglia Three Online (4.6M Homes) & Grid Bottleneck Warning (18 Dec 2026)",
       page: "Climate News",
-      url: "news.html#national-gas-project-union-hydrogen-backbone",
+      url: "news.html#uk-offshore-wind-hornsea-3-east-anglia-three-bottleneck",
+      tags: "hornsea 3 east anglia three orsted scottishpower masdar octopus energy offshore wind 4.6m homes 2.9 gw 1.4 gw grid bottleneck constraint payments techradar uk energy",
+      desc: "Hornsea 3 (2.9 GW / 3.3M homes) and East Anglia Three (1.2 GW rising to 1.4 GW / 1.3M homes) begin feeding the UK grid while Octopus Energy warns of a 'massive bottleneck' wasting billions in wind power."
+    },
+    {
+      title: "Scottish Government Consultation: Merging NatureScot, SEPA & Zero Waste Scotland (17 Dec 2026)",
+      page: "Climate News",
+      url: "news.html#scotland-environmental-body-merger-consultation-2026",
+      tags: "scotland scottish government consultation naturescot sepa zero waste scotland merger consolidated environmental organisation scottish forestry march 2027 gov.scot",
+      desc: "Public consultation (open until 19 March 2027) on consolidating NatureScot, SEPA, and Zero Waste Scotland into a single national environmental body while keeping Scottish Forestry standalone."
+    },
+    {
+      title: "Great Barrier Reef Faces Severe Coral Bleaching Amid Projected 5th Global Heat-Stress Event (17 Dec 2026)",
+      page: "Climate News",
+      url: "news.html#great-barrier-reef-fifth-global-coral-bleaching-2026",
+      tags: "great barrier reef coral bleaching fifth global heat stress event el nino ocean warming tipping points guardian december 2026 may 2027",
+      desc: "Forecasts warn the entire Great Barrier Reef faces severe-to-catastrophic bleaching (Dec 2026–May 2027) amid a projected fifth global mass coral bleaching event."
+    },
+    {
+      title: "Carbon Brief: UK Falls Nearly £170m Short of COP26 International Forest-Finance Pledge (17 Dec 2026)",
+      page: "Climate News",
+      url: "news.html#carbon-brief-uk-forest-finance-shortfall-2026",
+      tags: "carbon brief uk forest finance pledge 170m shortfall 1.5bn cop26 foi international climate finance nature deforestation",
+      desc: "Carbon Brief FOI investigation reveals the UK fell nearly £170m short of its £1.5bn COP26 forest-conservation pledge (2021–2026) despite earlier ministerial claims it was exceeded."
+    },
+    {
+      title: "National Gas Project Union: 1,500-Mile UK Hydrogen Backbone & Salt Cavern Storage",
+      page: "Climate News Archive",
+      url: "news_archive/2026-12-17.html#national-gas-project-union-hydrogen-backbone",
       tags: "national gas project union energising britain hydrogen backbone 1500 miles pipelines repurposed grangemouth teesside humber hynet salt caverns storage east yorkshire cheshire dorset",
       desc: "National Gas's Project Union aims to repurpose Britain's high-pressure gas pipelines into a 1,500-mile hydrogen backbone linking Grangemouth, GB industrial clusters, and salt-cavern storage."
     },
     {
       title: "UK Food Supply 'Perfect Storm': Public Accounts Committee Urgent Warning (16 Dec 2026)",
-      page: "Climate News",
-      url: "news.html#pac-uk-food-supply-perfect-storm-2026",
+      page: "Climate News Archive",
+      url: "news_archive/2026-12-17.html#pac-uk-food-supply-perfect-storm-2026",
       tags: "public accounts committee pac parliament uk food supply perfect storm alarmingly exposed defra sfi sustainable farming incentive droughts floods food security",
       desc: "UK Parliament PAC report (16 Dec 2026): Warns Britain is 'alarmingly exposed' to climate-driven harvest shocks and lacks tested food supply contingency plans."
     },
     {
       title: "George Monbiot: Andy Burnham, Net Zero & Fossil-Fuel Lobby 'Bridge' Talking Points (16 Dec 2026)",
-      page: "Climate News",
-      url: "news.html#monbiot-burnham-fossil-fuel-lobby-2026",
+      page: "Climate News Archive",
+      url: "news_archive/2026-12-17.html#monbiot-burnham-fossil-fuel-lobby-2026",
       tags: "george monbiot andy burnham net zero fossil fuel lobby transition bridge north sea jackdaw rosebank guardian uk policy",
       desc: "George Monbiot (The Guardian, 16 Dec 2026): Critiques the fossil-fuel 'transition bridge' narrative around UK net zero and North Sea oil and gas decisions."
     },
     {
       title: "UK Met Office: 2026 'Virtually Certain' to Be UK's Warmest Year on Record (17 Dec 2026)",
-      page: "Climate News",
-      url: "news.html#uk-met-office-2026-warmest-year",
+      page: "Climate News Archive",
+      url: "news_archive/2026-12-17.html#uk-met-office-2026-warmest-year",
       tags: "uk met office 2026 warmest year on record england wales scotland 2025 top 5 since 2022 top 10 since 2006 warming trend",
       desc: "Provisional Met Office data confirms 2026 will break 2025's record as the UK's warmest year on record; 4 of the UK's top 5 warmest years occurred since 2022."
     },
     {
       title: "NHS Scotland Climate & Sustainability Report 2026: Building Emissions −37%, Anaesthetics −89% (17 Dec 2026)",
-      page: "Climate News",
-      url: "news.html#nhs-scotland-climate-sustainability-2026",
+      page: "Climate News Archive",
+      url: "news_archive/2026-12-17.html#nhs-scotland-climate-sustainability-2026",
       tags: "nhs scotland climate emergency sustainability report 2026 gov.scot building emissions 37 percent volatile anaesthetics 89 percent ev fleet",
       desc: "Scottish Government report (17 Dec 2026): NHS Scotland cut building energy emissions 37% since 2015/16 and volatile anaesthetic emissions ~89%."
     },
     {
       title: "IEA: Global Coal Demand Hits Record 8.9 Billion Tonnes in 2026 Amid Middle East LNG Shocks (Dec 2026)",
-      page: "Climate News",
-      url: "news.html#iea-coal-record-8-9-billion-tonnes-2026",
+      page: "Climate News Archive",
+      url: "news_archive/2026-12-17.html#iea-coal-record-8-9-billion-tonnes-2026",
       tags: "iea coal 2026 8.9 billion tonnes record sixth year middle east lng crisis india japan germany south korea fossil fuels",
       desc: "IEA forecasts global coal consumption reaching a record 8.9 billion tonnes in 2026 for a sixth straight year as LNG disruptions push importers back onto coal."
     },
@@ -1075,7 +1103,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = ROOT_PREFIX + "site-search-index.js?v=7.10.131";
+    s.src = ROOT_PREFIX + "site-search-index.js?v=7.10.132";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {
