@@ -470,32 +470,6 @@
     .legend-gradient-bar.snowfall {
       background: linear-gradient(to right, #f8fafc, #bae6fd, #38bdf8, #0369a1, #334155, #78350f);
     }
-    .stripe-hash-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-family: var(--font-mono);
-      font-size: 0.67rem;
-      font-weight: 700;
-      color: #94a3b8;
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 999px;
-      padding: 2px 8px;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: all 0.14s ease;
-    }
-    .stripe-hash-pill:hover {
-      color: #e2e8f0;
-      border-color: rgba(56, 189, 248, 0.5);
-      background: rgba(56, 189, 248, 0.12);
-    }
-    .stripe-hash-pill.active {
-      color: #38bdf8;
-      border-color: rgba(56, 189, 248, 0.65);
-      background: rgba(56, 189, 248, 0.16);
-    }
 
     /* SCRUBBER & CURRENT EVENT CALLOUT CARD */
     .event-inspector-card {
@@ -1470,7 +1444,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">Chronology of Extremes</span>
-          <span class="version-tag">v7.10.136</span>
+          <span class="version-tag">v7.10.137</span>
         </div>
         <nav class="nav-links-row">
           <a href="earth_heat_trap.html" class="nav-btn nav-btn-home">← Earth's Heat Trap</a>
@@ -1527,17 +1501,6 @@
             <span id="stripeMetricHashText">#temperature-stripes</span>
             <span id="stripeMetricHashCopy" style="color: #94a3b8; font-size: 0.66rem; border-left: 1px solid rgba(255,255,255,0.14); padding-left: 6px;">Copy</span>
           </a>
-        </div>
-        <span class="stripes-control-label" style="font-size: 0.68rem; color: #64748b;">Direct #:</span>
-        <div class="controls-row" id="stripeHashPillsRow" style="gap: 5px; flex-wrap: wrap;">
-          <a class="stripe-hash-pill active" data-mode="temperature" href="#temperature-stripes">🌡️ #temperature-stripes</a>
-          <a class="stripe-hash-pill" data-mode="rainfall" href="#rainfall-stripes">🌧️ #rainfall-stripes</a>
-          <a class="stripe-hash-pill" data-mode="wind" href="#storm-wind-stripes">💨 #storm-wind-stripes</a>
-          <a class="stripe-hash-pill" data-mode="enso" href="#enso-stripes">🌊 #enso-stripes</a>
-          <a class="stripe-hash-pill" data-mode="frost" href="#frost-days-stripes">❄️ #frost-days-stripes</a>
-          <a class="stripe-hash-pill" data-mode="snowfall" href="#snowfall-stripes">🌨️ #snowfall-stripes</a>
-          <a class="stripe-hash-pill" data-mode="hot30" href="#hot-30c-stripes">🔥 #hot-30c-stripes</a>
-          <a class="stripe-hash-pill" data-mode="xmas" href="#white-christmas-stripes">🎄 #white-christmas-stripes</a>
         </div>
 
         <label for="selectStripeTimeframe" class="stripes-control-label">Timeframe:</label>
@@ -2715,7 +2678,7 @@
         <a href="snow_in_scotland.html" class="footer-link" style="color: #7dd3fc;">❄️ Snow in Scotland</a>
       </div>
       <div>
-        <span>Calibrated empirical physics and historical climatology. <strong style="color: #38bdf8; font-family: var(--font-mono);">v7.10.136</strong></span>
+        <span>Calibrated empirical physics and historical climatology. <strong style="color: #38bdf8; font-family: var(--font-mono);">v7.10.137</strong></span>
       </div>
     </footer>
 
@@ -3948,9 +3911,6 @@
           btn.title = `Click to copy direct link ${hash}`;
         }
         if (txt) txt.textContent = hash;
-        document.querySelectorAll(".stripe-hash-pill").forEach(pill => {
-          pill.classList.toggle("active", pill.dataset.mode === mode);
-        });
       }
 
       function activateStripeMode(mode, updateHash = false, scrollToChart = false) {
@@ -4031,25 +3991,6 @@
           }
         });
       }
-
-      document.querySelectorAll(".stripe-hash-pill").forEach(pill => {
-        pill.addEventListener("click", (e) => {
-          e.preventDefault();
-          const mode = pill.dataset.mode;
-          if (!mode) return;
-          activateStripeMode(mode, true, false);
-          const fullUrl = `${window.location.origin}${window.location.pathname}${window.location.search}#${STRIPE_HASH_MAP[mode]}`;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(fullUrl).catch(() => {});
-          }
-          const copyLbl = document.getElementById("stripeMetricHashCopy");
-          if (copyLbl) {
-            copyLbl.textContent = "✓ Copied";
-            copyLbl.style.color = "#34d399";
-            setTimeout(() => { copyLbl.textContent = "Copy"; copyLbl.style.color = "#94a3b8"; }, 1400);
-          }
-        });
-      });
 
       window.addEventListener("hashchange", () => applyMetricFromUrl(true));
 
@@ -5249,6 +5190,6 @@
       }
     })();
   </script>
-  <script src="site-search.js?v=7.10.136" defer></script>
+  <script src="site-search.js?v=7.10.137" defer></script>
 </body>
 </html>
