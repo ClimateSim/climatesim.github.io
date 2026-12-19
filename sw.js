@@ -1,6 +1,6 @@
 // ClimateSim Progressive Web App (PWA) Service Worker
-// Version: v7.10.138
-const CACHE_NAME = 'climatesim-v7.10.138';
+// Version: v7.10.139
+const CACHE_NAME = 'climatesim-v7.10.139';
 
 const PRECACHE_ASSETS = [
   './',
@@ -28,7 +28,9 @@ const PRECACHE_ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './climatesim-qr.png',
+  './climatesim-qr.svg'
 ];
 
 // Install Event: Pre-cache all core simulation pages and icons

@@ -794,6 +794,77 @@
       color: var(--text-muted);
     }
 
+    /* Intro Mode Share QR Card */
+    .intro-qr-panel {
+      display: none;
+    }
+    .app-wrapper.simple-mode .intro-qr-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+    }
+    .intro-qr-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1 1 280px;
+      min-width: 0;
+    }
+    .intro-qr-thumb-btn {
+      flex-shrink: 0;
+      padding: 6px;
+      background: #ffffff;
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .intro-qr-thumb-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    }
+    .intro-qr-thumb-btn img {
+      display: block;
+      width: 96px;
+      height: 96px;
+    }
+    .intro-qr-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .intro-qr-btn {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--cyan);
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .intro-qr-btn:hover {
+      background: rgba(56, 189, 248, 0.22);
+      color: #ffffff;
+    }
+
     /* Custom Tooltip for Legend Items & Terms */
     .has-tooltip {
       position: relative;
@@ -3113,7 +3184,7 @@
           <div style="min-width: 0; flex: 1;">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.138</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.139</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.38; margin-top: 2px; overflow-wrap: anywhere;" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -3389,6 +3460,26 @@
       <div class="intro-noaa-footer">
         <span>Data source: NOAA National Centers for Environmental Information (2025) · Hover or tap any bar to inspect.</span>
         <span>1880: <strong style="color: #60a5fa;">−0.19 °C</strong> · 2024: <strong style="color: #fb7185;">+1.26 °C</strong></span>
+      </div>
+    </section>
+
+    <!-- INTRO MODE PANEL: SHARE CLIMATESIM QR CODE -->
+    <section class="intro-qr-panel" id="share-climatesim-qr" aria-label="Share ClimateSim QR Code">
+      <div class="intro-qr-left">
+        <button type="button" class="intro-qr-thumb-btn" onclick="document.getElementById('modalShareQr').style.display='flex';" title="Click to enlarge QR code for scanning" aria-label="Enlarge QR code for https://climatesim.org/">
+          <img src="climatesim-qr.svg" alt="QR code linking to https://climatesim.org/" width="96" height="96" loading="lazy">
+        </button>
+        <div style="min-width: 0;">
+          <div style="font-size: 0.94rem; font-weight: 700; color: var(--text-main);">📱 Share ClimateSim</div>
+          <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; line-height: 1.45;">
+            Scan with any phone camera to open <strong style="color: var(--cyan); font-family: var(--font-mono);">climatesim.org</strong> — or tap the QR code to enlarge for talks, classrooms, and screens.
+          </div>
+        </div>
+      </div>
+      <div class="intro-qr-actions">
+        <button type="button" class="intro-qr-btn" onclick="document.getElementById('modalShareQr').style.display='flex';">🔍 Enlarge QR</button>
+        <a href="climatesim-qr.png" download="climatesim-qr.png" class="intro-qr-btn" style="border-color: rgba(52, 211, 153, 0.4); background: rgba(52, 211, 153, 0.1); color: #34d399;">⬇ PNG</a>
+        <a href="climatesim-qr.svg" download="climatesim-qr.svg" class="intro-qr-btn" style="border-color: rgba(148, 163, 184, 0.35); background: rgba(148, 163, 184, 0.1); color: #e2e8f0;">⬇ SVG</a>
       </div>
     </section>
 
@@ -5238,7 +5329,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.138</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.139</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5248,6 +5339,24 @@
         <span title="Cryptographic Authorship Stamp (SHA-256)">SHA-256: <code style="font-family: ui-monospace, monospace; color: var(--cyan);">2308c58e...d02f</code></span>
       </div>
     </footer>
+  </div>
+
+  <!-- ENLARGED SHARE QR CODE MODAL -->
+  <div id="modalShareQr" role="dialog" aria-modal="true" aria-labelledby="shareQrModalTitle" style="display: none; align-items: center; justify-content: center; z-index: 10045; position: fixed; inset: 0; background: rgba(3, 7, 18, 0.88); backdrop-filter: blur(8px); padding: 16px;" onclick="if (event.target === this) this.style.display='none';">
+    <div style="background: #0c1322; border: 1px solid rgba(56, 189, 248, 0.4); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85); border-radius: 16px; max-width: 380px; width: 100%; padding: 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px;">
+      <div style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
+        <div id="shareQrModalTitle" style="font-size: 1rem; font-weight: 700; color: #f8fafc;">📱 Scan to Open ClimateSim</div>
+        <button type="button" onclick="document.getElementById('modalShareQr').style.display='none';" aria-label="Close QR modal" style="background: rgba(148, 163, 184, 0.15); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 6px; padding: 3px 9px; font-size: 1rem; cursor: pointer;">&times;</button>
+      </div>
+      <div style="background: #ffffff; padding: 12px; border-radius: 14px; display: inline-block;">
+        <img src="climatesim-qr.svg" alt="Large scannable QR code for https://climatesim.org/" style="display: block; width: min(280px, 72vw); height: min(280px, 72vw);">
+      </div>
+      <div style="font-family: ui-monospace, monospace; font-size: 0.92rem; font-weight: 700; color: #38bdf8;">https://climatesim.org/</div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+        <a href="climatesim-qr.png" download="climatesim-qr.png" class="intro-qr-btn" style="border-color: rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.12); color: #34d399;">⬇ Download PNG</a>
+        <a href="climatesim-qr.svg" download="climatesim-qr.svg" class="intro-qr-btn">⬇ Download SVG</a>
+      </div>
+    </div>
   </div>
 
   <!-- ANONYMOUS WEB3FORMS FEEDBACK MODAL -->
@@ -5757,7 +5866,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.138</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.139</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -22467,6 +22576,6 @@
       }
     })();
   </script>
-  <script src="site-search.js?v=7.10.138" defer></script>
+  <script src="site-search.js?v=7.10.139" defer></script>
 </body>
 </html>
