@@ -1110,7 +1110,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = ROOT_PREFIX + "site-search-index.js?v=7.11.1";
+    s.src = ROOT_PREFIX + "site-search-index.js?v=7.11.2";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {
@@ -1222,11 +1222,14 @@
 
   const CS_SHARE_CARD_MAP = {
     "#global-temperature-record": "share/global-temperature-record.html",
+    "#why-wind-droughts-spike-bills": "share/octopus-agile-heatmap.html",
+    "#octopus-agile-heatmap": "share/octopus-agile-heatmap.html",
     "#gb-supply-demand-price": "share/gb-supply-demand-price.html",
     "#Dunkelflaute": "share/uk-dunkelflaute.html",
     "#dunkel": "share/uk-dunkelflaute.html",
     "#CarbonBudgets": "share/carbon-budgets.html",
     "#GHGSources": "share/ghg-sources.html",
+    "#country-emissions": "share/country-emissions.html",
     "#EnergySolutions": "share/energy-solutions.html",
     "#1-million-year": "share/1-million-year.html",
     "#WarmingSim": "share/warming-simulator.html"
@@ -1238,18 +1241,35 @@
     { label: "🔬 Global Warming Simulator", path: "share/warming-simulator.html", mode: "advanced-mode" },
     { label: "🧊 1 Million Years of CO₂ & Temp", path: "share/1-million-year.html", mode: "advanced-mode" },
     { label: "🇬🇧 UK Dünkelflaute & Storage", path: "share/uk-dunkelflaute.html", mode: "dunkel-mode" },
+    { label: "📊 Octopus Agile Price Heatmap (2018–2026)", path: "share/octopus-agile-heatmap.html", mode: "dunkel-mode" },
     { label: "⚡ GB Supply, Demand & Elec/Gas Prices", path: "share/gb-supply-demand-price.html", mode: "dunkel-mode" },
     { label: "🛢️ Carbon Budgets & Fossil Fuels", path: "share/carbon-budgets.html", mode: "budgets-mode" },
     { label: "🏭 Greenhouse Gas Sources", path: "share/ghg-sources.html", mode: "sources-mode" },
     { label: "💡 Clean Energy Solutions", path: "share/energy-solutions.html", mode: "solutions-mode" }
   ];
 
-  function getPreviewBaseDir() {
-    if (window.location.protocol && window.location.protocol.startsWith("http")) {
-      const dir = window.location.pathname.replace(/[^/]*$/, "");
-      return window.location.origin + (IS_SUBDIR ? dir.replace(/(news_archive|share)\/$/i, "") : dir);
+  function isLocalPreviewHost(host) {
+    const h = String(host || "").toLowerCase();
+    return !h || h === "localhost" || h === "127.0.0.1" || h === "0.0.0.0" ||
+      h === "homeassistant" || h.endsWith(".local") || h.endsWith(".lan") ||
+      /^192\.168\./.test(h) || /^10\./.test(h) || /^172\.(1[6-9]|2\d|3[01])\./.test(h);
+  }
+
+  function getCanonicalPublicOrigin() {
+    if (window.location.protocol && window.location.protocol.startsWith("http") && !isLocalPreviewHost(window.location.hostname)) {
+      return window.location.origin;
     }
-    return "https://climatesim.org/";
+    return "https://climatesim.org";
+  }
+  window.csGetPublicOrigin = getCanonicalPublicOrigin;
+
+  function getPreviewBaseDir() {
+    const pubOrigin = getCanonicalPublicOrigin();
+    if (pubOrigin === "https://climatesim.org") {
+      return "https://climatesim.org/";
+    }
+    const dir = window.location.pathname.replace(/[^/]*$/, "");
+    return pubOrigin + (IS_SUBDIR ? dir.replace(/(news_archive|share)\/$/i, "") : dir);
   }
 
   function getPreviewUrlForHash(hashId) {
@@ -1961,9 +1981,11 @@
     function buildDirectUrlForAnchor(anchorId) {
       const previewUrl = getPreviewUrlForHash(anchorId);
       if (previewUrl) return previewUrl;
-      const base = (window.location.protocol && window.location.protocol.startsWith("http"))
-        ? `${window.location.origin}${window.location.pathname}${window.location.search}`
-        : `https://climatesim.org/${window.location.pathname.split("/").pop() || "index.html"}`;
+      const pubOrigin = getCanonicalPublicOrigin();
+      const relPath = (pubOrigin === "https://climatesim.org")
+        ? (IS_SUBDIR ? window.location.pathname.replace(/^.*?((?:news_archive|share)\/[^/]+)$/, "/$1") : ("/" + (window.location.pathname.split("/").pop() || "index.html")))
+        : window.location.pathname;
+      const base = `${pubOrigin}${relPath}${window.location.search}`;
       return `${base}#${anchorId}`;
     }
 

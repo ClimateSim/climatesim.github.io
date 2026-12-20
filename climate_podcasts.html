@@ -678,7 +678,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div class="brand-title">Climate Audio <span>Intelligence</span></div>
-              <span class="version-badge">v7.11.1</span>
+              <span class="version-badge">v7.11.2</span>
             </div>
             <div class="brand-sub">Curated Podcasts on Climate Adaptation, Mitigation, National Security &amp; Earth Systems</div>
           </div>
@@ -1517,7 +1517,7 @@
         <span>·</span>
         <a href="doughnut_economics.html" class="footer-link" style="color: #fbbf24;">🍩 Doughnut Economics</a>
         <span>·</span>
-        <span style="font-family: var(--font-mono); font-weight: 700; color: var(--purple);">v7.11.1</span>
+        <span style="font-family: var(--font-mono); font-weight: 700; color: var(--purple);">v7.11.2</span>
       </div>
       <div>
         Curated audio directory connecting peer-reviewed climate science, UN diplomacy, UK national security, and community-led emergency mobilization.
@@ -1706,8 +1706,8 @@
     // Copy direct link / permalink for podcast cards
     function copyPodcastLink(event, id) {
       if (event) event.preventDefault();
-      const origin = window.location.origin && window.location.origin !== "null" ? window.location.origin : "https://climatesim.org";
-      const pathname = window.location.pathname || "/climate_podcasts.html";
+      const origin = (typeof window.csGetPublicOrigin === "function") ? window.csGetPublicOrigin() : "https://climatesim.org";
+      const pathname = origin === "https://climatesim.org" ? "/climate_podcasts.html" : (window.location.pathname || "/climate_podcasts.html");
       const fullUrl = origin + pathname + "#" + id;
 
       const triggerBtn = event ? event.currentTarget : null;
@@ -1790,6 +1790,6 @@
       });
     }
   </script>
-  <script src="site-search.js?v=7.11.1" defer></script>
+  <script src="site-search.js?v=7.11.2" defer></script>
 </body>
 </html>

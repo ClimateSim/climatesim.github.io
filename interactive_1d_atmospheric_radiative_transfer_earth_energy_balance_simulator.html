@@ -3221,7 +3221,7 @@
           <div style="min-width: 0; flex: 1;">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.11.1</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.11.2</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.38; margin-top: 2px; overflow-wrap: anywhere;" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -5373,7 +5373,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.11.1</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.11.2</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5910,7 +5910,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.11.1</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.11.2</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -16198,7 +16198,9 @@
         }
 
         function copySolutionsDirectLink(hash, feedbackEl, doneText, origText, addCopiedClass) {
-          const base = `${window.location.origin}${window.location.pathname}`;
+          const pubOrigin = (typeof window.csGetPublicOrigin === "function") ? window.csGetPublicOrigin() : "https://climatesim.org";
+          const pubPath = pubOrigin === "https://climatesim.org" ? "/index.html" : window.location.pathname;
+          const base = `${pubOrigin}${pubPath}`;
           const fullUrl = `${base}${hash}`;
           try { history.replaceState(null, "", hash); } catch (_) {}
           const onCopied = () => {
@@ -19677,9 +19679,10 @@
             const copyBtn = document.getElementById("btnCopyPwaAnchor");
             const shareBtn = document.getElementById("btnSharePwaAnchor");
             if (pop && titleEl && urlEl) {
-              const baseDir = window.location.protocol.startsWith("http")
-                ? (window.location.origin + window.location.pathname.replace(/[^/]*$/, ""))
-                : "https://climatesim.org/";
+              const pubOrigin = (typeof window.csGetPublicOrigin === "function") ? window.csGetPublicOrigin() : "https://climatesim.org";
+              const baseDir = pubOrigin === "https://climatesim.org"
+                ? "https://climatesim.org/"
+                : (pubOrigin + window.location.pathname.replace(/[^/]*$/, ""));
               const directUrl = baseDir + "share/gb-supply-demand-price.html";
               titleEl.textContent = "🔗 Preview-Ready Share URL: GB Supply, Demand & Wholesale Elec/Gas Prices";
               urlEl.textContent = directUrl;
@@ -22559,18 +22562,20 @@
 
       function showPwaAnchorPopover(info) {
         if (!pwaPop || !info) return;
-        const baseDir = window.location.protocol.startsWith("http")
-          ? (window.location.origin + window.location.pathname.replace(/[^/]*$/, ""))
-          : "https://climatesim.org/";
+        const pubOrigin = (typeof window.csGetPublicOrigin === "function") ? window.csGetPublicOrigin() : "https://climatesim.org";
+        const baseDir = pubOrigin === "https://climatesim.org"
+          ? "https://climatesim.org/"
+          : (pubOrigin + window.location.pathname.replace(/[^/]*$/, ""));
         const sharePath = SHARE_CARD_MAP[info.hash];
         if (sharePath) {
           currentPwaUrl = baseDir + sharePath;
         } else if (!info.hash || info.hash === "#Intro") {
           currentPwaUrl = baseDir;
         } else {
-          currentPwaUrl = (window.location.protocol.startsWith("http")
-            ? (window.location.origin + window.location.pathname)
-            : "https://climatesim.org/index.html") + info.hash;
+          const pageBase = pubOrigin === "https://climatesim.org"
+            ? "https://climatesim.org/index.html"
+            : (pubOrigin + window.location.pathname);
+          currentPwaUrl = pageBase + info.hash;
         }
         if (pwaTitle) pwaTitle.textContent = (sharePath || !info.hash || info.hash === "#Intro")
           ? ("🔗 Preview-Ready Share URL: " + info.label)
@@ -22891,6 +22896,6 @@
       }
     })();
   </script>
-  <script src="site-search.js?v=7.11.1" defer></script>
+  <script src="site-search.js?v=7.11.2" defer></script>
 </body>
 </html>
