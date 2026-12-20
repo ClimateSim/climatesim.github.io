@@ -405,7 +405,7 @@
       cursor: pointer;
     }
     .dunkel-hash-label {
-      opacity: 0;
+      opacity: 0.78;
       font-size: 0.68rem;
       font-family: ui-monospace, monospace;
       font-weight: 700;
@@ -414,7 +414,8 @@
       border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 4px;
       padding: 1px 6px;
-      transition: opacity 0.16s ease;
+      cursor: pointer;
+      transition: opacity 0.16s ease, background 0.16s ease;
     }
     .dunkel-hash-anchor:hover .dunkel-hash-label,
     .dunkel-hash-anchor:focus-visible .dunkel-hash-label,
@@ -3220,7 +3221,7 @@
           <div style="min-width: 0; flex: 1;">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.140</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.141</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.38; margin-top: 2px; overflow-wrap: anywhere;" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -5372,7 +5373,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.140</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.141</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5909,7 +5910,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.140</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.141</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -16196,6 +16197,12 @@
           const fullUrl = `${base}${hash}`;
           try { history.replaceState(null, "", hash); } catch (_) {}
           const onCopied = () => {
+            if (typeof showFeedbackToast === "function") {
+              showFeedbackToast(`🔗 Copied ${hash} — ${fullUrl}`);
+            }
+            if (navigator.vibrate) {
+              try { navigator.vibrate(20); } catch (_) {}
+            }
             if (!feedbackEl) return;
             feedbackEl.textContent = doneText;
             if (addCopiedClass) feedbackEl.classList.add("copied");
@@ -16247,12 +16254,52 @@
         Object.keys(globalPresets).forEach(btnId => {
           const btn = document.getElementById(btnId);
           if (btn) {
+            let solLongPressTimer = null;
+            let solLongPressed = false;
+            const cancelSolLongPress = () => {
+              if (solLongPressTimer) {
+                clearTimeout(solLongPressTimer);
+                solLongPressTimer = null;
+              }
+            };
+            btn.addEventListener("pointerdown", (e) => {
+              if (e.target && e.target.closest(".sol-preset-hash")) return;
+              if (e.pointerType !== "touch" && e.button !== 0) return;
+              solLongPressed = false;
+              cancelSolLongPress();
+              solLongPressTimer = setTimeout(() => {
+                solLongPressed = true;
+                solLongPressTimer = null;
+                selectSolutionsPreset(btnId, true);
+                const hash = getSolutionsScenarioHash(btnId);
+                const hashBadge = btn.querySelector(".sol-preset-hash");
+                copySolutionsDirectLink(hash, hashBadge, "✓", "#", true);
+              }, 450);
+            });
+            ["pointerup", "pointercancel", "pointerleave"].forEach(evt => {
+              btn.addEventListener(evt, cancelSolLongPress, { passive: true });
+            });
+            btn.addEventListener("contextmenu", (e) => {
+              e.preventDefault();
+              cancelSolLongPress();
+              selectSolutionsPreset(btnId, true);
+              const hash = getSolutionsScenarioHash(btnId);
+              const hashBadge = btn.querySelector(".sol-preset-hash");
+              copySolutionsDirectLink(hash, hashBadge, "✓", "#", true);
+            });
             btn.addEventListener("click", (e) => {
+              if (solLongPressed) {
+                solLongPressed = false;
+                e.preventDefault();
+                e.stopPropagation();
+                return;
+              }
               if (e.target && e.target.closest(".sol-preset-hash")) return;
               selectSolutionsPreset(btnId, true);
             });
           }
         });
+        window.getSolutionsScenarioHash = getSolutionsScenarioHash;
 
         document.querySelectorAll("#solutionsView .sol-preset-hash[data-sol-preset]").forEach(hashEl => {
           const triggerHashCopy = (e) => {
@@ -22474,11 +22521,12 @@
         if (el.closest("canvas, button, input, select, textarea, [role='button']")) {
           return null;
         }
-        const anchored = el.closest("[id='sector-emissions'], [id='country-emissions'], [id='fossil-breakdown'], [id='llewellyn-smith'], [id='cbi-net-gains-2025'], [id='global-temperature-record'], [id='uk-electricity-bill-breakdown'], #gbSupplyDemandHeading, .dunkel-hash-anchor[id], .card-title[id], h1[id], h2[id], h3[id]");
+        const anchored = el.closest("[id='sector-emissions'], [id='country-emissions'], [id='fossil-breakdown'], [id='llewellyn-smith'], [id='mackay-hot-air'], [id='project-drawdown'], [id='cbi-net-gains-2025'], [id='moray-climate-plan'], [id='en-roads'], [id='live-british-grid'], [id='global-temperature-record'], [id='uk-electricity-bill-breakdown'], #gbSupplyDemandHeading, .dunkel-hash-anchor[id], .card-title[id], [data-cs-anchor-id], h1[id], h2[id], h3[id]");
         if (anchored) {
-          const id = anchored.id === "gbSupplyDemandHeading"
+          const rawId = anchored.dataset && anchored.dataset.csAnchorId ? anchored.dataset.csAnchorId : anchored.id;
+          const id = rawId === "gbSupplyDemandHeading"
             ? "gb-supply-demand-price"
-            : (anchored.id === "lblTreemapCardTitle" ? "country-emissions" : anchored.id);
+            : (rawId === "lblTreemapCardTitle" ? "country-emissions" : rawId);
           if (id) {
             const text = anchored.textContent.replace(/\s+/g, " ").trim().slice(0, 70);
             return { hash: "#" + id, label: text || ("#" + id) };
@@ -22838,6 +22886,6 @@
       }
     })();
   </script>
-  <script src="site-search.js?v=7.10.140" defer></script>
+  <script src="site-search.js?v=7.10.141" defer></script>
 </body>
 </html>

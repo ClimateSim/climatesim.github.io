@@ -1103,7 +1103,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = ROOT_PREFIX + "site-search-index.js?v=7.10.140";
+    s.src = ROOT_PREFIX + "site-search-index.js?v=7.10.141";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {
@@ -1831,9 +1831,9 @@
           margin-left: 7px;
           padding: 1px 6px;
           border-radius: 5px;
-          border: 1px solid rgba(56, 189, 248, 0.24);
-          background: rgba(56, 189, 248, 0.07);
-          color: rgba(56, 189, 248, 0.78) !important;
+          border: 1px solid rgba(56, 189, 248, 0.34);
+          background: rgba(56, 189, 248, 0.11);
+          color: rgba(56, 189, 248, 0.92) !important;
           font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
           font-size: 0.72rem;
           font-weight: 800;
