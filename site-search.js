@@ -68,6 +68,13 @@
       desc: "Standalone plain-English guide explaining why our planet is warming and practical pathways to restore balance."
     },
     {
+      title: "Dr. Susi Arnott — Climate Literacy 'zine (52-Page Illustrated Primer, Free PDF)",
+      page: "Heat Trap Guide & References",
+      url: "earth_heat_trap.html#climate-literacy-zine",
+      tags: "susi arnott climate literacy zine illustrated booklet ladybird pdf numeracy plain english primer further reading",
+      desc: "52-page illustrated, Ladybird-book-style climate literacy and numeracy primer by Dr. Susi Arnott with a free PDF download."
+    },
+    {
       title: "Carbon Brief/IEA: Global Fossil CO₂ Set to Dip ~0.5% in 2026, UK Neonics & Solid-Fuel Health Study (12 Dec 2026)",
       page: "Climate News",
       url: "news.html",
@@ -1103,7 +1110,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = ROOT_PREFIX + "site-search-index.js?v=7.10.141";
+    s.src = ROOT_PREFIX + "site-search-index.js?v=7.10.142";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {
