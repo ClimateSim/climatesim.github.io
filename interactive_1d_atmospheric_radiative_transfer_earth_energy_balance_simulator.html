@@ -230,6 +230,42 @@
       border-color: var(--cyan);
       color: var(--cyan);
     }
+    #solutionsView .budget-preset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sol-preset-hash {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.68rem;
+      font-weight: 800;
+      line-height: 1;
+      padding: 2px 5px;
+      border-radius: 4px;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      opacity: 0.78;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .sol-preset-hash:hover,
+    .sol-preset-hash:focus-visible,
+    .budget-preset-btn.active .sol-preset-hash {
+      opacity: 1;
+      color: #e0f2fe;
+      background: rgba(56, 189, 248, 0.24);
+      border-color: rgba(56, 189, 248, 0.65);
+    }
+    .sol-preset-hash.copied {
+      color: #6ee7b7 !important;
+      background: rgba(16, 185, 129, 0.22) !important;
+      border-color: rgba(16, 185, 129, 0.75) !important;
+      opacity: 1 !important;
+    }
     .budget-preset-btn.has-tooltip {
       cursor: pointer;
       border-bottom: 1px solid var(--border);
@@ -3184,7 +3220,7 @@
           <div style="min-width: 0; flex: 1;">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.139</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.10.140</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.38; margin-top: 2px; overflow-wrap: anywhere;" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4215,7 +4251,7 @@
 <!-- Top Scenarios Card -->
       <div class="card" style="margin-bottom: 0;">
           <div class="card-title-row">
-            <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
+            <div class="card-title" id="clean-energy-transition-scenarios" style="display: flex; align-items: center; gap: 8px;">
               <span>⚡</span> Clean Energy Transition Scenarios
             </div>
             <span class="badge badge-cyan" id="solLeftGoalBadge" onclick="openWhy75kModal()" style="cursor: pointer;" title="Click to explain why the goal is 75,000 TWh">Useful TWh Goal: 75,000 ⓘ</span>
@@ -4226,13 +4262,20 @@
           </p>
 
           <!-- Presets Bar -->
-          <div style="font-size: 0.72rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; margin-bottom: 6px;">Transition Scenarios:</div>
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
+            <div style="font-size: 0.72rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Transition Scenarios:</div>
+            <a id="solPresetHashBtn" href="#solutions-2026-fleet" title="Click to copy direct link for the selected scenario" style="display: inline-flex; align-items: center; gap: 5px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.7rem; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 999px; padding: 2px 9px; text-decoration: none; white-space: nowrap;">
+              <span>🔗</span>
+              <span id="solPresetHashText">#solutions-2026-fleet</span>
+              <span id="solPresetHashCopy" style="color: #94a3b8; font-size: 0.65rem; border-left: 1px solid rgba(255,255,255,0.16); padding-left: 6px;">Copy</span>
+            </a>
+          </div>
           <div class="budget-preset-group" style="margin-bottom: 14px;">
-            <button class="budget-preset-btn active" id="presetSolBaseline" title="Current operational clean generation (~11,650 TWh/yr) and ~10.6 TWh grid storage fleet">Current 2026 Fleet</button>
-            <button class="budget-preset-btn" id="presetSolNZE" title="IEA Net Zero 2050 pathway: rapid wind & solar expansion backed by nuclear, hydro and grid storage">IEA Net Zero 2050</button>
-            <button class="budget-preset-btn" id="presetSol100Ren" title="100% wind, solar and hydro with massive multi-week storage (91 TWh) to manage weather lulls">100% Renewables</button>
-            <button class="budget-preset-btn" id="presetSolNuclear" title="Heavy 24/7 firm nuclear baseload (20,000 TWh), drastically cutting land use and storage needs">High Nuclear Baseload</button>
-            <button class="budget-preset-btn" id="presetSolBalanced" title="Combines cheap wind & solar with 24/7 firm clean baseload (nuclear, hydro, geothermal) to cut required storage in half.">Balanced (Solar/Wind + Baseload)</button>
+            <button class="budget-preset-btn active" id="presetSolBaseline" data-sol-slug="solutions-2026-fleet" title="Current operational clean generation (~11,650 TWh/yr) and ~10.6 TWh grid storage fleet"><span>Current 2026 Fleet</span><span class="sol-preset-hash" role="button" tabindex="0" data-sol-preset="presetSolBaseline" title="Copy direct link #solutions-2026-fleet" aria-label="Copy direct link for Current 2026 Fleet">#</span></button>
+            <button class="budget-preset-btn" id="presetSolNZE" data-sol-slug="solutions-iea-nze" title="IEA Net Zero 2050 pathway: rapid wind & solar expansion backed by nuclear, hydro and grid storage"><span>IEA Net Zero 2050</span><span class="sol-preset-hash" role="button" tabindex="0" data-sol-preset="presetSolNZE" title="Copy direct link #solutions-iea-nze" aria-label="Copy direct link for IEA Net Zero 2050">#</span></button>
+            <button class="budget-preset-btn" id="presetSol100Ren" data-sol-slug="solutions-100-renewables" title="100% wind, solar and hydro with massive multi-week storage (91 TWh) to manage weather lulls"><span>100% Renewables</span><span class="sol-preset-hash" role="button" tabindex="0" data-sol-preset="presetSol100Ren" title="Copy direct link #solutions-100-renewables" aria-label="Copy direct link for 100% Renewables">#</span></button>
+            <button class="budget-preset-btn" id="presetSolNuclear" data-sol-slug="solutions-high-nuclear" title="Heavy 24/7 firm nuclear baseload (20,000 TWh), drastically cutting land use and storage needs"><span>High Nuclear Baseload</span><span class="sol-preset-hash" role="button" tabindex="0" data-sol-preset="presetSolNuclear" title="Copy direct link #solutions-high-nuclear" aria-label="Copy direct link for High Nuclear Baseload">#</span></button>
+            <button class="budget-preset-btn" id="presetSolBalanced" data-sol-slug="solutions-balanced" title="Combines cheap wind & solar with 24/7 firm clean baseload (nuclear, hydro, geothermal) to cut required storage in half."><span>Balanced (Solar/Wind + Baseload)</span><span class="sol-preset-hash" role="button" tabindex="0" data-sol-preset="presetSolBalanced" title="Copy direct link #solutions-balanced" aria-label="Copy direct link for Balanced (Solar/Wind + Baseload)">#</span></button>
           </div>
 
 
@@ -4249,7 +4292,7 @@
       <!-- Collapsible Panel: Individual Generation & Storage Sliders (Hidden by Default) -->
       <div class="card" id="solSlidersPanel" style="display: none; margin-bottom: 0;">
         <div class="card-title-row">
-          <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
+          <div class="card-title" id="energy-solutions-sliders" style="display: flex; align-items: center; gap: 8px;">
             <span>🎛️</span> Individual Generation &amp; Storage Sliders
           </div>
           <button type="button" class="btn btn-secondary" onclick="toggleSolSlidersPanel(false)" style="font-size: 0.72rem; padding: 2px 9px;">▴ Hide Sliders</button>
@@ -4356,7 +4399,7 @@
       <!-- Bar Chart Panel -->
       <div class="card" id="solMixBarCard" style="margin-bottom: 0;">
             <div class="card-title-row">
-              <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
+              <div class="card-title" id="clean-energy-storage-mix" style="display: flex; align-items: center; gap: 8px;">
                 <span>📊</span> Clean Energy &amp; Storage Mix
               </div>
               <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;" id="solMixBarBadge">
@@ -4380,7 +4423,7 @@
       <!-- Generator Capacity: 30-Year History (1996-2026) & 2050 Projection -->
       <div class="card" id="solCapHistoryCard" style="margin-bottom: 0;">
         <div class="card-title-row">
-          <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
+          <div class="card-title" id="generator-capacity-history" style="display: flex; align-items: center; gap: 8px;">
             <span>📈</span> Generator Capacity: 30-Year History &amp; 2050 Projection (GW)
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;" id="solCapHistoryBadge">
@@ -4401,7 +4444,7 @@
       <!-- Wholesale (£/MWh) & Retail (£/kWh) Price Line Chart -->
       <div class="card" id="solPriceBarCard" style="margin-bottom: 0;">
         <div class="card-title-row">
-          <div class="card-title" onclick="openGuideToPriceCalcSection()" style="display: flex; align-items: center; gap: 8px; cursor: pointer;" title="Click to read how Wholesale (£/MWh) and Retail (£/kWh) prices are calculated">
+          <div class="card-title" id="wholesale-retail-price-trajectory" onclick="openGuideToPriceCalcSection()" style="display: flex; align-items: center; gap: 8px; cursor: pointer;" title="Click to read how Wholesale (£/MWh) and Retail (£/kWh) prices are calculated">
             <span>📈</span> Wholesale (£/MWh) &amp; Retail (£/kWh) Price Trajectory <span style="font-size: 0.78rem; color: #38bdf8; opacity: 0.9;">ⓘ</span>
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;" id="solPriceBarBadge">
@@ -4446,7 +4489,7 @@
       <div class="card" id="solTrajectoryCard" style="margin-bottom: 0;">
 
           <div class="card-title-row">
-            <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
+            <div class="card-title" id="clean-solutions-warming-trajectory" style="display: flex; align-items: center; gap: 8px;">
               <span>📈</span> 2026–2100 Warming Trajectory Under Clean Solutions
             </div>
             <span class="badge badge-emerald" id="solChartBadgeWarming">2100: +2.68°C</span>
@@ -4591,7 +4634,7 @@
       <!-- Collapsible Panel: Storage Technology Physical Reality, Costs & Global Capacities (Hidden by Default) -->
       <div class="card" id="solStorageTechCard" style="display: none; margin-bottom: 0;">
         <div class="card-title-row">
-          <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
+          <div class="card-title" id="storage-technology-reality" style="display: flex; align-items: center; gap: 8px;">
             <span>🔋</span> Storage Technology Physical Reality, Costs &amp; Global Capacities
           </div>
           <button type="button" class="btn btn-secondary" onclick="toggleSolStorageTechPanel(false)" style="font-size: 0.72rem; padding: 2px 9px;">▴ Hide</button>
@@ -4643,9 +4686,9 @@
       <!-- Separate Panel: Live Grid Links & Academic References -->
       <div class="card" id="solRefsCard" style="margin-bottom: 0;">
           <!-- LIVE BRITISH GRID MONITORING CALLOUT -->
-          <div style="margin-top: 14px; background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 8px; padding: 12px 16px; font-size: 0.82rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 8px;">
+          <div id="live-british-grid" style="margin-top: 14px; background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 8px; padding: 12px 16px; font-size: 0.82rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 8px; transition: box-shadow 0.3s ease;">
             <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-              <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: #38bdf8;">
+              <div class="section-title" data-cs-anchor-id="live-british-grid" style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: #38bdf8;">
                 <span style="font-size: 1.15rem;">🇬🇧</span>
                 <span>Live British Electricity Grid: 100% Coal-Free &amp; Rapidly Decarbonising</span>
               </div>
@@ -4668,7 +4711,7 @@
 
           <!-- Oxford & Royal Society Citation Card (moved from UK Dünkelflaute view) -->
           <div id="llewellyn-smith" style="margin-top: 14px; background: rgba(0, 229, 255, 0.04); border: 1px solid rgba(0, 229, 255, 0.25); border-radius: 8px; padding: 12px 16px; transition: box-shadow 0.3s ease;">
-            <strong style="color: var(--cyan); font-size: 0.84rem; display: flex; align-items: center; gap: 6px; margin-bottom: 6px;">
+            <strong class="section-title" data-cs-anchor-id="llewellyn-smith" style="color: var(--cyan); font-size: 0.84rem; display: flex; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap;">
               <span>🔬</span> Large-Scale Electricity Storage (Sir Chris Llewellyn Smith FRS, 2023)
             </strong>
             <p style="font-size: 0.76rem; color: #cbd5e1; margin: 0 0 6px 0; line-height: 1.45;">
@@ -4691,7 +4734,7 @@
 
           <!-- Prof. Sir David MacKay Reference & Tribute Card -->
           <div id="mackay-hot-air" style="margin-top: 12px; background: rgba(251, 191, 36, 0.05); border: 1px solid rgba(251, 191, 36, 0.28); border-radius: 8px; padding: 12px 16px; transition: box-shadow 0.3s ease;">
-            <strong style="color: var(--amber); font-size: 0.84rem; display: flex; align-items: center; gap: 6px; margin-bottom: 6px;">
+            <strong class="section-title" data-cs-anchor-id="mackay-hot-air" style="color: var(--amber); font-size: 0.84rem; display: flex; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap;">
               <span>📘</span> Foundational Reference: <em>Sustainable Energy – without the hot air</em>
             </strong>
             <p style="font-size: 0.76rem; color: #cbd5e1; margin: 0 0 6px 0; line-height: 1.5;">
@@ -4710,7 +4753,7 @@
 
           <!-- Project Drawdown Solutions Explorer Card -->
           <div id="project-drawdown" style="margin-top: 12px; background: rgba(16, 185, 129, 0.06); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px; padding: 12px 16px; transition: box-shadow 0.3s ease;">
-            <strong style="color: var(--emerald); font-size: 0.84rem; display: flex; align-items: center; gap: 6px; margin-bottom: 6px;">
+            <strong class="section-title" data-cs-anchor-id="project-drawdown" style="color: var(--emerald); font-size: 0.84rem; display: flex; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap;">
               <span>🌍</span> Global Solutions Database: Project Drawdown Explorer
             </strong>
             <p style="font-size: 0.76rem; color: #cbd5e1; margin: 0 0 6px 0; line-height: 1.5;">
@@ -4729,7 +4772,7 @@
 
           <!-- CBI Economics & ECIU UK Net Zero Economy (2025) Reference Card -->
           <div id="cbi-net-gains-2025" style="margin-top: 12px; background: rgba(56, 189, 248, 0.05); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 8px; padding: 12px 16px; transition: box-shadow 0.3s ease;">
-            <strong style="color: #38bdf8; font-size: 0.84rem; display: flex; align-items: center; gap: 6px; margin-bottom: 6px;">
+            <strong class="section-title" data-cs-anchor-id="cbi-net-gains-2025" style="color: #38bdf8; font-size: 0.84rem; display: flex; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap;">
               <span>📈</span> Economic Evidence: CBI Economics &amp; ECIU — <em>Net gains: the UK's net zero economy in 2025</em>
             </strong>
             <p style="font-size: 0.76rem; color: #cbd5e1; margin: 0 0 6px 0; line-height: 1.5;">
@@ -4744,7 +4787,7 @@
 
           <!-- Draft Moray Climate and Nature Partnership Plan Reference Card -->
           <div id="moray-climate-plan" style="margin-top: 12px; background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px; padding: 12px 16px; transition: box-shadow 0.3s ease;">
-            <strong style="color: #34d399; font-size: 0.84rem; display: flex; align-items: center; gap: 6px; margin-bottom: 6px;">
+            <strong class="section-title" data-cs-anchor-id="moray-climate-plan" style="color: #34d399; font-size: 0.84rem; display: flex; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap;">
               <span>🏴󠁧󠁢󠁳󠁣󠁴󠁿</span> Regional Action Plan: <em>Draft Moray Climate and Nature Partnership Plan</em> (Moray Council &amp; Moray CAN)
             </strong>
             <p style="font-size: 0.76rem; color: #cbd5e1; margin: 0 0 6px 0; line-height: 1.5;">
@@ -4759,7 +4802,7 @@
 
           <!-- En-ROADS Climate Solutions Simulator (Climate Interactive & MIT Sloan) Reference Card -->
           <div id="en-roads" style="margin-top: 12px; background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.32); border-radius: 8px; padding: 12px 16px; transition: box-shadow 0.3s ease;">
-            <strong style="color: #38bdf8; font-size: 0.84rem; display: flex; align-items: center; gap: 6px; margin-bottom: 6px;">
+            <strong class="section-title" data-cs-anchor-id="en-roads" style="color: #38bdf8; font-size: 0.84rem; display: flex; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap;">
               <span>🎛️</span> Global Policy Simulator: En-ROADS Climate Solutions Simulator (Climate Interactive &amp; MIT Sloan)
             </strong>
             <p style="font-size: 0.76rem; color: #cbd5e1; margin: 0 0 6px 0; line-height: 1.5;">
@@ -5329,7 +5372,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.139</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.10.140</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5866,7 +5909,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.139</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.10.140</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -16098,16 +16141,144 @@
           updateSolutionsCalculations();
         }
 
+        const solPresetSlugMap = {
+          presetSolBaseline: "solutions-2026-fleet",
+          presetSolNZE: "solutions-iea-nze",
+          presetSol100Ren: "solutions-100-renewables",
+          presetSolNuclear: "solutions-high-nuclear",
+          presetSolBalanced: "solutions-balanced"
+        };
+        const solSlugToPreset = {
+          "solutions-2026-fleet": "presetSolBaseline",
+          "current-2026-fleet": "presetSolBaseline",
+          "presetsolbaseline": "presetSolBaseline",
+          "solutions-iea-nze": "presetSolNZE",
+          "iea-net-zero-2050": "presetSolNZE",
+          "presetsolnze": "presetSolNZE",
+          "solutions-100-renewables": "presetSol100Ren",
+          "100-renewables": "presetSol100Ren",
+          "presetsol100ren": "presetSol100Ren",
+          "solutions-high-nuclear": "presetSolNuclear",
+          "high-nuclear": "presetSolNuclear",
+          "high-nuclear-baseload": "presetSolNuclear",
+          "presetsolnuclear": "presetSolNuclear",
+          "solutions-balanced": "presetSolBalanced",
+          "balanced-solutions": "presetSolBalanced",
+          "presetsolbalanced": "presetSolBalanced"
+        };
+
+        function getSolutionsScenarioHash(presetId) {
+          const baseSlug = solPresetSlugMap[presetId] || "solutions-2026-fleet";
+          const cfg = getSolutionsRegionConfig();
+          if (cfg.key === "uk") return `#${baseSlug}-uk`;
+          if (cfg.key === "row") return `#${baseSlug}-row`;
+          return `#${baseSlug}`;
+        }
+
+        function updateSolPresetHashUI(presetId) {
+          const hash = getSolutionsScenarioHash(presetId);
+          const pillBtn = document.getElementById("solPresetHashBtn");
+          const pillText = document.getElementById("solPresetHashText");
+          if (pillBtn) {
+            pillBtn.setAttribute("href", hash);
+            pillBtn.title = `Click to copy direct link ${hash}`;
+          }
+          if (pillText) pillText.textContent = hash;
+          document.querySelectorAll("#solutionsView .sol-preset-hash[data-sol-preset]").forEach(hEl => {
+            const pId = hEl.dataset.solPreset;
+            const h = getSolutionsScenarioHash(pId);
+            hEl.title = `Copy direct link ${h}`;
+          });
+        }
+
+        function copySolutionsDirectLink(hash, feedbackEl, doneText, origText, addCopiedClass) {
+          const base = `${window.location.origin}${window.location.pathname}`;
+          const fullUrl = `${base}${hash}`;
+          try { history.replaceState(null, "", hash); } catch (_) {}
+          const onCopied = () => {
+            if (!feedbackEl) return;
+            feedbackEl.textContent = doneText;
+            if (addCopiedClass) feedbackEl.classList.add("copied");
+            setTimeout(() => {
+              feedbackEl.textContent = origText;
+              if (addCopiedClass) feedbackEl.classList.remove("copied");
+            }, 1400);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(fullUrl).then(onCopied).catch(() => {
+              try {
+                const ta = document.createElement("textarea");
+                ta.value = fullUrl;
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand("copy");
+                document.body.removeChild(ta);
+                onCopied();
+              } catch (_) {}
+            });
+          } else {
+            try {
+              const ta = document.createElement("textarea");
+              ta.value = fullUrl;
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand("copy");
+              document.body.removeChild(ta);
+              onCopied();
+            } catch (_) {}
+          }
+        }
+
+        function selectSolutionsPreset(btnId, syncUrlHash) {
+          const btn = document.getElementById(btnId);
+          document.querySelectorAll("#solutionsView .budget-preset-btn").forEach(b => b.classList.remove("active"));
+          if (btn) btn.classList.add("active");
+          applyPresetValues(btnId);
+          updateSolPresetHashUI(btnId);
+          if (syncUrlHash) {
+            try { history.replaceState(null, "", getSolutionsScenarioHash(btnId)); } catch (_) {}
+          }
+        }
+
         Object.keys(globalPresets).forEach(btnId => {
           const btn = document.getElementById(btnId);
           if (btn) {
-            btn.addEventListener("click", () => {
-              document.querySelectorAll("#solutionsView .budget-preset-btn").forEach(b => b.classList.remove("active"));
-              btn.classList.add("active");
-              applyPresetValues(btnId);
+            btn.addEventListener("click", (e) => {
+              if (e.target && e.target.closest(".sol-preset-hash")) return;
+              selectSolutionsPreset(btnId, true);
             });
           }
         });
+
+        document.querySelectorAll("#solutionsView .sol-preset-hash[data-sol-preset]").forEach(hashEl => {
+          const triggerHashCopy = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const pId = hashEl.dataset.solPreset;
+            selectSolutionsPreset(pId, true);
+            copySolutionsDirectLink(getSolutionsScenarioHash(pId), hashEl, "✓", "#", true);
+          };
+          hashEl.addEventListener("click", triggerHashCopy);
+          hashEl.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") triggerHashCopy(e);
+          });
+        });
+
+        const solPresetHashBtn = document.getElementById("solPresetHashBtn");
+        if (solPresetHashBtn) {
+          solPresetHashBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            const activeBtn = document.querySelector("#solutionsView .budget-preset-btn.active");
+            const pId = activeBtn ? activeBtn.id : "presetSolBaseline";
+            const hash = getSolutionsScenarioHash(pId);
+            const copyLbl = document.getElementById("solPresetHashCopy");
+            copySolutionsDirectLink(hash, copyLbl, "Copied!", "Copy", false);
+          });
+        }
 
         const chkUK = document.getElementById("chkSolUK");
         const chkRoW = document.getElementById("chkSolRoW");
@@ -16117,8 +16288,40 @@
             else chkUK.checked = true;
           }
           const activeBtn = document.querySelector("#solutionsView .budget-preset-btn.active");
-          applyPresetValues(activeBtn ? activeBtn.id : "presetSolBaseline");
+          const pId = activeBtn ? activeBtn.id : "presetSolBaseline";
+          applyPresetValues(pId);
+          updateSolPresetHashUI(pId);
         }
+
+        window.applySolutionsScenarioFromHash = function(rawHash) {
+          let key = String(rawHash || "").toLowerCase().trim();
+          let scope = "global";
+          if (key.endsWith("-uk")) {
+            scope = "uk";
+            key = key.slice(0, -3);
+          } else if (key.endsWith("-row")) {
+            scope = "row";
+            key = key.slice(0, -4);
+          }
+          const presetId = solSlugToPreset[key];
+          if (!presetId) return false;
+          if (chkUK && chkRoW) {
+            chkUK.checked = (scope !== "row");
+            chkRoW.checked = (scope !== "uk");
+          }
+          selectSolutionsPreset(presetId, false);
+          setTimeout(() => {
+            const btn = document.getElementById(presetId);
+            const targetCard = btn ? btn.closest(".card") : document.getElementById("clean-energy-transition-scenarios");
+            if (targetCard) targetCard.scrollIntoView({ behavior: "smooth", block: "start" });
+            if (btn) {
+              btn.style.boxShadow = "0 0 0 2px #38bdf8, 0 0 18px rgba(56, 189, 248, 0.45)";
+              setTimeout(() => { btn.style.boxShadow = ""; }, 2400);
+            }
+          }, 140);
+          return true;
+        };
+        updateSolPresetHashUI("presetSolBaseline");
         if (chkUK) chkUK.addEventListener("change", () => handleScopeChange(chkUK));
         if (chkRoW) chkRoW.addEventListener("change", () => handleScopeChange(chkRoW));
         const btnSolEnableGlobal = document.getElementById("btnSolEnableGlobalScope");
@@ -21519,6 +21722,40 @@
             "budgets": "budgets",
             "energysolutions": "solutions",
             "solutions": "solutions",
+            "clean-energy-transition-scenarios": "solutions",
+            "energy-solutions-sliders": "solutions",
+            "clean-energy-storage-mix": "solutions",
+            "generator-capacity-history": "solutions",
+            "wholesale-retail-price-trajectory": "solutions",
+            "clean-solutions-warming-trajectory": "solutions",
+            "storage-technology-reality": "solutions",
+            "live-british-grid": "solutions",
+            "solutions-2026-fleet": "solutions",
+            "solutions-2026-fleet-uk": "solutions",
+            "solutions-2026-fleet-row": "solutions",
+            "current-2026-fleet": "solutions",
+            "presetsolbaseline": "solutions",
+            "solutions-iea-nze": "solutions",
+            "solutions-iea-nze-uk": "solutions",
+            "solutions-iea-nze-row": "solutions",
+            "iea-net-zero-2050": "solutions",
+            "presetsolnze": "solutions",
+            "solutions-100-renewables": "solutions",
+            "solutions-100-renewables-uk": "solutions",
+            "solutions-100-renewables-row": "solutions",
+            "100-renewables": "solutions",
+            "presetsol100ren": "solutions",
+            "solutions-high-nuclear": "solutions",
+            "solutions-high-nuclear-uk": "solutions",
+            "solutions-high-nuclear-row": "solutions",
+            "high-nuclear": "solutions",
+            "high-nuclear-baseload": "solutions",
+            "presetsolnuclear": "solutions",
+            "solutions-balanced": "solutions",
+            "solutions-balanced-uk": "solutions",
+            "solutions-balanced-row": "solutions",
+            "balanced-solutions": "solutions",
+            "presetsolbalanced": "solutions",
             "last-twh": "solutions",
             "lasttwh": "solutions",
             "sollasttwhcard": "solutions",
@@ -21632,7 +21869,32 @@
                 const el = document.getElementById("sector-emissions") || document.getElementById("sourcesSectorCard");
                 if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
               }, 150);
-            } else if (typeof window.openSectorTagPopup === "function") {
+            } else if (targetMode === "solutions" && typeof window.applySolutionsScenarioFromHash === "function" && window.applySolutionsScenarioFromHash(raw)) {
+              // Handled by applySolutionsScenarioFromHash (activates preset + scope + scrolls)
+            } else if (targetMode === "solutions" && (
+              raw === "clean-energy-transition-scenarios" || raw === "energy-solutions-sliders" ||
+              raw === "clean-energy-storage-mix" || raw === "generator-capacity-history" ||
+              raw === "wholesale-retail-price-trajectory" || raw === "clean-solutions-warming-trajectory" ||
+              raw === "storage-technology-reality" || raw === "live-british-grid" ||
+              raw === "last-twh" || raw === "lasttwh" || raw === "sollasttwhcard"
+            )) {
+              if (raw === "energy-solutions-sliders" && typeof window.toggleSolSlidersPanel === "function") {
+                window.toggleSolSlidersPanel(true);
+              }
+              if (raw === "storage-technology-reality" && typeof window.toggleSolStorageTechPanel === "function") {
+                window.toggleSolStorageTechPanel(true);
+              }
+              setTimeout(() => {
+                const targetId = (raw === "lasttwh" || raw === "sollasttwhcard") ? "last-twh" : raw;
+                const el = document.getElementById(targetId);
+                if (el) {
+                  el.scrollIntoView({ behavior: "smooth", block: "start" });
+                  const flashEl = el.closest(".card") || el;
+                  flashEl.style.boxShadow = "0 0 0 2px #38bdf8, 0 0 24px rgba(56, 189, 248, 0.35)";
+                  setTimeout(() => { flashEl.style.boxShadow = ""; }, 2600);
+                }
+              }, 150);
+            } else if (targetMode === "sources" && typeof window.openSectorTagPopup === "function") {
               setTimeout(() => {
                 const el = document.getElementById("sector-emissions") || document.getElementById("sourcesSectorCard");
                 if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -22576,6 +22838,6 @@
       }
     })();
   </script>
-  <script src="site-search.js?v=7.10.139" defer></script>
+  <script src="site-search.js?v=7.10.140" defer></script>
 </body>
 </html>

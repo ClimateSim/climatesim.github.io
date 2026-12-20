@@ -1103,7 +1103,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = ROOT_PREFIX + "site-search-index.js?v=7.10.139";
+    s.src = ROOT_PREFIX + "site-search-index.js?v=7.10.140";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {
@@ -1968,7 +1968,7 @@
     );
 
     subheadings.forEach((el) => {
-      let anchorId = el.id;
+      let anchorId = el.id || el.dataset.csAnchorId || "";
       if (!anchorId) {
         const owner = el.closest("article[id], .news-card[id], .podcast-card[id], .day-group[id], section[id]");
         const canUseOwner = owner && owner.id && !boundOwnerIds.has(owner.id) && (
@@ -2073,6 +2073,14 @@
         const modal = document.getElementById("modalOverlay");
         if (modal) modal.style.display = "flex";
         if (typeof window.setDocPage === "function") window.setDocPage(docPage.id);
+      }
+
+      // Auto-expand collapsed Clean Energy Solutions sub-panels if targeted by hash
+      if (target.closest("#solSlidersPanel") && typeof window.toggleSolSlidersPanel === "function") {
+        window.toggleSolSlidersPanel(true);
+      }
+      if (target.closest("#solStorageTechCard") && typeof window.toggleSolStorageTechPanel === "function") {
+        window.toggleSolStorageTechPanel(true);
       }
 
       // Auto-expand collapsed .cs-panel
