@@ -3374,7 +3374,7 @@
           <div style="min-width: 0; flex: 1;">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.11.4</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.11.5</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.38; margin-top: 2px; overflow-wrap: anywhere;" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4588,11 +4588,11 @@
           </div>
         </div>
         <div style="position: relative; background: #070c16; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;">
-          <canvas id="solCapHistoryCanvas" style="position: relative; inset: auto; width: 100%; height: 225px; display: block; cursor: crosshair;"></canvas>
-          <div id="solCapHistoryTooltip" style="display: none; position: absolute; z-index: 15; pointer-events: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(56, 189, 248, 0.6); border-radius: 6px; padding: 6px 10px; font-size: 0.71rem; font-family: ui-monospace, monospace; color: #f8fafc; max-width: 270px; white-space: normal; line-height: 1.38; box-shadow: 0 6px 18px rgba(0,0,0,0.6);"></div>
+          <canvas id="solCapHistoryCanvas" style="position: relative; inset: auto; width: 100%; height: 240px; display: block; cursor: crosshair;"></canvas>
+          <div id="solCapHistoryTooltip" style="display: none; position: absolute; z-index: 15; pointer-events: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(56, 189, 248, 0.6); border-radius: 6px; padding: 6px 10px; font-size: 0.71rem; font-family: ui-monospace, monospace; color: #f8fafc; max-width: 280px; white-space: normal; line-height: 1.38; box-shadow: 0 6px 18px rgba(0,0,0,0.6);"></div>
         </div>
         <div style="font-size: 0.69rem; color: #94a3b8; margin-top: 6px; line-height: 1.4;">
-          <strong>History &amp; Trend:</strong> Solid lines show 30 years of historical installed capacity (1996–2026, scaled to the 2026 fleet); <span style="color:#e2e8f0; border-bottom: 1.5px dashed #94a3b8;">dashed lines</span> project 2026–2050 forward at each generator's 2026 growth rate. Hover or tap any year for a per-generator breakdown.
+          <strong>History &amp; Trend:</strong> Solid lines show 30 years of historical installed capacity (1996–2026, scaled to the 2026 fleet); <span style="color:#e2e8f0; border-bottom: 1.5px dashed #94a3b8;">dashed lines</span> project 2026–2050 forward at each generator's 2026 growth rate; <span style="color:#34d399; font-weight:700;">◎ 2050 Goals</span> show target capacity for the selected scenario (likely missed if deployment stays at current rates). Hover or tap any year for a per-generator breakdown.
         </div>
       </div>
 
@@ -5527,7 +5527,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.11.4</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.11.5</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -6064,7 +6064,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.11.4</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.11.5</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -15362,8 +15362,8 @@
         maxGw *= 1.12;
 
         const padL = 48;
-        const padR = hasTransition ? 108 : 72;
-        const plotTop = 22;
+        const padR = hasTransition ? 138 : 72;
+        const plotTop = hasTransition ? 36 : 22;
         const plotBottom = h - 26;
         const plotW = Math.max(80, w - padL - padR);
         const plotH = Math.max(60, plotBottom - plotTop);
@@ -15470,6 +15470,27 @@
             ctx.restore();
           }
         });
+
+        // Heading directly above the right-edge 2050 Goals column
+        if (hasTransition) {
+          const goalsMissed = total2050Gw < totalGoalGw * 0.98;
+          const hx = padL + plotW + 4;
+          ctx.save();
+          ctx.textAlign = "left";
+          ctx.font = "bold 9.5px ui-monospace, monospace";
+          ctx.fillStyle = "#34d399";
+          ctx.fillText("◎ 2050 Goals", hx, 12);
+          ctx.font = "bold 8.5px system-ui, sans-serif";
+          ctx.fillStyle = goalsMissed ? "#fbbf24" : "#6ee7b7";
+          ctx.fillText(goalsMissed ? "Likely missed at 2026 rate" : "On track at 2026 rate", hx, 24);
+          ctx.strokeStyle = goalsMissed ? "rgba(251, 191, 36, 0.35)" : "rgba(52, 211, 153, 0.35)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(hx, 29);
+          ctx.lineTo(w - 4, 29);
+          ctx.stroke();
+          ctx.restore();
+        }
 
         // Right-side 2050 labels (projected + selected solution goal) with vertical collision avoidance
         const endLabels = [];
@@ -15592,14 +15613,20 @@
           }).join("<br>");
           const totYr = series.reduce((sum, s) => sum + (isProj ? s.projPts[yr - nowYr].gw : s.histPts[yr - startYr].gw), 0);
           const tag = isProj ? `Projected (${solCapProjMode === "compound" ? "Compound" : "Linear"})` : (yr === nowYr ? "Now (2026)" : "Historical");
+          const goalStatusNote = (yr === endYr && hasTransition)
+            ? (total2050Gw < totalGoalGw * 0.98
+              ? `<br><span style="color:#fbbf24;font-size:0.68rem;">⚠ Short of ${Math.round(totalGoalGw).toLocaleString()} GW goal at 2026 rate</span>`
+              : `<br><span style="color:#6ee7b7;font-size:0.68rem;">✓ Meets ${Math.round(totalGoalGw).toLocaleString()} GW goal at 2026 rate</span>`)
+            : "";
           solCapHistoryHitBoxes.push({
-            html: `<strong style="color:#f8fafc;">${yr} · ${tag}</strong> <span style="color:#7dd3fc;">(${Math.round(totYr).toLocaleString()} GW)</span><br>${rowsHtml}`,
+            html: `<strong style="color:#f8fafc;">${yr} · ${tag}</strong> <span style="color:#7dd3fc;">(${Math.round(totYr).toLocaleString()} GW)</span><br>${rowsHtml}${goalStatusNote}`,
             x0: k === 0 ? 0 : padL + k * sliceW - sliceW * 0.5,
             x1: k === sliceCount - 1 ? w : padL + (k + 0.5) * sliceW,
             y0: 0,
             y1: h,
             cx: xForYr(yr),
-            topY: plotTop + 16
+            maxLeft: padL + plotW - 10,
+            topY: plotTop + 12
           });
         }
       }
@@ -15618,7 +15645,8 @@
           tip.style.display = "block";
           const tw = tip.offsetWidth || 210;
           const th = tip.offsetHeight || 60;
-          const leftPx = Math.min(rect.width - tw - 6, Math.max(6, hit.cx - tw / 2));
+          const rightLimit = hit.maxLeft ? Math.min(rect.width - tw - 6, hit.maxLeft - tw) : (rect.width - tw - 6);
+          const leftPx = Math.min(Math.max(6, rightLimit), Math.max(6, hit.cx - tw / 2));
           const topPx = Math.min(rect.height - th - 6, Math.max(6, hit.topY));
           tip.style.left = Math.round(leftPx) + "px";
           tip.style.top = Math.round(topPx) + "px";
@@ -23224,6 +23252,6 @@
       }
     })();
   </script>
-  <script src="site-search.js?v=7.11.4" defer></script>
+  <script src="site-search.js?v=7.11.5" defer></script>
 </body>
 </html>
