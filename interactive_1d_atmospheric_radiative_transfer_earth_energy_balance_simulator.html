@@ -493,6 +493,35 @@
       transform: translateY(-2px);
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 0 12px rgba(0, 229, 255, 0.15);
     }
+    .sol-collapsible-header {
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 0 !important;
+      padding: 2px 4px;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+    .sol-collapsible-header:hover {
+      background: rgba(56, 189, 248, 0.06);
+    }
+    .sol-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.71rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 5px;
+      padding: 2px 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sol-collapsible-body {
+      margin-top: 10px;
+    }
     .sources-sector-backdrop {
       position: fixed;
       inset: 0;
@@ -3374,7 +3403,7 @@
           <div style="min-width: 0; flex: 1;">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.11.5</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.11.6</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.38; margin-top: 2px; overflow-wrap: anywhere;" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4397,8 +4426,13 @@
             <span>🌍 Rest of World</span>
           </label>
         </div>
-        <div id="solScopeSummary" style="font-size: 0.74rem; color: #94a3b8; font-family: ui-monospace, monospace;">
-          Global (UK + Rest of World) · Goal: 75,000 TWh/yr · Baseline: 41.0 Gt CO₂/yr
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <div id="solScopeSummary" style="font-size: 0.74rem; color: #94a3b8; font-family: ui-monospace, monospace;">
+            Global (UK + Rest of World) · Goal: 75,000 TWh/yr · Baseline: 41.0 Gt CO₂/yr
+          </div>
+          <button type="button" id="btnToggleAllSolCards" class="btn btn-secondary" onclick="toggleAllSolSectionCards()" style="font-size: 0.71rem; padding: 3px 10px; color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35);">
+            ▸ Expand All Sections
+          </button>
         </div>
       </div>
 
@@ -4551,13 +4585,14 @@
           </div>
       </div>
 
-      <!-- Bar Chart Panel -->
-      <div class="card" id="solMixBarCard" style="margin-bottom: 0;">
-            <div class="card-title-row">
-              <div class="card-title" id="clean-energy-storage-mix" style="display: flex; align-items: center; gap: 8px;">
+      <!-- Bar Chart Panel (Collapsed by Default) -->
+      <div class="card sol-collapsible-card" id="solMixBarCard" style="margin-bottom: 0;">
+            <div class="card-title-row sol-collapsible-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleSolSectionCard('solMixBarCard', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSolSectionCard('solMixBarCard', undefined, event);}">
+              <div class="card-title" id="clean-energy-storage-mix" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                 <span>📊</span> Clean Energy &amp; Storage Mix
+                <span class="sol-toggle-pill" data-sol-toggle-pill="solMixBarCard">▸ Expand</span>
               </div>
-              <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;" id="solMixBarBadge">
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;" id="solMixBarBadge" onclick="event.stopPropagation();">
               <span title="Annualised LCOE: upfront build cost + financing + O&amp;M amortized over plant life (~25–30 yr renewables, ~40–60 yr nuclear)" style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc; padding: 3px 9px; border-radius: 6px; font-weight: 700; cursor: help;">Solution Cost: $624 Billion/yr (LCOE)</span>
               <span title="2026 fleet valued at new-build annualised LCOE for an apples-to-apples replacement-cost comparison" style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; padding: 3px 9px; border-radius: 6px; font-weight: 700; cursor: help;">Now (2026) Cost: $624 Billion/yr (LCOE)</span>
               <span onclick="openGuideToFossilSavingsSection()" title="Extra annualised clean-generation LCOE above the 2026 clean fleet (excludes avoided fossil fuel spending). Click to read why total &amp; wholesale bills fall." style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: #fbbf24; padding: 3px 9px; border-radius: 6px; font-weight: 700; cursor: pointer;">Extra Clean Gen: $0 Billion/yr ⓘ</span>
@@ -4565,6 +4600,7 @@
               <span style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(56, 189, 248, 0.10); border: 1px solid rgba(56, 189, 248, 0.28); color: #7dd3fc; padding: 3px 9px; border-radius: 6px; font-weight: 700;">Storage: 10.6 TWh</span>
             </div>
             </div>
+            <div class="sol-collapsible-body" id="solMixBarBody" style="display: none;">
             <div style="position: relative; background: #070c16; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;">
               <canvas id="solMixBarCanvas" style="position: relative; inset: auto; width: 100%; height: 295px; display: block; cursor: pointer;"></canvas>
               <div id="solMixBarTooltip" style="display: none; position: absolute; z-index: 15; pointer-events: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(56, 189, 248, 0.6); border-radius: 6px; padding: 6px 10px; font-size: 0.71rem; font-family: ui-monospace, monospace; color: #f8fafc; max-width: 250px; white-space: normal; line-height: 1.38; box-shadow: 0 6px 18px rgba(0,0,0,0.6);"></div>
@@ -4573,40 +4609,47 @@
               <strong>Costs:</strong> Annualised LCOE (capital build + financing + O&amp;M amortized over ~25–30 yr wind/solar/hydro or ~40–60 yr nuclear life; Now 2026 shown on a new-build replacement-cost basis). <a href="javascript:void(0)" onclick="openGuideToEndUseCapexSection()" style="color: #7dd3fc; text-decoration: underline; font-weight: 700;">Excludes end-use &amp; industrial CapEx (e.g. blast furnaces) [Guide ⓘ]</a><br>
               <strong>Sources:</strong> Generation &amp; GW (<a href="https://ember-climate.org/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">Ember</a>, <a href="https://www.iea.org/energy-system/electricity" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IEA</a>, <a href="https://www.gov.uk/government/collections/energy-trends" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">DESNZ UK Energy Trends</a>) · LCOE (<a href="https://www.irena.org/Publications/2024/Sep/Renewable-Power-Generation-Costs-in-2023" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IRENA</a> / Lazard) · Storage (<a href="https://royalsociety.org/news-resources/projects/low-carbon-energy-programme/large-scale-electricity-storage/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">Royal Society 2023</a>, <a href="https://www.hydropower.org/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IHA</a>, <a href="https://www.neso.energy/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">NESO</a>).
             </div>
+            </div>
           </div>
 
-      <!-- Generator Capacity: 30-Year History (1996-2026) & 2050 Projection -->
-      <div class="card" id="solCapHistoryCard" style="margin-bottom: 0;">
-        <div class="card-title-row">
-          <div class="card-title" id="generator-capacity-history" style="display: flex; align-items: center; gap: 8px;">
+      <!-- Generator Capacity: 30-Year History (1996-2026) & 2050 Projection (Collapsed by Default) -->
+      <div class="card sol-collapsible-card" id="solCapHistoryCard" style="margin-bottom: 0;">
+        <div class="card-title-row sol-collapsible-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleSolSectionCard('solCapHistoryCard', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSolSectionCard('solCapHistoryCard', undefined, event);}">
+          <div class="card-title" id="generator-capacity-history" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
             <span>📈</span> Generator Capacity: 30-Year History &amp; 2050 Projection (GW)
+            <span class="sol-toggle-pill" data-sol-toggle-pill="solCapHistoryCard">▸ Expand</span>
           </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;" id="solCapHistoryBadge">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;" id="solCapHistoryBadge" onclick="event.stopPropagation();">
             <span style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; padding: 3px 9px; border-radius: 6px; font-weight: 700;">Now (2026): 3,411 GW</span>
             <span style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc; padding: 3px 9px; border-radius: 6px; font-weight: 700;">2050 (at 2026 rate): — GW</span>
             <button type="button" id="btnSolCapProjMode" onclick="toggleSolCapProjMode()" style="font-size: 0.72rem; font-family: ui-monospace, monospace; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4); color: #7dd3fc; padding: 3px 9px; border-radius: 6px; font-weight: 700; cursor: pointer;" title="Toggle between projecting the 2026 annual GW/yr addition rate (linear) vs compounding the 2026 %/yr growth rate (exponential)">Mode: Linear (GW/yr)</button>
           </div>
         </div>
+        <div class="sol-collapsible-body" id="solCapHistoryBody" style="display: none;">
         <div style="position: relative; background: #070c16; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;">
-          <canvas id="solCapHistoryCanvas" style="position: relative; inset: auto; width: 100%; height: 240px; display: block; cursor: crosshair;"></canvas>
+          <canvas id="solCapHistoryCanvas" style="position: relative; inset: auto; width: 100%; height: 260px; display: block; cursor: crosshair;"></canvas>
           <div id="solCapHistoryTooltip" style="display: none; position: absolute; z-index: 15; pointer-events: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(56, 189, 248, 0.6); border-radius: 6px; padding: 6px 10px; font-size: 0.71rem; font-family: ui-monospace, monospace; color: #f8fafc; max-width: 280px; white-space: normal; line-height: 1.38; box-shadow: 0 6px 18px rgba(0,0,0,0.6);"></div>
         </div>
         <div style="font-size: 0.69rem; color: #94a3b8; margin-top: 6px; line-height: 1.4;">
-          <strong>History &amp; Trend:</strong> Solid lines show 30 years of historical installed capacity (1996–2026, scaled to the 2026 fleet); <span style="color:#e2e8f0; border-bottom: 1.5px dashed #94a3b8;">dashed lines</span> project 2026–2050 forward at each generator's 2026 growth rate; <span style="color:#34d399; font-weight:700;">◎ 2050 Goals</span> show target capacity for the selected scenario (likely missed if deployment stays at current rates). Hover or tap any year for a per-generator breakdown.
+          <strong>Stacked Capacity &amp; Progress to Goal:</strong> Solid shaded bands stack 30 years of historical installed clean capacity (1996–2026); lighter shaded bands with a dashed top line project total fleet capacity to 2050 at each generator's 2026 build rate. The <span style="color:#34d399; font-weight:700;">dashed emerald line &amp; right-hand stacked ◎ 2050 Goals bar</span> show the selected scenario's total target (likely missed unless deployment accelerates). Hover or tap any year for a breakdown.
+        </div>
         </div>
       </div>
 
-      <!-- Wholesale (£/MWh) & Retail (£/kWh) Price Line Chart -->
-      <div class="card" id="solPriceBarCard" style="margin-bottom: 0;">
-        <div class="card-title-row">
-          <div class="card-title" id="wholesale-retail-price-trajectory" onclick="openGuideToPriceCalcSection()" style="display: flex; align-items: center; gap: 8px; cursor: pointer;" title="Click to read how Wholesale (£/MWh) and Retail (£/kWh) prices are calculated">
-            <span>📈</span> Wholesale (£/MWh) &amp; Retail (£/kWh) Price Trajectory <span style="font-size: 0.78rem; color: #38bdf8; opacity: 0.9;">ⓘ</span>
+      <!-- Wholesale (£/MWh) & Retail (£/kWh) Price Line Chart (Collapsed by Default) -->
+      <div class="card sol-collapsible-card" id="solPriceBarCard" style="margin-bottom: 0;">
+        <div class="card-title-row sol-collapsible-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleSolSectionCard('solPriceBarCard', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSolSectionCard('solPriceBarCard', undefined, event);}">
+          <div class="card-title" id="wholesale-retail-price-trajectory" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span>📈</span> Wholesale (£/MWh) &amp; Retail (£/kWh) Price Trajectory
+            <span onclick="event.stopPropagation(); openGuideToPriceCalcSection();" style="font-size: 0.78rem; color: #38bdf8; opacity: 0.9; cursor: pointer;" title="Click to read how Wholesale (£/MWh) and Retail (£/kWh) prices are calculated">ⓘ</span>
+            <span class="sol-toggle-pill" data-sol-toggle-pill="solPriceBarCard">▸ Expand</span>
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;" id="solPriceBarBadge">
             <span style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; padding: 3px 9px; border-radius: 6px; font-weight: 700;">Wholesale (2026): £85/MWh</span>
             <span style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; padding: 3px 9px; border-radius: 6px; font-weight: 700;">Retail (2026): £0.26/kWh</span>
           </div>
         </div>
+        <div class="sol-collapsible-body" id="solPriceBarBody" style="display: none;">
         <div style="position: relative; background: #070c16; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;">
           <canvas id="solPriceBarCanvas" style="position: relative; inset: auto; width: 100%; height: 165px; display: block; cursor: pointer;"></canvas>
           <div id="solPriceBarTooltip" style="display: none; position: absolute; z-index: 15; pointer-events: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(56, 189, 248, 0.6); border-radius: 6px; padding: 6px 10px; font-size: 0.71rem; font-family: ui-monospace, monospace; color: #f8fafc; max-width: 260px; white-space: normal; line-height: 1.38; box-shadow: 0 6px 18px rgba(0,0,0,0.6);"></div>
@@ -4614,9 +4657,19 @@
         <div style="font-size: 0.69rem; color: #94a3b8; margin-top: 6px; line-height: 1.4;">
           <strong>GB Benchmark:</strong> Starts at <em>2026</em> gas-marginal wholesale (~£85/MWh; Dünkelflaute peaks £150–215/MWh) &amp; Ofgem/standard retail (£0.26/kWh). End year is set by the selected transition (2045 Renewables · 2050 IEA/Balanced · 2055 High Nuclear). <a href="javascript:void(0)" onclick="openGuideToPriceCalcSection()" style="color: #7dd3fc; text-decoration: underline; font-weight: 700; margin-left: 4px;">How prices are calculated [Guide ⓘ]</a>
         </div>
+        </div>
       </div>
 
-      <!-- Top Real-Time Metrics Strip -->
+      <!-- Top Real-Time Metrics Strip (Collapsed by Default) -->
+      <div class="card sol-collapsible-card" id="solMetricsCard" style="margin-bottom: 0;">
+        <div class="card-title-row sol-collapsible-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleSolSectionCard('solMetricsCard', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSolSectionCard('solMetricsCard', undefined, event);}">
+          <div class="card-title" id="clean-energy-key-metrics" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span>📋</span> Key Energy, Emissions &amp; Grid Firming Metrics
+            <span class="sol-toggle-pill" data-sol-toggle-pill="solMetricsCard">▸ Expand</span>
+          </div>
+          <span class="badge badge-cyan" style="font-size: 0.72rem;">4 Live Indicators</span>
+        </div>
+        <div class="sol-collapsible-body" id="solMetricsBody" style="display: none;">
       <div class="top-stats-strip" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 0;">
         <div class="stat-card">
           <div class="stat-header"><span>Clean Useful Energy Generated</span><span class="badge badge-cyan" id="solBadgeGoal" onclick="openWhy75kModal()" style="cursor: pointer;" title="Click to explain why the goal is 75,000 TWh">Goal: 75,000 TWh ⓘ</span></div>
@@ -4639,16 +4692,20 @@
           <div class="stat-sub" id="solStatFirmingSub">Storage Buffer: ~0.1 days of global load</div>
         </div>
       </div>
+        </div>
+      </div>
 
-      <!-- Separate Panel: 2026-2100 Warming Trajectory Under Clean Solutions -->
-      <div class="card" id="solTrajectoryCard" style="margin-bottom: 0;">
+      <!-- Separate Panel: 2026-2100 Warming Trajectory Under Clean Solutions (Collapsed by Default) -->
+      <div class="card sol-collapsible-card" id="solTrajectoryCard" style="margin-bottom: 0;">
 
-          <div class="card-title-row">
-            <div class="card-title" id="clean-solutions-warming-trajectory" style="display: flex; align-items: center; gap: 8px;">
+          <div class="card-title-row sol-collapsible-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleSolSectionCard('solTrajectoryCard', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSolSectionCard('solTrajectoryCard', undefined, event);}">
+            <div class="card-title" id="clean-solutions-warming-trajectory" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <span>📈</span> 2026–2100 Warming Trajectory Under Clean Solutions
+              <span class="sol-toggle-pill" data-sol-toggle-pill="solTrajectoryCard">▸ Expand</span>
             </div>
             <span class="badge badge-emerald" id="solChartBadgeWarming">2100: +2.68°C</span>
           </div>
+          <div class="sol-collapsible-body" id="solTrajectoryBody" style="display: none;">
           <div id="solChartScopeNote" style="display: none; margin: 6px 0 8px; padding: 6px 10px; border-radius: 6px; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.28); font-size: 0.74rem; color: #cbd5e1; line-height: 1.4; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
             <span id="solChartScopeNoteText"></span>
             <button type="button" id="btnSolEnableGlobalScope" style="background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 5px; padding: 3px 9px; font-size: 0.72rem; font-weight: 700; cursor: pointer; white-space: nowrap;">🌍 Include Rest of World</button>
@@ -4686,19 +4743,21 @@
               <span>Tipping Points on BAU (hover/click)</span>
             </div>
           </div>
-
+          </div>
 
       </div>
 
-      <!-- Note & Diagram: The "Last TWh" Storage Economics Problem -->
-      <div class="card" id="solLastTwhCard" style="margin-bottom: 0; border-left: 3px solid #f59e0b;">
-        <div class="card-title-row">
+      <!-- Note & Diagram: The "Last TWh" Storage Economics Problem (Collapsed by Default) -->
+      <div class="card sol-collapsible-card" id="solLastTwhCard" style="margin-bottom: 0; border-left: 3px solid #f59e0b;">
+        <div class="card-title-row sol-collapsible-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleSolSectionCard('solLastTwhCard', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSolSectionCard('solLastTwhCard', undefined, event);}">
           <div id="last-twh" tabindex="0" class="card-title dunkel-hash-anchor" title="Hover or long-click for #last-twh direct link" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
             <span>🧪</span> The "Last TWh" Problem: Why Markets Won't Build Seasonal Hydrogen Storage
             <span class="dunkel-hash-label">#last-twh</span>
+            <span class="sol-toggle-pill" data-sol-toggle-pill="solLastTwhCard">▸ Expand</span>
           </div>
           <span class="badge badge-amber" style="font-size: 0.72rem;">Market Failure · Strategic Reserve</span>
         </div>
+        <div class="sol-collapsible-body" id="solLastTwhBody" style="display: none;">
         <div style="background: #070c16; border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 10px;">
           <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-bottom: 6px; font-size: 0.72rem; color: #cbd5e1;">
             <div style="display: flex; align-items: center; gap: 6px;">
@@ -4784,6 +4843,7 @@
           <a href="https://researchbriefings.files.parliament.uk/documents/POST-PN-0770/POST-PN-0770.pdf#:~:text=The%20government%20has%20committed%20%C2%A3500%20million%20towards,Humber%20Hydrogen%2Cp%2Cq%20is%20planning%20to%20submit%20a." target="_blank" rel="noopener" style="color: #38bdf8; text-decoration: underline;">UK Parliament POSTnote 770 (£500M &amp; Humber Hydrogen)</a>
           <a href="https://shepwedd.com/knowledge/green-hydrogen-if-you-build-it-will-the-customers-come/" target="_blank" rel="noopener" style="color: #38bdf8; text-decoration: underline;">Shepherd &amp; Wedderburn: Green Hydrogen Offtake Risk</a>
         </div>
+        </div>
       </div>
 
       <!-- Collapsible Panel: Storage Technology Physical Reality, Costs & Global Capacities (Hidden by Default) -->
@@ -4838,8 +4898,16 @@
           </div>
       </div>
 
-      <!-- Separate Panel: Live Grid Links & Academic References -->
-      <div class="card" id="solRefsCard" style="margin-bottom: 0;">
+      <!-- Separate Panel: Live Grid Links & Academic References (Collapsed by Default) -->
+      <div class="card sol-collapsible-card" id="solRefsCard" style="margin-bottom: 0;">
+        <div class="card-title-row sol-collapsible-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleSolSectionCard('solRefsCard', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSolSectionCard('solRefsCard', undefined, event);}">
+          <div class="card-title" id="energy-solutions-references" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span>📚</span> Live British Grid &amp; Authoritative References
+            <span class="sol-toggle-pill" data-sol-toggle-pill="solRefsCard">▸ Expand</span>
+          </div>
+          <span class="badge badge-cyan" style="font-size: 0.72rem;">6 Live Grid &amp; Research Sources</span>
+        </div>
+        <div class="sol-collapsible-body" id="solRefsBody" style="display: none;">
           <!-- LIVE BRITISH GRID MONITORING CALLOUT -->
           <div id="live-british-grid" style="margin-top: 14px; background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 8px; padding: 12px 16px; font-size: 0.82rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 8px; transition: box-shadow 0.3s ease;">
             <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
@@ -4973,6 +5041,7 @@
               </a>
             </div>
           </div>
+        </div>
       </div>
 
     </div>
@@ -5527,7 +5596,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.11.5</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.11.6</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -6064,7 +6133,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.11.5</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.11.6</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -15353,17 +15422,24 @@
             `<button type="button" id="btnSolCapProjMode" onclick="toggleSolCapProjMode()" style="font-size:0.72rem;font-family:ui-monospace,monospace;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;padding:3px 9px;border-radius:6px;font-weight:700;cursor:pointer;" title="Toggle between projecting the 2026 annual GW/yr addition rate (linear) vs compounding the 2026 %/yr growth rate (exponential)">${modeLabel}</button>`;
         }
 
-        let maxGw = 10;
-        series.forEach((s) => {
-          s.histPts.forEach((p) => { if (p.gw > maxGw) maxGw = p.gw; });
-          s.projPts.forEach((p) => { if (p.gw > maxGw) maxGw = p.gw; });
-          if (hasTransition && s.goalGw > maxGw) maxGw = s.goalGw;
+        const stackOrder = ["Nuclear", "Hydro", "Geo/Bio", "Wind", "Solar PV"];
+        const orderedSeries = series.slice().sort((a, b) => {
+          const ia = stackOrder.indexOf(a.label);
+          const ib = stackOrder.indexOf(b.label);
+          return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
         });
-        maxGw *= 1.12;
 
-        const padL = 48;
-        const padR = hasTransition ? 138 : 72;
-        const plotTop = hasTransition ? 36 : 22;
+        // Compute stacked cumulative polygons (bottom -> top)
+        const histTotals = histYears.map((_, i) => orderedSeries.reduce((sum, s) => sum + s.histPts[i].gw, 0));
+        const projTotals = projYears.map((_, i) => orderedSeries.reduce((sum, s) => sum + s.projPts[i].gw, 0));
+        const maxHistTot = Math.max(0, ...histTotals);
+        const maxProjTot = Math.max(0, ...projTotals);
+
+        let maxGw = Math.max(10, maxHistTot, maxProjTot, hasTransition ? totalGoalGw : 0) * 1.15;
+
+        const padL = 52;
+        const padR = hasTransition ? 162 : 76;
+        const plotTop = hasTransition ? 38 : 24;
         const plotBottom = h - 26;
         const plotW = Math.max(80, w - padL - padR);
         const plotH = Math.max(60, plotBottom - plotTop);
@@ -15371,10 +15447,11 @@
         const xForYr = (yr) => padL + ((yr - startYr) / (endYr - startYr)) * plotW;
         const yForGw = (gw) => plotBottom - (gw / maxGw) * plotH;
         const xNow = xForYr(nowYr);
+        const xEnd = xForYr(endYr);
 
-        // Shaded 2026-2050 projection region
-        ctx.fillStyle = "rgba(56, 189, 248, 0.045)";
-        ctx.fillRect(xNow, plotTop, padL + plotW - xNow, plotH);
+        // Shaded 2026-2050 projection region backdrop
+        ctx.fillStyle = "rgba(56, 189, 248, 0.04)";
+        ctx.fillRect(xNow, plotTop, xEnd - xNow, plotH);
 
         // Horizontal Y gridlines & labels
         const fmtGwTick = (v) => v >= 10000 ? `${(v / 1000).toFixed(0)}k` : (v >= 1000 ? `${(v / 1000).toFixed(1)}k` : `${Math.round(v)}`);
@@ -15383,11 +15460,11 @@
         for (let t = 0; t <= yTicks; t++) {
           const val = (maxGw / yTicks) * t;
           const gy = yForGw(val);
-          ctx.strokeStyle = t === 0 ? "rgba(255,255,255,0.18)" : "rgba(148,163,184,0.12)";
+          ctx.strokeStyle = t === 0 ? "rgba(255,255,255,0.2)" : "rgba(148,163,184,0.12)";
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(padL, gy);
-          ctx.lineTo(padL + plotW, gy);
+          ctx.lineTo(xEnd, gy);
           ctx.stroke();
 
           ctx.fillStyle = "#94a3b8";
@@ -15395,10 +15472,100 @@
           ctx.fillText(fmtGwTick(val) + " GW", padL - 6, gy + 3);
         }
 
+        // Stacked shaded area polygons: History (1996-2026, richer fill) + Projection (2026-2050, lighter shaded fill)
+        const histPrev = histYears.map(() => 0);
+        const projPrev = projYears.map(() => 0);
+        orderedSeries.forEach((s) => {
+          const histTop = histYears.map((_, i) => histPrev[i] + s.histPts[i].gw);
+          const projTop = projYears.map((_, i) => projPrev[i] + s.projPts[i].gw);
+
+          // 1) Historical shaded band (solid)
+          ctx.save();
+          ctx.beginPath();
+          histYears.forEach((yr, i) => {
+            const px = xForYr(yr), py = yForGw(histTop[i]);
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          for (let i = histYears.length - 1; i >= 0; i--) {
+            ctx.lineTo(xForYr(histYears[i]), yForGw(histPrev[i]));
+          }
+          ctx.closePath();
+          ctx.fillStyle = s.color + "66";
+          ctx.fill();
+
+          // Crisp top outline on historical band
+          ctx.strokeStyle = s.color;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          histYears.forEach((yr, i) => {
+            const px = xForYr(yr), py = yForGw(histTop[i]);
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          ctx.restore();
+
+          // 2) Projected shaded band (lighter translucent fill + dashed layer boundary)
+          ctx.save();
+          ctx.beginPath();
+          projYears.forEach((yr, i) => {
+            const px = xForYr(yr), py = yForGw(projTop[i]);
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          for (let i = projYears.length - 1; i >= 0; i--) {
+            ctx.lineTo(xForYr(projYears[i]), yForGw(projPrev[i]));
+          }
+          ctx.closePath();
+          ctx.fillStyle = s.color + "36";
+          ctx.fill();
+
+          ctx.setLineDash([4, 3]);
+          ctx.strokeStyle = s.color + "cc";
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          projYears.forEach((yr, i) => {
+            const px = xForYr(yr), py = yForGw(projTop[i]);
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          ctx.restore();
+
+          for (let i = 0; i < histYears.length; i++) histPrev[i] = histTop[i];
+          for (let i = 0; i < projYears.length; i++) projPrev[i] = projTop[i];
+        });
+
+        // Bold Total Fleet Capacity outline across top of stack
+        ctx.save();
+        ctx.strokeStyle = "#f8fafc";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        histYears.forEach((yr, i) => {
+          const px = xForYr(yr), py = yForGw(histTotals[i]);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+
+        ctx.strokeStyle = "#7dd3fc";
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        projYears.forEach((yr, i) => {
+          const px = xForYr(yr), py = yForGw(projTotals[i]);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+        ctx.restore();
+
         // Vertical Now (2026) divider
         ctx.save();
         ctx.setLineDash([4, 4]);
-        ctx.strokeStyle = "rgba(226, 232, 240, 0.45)";
+        ctx.strokeStyle = "rgba(226, 232, 240, 0.5)";
         ctx.lineWidth = 1.4;
         ctx.beginPath();
         ctx.moveTo(xNow, plotTop);
@@ -15411,70 +15578,89 @@
         ctx.textAlign = "center";
         ctx.fillText("Now (2026)", xNow, plotTop - 6);
 
-        // Draw each generator: solid 1996-2026, dashed 2026-2050
-        series.forEach((s) => {
-          // Solid historical line
-          ctx.save();
-          ctx.setLineDash([]);
-          ctx.strokeStyle = s.color;
-          ctx.lineWidth = 2.2;
+        // Total endpoint dots at 2026 & 2050
+        [
+          { x: xNow, y: yForGw(totalNowGw), c: "#f8fafc" },
+          { x: xEnd, y: yForGw(total2050Gw), c: "#7dd3fc" }
+        ].forEach((pt) => {
           ctx.beginPath();
-          s.histPts.forEach((p, idx) => {
-            const px = xForYr(p.yr);
-            const py = yForGw(p.gw);
-            if (idx === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-          });
-          ctx.stroke();
+          ctx.arc(pt.x, pt.y, 3.8, 0, Math.PI * 2);
+          ctx.fillStyle = pt.c;
+          ctx.fill();
+        });
 
-          // Dashed 2026-2050 projection line
+        // Horizontal 2050 Goal line, Gap indicator (to the left of 2050), and Stacked 2050 Goal Bar on right edge
+        if (hasTransition) {
+          const yGoalTop = yForGw(totalGoalGw);
+          const yProjTop = yForGw(total2050Gw);
+          const goalsMissed = total2050Gw < totalGoalGw * 0.98;
+          const pctOfGoal = totalGoalGw > 0 ? Math.round((total2050Gw / totalGoalGw) * 100) : 100;
+
+          // Dashed emerald horizontal target line across 2026-2050 projection region
+          ctx.save();
           ctx.setLineDash([6, 4]);
-          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = "#34d399";
+          ctx.lineWidth = 1.8;
           ctx.beginPath();
-          s.projPts.forEach((p, idx) => {
-            const px = xForYr(p.yr);
-            const py = yForGw(p.gw);
-            if (idx === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-          });
+          ctx.moveTo(xNow, yGoalTop);
+          ctx.lineTo(xEnd + 8, yGoalTop);
           ctx.stroke();
           ctx.restore();
 
-          // 2026 & 2050 dots
-          [s.nowGw, s.endGw].forEach((val, i) => {
-            const px = i === 0 ? xNow : xForYr(endYr);
-            const py = yForGw(val);
-            ctx.beginPath();
-            ctx.arc(px, py, i === 0 ? 3 : 3.6, 0, Math.PI * 2);
-            ctx.fillStyle = s.color;
-            ctx.fill();
-          });
+          // Left-aligned Total Goal label above the dashed emerald line
+          ctx.save();
+          const goalLineTxt = `◎ 2050 Goal: ${Math.round(totalGoalGw).toLocaleString()} GW`;
+          ctx.font = "bold 9.5px ui-monospace, monospace";
+          const glW = ctx.measureText(goalLineTxt).width + 10;
+          const glX = Math.max(xNow + 6, xEnd - glW - 6);
+          const glY = Math.max(plotTop + 11, yGoalTop - 6);
+          ctx.fillStyle = "rgba(7, 12, 22, 0.85)";
+          ctx.fillRect(glX - 4, glY - 10, glW, 13);
+          ctx.fillStyle = "#34d399";
+          ctx.textAlign = "left";
+          ctx.fillText(goalLineTxt, glX, glY);
+          ctx.restore();
 
-          // Selected solution 2050 goal bullseye marker on the right edge
-          if (hasTransition) {
-            const gx = xForYr(endYr);
-            const gy = yForGw(s.goalGw);
+          // Shortfall arrow & left-side badge between projected 2050 total and 2050 goal
+          if (goalsMissed && (yProjTop - yGoalTop) > 16) {
+            const ax = xEnd - 10;
             ctx.save();
+            ctx.strokeStyle = "#fbbf24";
+            ctx.lineWidth = 1.6;
+            ctx.setLineDash([3, 2]);
             ctx.beginPath();
-            ctx.arc(gx, gy, 6, 0, Math.PI * 2);
-            ctx.fillStyle = "#070c16";
-            ctx.fill();
-            ctx.lineWidth = 1.8;
-            ctx.strokeStyle = s.color;
+            ctx.moveTo(ax, yGoalTop + 3);
+            ctx.lineTo(ax, yProjTop - 3);
             ctx.stroke();
-
+            ctx.setLineDash([]);
+            ctx.fillStyle = "#fbbf24";
             ctx.beginPath();
-            ctx.arc(gx, gy, 2.4, 0, Math.PI * 2);
-            ctx.fillStyle = s.color;
+            ctx.moveTo(ax, yGoalTop + 2); ctx.lineTo(ax - 3.5, yGoalTop + 8); ctx.lineTo(ax + 3.5, yGoalTop + 8); ctx.closePath(); ctx.fill();
+            ctx.beginPath();
+            ctx.moveTo(ax, yProjTop - 2); ctx.lineTo(ax - 3.5, yProjTop - 8); ctx.lineTo(ax + 3.5, yProjTop - 8); ctx.closePath(); ctx.fill();
+
+            const gapGw = Math.round(totalGoalGw - total2050Gw);
+            const gapTxt = `Gap: −${gapGw.toLocaleString()} GW (${pctOfGoal}% of goal)`;
+            ctx.font = "bold 9px ui-monospace, monospace";
+            const gwW = ctx.measureText(gapTxt).width + 10;
+            const gyMid = (yGoalTop + yProjTop) / 2;
+            const gxBox = Math.max(xNow + 4, ax - gwW - 8);
+            ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+            ctx.strokeStyle = "rgba(251, 191, 36, 0.55)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(gxBox, gyMid - 8, gwW, 16, 4);
+            else ctx.rect(gxBox, gyMid - 8, gwW, 16);
             ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = "#fde68a";
+            ctx.textAlign = "left";
+            ctx.fillText(gapTxt, gxBox + 5, gyMid + 3);
             ctx.restore();
           }
-        });
 
-        // Heading directly above the right-edge 2050 Goals column
-        if (hasTransition) {
-          const goalsMissed = total2050Gw < totalGoalGw * 0.98;
-          const hx = padL + plotW + 4;
+          // Heading directly above the right-edge Stacked 2050 Goals Bar
+          const hx = xEnd + 8;
           ctx.save();
           ctx.textAlign = "left";
           ctx.font = "bold 9.5px ui-monospace, monospace";
@@ -15490,69 +15676,74 @@
           ctx.lineTo(w - 4, 29);
           ctx.stroke();
           ctx.restore();
-        }
 
-        // Right-side 2050 labels (projected + selected solution goal) with vertical collision avoidance
-        const endLabels = [];
-        series.forEach((s) => {
-          endLabels.push({
-            color: s.color,
-            isGoal: false,
-            text: `${Math.round(s.endGw).toLocaleString()} GW`,
-            y: yForGw(s.endGw)
-          });
-          if (hasTransition) {
-            endLabels.push({
-              color: s.color,
-              isGoal: true,
-              text: `◎ ${Math.round(s.goalGw).toLocaleString()} GW`,
-              y: yForGw(s.goalGw)
-            });
-          }
-        });
-        endLabels.sort((a, b) => a.y - b.y);
-        const minGap = hasTransition ? 13 : 12;
-        for (let i = 1; i < endLabels.length; i++) {
-          if (endLabels[i].y - endLabels[i - 1].y < minGap) {
-            endLabels[i].y = endLabels[i - 1].y + minGap;
-          }
-        }
-        if (endLabels.length > 0 && endLabels[endLabels.length - 1].y > plotBottom - 4) {
-          endLabels[endLabels.length - 1].y = plotBottom - 4;
-          for (let i = endLabels.length - 2; i >= 0; i--) {
-            if (endLabels[i + 1].y - endLabels[i].y < minGap) {
-              endLabels[i].y = endLabels[i + 1].y - minGap;
-            }
-          }
-        }
-        ctx.font = "bold 9.5px ui-monospace, monospace";
-        ctx.textAlign = "left";
-        endLabels.forEach((el) => {
-          const ly = Math.min(plotBottom - 2, Math.max(plotTop + 8, el.y + 3));
-          const lx = padL + plotW + 6;
-          if (el.isGoal) {
-            const tw = ctx.measureText(el.text).width;
-            const px = lx - 3;
-            const py = ly - 9;
-            const pw = tw + 6;
-            const ph = 12;
+          // Right-edge Stacked 2050 Goal Bar (same stack order & scale as the chart!)
+          const barX = xEnd + 10;
+          const barW = 20;
+          let cumGoal = 0;
+          const goalSegLabels = [];
+          orderedSeries.forEach((s) => {
+            if (s.goalGw <= 0) return;
+            const yBot = yForGw(cumGoal);
+            const yTop = yForGw(cumGoal + s.goalGw);
+            const segH = Math.max(1, yBot - yTop);
             ctx.save();
-            ctx.fillStyle = el.color + "28";
-            ctx.strokeStyle = el.color + "88";
+            ctx.fillStyle = s.color + "b8";
+            ctx.strokeStyle = "#070c16";
             ctx.lineWidth = 1;
-            ctx.beginPath();
-            if (ctx.roundRect) {
-              ctx.roundRect(px, py, pw, ph, 3);
-            } else {
-              ctx.rect(px, py, pw, ph);
-            }
-            ctx.fill();
-            ctx.stroke();
+            ctx.fillRect(barX, yTop, barW, segH);
+            ctx.strokeRect(barX, yTop, barW, segH);
             ctx.restore();
+            goalSegLabels.push({
+              color: s.color,
+              text: `${s.label.split(" ")[0]} ${Math.round(s.goalGw).toLocaleString()}`,
+              y: (yBot + yTop) / 2
+            });
+            cumGoal += s.goalGw;
+          });
+          // Outer emerald frame around stacked goal bar
+          ctx.save();
+          ctx.strokeStyle = "#34d399";
+          ctx.lineWidth = 1.4;
+          ctx.strokeRect(barX, yGoalTop, barW, Math.max(1, plotBottom - yGoalTop));
+          ctx.restore();
+
+          // Right-hand labels beside stacked goal bar (collision-avoided)
+          const rightLabels = [
+            { color: "#34d399", text: `Total ${Math.round(totalGoalGw).toLocaleString()} GW`, y: Math.max(plotTop + 7, yGoalTop - 2), bold: true },
+            ...goalSegLabels
+          ];
+          rightLabels.sort((a, b) => a.y - b.y);
+          const minGap = 12;
+          for (let i = 1; i < rightLabels.length; i++) {
+            if (rightLabels[i].y - rightLabels[i - 1].y < minGap) {
+              rightLabels[i].y = rightLabels[i - 1].y + minGap;
+            }
           }
-          ctx.fillStyle = el.color;
-          ctx.fillText(el.text, lx, ly);
-        });
+          if (rightLabels.length > 0 && rightLabels[rightLabels.length - 1].y > plotBottom - 3) {
+            rightLabels[rightLabels.length - 1].y = plotBottom - 3;
+            for (let i = rightLabels.length - 2; i >= 0; i--) {
+              if (rightLabels[i + 1].y - rightLabels[i].y < minGap) {
+                rightLabels[i].y = rightLabels[i + 1].y - minGap;
+              }
+            }
+          }
+          ctx.textAlign = "left";
+          rightLabels.forEach((rl) => {
+            const ly = Math.min(plotBottom - 2, Math.max(plotTop + 8, rl.y + 3));
+            ctx.font = rl.bold ? "bold 9.5px ui-monospace, monospace" : "bold 8.8px ui-monospace, monospace";
+            ctx.fillStyle = rl.color;
+            ctx.fillText(rl.text, barX + barW + 6, ly);
+          });
+        } else {
+          // Baseline view (no separate goal): label projected 2050 total cleanly on right
+          ctx.save();
+          ctx.font = "bold 9.5px ui-monospace, monospace";
+          ctx.fillStyle = "#7dd3fc";
+          ctx.textAlign = "left";
+          ctx.fillText(`${Math.round(total2050Gw).toLocaleString()} GW`, xEnd + 8, Math.max(plotTop + 10, yForGw(total2050Gw) + 3));
+          ctx.restore();
+        }
 
         // X-axis year ticks (1996, 2006, 2016, 2026, 2038, 2050)
         const xTicks = [1996, 2006, 2016, 2026, 2038, 2050];
@@ -15562,21 +15753,26 @@
         xTicks.forEach((yr) => {
           ctx.fillText(String(yr), xForYr(yr), plotBottom + 14);
         });
+        if (hasTransition) {
+          ctx.fillStyle = "#34d399";
+          ctx.font = "bold 9px ui-monospace, monospace";
+          ctx.fillText("Goal", xEnd + 20, plotBottom + 14);
+        }
 
-        // Upper-left compact legend box (generator + 2026 growth rate)
+        // Upper-left compact legend box (top-down matching stack order, with 2026 growth rate)
         ctx.font = "bold 9.5px system-ui, sans-serif";
-        const legRows = series.map((s) => {
+        const legRows = orderedSeries.slice().reverse().map((s) => {
           const rPct = (s.rate * 100);
           const rStr = `${rPct >= 0 ? "+" : ""}${Math.abs(rPct) < 2 ? rPct.toFixed(1) : Math.round(rPct)}%/yr`;
           return { color: s.color, txt: `${s.label} (${rStr})` };
         });
-        let maxLegW = ctx.measureText("Solid: 1996–2026 · Dashed: Proj.").width;
+        let maxLegW = ctx.measureText("■ Hist · ▤ Proj · ◎ Goal").width;
         legRows.forEach((r) => { maxLegW = Math.max(maxLegW, ctx.measureText(r.txt).width + 14); });
         const legW = maxLegW + 16;
         const legH = legRows.length * 14 + 22;
         const legX = padL + 8;
         const legY = plotTop + 4;
-        ctx.fillStyle = "rgba(7, 12, 22, 0.78)";
+        ctx.fillStyle = "rgba(7, 12, 22, 0.82)";
         ctx.fillRect(legX, legY, legW, legH);
         ctx.strokeStyle = "rgba(148, 163, 184, 0.24)";
         ctx.lineWidth = 1;
@@ -15592,7 +15788,7 @@
         });
         ctx.fillStyle = "#94a3b8";
         ctx.font = "9px system-ui, sans-serif";
-        ctx.fillText(hasTransition ? "━━ Hist · ╌╌ Proj · ◎ Goal" : "━━ 1996–2026 · ╌╌ 2026–2050", legX + 6, legY + legH - 6);
+        ctx.fillText(hasTransition ? "■ Hist · ▤ Proj · ◎ Goal" : "■ 1996–2026 · ▤ 2026–2050", legX + 6, legY + legH - 6);
 
         // Interactive hover slices every 2 years from 1996 to 2050
         solCapHistoryHitBoxes = [];
@@ -15602,30 +15798,29 @@
         for (let k = 0; k < sliceCount; k++) {
           const yr = startYr + k * stepYrs;
           const isProj = yr > nowYr;
-          const rowsHtml = series.slice().sort((a, b) => {
-            const va = isProj ? a.projPts[yr - nowYr].gw : a.histPts[yr - startYr].gw;
-            const vb = isProj ? b.projPts[yr - nowYr].gw : b.histPts[yr - startYr].gw;
-            return vb - va;
-          }).map((s) => {
+          const rowsHtml = orderedSeries.slice().reverse().map((s) => {
             const val = isProj ? s.projPts[yr - nowYr].gw : s.histPts[yr - startYr].gw;
             const goalPart = (hasTransition && yr >= nowYr) ? ` <span style="color:#94a3b8;">(Goal: ${Math.round(s.goalGw).toLocaleString()})</span>` : "";
             return `<span style="color:${s.color};">■</span> ${s.label}: <strong>${Math.round(val).toLocaleString()} GW</strong>${goalPart}`;
           }).join("<br>");
-          const totYr = series.reduce((sum, s) => sum + (isProj ? s.projPts[yr - nowYr].gw : s.histPts[yr - startYr].gw), 0);
+          const totYr = orderedSeries.reduce((sum, s) => sum + (isProj ? s.projPts[yr - nowYr].gw : s.histPts[yr - startYr].gw), 0);
+          const pctYrGoal = (hasTransition && totalGoalGw > 0) ? Math.round((totYr / totalGoalGw) * 100) : null;
           const tag = isProj ? `Projected (${solCapProjMode === "compound" ? "Compound" : "Linear"})` : (yr === nowYr ? "Now (2026)" : "Historical");
-          const goalStatusNote = (yr === endYr && hasTransition)
-            ? (total2050Gw < totalGoalGw * 0.98
-              ? `<br><span style="color:#fbbf24;font-size:0.68rem;">⚠ Short of ${Math.round(totalGoalGw).toLocaleString()} GW goal at 2026 rate</span>`
-              : `<br><span style="color:#6ee7b7;font-size:0.68rem;">✓ Meets ${Math.round(totalGoalGw).toLocaleString()} GW goal at 2026 rate</span>`)
+          const goalStatusNote = (yr >= nowYr && hasTransition)
+            ? (yr === endYr
+              ? (total2050Gw < totalGoalGw * 0.98
+                ? `<br><span style="color:#fbbf24;font-size:0.68rem;">⚠ ${pctYrGoal}% of ${Math.round(totalGoalGw).toLocaleString()} GW goal (−${Math.round(totalGoalGw - total2050Gw).toLocaleString()} GW gap)</span>`
+                : `<br><span style="color:#6ee7b7;font-size:0.68rem;">✓ Meets ${Math.round(totalGoalGw).toLocaleString()} GW goal (${pctYrGoal}%)</span>`)
+              : `<br><span style="color:#94a3b8;font-size:0.68rem;">Progress toward 2050 goal: ${pctYrGoal}% of ${Math.round(totalGoalGw).toLocaleString()} GW</span>`)
             : "";
           solCapHistoryHitBoxes.push({
-            html: `<strong style="color:#f8fafc;">${yr} · ${tag}</strong> <span style="color:#7dd3fc;">(${Math.round(totYr).toLocaleString()} GW)</span><br>${rowsHtml}${goalStatusNote}`,
+            html: `<strong style="color:#f8fafc;">${yr} · ${tag}</strong> <span style="color:#7dd3fc;">(${Math.round(totYr).toLocaleString()} GW total)</span><br>${rowsHtml}${goalStatusNote}`,
             x0: k === 0 ? 0 : padL + k * sliceW - sliceW * 0.5,
             x1: k === sliceCount - 1 ? w : padL + (k + 0.5) * sliceW,
             y0: 0,
             y1: h,
             cx: xForYr(yr),
-            maxLeft: padL + plotW - 10,
+            maxLeft: xEnd - 10,
             topY: plotTop + 12
           });
         }
@@ -15970,8 +16165,58 @@
           ? "🔋 Storage Technology Physical Reality &amp; Costs ▾"
           : "🔋 Storage Technology Physical Reality &amp; Costs ▸";
       }
+      function updateSolToggleAllBtn() {
+        const btn = document.getElementById("btnToggleAllSolCards");
+        if (!btn) return;
+        const bodies = document.querySelectorAll("#solutionsView .sol-collapsible-card > .sol-collapsible-body");
+        const allOpen = bodies.length > 0 && Array.from(bodies).every(b => b.style.display !== "none");
+        btn.textContent = allOpen ? "▾ Collapse All Sections" : "▸ Expand All Sections";
+      }
+      function toggleSolSectionCard(cardId, forceOpen, ev) {
+        if (ev && ev.target && ev.target.closest && ev.target.closest("a, button, .cs-heading-link, .dunkel-hash-label")) {
+          return;
+        }
+        const card = document.getElementById(cardId);
+        if (!card) return;
+        const body = card.querySelector(":scope > .sol-collapsible-body");
+        const header = card.querySelector(":scope > .sol-collapsible-header");
+        const pill = card.querySelector(`[data-sol-toggle-pill="${cardId}"]`);
+        if (!body) return;
+        const willOpen = (typeof forceOpen === "boolean") ? forceOpen : (body.style.display === "none");
+        body.style.display = willOpen ? "block" : "none";
+        if (header) header.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        if (pill) pill.textContent = willOpen ? "▾ Collapse" : "▸ Expand";
+        updateSolToggleAllBtn();
+        if (willOpen) {
+          requestAnimationFrame(() => {
+            if (typeof drawSolutionsMixBarChart === "function") drawSolutionsMixBarChart();
+            if (typeof drawSolutionsChart === "function") drawSolutionsChart();
+          });
+        }
+      }
+      function toggleAllSolSectionCards(forceOpen) {
+        const cards = document.querySelectorAll("#solutionsView .sol-collapsible-card");
+        const allCurrentlyOpen = Array.from(cards).every(c => {
+          const b = c.querySelector(":scope > .sol-collapsible-body");
+          return b && b.style.display !== "none";
+        });
+        const willOpen = (typeof forceOpen === "boolean") ? forceOpen : !allCurrentlyOpen;
+        cards.forEach(c => {
+          if (c.id) toggleSolSectionCard(c.id, willOpen);
+        });
+      }
+      function expandSolCardForElement(el) {
+        if (!el || !el.closest) return;
+        const card = el.closest(".sol-collapsible-card");
+        if (card && card.id) {
+          toggleSolSectionCard(card.id, true);
+        }
+      }
       window.toggleSolSlidersPanel = toggleSolSlidersPanel;
       window.toggleSolStorageTechPanel = toggleSolStorageTechPanel;
+      window.toggleSolSectionCard = toggleSolSectionCard;
+      window.toggleAllSolSectionCards = toggleAllSolSectionCards;
+      window.expandSolCardForElement = expandSolCardForElement;
 
       function drawSolutionsChart() {
         if (!solutionsChart || !solCtx) return;
@@ -22141,6 +22386,8 @@
             "clean-solutions-warming-trajectory": "solutions",
             "storage-technology-reality": "solutions",
             "live-british-grid": "solutions",
+            "clean-energy-key-metrics": "solutions",
+            "energy-solutions-references": "solutions",
             "solutions-2026-fleet": "solutions",
             "solutions-2026-fleet-uk": "solutions",
             "solutions-2026-fleet-row": "solutions",
@@ -22234,6 +22481,7 @@
               setTimeout(() => {
                 const el = document.getElementById("mackay-hot-air");
                 if (el) {
+                  if (typeof window.expandSolCardForElement === "function") window.expandSolCardForElement(el);
                   el.scrollIntoView({ behavior: "smooth", block: "center" });
                   el.style.boxShadow = "0 0 0 2px #fbbf24, 0 0 24px rgba(251, 191, 36, 0.35)";
                   setTimeout(() => { el.style.boxShadow = ""; }, 2600);
@@ -22243,6 +22491,7 @@
               setTimeout(() => {
                 const el = document.getElementById("project-drawdown");
                 if (el) {
+                  if (typeof window.expandSolCardForElement === "function") window.expandSolCardForElement(el);
                   el.scrollIntoView({ behavior: "smooth", block: "center" });
                   el.style.boxShadow = "0 0 0 2px #10b981, 0 0 24px rgba(16, 185, 129, 0.35)";
                   setTimeout(() => { el.style.boxShadow = ""; }, 2600);
@@ -22252,6 +22501,7 @@
               setTimeout(() => {
                 const el = document.getElementById("cbi-net-gains-2025");
                 if (el) {
+                  if (typeof window.expandSolCardForElement === "function") window.expandSolCardForElement(el);
                   el.scrollIntoView({ behavior: "smooth", block: "center" });
                   el.style.boxShadow = "0 0 0 2px #38bdf8, 0 0 24px rgba(56, 189, 248, 0.35)";
                   setTimeout(() => { el.style.boxShadow = ""; }, 2600);
@@ -22261,6 +22511,7 @@
               setTimeout(() => {
                 const el = document.getElementById("moray-climate-plan");
                 if (el) {
+                  if (typeof window.expandSolCardForElement === "function") window.expandSolCardForElement(el);
                   el.scrollIntoView({ behavior: "smooth", block: "center" });
                   el.style.boxShadow = "0 0 0 2px #34d399, 0 0 24px rgba(52, 211, 153, 0.35)";
                   setTimeout(() => { el.style.boxShadow = ""; }, 2600);
@@ -22270,6 +22521,7 @@
               setTimeout(() => {
                 const el = document.getElementById("en-roads");
                 if (el) {
+                  if (typeof window.expandSolCardForElement === "function") window.expandSolCardForElement(el);
                   el.scrollIntoView({ behavior: "smooth", block: "center" });
                   el.style.boxShadow = "0 0 0 2px #38bdf8, 0 0 24px rgba(56, 189, 248, 0.35)";
                   setTimeout(() => { el.style.boxShadow = ""; }, 2600);
@@ -22287,7 +22539,8 @@
               raw === "clean-energy-storage-mix" || raw === "generator-capacity-history" ||
               raw === "wholesale-retail-price-trajectory" || raw === "clean-solutions-warming-trajectory" ||
               raw === "storage-technology-reality" || raw === "live-british-grid" ||
-              raw === "last-twh" || raw === "lasttwh" || raw === "sollasttwhcard"
+              raw === "last-twh" || raw === "lasttwh" || raw === "sollasttwhcard" ||
+              raw === "clean-energy-key-metrics" || raw === "energy-solutions-references"
             )) {
               if (raw === "energy-solutions-sliders" && typeof window.toggleSolSlidersPanel === "function") {
                 window.toggleSolSlidersPanel(true);
@@ -22299,6 +22552,7 @@
                 const targetId = (raw === "lasttwh" || raw === "sollasttwhcard") ? "last-twh" : raw;
                 const el = document.getElementById(targetId);
                 if (el) {
+                  if (typeof window.expandSolCardForElement === "function") window.expandSolCardForElement(el);
                   el.scrollIntoView({ behavior: "smooth", block: "start" });
                   const flashEl = el.closest(".card") || el;
                   flashEl.style.boxShadow = "0 0 0 2px #38bdf8, 0 0 24px rgba(56, 189, 248, 0.35)";
@@ -22321,6 +22575,7 @@
               setTimeout(() => {
                 const el = document.getElementById("llewellyn-smith");
                 if (el) {
+                  if (typeof window.expandSolCardForElement === "function") window.expandSolCardForElement(el);
                   el.scrollIntoView({ behavior: "smooth", block: "center" });
                   el.style.boxShadow = "0 0 0 2px #38bdf8, 0 0 24px rgba(56, 189, 248, 0.35)";
                   setTimeout(() => { el.style.boxShadow = ""; }, 2600);
@@ -23252,6 +23507,6 @@
       }
     })();
   </script>
-  <script src="site-search.js?v=7.11.5" defer></script>
+  <script src="site-search.js?v=7.11.6" defer></script>
 </body>
 </html>
