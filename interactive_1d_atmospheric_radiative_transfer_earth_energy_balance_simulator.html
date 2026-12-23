@@ -493,24 +493,178 @@
       transform: translateY(-2px);
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 0 12px rgba(0, 229, 255, 0.15);
     }
+    .sources-sector-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: rgba(3, 7, 18, 0.48);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      display: none;
+    }
     .sources-sector-popover {
       position: fixed;
       z-index: 9999;
-      width: 540px;
-      max-width: calc(100vw - 32px);
-      max-height: 85vh;
-      overflow-y: auto;
-      background: rgba(11, 19, 35, 0.97);
+      width: 560px;
+      max-width: calc(100vw - 24px);
+      max-height: min(82vh, calc(100dvh - 36px));
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      background: rgba(11, 19, 35, 0.98);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(0, 229, 255, 0.4);
-      border-radius: 10px;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.75), 0 0 24px rgba(0, 229, 255, 0.18);
-      padding: 16px 18px;
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      border-radius: 12px;
+      box-shadow: 0 22px 56px rgba(0, 0, 0, 0.8), 0 0 24px rgba(0, 229, 255, 0.18);
+      padding: 0;
       pointer-events: auto;
-      transition: opacity 0.18s ease;
+      box-sizing: border-box;
+      transition: opacity 0.16s ease, box-shadow 0.16s ease;
+    }
+    .sources-sector-popover.pinned {
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 30px rgba(0, 229, 255, 0.24);
+    }
+    .ssp-header {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px 16px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(11, 19, 35, 0.99);
+    }
+    .ssp-tabs {
+      flex: 0 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 8px 16px;
+      overflow-x: auto;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(8, 14, 28, 0.9);
+      scrollbar-width: none;
+    }
+    .ssp-tabs::-webkit-scrollbar { display: none; }
+    .ssp-tab-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: #94a3b8;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .ssp-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+    }
+    .ssp-tab-btn.active {
+      color: #04101d;
+      font-weight: 800;
+      border-color: transparent;
+    }
+    .ssp-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+      padding: 12px 16px 16px;
       scrollbar-width: thin;
-      scrollbar-color: rgba(0, 229, 255, 0.4) transparent;
+      scrollbar-color: rgba(0, 229, 255, 0.45) rgba(255, 255, 255, 0.04);
+    }
+    .ssp-body::-webkit-scrollbar {
+      width: 7px;
+    }
+    .ssp-body::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 4px;
+    }
+    .ssp-body::-webkit-scrollbar-thumb {
+      background: rgba(0, 229, 255, 0.45);
+      border-radius: 4px;
+    }
+    .ssp-footer {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(8, 14, 28, 0.97);
+      font-size: 0.74rem;
+      color: #94a3b8;
+    }
+    .ssp-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e2e8f0;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .ssp-nav-btn:hover {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--cyan);
+      color: #ffffff;
+    }
+    .ssp-scroll-hint {
+      border: none;
+      background: none;
+      color: #38bdf8;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 3px 6px;
+      border-radius: 4px;
+    }
+    .ssp-scroll-hint:hover {
+      background: rgba(56, 189, 248, 0.12);
+    }
+    .ssp-close-btn {
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .ssp-close-btn:hover {
+      background: rgba(244, 63, 94, 0.25);
+      border-color: rgba(244, 63, 94, 0.6);
+      color: #ffffff;
+    }
+    .ssp-tag-link {
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .ssp-tag-link:hover {
+      background: rgba(255, 255, 255, 0.15) !important;
+      border-color: rgba(255, 255, 255, 0.45) !important;
     }
     .fossil-playbook-split {
       display: grid;
@@ -2515,7 +2669,6 @@
     .tipping-point-card,
     .measured-temp-popover,
     .safe-350-popover,
-    .sources-sector-popover,
     .sol-method-popover,
     .emitter-dropdown-menu,
     .pwa-anchor-popover,
@@ -3221,7 +3374,7 @@
           <div style="min-width: 0; flex: 1;">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.11.2</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.11.3</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.38; margin-top: 2px; overflow-wrap: anywhere;" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -3850,9 +4003,10 @@
           </div>
         </div>
 
-        <!-- Rich Hover Popover (fixed/floating) -->
-        <div id="sourcesSectorPopover" class="sources-sector-popover" style="display: none;" role="tooltip">
-          <!-- Populated dynamically on hover -->
+        <!-- Rich Sector Detail Popover (fixed/floating, scrollable & navigable) -->
+        <div id="sourcesSectorBackdrop" class="sources-sector-backdrop" style="display: none;"></div>
+        <div id="sourcesSectorPopover" class="sources-sector-popover" style="display: none;" role="dialog" aria-modal="false" aria-label="Sector Emissions Details">
+          <!-- Populated dynamically on click or hover -->
         </div>
 
         <div style="margin-top: 12px; font-size: 0.75rem; color: var(--text-muted); line-height: 1.4; border-top: 1px solid var(--border); padding-top: 8px;">
@@ -5373,7 +5527,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.11.2</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.11.3</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -5910,7 +6064,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.11.2</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.11.3</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -13877,12 +14031,39 @@
       // Active popover state and timeouts
       let sourcesPopoverHideTimeout = null;
       let sourcesActiveSectorId = null;
+      let sourcesPopoverPinned = false;
+      let sourcesCurrentSectorIdx = 0;
 
-      function hideSourcesPopover() {
+      function pinSourcesPopover() {
+        sourcesPopoverPinned = true;
+        if (sourcesPopoverHideTimeout) {
+          clearTimeout(sourcesPopoverHideTimeout);
+          sourcesPopoverHideTimeout = null;
+        }
         const popover = document.getElementById("sourcesSectorPopover");
+        const backdrop = document.getElementById("sourcesSectorBackdrop");
+        if (popover) {
+          popover.classList.add("pinned");
+          popover.setAttribute("aria-modal", "true");
+        }
+        if (backdrop) backdrop.style.display = "block";
+      }
+
+      function hideSourcesPopover(force) {
+        if (sourcesPopoverPinned && !force) return;
+        if (sourcesPopoverHideTimeout) {
+          clearTimeout(sourcesPopoverHideTimeout);
+          sourcesPopoverHideTimeout = null;
+        }
+        sourcesPopoverPinned = false;
+        const popover = document.getElementById("sourcesSectorPopover");
+        const backdrop = document.getElementById("sourcesSectorBackdrop");
         if (popover) {
           popover.style.display = "none";
+          popover.classList.remove("pinned");
+          popover.setAttribute("aria-modal", "false");
         }
+        if (backdrop) backdrop.style.display = "none";
         sourcesActiveSectorId = null;
         resetSourcesPieCenterText();
         document.querySelectorAll(".pie-slice.highlighted").forEach(el => el.classList.remove("highlighted"));
@@ -13903,17 +14084,71 @@
           centerSub.textContent = isCo2Only ? "CO₂ ONLY / YR" : "ALL GHGs / YR";
         }
         if (centerPrompt) {
-          centerPrompt.textContent = "Hover for detail";
+          centerPrompt.textContent = "Click for detail";
           centerPrompt.setAttribute("fill", "var(--cyan)");
         }
       }
 
-      function showSourcesPopover(sec, pctStr, valStr, anchorEl, mouseEvent) {
+      function openSourcesSectorByIndex(idx, options) {
+        const sectors = OWID_EMISSIONS.sectors;
+        if (!sectors || !sectors.length) return;
+        const safeIdx = ((idx % sectors.length) + sectors.length) % sectors.length;
+        const sec = sectors[safeIdx];
+        const isCo2Only = OWID_EMISSIONS.filterMode === "co2";
+        const totalBase = isCo2Only ? OWID_EMISSIONS.totalCo2Gt : OWID_EMISSIONS.totalGhgGt;
+        const val = isCo2Only ? sec.co2Gt : sec.ghgGt;
+        const pct = isCo2Only ? ((val / totalBase) * 100).toFixed(1) : sec.ghgPct.toFixed(1);
+        const anchorEl = document.querySelector(`.sources-legend-card[data-sector-id="${sec.id}"]`);
+        showSourcesPopover(sec, pct, val.toFixed ? val.toFixed(1) : String(val), anchorEl, null, options || { pin: true });
+      }
+
+      function copySourcesTagUrl(tag, linkEl) {
+        if (!tag) return;
+        const pubOrigin = (typeof window.csGetPublicOrigin === "function") ? window.csGetPublicOrigin() : "https://climatesim.org";
+        const pageBase = pubOrigin === "https://climatesim.org"
+          ? "https://climatesim.org/index.html"
+          : (pubOrigin + window.location.pathname);
+        const shareUrl = `${pageBase}#${tag}`;
+        const flashCopied = () => {
+          if (!linkEl) return;
+          const prevText = linkEl.dataset.origText || linkEl.textContent;
+          linkEl.dataset.origText = prevText;
+          linkEl.textContent = "✓ Copied";
+          setTimeout(() => { linkEl.textContent = prevText; }, 1400);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(flashCopied).catch(() => {
+            try {
+              const ta = document.createElement("textarea");
+              ta.value = shareUrl;
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand("copy");
+              document.body.removeChild(ta);
+              flashCopied();
+            } catch (_) {}
+          });
+        }
+      }
+
+      function showSourcesPopover(sec, pctStr, valStr, anchorEl, mouseEvent, options) {
+        const opts = options || {};
+        const pin = !!opts.pin;
+
+        // Don't let accidental hover over another slice/card replace a pinned panel
+        if (sourcesPopoverPinned && !pin && sourcesActiveSectorId && sourcesActiveSectorId !== sec.id) {
+          return;
+        }
+
         if (sourcesPopoverHideTimeout) {
           clearTimeout(sourcesPopoverHideTimeout);
           sourcesPopoverHideTimeout = null;
         }
         sourcesActiveSectorId = sec.id;
+        const sectorIdx = Math.max(0, OWID_EMISSIONS.sectors.findIndex(s => s.id === sec.id));
+        sourcesCurrentSectorIdx = sectorIdx;
 
         // Update SVG Center Readout
         const centerVal = document.getElementById("sourcesPieCenterVal");
@@ -13944,109 +14179,199 @@
         const popover = document.getElementById("sourcesSectorPopover");
         if (!popover) return;
 
+        const totalSectors = OWID_EMISSIONS.sectors.length;
+        const shortTabLabels = {
+          energy: "Energy",
+          afolu: "AFOLU",
+          industry: "Industry",
+          waste: "Waste"
+        };
+
         popover.style.borderColor = sec.color;
         popover.innerHTML = `
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.1);">
-            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <span style="font-size: 1.3rem;">${sec.icon}</span>
-              <strong style="color: ${sec.color}; font-size: 1.05rem;">${sec.name}</strong>
-              ${sec.tag ? `<a href="#${sec.tag}" style="font-family: ui-monospace, monospace; font-size: 0.7rem; color: ${sec.color}; text-decoration: none; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.06); padding: 1px 6px; border-radius: 4px;">#${sec.tag}</a>` : ""}
+          <div class="ssp-header">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0;">
+              <span style="font-size: 1.25rem;">${sec.icon}</span>
+              <strong style="color: ${sec.color}; font-size: 1.02rem; line-height: 1.25;">${sec.name}</strong>
+              ${sec.tag ? `<a href="#${sec.tag}" class="ssp-tag-link" data-copy-tag="${sec.tag}" title="Copy direct link to #${sec.tag}" style="font-family: ui-monospace, monospace; font-size: 0.7rem; color: ${sec.color}; text-decoration: none; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.06); padding: 1px 6px; border-radius: 4px;">#${sec.tag}</a>` : ""}
             </div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <span class="badge" style="background: ${sec.color}; color: #000; font-weight: 800; font-size: 0.8rem;">${pctStr}% · ${valStr} Gt</span>
-              <button type="button" class="popover-close-btn" style="background: none; border: none; color: #94a3b8; font-size: 1.3rem; cursor: pointer; padding: 0 4px; line-height: 1;" title="Close pop-up">&times;</button>
+            <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+              <span class="badge" style="background: ${sec.color}; color: #000; font-weight: 800; font-size: 0.78rem; white-space: nowrap;">${pctStr}% · ${valStr} Gt</span>
+              <button type="button" class="ssp-close-btn popover-close-btn" title="Close pop-up (Esc)" aria-label="Close pop-up">&times;</button>
             </div>
           </div>
-          <div style="font-size: 0.8rem; color: #cbd5e1; margin-bottom: 10px; line-height: 1.45;">
-            ${sec.desc}
-          </div>
-          <div style="font-size: 0.73rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;">
-            Subsector Breakdown (${sec.subsectors.length} Categories):
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px;">
-            ${sec.subsectors.map(sub => `
-              <div class="subsector-item" data-sector-tag="${sub.tag || ''}" style="padding: 6px 10px;">
-                <div>
-                  <strong style="color: #f1f5f9; font-size: 0.79rem;">${sub.name} (${sub.pct}%)</strong>
-                  ${sub.tag ? `<a href="#${sub.tag}" style="margin-left: 6px; font-family: ui-monospace, monospace; font-size: 0.68rem; color: ${sec.color}; text-decoration: none; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.05); padding: 1px 5px; border-radius: 4px;">#${sub.tag}</a>` : ""}
-                  <div style="font-size: 0.72rem; color: #94a3b8; margin-top: 2px;">${sub.detail}</div>
-                </div>
-                <div style="font-family: ui-monospace, monospace; color: ${sec.color}; font-weight: 700; font-size: 0.8rem; white-space: nowrap;">
-                  ${sub.gt} Gt
-                </div>
-              </div>
+          <div class="ssp-tabs" role="tablist" aria-label="Switch emission sector">
+            ${OWID_EMISSIONS.sectors.map((s, i) => `
+              <button type="button" class="ssp-tab-btn${s.id === sec.id ? " active" : ""}" data-tab-idx="${i}" role="tab" aria-selected="${s.id === sec.id ? "true" : "false"}" style="${s.id === sec.id ? `background: ${s.color};` : ""}">
+                <span>${s.icon}</span><span>${shortTabLabels[s.id] || s.name.split(" ")[0]}</span>
+              </button>
             `).join("")}
           </div>
-          <div style="background: rgba(0, 229, 255, 0.04); border-left: 3px solid ${sec.color}; padding: 8px 12px; border-radius: 4px; font-size: 0.78rem; line-height: 1.4; color: #cbd5e1; margin-bottom: 10px;">
-            <strong style="color: ${sec.color};">Clean Abatement Solutions:</strong> ${sec.cleanSolution}
-          </div>
-          ${sec.deepDives ? sec.deepDives.map(dd => `
-            <div data-sector-tag="${dd.tag || ''}" style="background: ${dd.bg || 'rgba(0, 229, 255, 0.05)'}; border: 1px solid ${dd.border || 'rgba(0, 229, 255, 0.25)'}; border-left: 3px solid ${dd.color || 'var(--cyan)'}; border-radius: 6px; padding: 10px 12px; font-size: 0.77rem; line-height: 1.45; color: #cbd5e1; margin-bottom: 8px;">
-              <div style="font-weight: 700; color: ${dd.color || 'var(--cyan)'}; margin-bottom: 5px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px;">
-                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-                  <span>${dd.icon}</span> <span>${dd.title}</span>
-                  ${dd.tag ? `<a href="#${dd.tag}" style="font-family: ui-monospace, monospace; font-size: 0.68rem; color: ${dd.color || 'var(--cyan)'}; text-decoration: none; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 4px;">#${dd.tag}</a>` : ""}
+          <div class="ssp-body" id="sourcesPopoverBody" tabindex="0">
+            <div style="font-size: 0.8rem; color: #cbd5e1; margin-bottom: 10px; line-height: 1.45;">
+              ${sec.desc}
+            </div>
+            <div style="font-size: 0.73rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;">
+              Subsector Breakdown (${sec.subsectors.length} Categories):
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px;">
+              ${sec.subsectors.map(sub => `
+                <div class="subsector-item" data-sector-tag="${sub.tag || ''}" style="padding: 6px 10px;">
+                  <div>
+                    <strong style="color: #f1f5f9; font-size: 0.79rem;">${sub.name} (${sub.pct}%)</strong>
+                    ${sub.tag ? `<a href="#${sub.tag}" class="ssp-tag-link" data-copy-tag="${sub.tag}" title="Copy direct link to #${sub.tag}" style="margin-left: 6px; font-family: ui-monospace, monospace; font-size: 0.68rem; color: ${sec.color}; text-decoration: none; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.05); padding: 1px 5px; border-radius: 4px;">#${sub.tag}</a>` : ""}
+                    <div style="font-size: 0.72rem; color: #94a3b8; margin-top: 2px;">${sub.detail}</div>
+                  </div>
+                  <div style="font-family: ui-monospace, monospace; color: ${sec.color}; font-weight: 700; font-size: 0.8rem; white-space: nowrap;">
+                    ${sub.gt} Gt
+                  </div>
                 </div>
-                ${dd.badge ? `<span class="badge" style="background: rgba(255,255,255,0.08); color: ${dd.color}; font-size: 0.7rem;">${dd.badge}</span>` : ""}
-              </div>
-              <div>${dd.content}</div>
+              `).join("")}
             </div>
-          `).join("") : ""}
-          ${sec.specialNote ? `
-            <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); border-left: 3px solid var(--emerald); border-radius: 6px; padding: 10px 12px; font-size: 0.77rem; line-height: 1.45; color: #cbd5e1; margin-bottom: 6px;">
-              <div style="font-weight: 700; color: var(--emerald); margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
-                <span>💡</span> <span>The 10:1 Trophic Calorie Inefficiency & Carbon Opportunity Cost</span>
-              </div>
-              ${sec.specialNote}
+            <div style="background: rgba(0, 229, 255, 0.04); border-left: 3px solid ${sec.color}; padding: 8px 12px; border-radius: 4px; font-size: 0.78rem; line-height: 1.4; color: #cbd5e1; margin-bottom: 10px;">
+              <strong style="color: ${sec.color};">Clean Abatement Solutions:</strong> ${sec.cleanSolution}
             </div>
-          ` : ""}
+            ${sec.deepDives ? sec.deepDives.map(dd => `
+              <div data-sector-tag="${dd.tag || ''}" style="background: ${dd.bg || 'rgba(0, 229, 255, 0.05)'}; border: 1px solid ${dd.border || 'rgba(0, 229, 255, 0.25)'}; border-left: 3px solid ${dd.color || 'var(--cyan)'}; border-radius: 6px; padding: 10px 12px; font-size: 0.77rem; line-height: 1.45; color: #cbd5e1; margin-bottom: 8px;">
+                <div style="font-weight: 700; color: ${dd.color || 'var(--cyan)'}; margin-bottom: 5px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px;">
+                  <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    <span>${dd.icon}</span> <span>${dd.title}</span>
+                    ${dd.tag ? `<a href="#${dd.tag}" class="ssp-tag-link" data-copy-tag="${dd.tag}" title="Copy direct link to #${dd.tag}" style="font-family: ui-monospace, monospace; font-size: 0.68rem; color: ${dd.color || 'var(--cyan)'}; text-decoration: none; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 4px;">#${dd.tag}</a>` : ""}
+                  </div>
+                  ${dd.badge ? `<span class="badge" style="background: rgba(255,255,255,0.08); color: ${dd.color}; font-size: 0.7rem;">${dd.badge}</span>` : ""}
+                </div>
+                <div>${dd.content}</div>
+              </div>
+            `).join("") : ""}
+            ${sec.specialNote ? `
+              <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); border-left: 3px solid var(--emerald); border-radius: 6px; padding: 10px 12px; font-size: 0.77rem; line-height: 1.45; color: #cbd5e1; margin-bottom: 6px;">
+                <div style="font-weight: 700; color: var(--emerald); margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
+                  <span>💡</span> <span>The 10:1 Trophic Calorie Inefficiency &amp; Carbon Opportunity Cost</span>
+                </div>
+                ${sec.specialNote}
+              </div>
+            ` : ""}
+          </div>
+          <div class="ssp-footer">
+            <button type="button" class="ssp-nav-btn" data-nav-dir="-1" title="Previous sector (Left arrow)">&larr; Prev</button>
+            <button type="button" class="ssp-scroll-hint" id="sspScrollHintBtn" title="Scroll down inside this panel">${sectorIdx + 1} / ${totalSectors}</button>
+            <button type="button" class="ssp-nav-btn" data-nav-dir="1" title="Next sector (Right arrow)">Next &rarr;</button>
+          </div>
         `;
 
         const closeBtn = popover.querySelector(".popover-close-btn");
         if (closeBtn) {
           closeBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            hideSourcesPopover();
+            hideSourcesPopover(true);
           });
         }
 
-        popover.style.display = "block";
+        popover.querySelectorAll(".ssp-tab-btn").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const targetIdx = parseInt(btn.getAttribute("data-tab-idx"), 10);
+            if (!Number.isNaN(targetIdx)) {
+              openSourcesSectorByIndex(targetIdx, { pin: true });
+            }
+          });
+        });
 
-        // Positioning logic
-        const popW = Math.min(540, window.innerWidth - 32);
-        const popH = popover.offsetHeight || 420;
+        popover.querySelectorAll(".ssp-nav-btn").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const dir = parseInt(btn.getAttribute("data-nav-dir"), 10) || 1;
+            openSourcesSectorByIndex(sourcesCurrentSectorIdx + dir, { pin: true });
+          });
+        });
+
+        popover.querySelectorAll(".ssp-tag-link").forEach(link => {
+          link.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            pinSourcesPopover();
+            copySourcesTagUrl(link.getAttribute("data-copy-tag"), link);
+          });
+        });
+
+        const bodyEl = popover.querySelector("#sourcesPopoverBody");
+        const scrollHintBtn = popover.querySelector("#sspScrollHintBtn");
+        const updateScrollHint = () => {
+          if (!bodyEl || !scrollHintBtn) return;
+          const remaining = bodyEl.scrollHeight - bodyEl.clientHeight - bodyEl.scrollTop;
+          if (bodyEl.scrollHeight - bodyEl.clientHeight <= 10) {
+            scrollHintBtn.textContent = `${sectorIdx + 1} / ${totalSectors} · Esc to close`;
+            scrollHintBtn.style.color = "#94a3b8";
+          } else if (remaining > 18) {
+            scrollHintBtn.textContent = `↓ Scroll for more (${sectorIdx + 1}/${totalSectors})`;
+            scrollHintBtn.style.color = "#38bdf8";
+          } else {
+            scrollHintBtn.textContent = `↑ Back to top (${sectorIdx + 1}/${totalSectors})`;
+            scrollHintBtn.style.color = "#6ee7b7";
+          }
+        };
+        if (bodyEl) {
+          bodyEl.scrollTop = 0;
+          bodyEl.addEventListener("scroll", () => {
+            if (!sourcesPopoverPinned && bodyEl.scrollTop > 4) {
+              pinSourcesPopover();
+            }
+            updateScrollHint();
+          }, { passive: true });
+          bodyEl.addEventListener("wheel", () => {
+            if (!sourcesPopoverPinned) pinSourcesPopover();
+          }, { passive: true });
+        }
+        if (scrollHintBtn && bodyEl) {
+          scrollHintBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            pinSourcesPopover();
+            const remaining = bodyEl.scrollHeight - bodyEl.clientHeight - bodyEl.scrollTop;
+            if (remaining > 18) {
+              bodyEl.scrollBy({ top: Math.max(180, Math.round(bodyEl.clientHeight * 0.65)), behavior: "smooth" });
+            } else {
+              bodyEl.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          });
+        }
+
+        if (pin) {
+          pinSourcesPopover();
+        }
+
+        popover.style.display = "flex";
+
+        // Stable positioning (never chases cursor on mousemove)
+        const popW = Math.min(560, window.innerWidth - 24);
+        const popH = Math.min(popover.offsetHeight || 480, window.innerHeight - 36);
 
         let left, top;
-        if (mouseEvent && mouseEvent.clientX) {
-          left = mouseEvent.clientX + 16;
-          top = mouseEvent.clientY - 40;
-        } else if (anchorEl) {
-          const rect = anchorEl.getBoundingClientRect();
-          left = rect.right + 12;
-          top = rect.top;
-        } else {
+        if (sourcesPopoverPinned || window.innerWidth < 960 || !anchorEl) {
+          // Center cleanly in viewport for pinned/tablet/mobile inspection
           left = (window.innerWidth - popW) / 2;
-          top = 100;
-        }
-
-        // Viewport clamping
-        if (left + popW > window.innerWidth - 16) {
-          if (mouseEvent && mouseEvent.clientX) {
-            left = mouseEvent.clientX - popW - 16;
-          } else if (anchorEl) {
-            const rect = anchorEl.getBoundingClientRect();
-            left = rect.left - popW - 12;
+          top = Math.max(18, (window.innerHeight - popH) / 2);
+        } else {
+          // Hover preview on wide desktop: anchor stably beside the card/chart
+          const rect = anchorEl.getBoundingClientRect();
+          if (rect.right + 14 + popW <= window.innerWidth - 12) {
+            left = rect.right + 14;
+          } else if (rect.left - 14 - popW >= 12) {
+            left = rect.left - 14 - popW;
+          } else {
+            left = (window.innerWidth - popW) / 2;
           }
+          top = Math.max(18, Math.min(rect.top, window.innerHeight - popH - 18));
         }
-        if (left < 16) left = 16;
 
-        if (top + popH > window.innerHeight - 16) {
-          top = window.innerHeight - popH - 16;
-        }
-        if (top < 16) top = 16;
+        if (left + popW > window.innerWidth - 12) left = window.innerWidth - popW - 12;
+        if (left < 12) left = 12;
+        if (top + popH > window.innerHeight - 18) top = window.innerHeight - popH - 18;
+        if (top < 18) top = 18;
 
         popover.style.left = `${Math.round(left)}px`;
         popover.style.top = `${Math.round(top)}px`;
+
+        requestAnimationFrame(updateScrollHint);
       }
 
       window.openSectorTagPopup = function openSectorTagPopup(rawTag) {
@@ -14088,7 +14413,7 @@
         const pctStr = ((val / total) * 100).toFixed(1);
         const valStr = val.toFixed(1);
         const anchorEl = document.querySelector(`.sources-legend-card[data-sector-id="${matchedSec.id}"]`);
-        showSourcesPopover(matchedSec, pctStr, valStr, anchorEl);
+        showSourcesPopover(matchedSec, pctStr, valStr, anchorEl, null, { pin: true });
 
         const pop = document.getElementById("sourcesSectorPopover");
         if (pop && matchedTag) {
@@ -14103,36 +14428,12 @@
         return true;
       };
 
-      function positionSourcesPopover(mouseEvent) {
-        const popover = document.getElementById("sourcesSectorPopover");
-        if (!popover || popover.style.display === "none") return;
-        if (!mouseEvent || !mouseEvent.clientX) return;
-
-        const popW = Math.min(540, window.innerWidth - 32);
-        const popH = popover.offsetHeight || 420;
-
-        let left = mouseEvent.clientX + 16;
-        let top = mouseEvent.clientY - 40;
-
-        if (left + popW > window.innerWidth - 16) {
-          left = mouseEvent.clientX - popW - 16;
-        }
-        if (left < 16) left = 16;
-
-        if (top + popH > window.innerHeight - 16) {
-          top = window.innerHeight - popH - 16;
-        }
-        if (top < 16) top = 16;
-
-        popover.style.left = `${Math.round(left)}px`;
-        popover.style.top = `${Math.round(top)}px`;
-      }
-
       function scheduleSourcesHidePopover() {
+        if (sourcesPopoverPinned) return;
         if (sourcesPopoverHideTimeout) clearTimeout(sourcesPopoverHideTimeout);
         sourcesPopoverHideTimeout = setTimeout(() => {
-          hideSourcesPopover();
-        }, 220);
+          hideSourcesPopover(false);
+        }, 360);
       }
 
       function updateSourcesView() {
@@ -14142,8 +14443,9 @@
           badgeFilter.textContent = isCo2Only ? "CO₂ Only (40.9 Gt)" : "All GHGs (54.6 Gt CO₂e)";
         }
 
-        // Attach mouseenter/mouseleave to popover element once
+        // Attach popover, backdrop, outside-click & keyboard listeners once
         const popover = document.getElementById("sourcesSectorPopover");
+        const backdrop = document.getElementById("sourcesSectorBackdrop");
         if (popover && !popover.dataset.popoverBound) {
           popover.dataset.popoverBound = "true";
           popover.addEventListener("mouseenter", () => {
@@ -14154,6 +14456,31 @@
           });
           popover.addEventListener("mouseleave", () => {
             scheduleSourcesHidePopover();
+          });
+          popover.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (!sourcesPopoverPinned) pinSourcesPopover();
+          });
+          if (backdrop) {
+            backdrop.addEventListener("click", () => hideSourcesPopover(true));
+          }
+          document.addEventListener("click", (e) => {
+            if (popover.style.display === "none") return;
+            if (popover.contains(e.target)) return;
+            if (e.target.closest && (e.target.closest(".pie-slice") || e.target.closest(".sources-legend-card"))) return;
+            hideSourcesPopover(true);
+          });
+          document.addEventListener("keydown", (e) => {
+            if (popover.style.display === "none") return;
+            if (e.key === "Escape") {
+              hideSourcesPopover(true);
+            } else if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              openSourcesSectorByIndex(sourcesCurrentSectorIdx - 1, { pin: true });
+            } else if (e.key === "ArrowRight") {
+              e.preventDefault();
+              openSourcesSectorByIndex(sourcesCurrentSectorIdx + 1, { pin: true });
+            }
           });
         }
 
@@ -14202,20 +14529,18 @@
             path.setAttribute("data-idx", idx);
 
             const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
-            title.textContent = `${sec.name}: ${pct}% (${val} Gt)`;
+            title.textContent = `${sec.name}: ${pct}% (${val} Gt) — click to inspect`;
             path.appendChild(title);
 
             path.addEventListener("mouseenter", (e) => {
-              showSourcesPopover(sec, pct, val, path, e);
-            });
-            path.addEventListener("mousemove", (e) => {
-              positionSourcesPopover(e);
+              if (!sourcesPopoverPinned) showSourcesPopover(sec, pct, val, path, e, { pin: false });
             });
             path.addEventListener("mouseleave", () => {
               scheduleSourcesHidePopover();
             });
             path.addEventListener("click", (e) => {
-              showSourcesPopover(sec, pct, val, path, e);
+              e.stopPropagation();
+              showSourcesPopover(sec, pct, val, path, e, { pin: true });
             });
 
             slicesGroup.appendChild(path);
@@ -14247,26 +14572,29 @@
                 ${sec.desc}
               </div>
               <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2px;">
-                <span style="font-size: 0.7rem; color: ${sec.color}; font-weight: 600;">Hover for subsectors &amp; deep dive ℹ️</span>
+                <span style="font-size: 0.7rem; color: ${sec.color}; font-weight: 600;">Click to open &amp; scroll subsectors ℹ️</span>
                 <span style="font-size: 0.7rem; color: var(--text-muted); font-family: ui-monospace, monospace;">${sec.subsectors.length} categories</span>
               </div>
             `;
 
             card.addEventListener("mouseenter", (e) => {
-              showSourcesPopover(sec, pct, val, card, e);
-            });
-            card.addEventListener("mousemove", (e) => {
-              positionSourcesPopover(e);
+              if (!sourcesPopoverPinned) showSourcesPopover(sec, pct, val, card, e, { pin: false });
             });
             card.addEventListener("mouseleave", () => {
               scheduleSourcesHidePopover();
             });
             card.addEventListener("click", (e) => {
-              showSourcesPopover(sec, pct, val, card, e);
+              e.stopPropagation();
+              showSourcesPopover(sec, pct, val, card, e, { pin: true });
             });
 
             legendContainer.appendChild(card);
           });
+        }
+
+        // If a pinned popover is open when switching All GHGs <-> CO2 Only, refresh its numbers in place
+        if (sourcesPopoverPinned && sourcesActiveSectorId) {
+          openSourcesSectorByIndex(sourcesCurrentSectorIdx, { pin: true });
         }
       }
 
@@ -22896,6 +23224,6 @@
       }
     })();
   </script>
-  <script src="site-search.js?v=7.11.2" defer></script>
+  <script src="site-search.js?v=7.11.3" defer></script>
 </body>
 </html>
