@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Climate News Archive: 23 December 2026 — ClimateSim</title>
+  <meta name="description" content="Archived ClimateSim News &amp; Briefings edition from 23 December 2026: Kilbirnie (North Ayrshire) subsidy-free community wind turbine, UN WMO strongest El Niño since 1950, Scotland chiffchaffs +1,400% winter warming shift, and Inside Climate News 2026 Year in Climate review." />
+  <link rel="icon" type="image/png" href="../icon-192.png" />
+  <style>
+    :root {
+      --bg: #030712;
+      --card-bg: rgba(15, 23, 42, 0.92);
+      --border: rgba(56, 189, 248, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, #0f172a 0%, #030712 65%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .header-bar {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.88));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .badge-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+    }
+    .nav-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .nav-btn:hover { background: rgba(56, 189, 248, 0.24); }
+    h1 { font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 800; }
+    h1 span { color: var(--cyan); }
+    .subtitle { font-size: 0.88rem; color: var(--text-muted); }
+    .news-feed { display: flex; flex-direction: column; gap: 18px; }
+    .news-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .news-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag-chip {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+    }
+    .tag-chip.scotland { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.38); color: #a7f3d0; }
+    .tag-chip.warning { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.4); color: #fde68a; }
+    .news-headline { font-size: 1.15rem; font-weight: 800; line-height: 1.35; }
+    .news-headline a { color: #f8fafc; text-decoration: none; }
+    .news-headline a:hover { color: var(--cyan); text-decoration: underline; }
+    .news-summary { font-size: 0.9rem; color: #cbd5e1; }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .stat-pill {
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-left: 3px solid var(--cyan);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+    .stat-pill-val { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 800; }
+    .stat-pill-lbl { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .news-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.2);
+    }
+    .btn-primary-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .btn-primary-link:hover { background: rgba(56, 189, 248, 0.25); }
+    .related-links a { font-size: 0.78rem; color: #7dd3fc; text-decoration: none; font-weight: 600; }
+    .related-links a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    footer a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-bar">
+      <div class="header-top">
+        <span class="badge-pill">📚 Archived Edition · 23 December 2026</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="../news.html" class="nav-btn">← Back to Latest Climate News</a>
+          <a href="../index.html" class="nav-btn">🔬 Warming Simulator</a>
+        </div>
+      </div>
+      <h1>Climate News Archive: <span>23 December 2026</span></h1>
+      <p class="subtitle">
+        Archived edition preserving 4 dispatches from 22–23 December 2026: Kilbirnie's subsidy-free community wind turbine, UN WMO's strongest El Niño since 1950, Scotland's +1,400% chiffchaff surge amid warmer winters, and Inside Climate News' 2026 Year in Climate review.
+      </p>
+    </header>
+
+    <main class="news-feed">
+
+      <!-- ARCHIVED STORY 1: KILBIRNIE COMMUNITY WIND TURBINE -->
+      <article class="news-card" id="kilbirnie-community-wind-turbine-scotland-2026" style="border-top: 3px solid var(--emerald);">
+        <div class="news-meta">
+          <span>📅 23 December 2026 · The Guardian · Radio City Association (North Ayrshire)</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Kilbirnie, Scotland</span>
+            <span class="tag-chip">💨 2.5 MW Community Turbine</span>
+            <span class="tag-chip warning">⚡ Local Supply Rule Barrier</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/environment/2026/dec/23/wind-turbine-kilbirnie-scotland" target="_blank" rel="noopener noreferrer">
+            What happened when one of Scotland’s most deprived towns built a community-owned wind turbine? ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          After a decade of planning hurdles, rising post-Ukraine material costs, and a 12-month grid-connection delay, the <strong>Radio City Association</strong> in <strong>Kilbirnie, North Ayrshire</strong> has built Scotland’s first 100% community-owned, subsidy-free commercial wind turbine (<strong>2.5 MW, 110 m</strong>, generating enough clean power for <strong>2,000+ homes</strong>) on moorland above the town’s former steelworks. Forecast to generate <strong>~£15 million over 25 years</strong> for local regeneration, jobs, and fuel-poverty relief, the project also exposes a stark UK market barrier: because regulations prevent community generators from selling power directly to neighbouring homes, residents in a town where over one in four households face fuel poverty still see no direct cut to their electricity bills.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #10b981;">
+            <div class="stat-pill-val" style="color: #34d399;">£15m / 25 yrs</div>
+            <div class="stat-pill-lbl">Forecast local revenue from Scotland's 1st subsidy-free 2.5 MW community turbine</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #f59e0b;">
+            <div class="stat-pill-val" style="color: #fbbf24;">Direct-Sale Barrier</div>
+            <div class="stat-pill-lbl">UK grid rules block direct local discounts despite &gt;25% local fuel poverty</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/environment/2026/dec/23/wind-turbine-kilbirnie-scotland" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.14); color: #a7f3d0;">
+            💨 Read Feature (The Guardian) ↗
+          </a>
+          <div class="related-links">
+            <a href="../uk_electricity_costs.html">💷 UK Electricity Pricing &amp; Grid Rules →</a>
+            <span style="color: var(--text-muted); margin: 0 6px;">·</span>
+            <a href="../what_can_i_do.html">🌱 Community Energy &amp; Action →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 2: WMO EL NINO -->
+      <article class="news-card" id="wmo-strongest-el-nino-since-1950-january-2027" style="border-top: 3px solid var(--rose);">
+        <div class="news-meta">
+          <span>📅 22 December 2026 · The Guardian · UN World Meteorological Organization (WMO)</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">🌡️ Strongest Since 1950</span>
+            <span class="tag-chip">🌊 El Niño Peak Jan 2027</span>
+            <span class="tag-chip">⚠️ Extreme Weather Risk</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/environment/2026/dec/22/el-nino-to-peak-in-january-and-remain-very-strong-for-months-says-un-agency" target="_blank" rel="noopener noreferrer">
+            El Niño to peak in January and remain ‘very strong’ for months, says UN agency ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          The <strong>UN World Meteorological Organization (WMO)</strong> warns that the current <strong>El Niño</strong>—already the <strong>strongest since records began in 1950</strong>—will peak in <strong>January 2027</strong> and persist at "very strong" intensity across the next three months. Stacking on top of relentless fossil-fuel ocean and atmospheric warming, the event sharply raises global risks of severe storms, flooding, coral bleaching, and record-shattering global temperatures through 2027.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #f43f5e;">
+            <div class="stat-pill-val" style="color: #fda4af;">Strongest Since 1950</div>
+            <div class="stat-pill-lbl">UN WMO flags exceptionally strong Pacific ocean warming event</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #f59e0b;">
+            <div class="stat-pill-val" style="color: #fbbf24;">Peak Jan 2027</div>
+            <div class="stat-pill-lbl">Expected to remain 'very strong' for months, amplifying 2027 heat</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/environment/2026/dec/22/el-nino-to-peak-in-january-and-remain-very-strong-for-months-says-un-agency" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(244, 63, 94, 0.5); background: rgba(244, 63, 94, 0.14); color: #fecdd3;">
+            🌊 Read Report (The Guardian) ↗
+          </a>
+          <div class="related-links">
+            <a href="../index.html#WarmingChart">🔬 Warming Trajectory &amp; Tipping Points →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 3: SCOTLAND CHIFFCHAFFS -->
+      <article class="news-card" id="scotland-chiffchaffs-warmer-winters-1400-percent-2026" style="border-top: 3px solid var(--cyan);">
+        <div class="news-meta">
+          <span>📅 23 December 2026 · The Guardian · RSPB Scotland</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland Wildlife</span>
+            <span class="tag-chip">🐦 +1,400% in 30 Years</span>
+            <span class="tag-chip">🌡️ Warmer Winters</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/environment/2026/dec/23/chiffchaffs-scotland-warmer-winters-climate-crisis" target="_blank" rel="noopener noreferrer">
+            ‘Feisty little things’: chiffchaffs adapt to warmer winters – by moving to Scotland ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Migratory <strong>chiffchaff</strong> populations in Scotland have surged by <strong>more than 1,400% over the past 30 years</strong> as milder fossil-fuel-warmed winters allow the songbirds to overwinter and breed further north instead of flying to southern Europe or Africa. While the boom is reshaping Scotland’s spring chorus, <strong>RSPB</strong> experts caution it is a concerning symptom of rapid climate disruption that is simultaneously squeezing cold-adapted upland and northern species.
+        </p>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/environment/2026/dec/23/chiffchaffs-scotland-warmer-winters-climate-crisis" target="_blank" rel="noopener noreferrer" class="btn-primary-link">
+            🐦 Read Report (The Guardian) ↗
+          </a>
+          <div class="related-links">
+            <a href="../uk_climate_impacts_500_years.html">📊 UK &amp; Scotland Warming Trends →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 4: INSIDE CLIMATE NEWS 2026 REVIEW -->
+      <article class="news-card" id="inside-climate-news-2026-year-in-climate" style="border-top: 3px solid var(--amber);">
+        <div class="news-meta">
+          <span>📅 23 December 2026 · Inside Climate News</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">🌍 2026 Climate Review</span>
+            <span class="tag-chip">🏛️ UN Talks &amp; Policy</span>
+            <span class="tag-chip">🗳️ Voter Pushback</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://insideclimatenews.org/news/23122026/2026-year-in-climate/" target="_blank" rel="noopener noreferrer">
+            The Year in Climate: The Planet Kept Warming. The UN Stalled. Voters Revolted. ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          <strong>Inside Climate News</strong> reviews a pivotal 2026 in which global average temperatures crossed long-warned warming thresholds while UN diplomacy stalled at COP31 and US federal regulators rolled back clean-energy rules—yet escalating climate costs and energy-bill shocks sparked growing voter backlash and state- and local-level momentum for clean power.
+        </p>
+        <div class="news-actions">
+          <a href="https://insideclimatenews.org/news/23122026/2026-year-in-climate/" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.14); color: #fde68a;">
+            📰 Read 2026 Review (Inside Climate News) ↗
+          </a>
+          <div class="related-links">
+            <a href="../national_emergency_briefing.html">🚨 National Emergency Briefing →</a>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <footer>
+      Archived from <a href="../news.html">ClimateSim Climate News &amp; Briefings</a> · <a href="../index.html">climatesim.org</a>
+    </footer>
+  </div>
+  <script src="../site-search.js?v=7.11.8" defer></script>
+</body>
+</html>
