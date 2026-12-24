@@ -1110,7 +1110,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = ROOT_PREFIX + "site-search-index.js?v=7.11.9";
+    s.src = ROOT_PREFIX + "site-search-index.js?v=7.11.10";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {
@@ -1272,9 +1272,21 @@
     return pubOrigin + (IS_SUBDIR ? dir.replace(/(news_archive|share)\/$/i, "") : dir);
   }
 
-  function getPreviewUrlForHash(hashId) {
+  function getPreviewCardPathForHash(hashId) {
     const key = hashId.startsWith("#") ? hashId : ("#" + hashId);
-    const cardPath = CS_SHARE_CARD_MAP[key];
+    if (CS_SHARE_CARD_MAP[key]) return CS_SHARE_CARD_MAP[key];
+    const rawId = key.slice(1);
+    if (rawId) {
+      const el = document.getElementById(rawId);
+      if (el && el.classList && el.classList.contains("news-card")) {
+        return "share/news/" + rawId + ".html";
+      }
+    }
+    return null;
+  }
+
+  function getPreviewUrlForHash(hashId) {
+    const cardPath = getPreviewCardPathForHash(hashId);
     if (cardPath) return getPreviewBaseDir() + cardPath;
     return null;
   }
@@ -1303,7 +1315,9 @@
     const fileName = (window.location.pathname.split("/").pop() || "index.html");
     const ogTitle = document.querySelector('meta[property="og:title"]');
     const title = (ogTitle && ogTitle.getAttribute("content")) || document.title || "ClimateSim";
-    const url = (fileName === "index.html" || fileName === "") ? base : (base + fileName);
+    const subMatch = IS_SUBDIR ? window.location.pathname.match(/((?:news_archive|share)\/[^/]+)$/i) : null;
+    const relPage = subMatch ? subMatch[1] : fileName;
+    const url = (relPage === "index.html" || relPage === "") ? base : (base + relPage);
     return { title, url, mode: null, isSim: false };
   }
 
@@ -2028,11 +2042,12 @@
       // Inject visible clickable direct # link right beside every heading (unless already present)
       if (!el.querySelector(":scope > .cs-heading-hash-link, .dunkel-hash-label")) {
         const hashLink = document.createElement("a");
+        const cardPath = getPreviewCardPathForHash(anchorId);
         hashLink.className = "cs-heading-hash-link";
         hashLink.href = `#${anchorId}`;
         hashLink.textContent = "#";
-        hashLink.setAttribute("aria-label", `Copy direct link #${anchorId}`);
-        hashLink.title = `Direct link: #${anchorId} (click to copy)`;
+        hashLink.setAttribute("aria-label", cardPath ? `Copy preview link for this heading (${cardPath})` : `Copy direct link #${anchorId}`);
+        hashLink.title = cardPath ? `Preview link: ${cardPath} (click to copy)` : `Direct link: #${anchorId} (click to copy)`;
         hashLink.addEventListener("click", (e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -2164,9 +2179,9 @@
       if (!targetEl || !anchorId) return;
       clearTimeout(hideTimer);
       activeHeading = targetEl;
-      const previewUrl = getPreviewUrlForHash(anchorId);
-      popup.querySelector(".cs-anchor-hash").textContent = previewUrl ? ("🔗 " + CS_SHARE_CARD_MAP["#" + anchorId]) : (`#${anchorId}`);
-      popup.querySelector(".cs-anchor-copy").textContent = previewUrl ? "Copy preview URL" : "Copy link";
+      const cardPath = getPreviewCardPathForHash(anchorId);
+      popup.querySelector(".cs-anchor-hash").textContent = cardPath ? ("🔗 " + cardPath) : (`#${anchorId}`);
+      popup.querySelector(".cs-anchor-copy").textContent = cardPath ? "Copy preview URL" : "Copy link";
       positionPopup(targetEl);
       if (autoHideMs > 0) {
         hideTimer = setTimeout(() => {
