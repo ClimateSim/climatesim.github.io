@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Climate News Archive: 24 December 2026 — ClimateSim</title>
+  <meta name="description" content="Archived ClimateSim News &amp; Briefings edition from 24 December 2026: Denmark's -70% by 2030 green economy proof, IEA COP28 Tripling Renewables 2026 Update, UK Treasury £4bn water-firms warning, and deadly El Niño mudslides in Peru." />
+  <link rel="icon" type="image/png" href="../icon-192.png" />
+  <style>
+    :root {
+      --bg: #030712;
+      --card-bg: rgba(15, 23, 42, 0.92);
+      --border: rgba(56, 189, 248, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, #0f172a 0%, #030712 65%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .header-bar {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.88));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .badge-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+    }
+    .nav-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .nav-btn:hover { background: rgba(56, 189, 248, 0.24); }
+    h1 { font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 800; }
+    h1 span { color: var(--cyan); }
+    .subtitle { font-size: 0.88rem; color: var(--text-muted); }
+    .news-feed { display: flex; flex-direction: column; gap: 18px; }
+    .news-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .news-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag-chip {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+    }
+    .tag-chip.scotland { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.38); color: #a7f3d0; }
+    .tag-chip.warning { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.4); color: #fde68a; }
+    .news-headline { font-size: 1.15rem; font-weight: 800; line-height: 1.35; }
+    .news-headline a { color: #f8fafc; text-decoration: none; }
+    .news-headline a:hover { color: var(--cyan); text-decoration: underline; }
+    .news-summary { font-size: 0.9rem; color: #cbd5e1; }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .stat-pill {
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-left: 3px solid var(--cyan);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+    .stat-pill-val { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 800; }
+    .stat-pill-lbl { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .news-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.2);
+    }
+    .btn-primary-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .btn-primary-link:hover { background: rgba(56, 189, 248, 0.25); }
+    .related-links a { font-size: 0.78rem; color: #7dd3fc; text-decoration: none; font-weight: 600; }
+    .related-links a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    footer a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-bar">
+      <div class="header-top">
+        <span class="badge-pill">📚 Archived Edition · 24 December 2026</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="../news.html" class="nav-btn">← Back to Latest Climate News</a>
+          <a href="../index.html" class="nav-btn">🔬 Warming Simulator</a>
+        </div>
+      </div>
+      <h1>Climate News Archive: <span>24 December 2026</span></h1>
+      <p class="subtitle">
+        Archived edition preserving 4 dispatches from 24 December 2026: Denmark's −70% by 2030 green economy performance, IEA's COP28 Tripling Renewables 2026 Update (~9,700 GW by 2030), UK Treasury £4bn water-firms warning, and deadly El Niño mudslides in Peru.
+      </p>
+    </header>
+
+    <main class="news-feed">
+
+      <!-- ARCHIVED STORY 1: DENMARK GREEN TARGETS -->
+      <article class="news-card" id="denmark-aggressive-green-targets-economy-2026" style="border-top: 3px solid var(--emerald);">
+        <div class="news-meta">
+          <span>📅 24 December 2026 · The Guardian · Denmark Growth &amp; Tax Ministry</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">🇩🇰 70% Cut by 2030</span>
+            <span class="tag-chip">📈 Above-EU Growth</span>
+            <span class="tag-chip">🏛️ Carbon Tax + Subsidies</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/world/2026/dec/24/denmark-aggressive-green-targets-economy-minister-lars-aagaard" target="_blank" rel="noopener noreferrer">
+            Denmark’s ‘aggressive’ green targets not holding back economy, says minister ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Denmark’s minister for tax and growth (and former climate minister) <strong>Lars Aagaard</strong> says fears that world-leading climate targets would cause economic ruin have been "proven wrong." Despite pairing one of the world’s highest industrial carbon taxes with targeted transition subsidies—keeping Denmark on track to slash emissions <strong>70% below 1990 levels by 2030</strong> (and <strong>82% by 2035</strong>)—the country is posting near-record employment, low public debt, and economic growth well above the European average.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #10b981;">
+            <div class="stat-pill-val" style="color: #34d399;">−70% by 2030</div>
+            <div class="stat-pill-lbl">Denmark on track for world-leading 2030 target (−82% planned by 2035)</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #38bdf8;">
+            <div class="stat-pill-val" style="color: #38bdf8;">Near-Record Jobs</div>
+            <div class="stat-pill-lbl">Above-EU growth &amp; low public debt refute "economic mayhem" warnings</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/world/2026/dec/24/denmark-aggressive-green-targets-economy-minister-lars-aagaard" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.14); color: #a7f3d0;">
+            📰 Read Interview (The Guardian) ↗
+          </a>
+          <div class="related-links">
+            <a href="../index.html#EnergySolutions">⚡ Clean Energy Solutions →</a>
+            <span style="color: var(--text-muted); margin: 0 6px;">·</span>
+            <a href="../doughnut_economics.html">🍩 Doughnut Economics →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 2: IEA TRIPLING RENEWABLES -->
+      <article class="news-card" id="iea-cop28-tripling-renewable-capacity-2026-update" style="border-top: 3px solid var(--cyan);">
+        <div class="news-meta">
+          <span>📅 December 2026 · International Energy Agency (IEA) · 191-Country Stocktake</span>
+          <div class="news-tags">
+            <span class="tag-chip">☀️ ~9,700 GW by 2030</span>
+            <span class="tag-chip warning">🎯 11,000 GW Goal ~2032</span>
+            <span class="tag-chip">⚡ Grids &amp; Permitting Key</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.iea.org/reports/cop28-tripling-renewable-capacity-pledge-2026-update" target="_blank" rel="noopener noreferrer">
+            IEA COP28 Tripling Renewables 2026 Update: Real-world buildout outpaces national targets but still trails 11,000 GW 2030 goal ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          The <strong>International Energy Agency (IEA)</strong> stocktake of 191 countries shows real-world clean-power deployment is beating official plans—forecast to reach <strong>nearly 9,700 GW by 2030</strong> (~17% higher than combined national targets of ~8,300 GW). Even so, current build rates would reach the COP28 <strong>11,000 GW</strong> tripling milestone around <strong>2032</strong> (two years late), unless governments rapidly clear grid-connection, permitting, and financing bottlenecks that could unlock <strong>10,400+ GW by 2030</strong>.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #38bdf8;">
+            <div class="stat-pill-val" style="color: #38bdf8;">~9,700 GW (2030)</div>
+            <div class="stat-pill-lbl">IEA forecast beats 8,300 GW national plans by 17%, led by solar &amp; emerging markets</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #f59e0b;">
+            <div class="stat-pill-val" style="color: #fbbf24;">11,000 GW Target</div>
+            <div class="stat-pill-lbl">Grid &amp; permitting fixes needed to close the 2-year gap to COP28 pledge</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.iea.org/reports/cop28-tripling-renewable-capacity-pledge-2026-update" target="_blank" rel="noopener noreferrer" class="btn-primary-link">
+            📊 Read IEA 2026 Update ↗
+          </a>
+          <div class="related-links">
+            <a href="../index.html#generator-capacity-history">📈 Stacked Generator Capacity vs. 2050 Goal →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 3: UK WATER REGULATION -->
+      <article class="news-card" id="uk-water-firms-tough-rules-treasury-warning-2026" style="border-top: 3px solid var(--amber);">
+        <div class="news-meta">
+          <span>📅 22–24 December 2026 · The Guardian · UK Treasury &amp; Water Sector</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">🇬🇧 UK Water Infrastructure</span>
+            <span class="tag-chip warning">💷 £4bn Balance-Sheet Warning</span>
+            <span class="tag-chip">💧 Climate &amp; Sewage Resilience</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/business/2026/dec/22/tough-new-rules-for-water-firms-could-blow-4bn-hole-in-public-finances-no-10-told" target="_blank" rel="noopener noreferrer">
+            Tough new rules for England &amp; Wales water firms could add £4bn to public balance sheet, Treasury warns No 10 ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          UK Treasury officials have warned Downing Street that tougher state oversight and environmental enforcement on England and Wales’s heavily indebted water companies could trigger statistical reclassification onto the public balance sheet, adding up to <strong>£4 billion</strong> to public liabilities—highlighting the fiscal clash between privatised water debt and the massive investment needed for sewage cleanup, drought reservoirs, and climate flood resilience (contrasting with publicly owned Scottish Water).
+        </p>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/business/2026/dec/22/tough-new-rules-for-water-firms-could-blow-4bn-hole-in-public-finances-no-10-told" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.14); color: #fde68a;">
+            💧 Read Exclusive (The Guardian) ↗
+          </a>
+          <div class="related-links">
+            <a href="../uk_climate_impacts_500_years.html">📊 UK Floods, Droughts &amp; Reservoir Risks →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 4: PERU EL NINO MUDSLIDES -->
+      <article class="news-card" id="peru-el-nino-mudslides-extreme-rainfall-2026" style="border-top: 3px solid var(--rose);">
+        <div class="news-meta">
+          <span>📅 23–24 December 2026 · BBC News · Extreme Weather &amp; El Niño</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">🌧️ 2nd Fatal Mudslide in a Week</span>
+            <span class="tag-chip">🌊 Record El Niño Rainfall</span>
+            <span class="tag-chip">⚠️ Climate Disaster Toll</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.bbc.co.uk/news/articles/c8755641ylxeo" target="_blank" rel="noopener noreferrer">
+            Dozens killed in second deadly mudslide in Peru in a week amid strongest-ever El Niño rainfall ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          A massive mud-and-rock avalanche triggered by torrential rain in Peru’s southeastern Puno region buried inter-city buses along the Interoceanic Highway, killing <strong>more than 50 people</strong> with dozens missing—Peru’s second fatal mudslide in under a week after a Huancavelica landslide claimed at least 25 lives. Forecasters link the intense deluge to the <strong>strongest El Niño since 1950</strong> compounding warmer, moisture-laden ocean air, while Australia simultaneously swung from emergency bushfire heatwaves to damaging Sydney thunderstorms.
+        </p>
+        <div class="news-actions">
+          <a href="https://www.bbc.co.uk/news/articles/c8755641ylxeo" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(244, 63, 94, 0.5); background: rgba(244, 63, 94, 0.14); color: #fecdd3;">
+            🌧️ Read Report (BBC News) ↗
+          </a>
+          <div class="related-links">
+            <a href="https://www.theguardian.com/australia-news/2026/dec/23/australia-heatwave-cool-change-christmas-day-weather" target="_blank" rel="noopener noreferrer">🔥 Australia Heatwave-to-Storms (Guardian) ↗</a>
+            <span style="color: var(--text-muted); margin: 0 6px;">·</span>
+            <a href="../index.html#WarmingChart">🔬 Warming &amp; Extremes →</a>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <footer>
+      Archived from <a href="../news.html">ClimateSim Climate News &amp; Briefings</a> · <a href="../index.html">climatesim.org</a>
+    </footer>
+  </div>
+  <script src="../site-search.js?v=7.11.11" defer></script>
+</body>
+</html>
