@@ -437,7 +437,7 @@
     /* REGIONAL MAP, INSPECTOR & TABLE */
     .regional-renewables-strip {
       display: grid;
-      grid-template-columns: minmax(155px, 195px) minmax(0, 1fr) minmax(160px, 195px);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
       align-items: stretch;
       margin-bottom: 12px;
@@ -453,6 +453,29 @@
       justify-content: center;
       gap: 4px;
     }
+    .ren-fossil-box {
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(244, 63, 94, 0.38);
+      border-left: 3px solid #f43f5e;
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+    .ren-fossil-tag {
+      font-size: 0.58rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.32);
+      border-radius: 4px;
+      padding: 1px 5px;
+      width: fit-content;
+    }
     .demand-hdr-pill {
       font-size: 0.74rem;
       font-family: var(--font-mono);
@@ -464,7 +487,19 @@
       border-radius: 999px;
       white-space: nowrap;
     }
+    .fossil-hdr-pill {
+      font-size: 0.74rem;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      color: #ffe4e6;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.42);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
     .ren-group-box {
+      grid-column: 1 / -1;
       background: rgba(16, 185, 129, 0.06);
       border: 1px solid rgba(16, 185, 129, 0.34);
       border-radius: 10px;
@@ -528,7 +563,7 @@
       padding: 1px 5px;
       width: fit-content;
     }
-    @media (max-width: 920px) {
+    @media (max-width: 760px) {
       .regional-renewables-strip {
         grid-template-columns: 1fr;
       }
@@ -1065,7 +1100,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">⚡ UK Power Market &amp; Grid Physics</span>
-          <span class="version-tag">v7.11.13</span>
+          <span class="version-tag">v7.11.14</span>
         </div>
         <nav class="nav-links-row" aria-label="Site navigation">
           <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
@@ -1453,6 +1488,7 @@
         <div class="card-title"><span>🗺️</span> Live Great Britain Regional Mix Map (14 DNO Regions · North → South)</div>
         <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
           <span class="demand-hdr-pill" id="regHeaderDemandBadge" title="Current Great Britain total electricity demand">⚡ GB Demand: -- GW</span>
+          <span class="fossil-hdr-pill" id="regHeaderFossilBadge" title="Current Great Britain fossil fuel electricity generation (Gas CCGT/OCGT + Coal/Oil)">🔥 Fossil: -- GW</span>
           <span class="collapse-hide-when-closed" style="font-size: 0.76rem; color: var(--text-muted);" id="regionalTimestamp">
             <a href="https://www.neso.energy/data-portal/regional-carbon-intensity-forecast" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">Source: NESO Carbon Intensity API ↗</a>
           </span>
@@ -1461,13 +1497,25 @@
       </div>
 
       <div class="collapsible-card-body">
-      <!-- Live GB Clean Energy Sources Outturn Strip (NESO Regional/National + Elexon BMRS) -->
-      <div class="regional-renewables-strip" id="regionalRenewablesStrip" aria-label="Live Great Britain total demand, renewables breakdown, and nuclear generation">
+      <!-- Live GB Demand, Fossil Fuel, Nuclear & Clean Energy Outturn Strip (NESO + Elexon BMRS) -->
+      <div class="regional-renewables-strip" id="regionalRenewablesStrip" aria-label="Live Great Britain total demand, fossil fuel generation, nuclear generation, and renewables breakdown">
         <div class="ren-demand-box" role="region" aria-label="Total Great Britain electricity demand">
           <span class="ren-source-label" style="color: #7dd3fc;">⚡ GB Demand</span>
           <span class="ren-nonren-tag" id="renStripDemandTag">Live Metered Load</span>
-          <span class="ren-source-val" style="color: #ffffff; font-size: 1.16rem;" id="renStripDemand">-- GW</span>
-          <span class="ren-source-sub" id="renStripDemandSub">Clean covers --% (-- GW)</span>
+          <span class="ren-source-val" style="color: #ffffff; font-size: 1.12rem;" id="renStripDemand">-- GW</span>
+          <span class="ren-source-sub" id="renStripDemandSub">Clean: --% · Fossil: --%</span>
+        </div>
+        <div class="ren-fossil-box" role="region" aria-label="Great Britain fossil fuel generation (gas CCGT/OCGT, coal and oil)">
+          <span class="ren-source-label" style="color: #fda4af;">🔥 Fossil Fuels (Gas)</span>
+          <span class="ren-fossil-tag" id="renStripFossilTag">CCGT/OCGT Gas · 0 Coal</span>
+          <span class="ren-source-val" style="color: #fb7185; font-size: 1.04rem;" id="renStripFossil">-- GW</span>
+          <span class="ren-source-sub" id="renStripFossilSub">Elexon BMRS · Last UK coal closed Sept 2024</span>
+        </div>
+        <div class="ren-nuclear-box" role="region" aria-label="Nuclear generation (low-carbon, non-renewable)">
+          <span class="ren-source-label" style="color: #bae6fd;">⚛️ Nuclear</span>
+          <span class="ren-nonren-tag">Zero-Carbon · Non-Renewable</span>
+          <span class="ren-source-val" style="color: #7dd3fc; font-size: 1.04rem;" id="renStripNuclear">-- GW</span>
+          <span class="ren-source-sub" id="renStripNuclearSub">4 active coastal stations</span>
         </div>
         <div class="ren-group-box" role="region" aria-label="Total Renewables and constituent renewable sources">
           <div class="ren-group-header">
@@ -1499,12 +1547,6 @@
               <span class="ren-source-sub" id="renStripHydroSub">Run-of-river + pumped</span>
             </div>
           </div>
-        </div>
-        <div class="ren-nuclear-box" role="region" aria-label="Nuclear generation (low-carbon, non-renewable)">
-          <span class="ren-source-label" style="color: #bae6fd;">⚛️ Nuclear</span>
-          <span class="ren-nonren-tag">Zero-Carbon · Non-Renewable</span>
-          <span class="ren-source-val" style="color: #7dd3fc; font-size: 1.04rem;" id="renStripNuclear">-- GW</span>
-          <span class="ren-source-sub" id="renStripNuclearSub">4 active coastal stations</span>
         </div>
       </div>
 
@@ -1774,12 +1816,30 @@
                 <circle cx="328" cy="332" r="10" fill="#06332e" stroke="#14b8a6" stroke-width="1.7" />
                 <text x="328" y="335.5" fill="#5eead4" font-size="9.5" text-anchor="middle">🌿</text>
               </g>
+
+              <!-- 10. Major Fossil Fuel (Gas CCGT) Generation Clusters -->
+              <g class="gb-source-hub" data-hub-id="gas-peterhead" tabindex="0" role="button" aria-label="Peterhead Gas CCGT Power Station, North East Scotland">
+                <circle cx="272" cy="108" r="10" fill="#3b0d1b" stroke="#f43f5e" stroke-width="1.7" />
+                <text x="272" y="111.5" fill="#fda4af" font-size="9.5" text-anchor="middle">🔥</text>
+              </g>
+              <g class="gb-source-hub" data-hub-id="gas-humber" tabindex="0" role="button" aria-label="Humber and Trent Valley Gas CCGT Cluster (Keadby, Staythorpe, West Burton)">
+                <circle cx="342" cy="360" r="10.5" fill="#3b0d1b" stroke="#f43f5e" stroke-width="1.8" />
+                <text x="342" y="363.5" fill="#fda4af" font-size="9.5" text-anchor="middle">🔥</text>
+              </g>
+              <g class="gb-source-hub" data-hub-id="gas-wales" tabindex="0" role="button" aria-label="Pembroke and South Wales Gas CCGT Cluster">
+                <circle cx="158" cy="428" r="10.5" fill="#3b0d1b" stroke="#f43f5e" stroke-width="1.8" />
+                <text x="158" y="431.5" fill="#fda4af" font-size="9.5" text-anchor="middle">🔥</text>
+              </g>
+              <g class="gb-source-hub" data-hub-id="gas-thames" tabindex="0" role="button" aria-label="Thames Estuary, Medway and South Coast Gas CCGT Cluster (Grain, Damhead Creek, Didcot B)">
+                <circle cx="398" cy="456" r="10.5" fill="#3b0d1b" stroke="#f43f5e" stroke-width="1.8" />
+                <text x="398" y="459.5" fill="#fda4af" font-size="9.5" text-anchor="middle">🔥</text>
+              </g>
             </g>
           </svg>
 
           <div class="regional-legend" id="regionalMapLegend"></div>
           <div style="font-size: 0.69rem; color: #cbd5e1; text-align: center; line-height: 1.4;">
-            <strong>Hubs:</strong> 💨 Wind (on-land &amp; offshore) · ☀️ Solar Belts · ⚛️ Nuclear (<span style="color:#fde68a;">dashed = Hinkley C</span>) · 💧 Hydro · 🌿 Biomass
+            <strong>Hubs:</strong> 💨 Wind (on-land &amp; offshore) · ☀️ Solar Belts · ⚛️ Nuclear (<span style="color:#fde68a;">dashed = Hinkley C</span>) · 🔥 Gas CCGT · 💧 Hydro · 🌿 Biomass
           </div>
           <div style="font-size: 0.67rem; color: #94a3b8; text-align: center; line-height: 1.35;">
             Live regional mix: <a href="https://www.neso.energy/data-portal/regional-carbon-intensity-forecast" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">NESO Carbon Intensity API ↗</a> (incl. Sheffield PV_Live) · Metered GW: <a href="https://bmrs.elexon.co.uk/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">Elexon BMRS ↗</a>
@@ -1859,7 +1919,7 @@
         Live regional data via <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">NESO / National Energy System Operator Carbon Intensity API</a>. Bill structure calibrated to Ofgem Default Tariff Cap &amp; NESO constraint benchmarks.
       </div>
       <div>
-        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.11.13</strong></span>
+        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.11.14</strong></span>
       </div>
     </footer>
 
@@ -2810,6 +2870,42 @@
           kind: "biomass",
           regionIds: [5, 9],
           detail: "Drax (2.6 GW) and Lynemouth supply most of GB's metered biomass output — why Yorkshire and East Midlands often show high biomass % on the live NESO feed."
+        },
+        "gas-peterhead": {
+          name: "🔥 Peterhead Gas CCGT Power Station",
+          type: "Fossil Gas CCGT · Aberdeenshire, NE Scotland",
+          color: "#fb7185",
+          capGw: 1.2,
+          kind: "gas",
+          regionIds: [1, 2],
+          detail: "Scotland's sole major thermal gas station (~1.2 GW CCGT on the Buchan coast). Normally held at low output when wind is high, but dispatched for grid voltage stability or calm periods."
+        },
+        "gas-humber": {
+          name: "🔥 Humber & Trent Valley Gas CCGT Cluster",
+          type: "Fossil Gas CCGT · Yorkshire & East Midlands (~10.5 GW)",
+          color: "#fb7185",
+          capGw: 10.5,
+          kind: "gas",
+          regionIds: [5, 9],
+          detail: "Britain's largest fossil gas corridor — including Keadby 2 (0.9 GW), Staythorpe (1.7 GW), West Burton B (1.3 GW), Saltend (1.2 GW), Spalding, and South Humber Bank — sitting right at the southern end of the B6 grid bottleneck."
+        },
+        "gas-wales": {
+          name: "🔥 Pembroke & South Wales / NW Gas CCGT Cluster",
+          type: "Fossil Gas CCGT · Milford Haven LNG & Irish Sea (~7.5 GW)",
+          color: "#fb7185",
+          capGw: 7.5,
+          kind: "gas",
+          regionIds: [7, 6, 3],
+          detail: "Anchored by Pembroke Power Station (2.2 GW, Britain's largest single CCGT next to the South Hook & Dragon LNG terminals) plus Carrington, Connah's Quay & Rocksavage — why South Wales often shows GB's highest regional gas %."
+        },
+        "gas-thames": {
+          name: "🔥 Thames, Medway & South Coast Gas CCGT Cluster",
+          type: "Fossil Gas CCGT · London, SE & South England (~10.0 GW)",
+          color: "#fb7185",
+          capGw: 10.0,
+          kind: "gas",
+          regionIds: [14, 13, 12, 10],
+          detail: "Grain (1.5 GW), Damhead Creek, Didcot B (1.4 GW), Marchwood, Coryton & Little Barford — the southern gas fleet fired up to meet London & South East demand whenever Scottish wind is blocked at the B6 border (and setting GB's marginal wholesale price ~98% of the time)."
         }
       };
 
@@ -2820,6 +2916,19 @@
         if (hub.kind === "nuclear") {
           const fleetGw = r.nuclearGw !== undefined && r.nuclearGw !== null ? r.nuclearGw : (gbTot * 0.115);
           return Math.min(hub.capGw, fleetGw * (hub.capGw / 6.0));
+        }
+        if (hub.kind === "gas") {
+          if (state && state.h2Storage) return 0.0;
+          const gbGasGw = (state && state.gbGasGw !== undefined && state.gbGasGw !== null)
+            ? Number(state.gbGasGw)
+            : (gbTot * ((state && state.gbGas) || 0) / 100);
+          if (gbGasGw <= 0.02) return 0.0;
+          const baseCf = Math.max(0, Math.min(0.92, gbGasGw / 35.0));
+          const adjRegs = (latestRegionsList || []).filter(x => hub.regionIds.includes(x.regionid));
+          const adjGas = adjRegs.length ? adjRegs.reduce((a, b) => a + (b.gas || 0), 0) / adjRegs.length : ((state && state.gbGas) || 20);
+          const gbGasPct = Math.max(5, (state && state.gbGas) || 20);
+          const relFactor = Math.max(0.15, Math.min(1.65, adjGas / gbGasPct));
+          return Math.min(hub.capGw * 0.92, hub.capGw * baseCf * relFactor);
         }
         if (hub.kind === "solar") {
           const solGw = r.solarGw !== undefined && r.solarGw !== null ? r.solarGw : (gbTot * (r.solarPct || 0) / 100);
@@ -2861,6 +2970,8 @@
               hubEl.style.opacity = liveGw >= 0.08 ? "1" : "0.62";
             } else if (hub.kind === "wind") {
               hubEl.style.opacity = liveGw >= hub.capGw * 0.15 ? "1" : "0.65";
+            } else if (hub.kind === "gas") {
+              hubEl.style.opacity = liveGw >= 0.05 ? "1" : "0.42";
             }
           }
           const cableEl = document.querySelector(`#gbSourceCables [data-hub-cable="${hubId}"]`);
@@ -2945,21 +3056,39 @@
         // Installed GB capacities (DESNZ / DUKES / NESO 2025-26):
         // Wind 31.0 + Solar 18.0 + Biomass 4.0 + Hydro (NPSHYD + PS) 4.7 = 57.7 GW total renewables
         // Active GB Nuclear: 6.0 GW (4 stations), rising to 9.2 GW in Post-EGL1-4 (2031) with Hinkley Point C
+        // Active GB Fossil Gas (CCGT + OCGT): ~35.0 GW fleet (Coal: 0.0 GW since Ratcliffe-on-Soar closed Sept 2024)
         const capWind = 31.0;
         const capSolar = 18.0;
         const capBio = 4.0;
         const capHydro = 4.7;
         const capTotalRen = capWind + capSolar + capBio + capHydro; // 57.7 GW
         const capNuc = state.eglOpen ? 9.2 : 6.0;
+        const capFossil = 35.0;
+
+        const isH2 = !!state.h2Storage;
+        const coalOilGw = Number(state.gbCoalOilGw) || 0;
+        const gasGw = isH2 ? 0 : (state.gbGasGw !== undefined && state.gbGasGw !== null ? Number(state.gbGasGw) : (gbTot * (state.gbGas || 0) / 100));
+        const fossilGw = isH2 ? 0 : (gasGw + coalOilGw);
+        const fossilPct = isH2 ? 0 : (state.gbGas !== undefined && state.gbGas !== null ? Math.round(state.gbGas + (state.gbCoalPct || 0)) : (gbTot > 0 ? Math.round((fossilGw / gbTot) * 100) : 0));
 
         const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
         const setHtml = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
         const cleanGw = totalRenGw + nucGw;
         const cleanPct = gbTot > 0 ? Math.min(100, Math.round((cleanGw / gbTot) * 100)) : Math.round(totalRenPct + nucPct);
         setTxt("regHeaderDemandBadge", `⚡ GB Demand: ${gbTot.toFixed(1)} GW`);
+        setTxt("regHeaderFossilBadge", isH2 ? "🔥 Fossil: 0.0 GW (0%)" : `🔥 Fossil: ${fossilGw.toFixed(1)} GW (${fossilPct}%)`);
         setTxt("renStripDemand", `${gbTot.toFixed(1)} GW`);
         setTxt("renStripDemandTag", isLive ? "Live Metered Load" : state.label);
-        setTxt("renStripDemandSub", `Clean (Ren + Nuc): ${cleanGw.toFixed(1)} GW (~${cleanPct}%)`);
+        setTxt("renStripDemandSub", `Clean: ${cleanGw.toFixed(1)} GW (${cleanPct}%) · Fossil: ${fossilGw.toFixed(1)} GW (${fossilPct}%)`);
+        setHtml("renStripFossil", isH2
+          ? `0.0 <span class="ren-cap-denom">/ ${capFossil.toFixed(0)} GW</span> (0%)`
+          : `${fossilGw.toFixed(1)} <span class="ren-cap-denom">/ ${capFossil.toFixed(0)} GW</span> (${fossilPct}%)`);
+        setTxt("renStripFossilTag", isH2
+          ? "Replaced by H₂ Caverns"
+          : (coalOilGw >= 0.05 ? `Gas + ${coalOilGw.toFixed(1)} GW Oil · 0 Coal` : "CCGT/OCGT Gas · 0 Coal"));
+        setTxt("renStripFossilSub", isH2
+          ? `Displaced by ~${(state.h2DispatchGw || 4.8).toFixed(1)} GW clean H₂ turbines`
+          : (isLive ? "Elexon BMRS · Last UK coal closed Sept 2024" : `Simulated GB gas fleet · ${state.label}`));
         setHtml("renStripTotal", `${Math.round(totalRenPct)}% (${totalRenGw.toFixed(1)} <span class="ren-cap-denom">/ ${capTotalRen.toFixed(1)} GW</span>)`);
         setTxt("renStripTotalSub", isLive ? "Wind + Solar + Biomass + Hydro · Live GB" : `Wind + Solar + Biomass + Hydro · ${state.label}`);
         setHtml("renStripWind", `${windGw.toFixed(1)} <span class="ren-cap-denom">/ ${capWind.toFixed(0)} GW</span> (${Math.round(windPct)}%)`);
@@ -3207,6 +3336,7 @@
           let gbTotalGw = 36.0;
           let gbWindGw = null;
           let gbGasGw = null;
+          let gbCoalOilGw = 0;
           let gbBiomassGw = null;
           let gbHydroGw = null;
           let gbNuclearGw = null;
@@ -3219,6 +3349,7 @@
                 const totalMw = exJson.reduce((acc, row) => acc + Math.max(0, Number(row.currentUsage) || 0), 0);
                 const windMw = Math.max(0, byFuel(["WIND"]));
                 const gasMw = Math.max(0, byFuel(["CCGT", "OCGT"]));
+                const coalOilMw = Math.max(0, byFuel(["COAL", "OIL"]));
                 const bioMw = Math.max(0, byFuel(["BIOMASS"]));
                 const hydroMw = Math.max(0, byFuel(["NPSHYD", "PS"]));
                 const nucMw = Math.max(0, byFuel(["NUCLEAR"]));
@@ -3226,6 +3357,7 @@
                   gbTotalGw = totalMw / 1000;
                   gbWindGw = windMw / 1000;
                   gbGasGw = gasMw / 1000;
+                  gbCoalOilGw = coalOilMw / 1000;
                   gbBiomassGw = bioMw / 1000;
                   gbHydroGw = hydroMw / 1000;
                   gbNuclearGw = nucMw / 1000;
@@ -3302,6 +3434,8 @@
             southOther: Math.max(0, 100 - southGas - southWind),
             gbWind: nesoWindPct,
             gbGas: getPerc(gbMix, "gas"),
+            gbCoalPct: getPerc(gbMix, "coal"),
+            gbCoalOilGw,
             gbImports: getPerc(gbMix, "imports"),
             gbRenewables: {
               isLive: true,
@@ -3612,6 +3746,6 @@
       });
     }
   </script>
-  <script src="site-search.js?v=7.11.13" defer></script>
+  <script src="site-search.js?v=7.11.14" defer></script>
 </body>
 </html>
