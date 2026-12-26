@@ -437,10 +437,32 @@
     /* REGIONAL MAP, INSPECTOR & TABLE */
     .regional-renewables-strip {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(175px, 215px);
+      grid-template-columns: minmax(155px, 195px) minmax(0, 1fr) minmax(160px, 195px);
       gap: 10px;
       align-items: stretch;
       margin-bottom: 12px;
+    }
+    .ren-demand-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-left: 3px solid #38bdf8;
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+    .demand-hdr-pill {
+      font-size: 0.74rem;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      color: #e0f2fe;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
     .ren-group-box {
       background: rgba(16, 185, 129, 0.06);
@@ -506,7 +528,7 @@
       padding: 1px 5px;
       width: fit-content;
     }
-    @media (max-width: 780px) {
+    @media (max-width: 920px) {
       .regional-renewables-strip {
         grid-template-columns: 1fr;
       }
@@ -1043,7 +1065,7 @@
       <div class="header-top-row">
         <div class="badge-wrap">
           <span class="badge-pill">⚡ UK Power Market &amp; Grid Physics</span>
-          <span class="version-tag">v7.11.11</span>
+          <span class="version-tag">v7.11.12</span>
         </div>
         <nav class="nav-links-row" aria-label="Site navigation">
           <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
@@ -1069,6 +1091,7 @@
         <div class="card-header">
           <div class="card-title"><span>🔌</span> Live GB North–South Wind &amp; Gas Pipe</div>
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span class="demand-hdr-pill" id="pipeHeaderDemandBadge" title="Current Great Britain total electricity demand">⚡ Demand: -- GW</span>
             <span class="live-pill" id="liveStatusPill"><span class="live-dot"></span><span id="liveStatusText">Fetching NESO / Carbon Intensity…</span></span>
             <button type="button" class="scenario-btn" id="btnRefreshLive" title="Re-fetch live GB regional generation">↻ Refresh</button>
           </div>
@@ -1314,6 +1337,13 @@
         </div>
 
         <div class="live-metrics-row">
+          <div class="mini-stat" style="grid-column: 1 / -1; border-left: 3px solid #38bdf8; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 14px;">
+            <div>
+              <div class="mini-stat-label">⚡ GB Total Electricity Demand</div>
+              <div class="mini-stat-val" style="color: #ffffff; font-size: 1.24rem;" id="statGbDemand">-- GW</div>
+            </div>
+            <div class="mini-stat-sub" id="statGbDemandSub" style="font-family: var(--font-mono); color: #bae6fd; font-size: 0.75rem;">North (Scotland): ~-- GW · South (Eng &amp; Wales): ~-- GW</div>
+          </div>
           <div class="mini-stat">
             <div class="mini-stat-label">GB National Wind</div>
             <div class="mini-stat-val" style="color: var(--emerald-light);" id="statGbWind">--%</div>
@@ -1422,6 +1452,7 @@
       <div class="card-header" role="button" tabindex="0" aria-expanded="false">
         <div class="card-title"><span>🗺️</span> Live Great Britain Regional Mix Map (14 DNO Regions · North → South)</div>
         <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <span class="demand-hdr-pill" id="regHeaderDemandBadge" title="Current Great Britain total electricity demand">⚡ GB Demand: -- GW</span>
           <span class="collapse-hide-when-closed" style="font-size: 0.76rem; color: var(--text-muted);" id="regionalTimestamp">
             <a href="https://www.neso.energy/data-portal/regional-carbon-intensity-forecast" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">Source: NESO Carbon Intensity API ↗</a>
           </span>
@@ -1431,7 +1462,13 @@
 
       <div class="collapsible-card-body">
       <!-- Live GB Clean Energy Sources Outturn Strip (NESO Regional/National + Elexon BMRS) -->
-      <div class="regional-renewables-strip" id="regionalRenewablesStrip" aria-label="Live Great Britain total renewables breakdown and nuclear generation">
+      <div class="regional-renewables-strip" id="regionalRenewablesStrip" aria-label="Live Great Britain total demand, renewables breakdown, and nuclear generation">
+        <div class="ren-demand-box" role="region" aria-label="Total Great Britain electricity demand">
+          <span class="ren-source-label" style="color: #7dd3fc;">⚡ GB Demand</span>
+          <span class="ren-nonren-tag" id="renStripDemandTag">Live Metered Load</span>
+          <span class="ren-source-val" style="color: #ffffff; font-size: 1.16rem;" id="renStripDemand">-- GW</span>
+          <span class="ren-source-sub" id="renStripDemandSub">Clean covers --% (-- GW)</span>
+        </div>
         <div class="ren-group-box" role="region" aria-label="Total Renewables and constituent renewable sources">
           <div class="ren-group-header">
             <div class="ren-group-title-wrap">
@@ -1476,6 +1513,7 @@
         <div class="regional-map-panel">
           <div class="regional-map-controls" role="group" aria-label="Map colour metric">
             <button type="button" class="regional-metric-btn active" data-reg-metric="renewables">🌱 Renewables %</button>
+            <button type="button" class="regional-metric-btn" data-reg-metric="demand">⚡ Demand (GW)</button>
             <button type="button" class="regional-metric-btn" data-reg-metric="wind">💨 Wind %</button>
             <button type="button" class="regional-metric-btn" data-reg-metric="nuclear">⚛️ Nuclear %</button>
             <button type="button" class="regional-metric-btn" data-reg-metric="solar">☀️ Solar %</button>
@@ -1759,6 +1797,7 @@
               <div style="text-align: right;">
                 <div style="font-family: var(--font-mono); font-size: 1.12rem; font-weight: 900; color: var(--emerald-light);" id="regInspRenewables">🌱 --% Renewables</div>
                 <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: #cbd5e1;" id="regInspIntensity">-- g CO₂/kWh</div>
+                <div style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 800; color: #7dd3fc; margin-top: 2px;" id="regInspDemand">⚡ Est. Demand: -- GW</div>
               </div>
             </div>
             <div class="region-bar" id="regInspBar" style="height: 10px; margin: 8px 0 4px;"></div>
@@ -1820,7 +1859,7 @@
         Live regional data via <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">NESO / National Energy System Operator Carbon Intensity API</a>. Bill structure calibrated to Ofgem Default Tariff Cap &amp; NESO constraint benchmarks.
       </div>
       <div>
-        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.11.11</strong></span>
+        <span>ClimateSim · <strong style="color: var(--cyan); font-family: var(--font-mono);">v7.11.12</strong></span>
       </div>
     </footer>
 
@@ -2286,6 +2325,16 @@
         }
         const mapGbDemEl = document.getElementById("svgMapGbDemand");
         if (mapGbDemEl) mapGbDemEl.textContent = `${gbTot.toFixed(1)} GW`;
+        const pipeHdrDemEl = document.getElementById("pipeHeaderDemandBadge");
+        if (pipeHdrDemEl) pipeHdrDemEl.textContent = `⚡ Demand: ${gbTot.toFixed(1)} GW`;
+        const statGbDemEl = document.getElementById("statGbDemand");
+        if (statGbDemEl) statGbDemEl.textContent = `${gbTot.toFixed(1)} GW`;
+        const statGbDemSubEl = document.getElementById("statGbDemandSub");
+        if (statGbDemSubEl) {
+          const nShare = Math.round((nDem / Math.max(0.1, gbTot)) * 100);
+          const sShare = Math.max(0, 100 - nShare);
+          statGbDemSubEl.textContent = `North (Scotland): ~${nDem.toFixed(1)} GW (${nShare}%) · South (Eng & Wales): ~${sDem.toFixed(1)} GW (${sShare}%)`;
+        }
         const mapDemSubEl = document.getElementById("svgMapDemandSub");
         if (mapDemSubEl) mapDemSubEl.textContent = currentMode === "live" ? "Live GB load" : (isH2 ? "60–100 TWh H₂ caverns" : state.label.split(" ")[0] + " scenario");
         const mapSouthGasEl = document.getElementById("svgMapSouthGas");
@@ -2465,6 +2514,30 @@
       let latestRegionsList = [];
       let latestRegionalState = null;
 
+      // Approximate DNO regional share of GB electricity demand (sums to 1.000; Scotland 1+2 = 9.0%)
+      const REGION_DEMAND_SHARE = {
+        1: 0.025, // North Scotland
+        2: 0.065, // South Scotland
+        3: 0.090, // North West England
+        4: 0.048, // North East England
+        5: 0.076, // Yorkshire
+        6: 0.052, // North Wales & Merseyside
+        7: 0.044, // South Wales
+        8: 0.085, // West Midlands
+        9: 0.090, // East Midlands
+        10: 0.112, // East England
+        11: 0.060, // South West England
+        12: 0.108, // South England
+        13: 0.078, // London
+        14: 0.067  // South East England
+      };
+
+      function getRegionDemandGw(regionId, state) {
+        const gbTot = Number(state && state.gbTotalGw) || 34.0;
+        const share = REGION_DEMAND_SHARE[Number(regionId)] || (1 / 14);
+        return gbTot * share;
+      }
+
       function getRegionRenewablesPct(r) {
         return (r.wind || 0) + (r.solar || 0) + (r.hydro || 0) + (r.biomass || 0);
       }
@@ -2479,6 +2552,14 @@
       }
 
       function getRegionFillColor(r, metric) {
+        if (metric === "demand") {
+          const dGw = getRegionDemandGw(r.regionid, latestRegionalState);
+          if (dGw >= 3.6) return "#f43f5e";
+          if (dGw >= 2.8) return "#f59e0b";
+          if (dGw >= 2.1) return "#38bdf8";
+          if (dGw >= 1.4) return "#6366f1";
+          return "#1e3a5f";
+        }
         if (metric === "renewables") {
           const ren = getRegionRenewablesPct(r);
           if (ren >= 80) return "#10b981";
@@ -2536,6 +2617,10 @@
           renewables: [
             ["#334155", "<15%"], ["#6366f1", "15–34%"], ["#38bdf8", "35–59%"],
             ["#22c55e", "60–79%"], ["#10b981", "80%+"]
+          ],
+          demand: [
+            ["#1e3a5f", "<1.4 GW"], ["#6366f1", "1.4–2.0 GW"], ["#38bdf8", "2.1–2.7 GW"],
+            ["#f59e0b", "2.8–3.5 GW"], ["#f43f5e", "3.6+ GW"]
           ],
           wind: [
             ["#334155", "<18%"], ["#6366f1", "18–34%"], ["#38bdf8", "35–54%"],
@@ -2810,6 +2895,7 @@
         const dnoEl = document.getElementById("regInspDno");
         const renEl = document.getElementById("regInspRenewables");
         const intEl = document.getElementById("regInspIntensity");
+        const demEl = document.getElementById("regInspDemand");
         const barEl = document.getElementById("regInspBar");
         const pillsEl = document.getElementById("regInspPills");
 
@@ -2824,6 +2910,11 @@
         if (intEl) {
           intEl.textContent = `Capacity: ${hub.capGw.toFixed(1)} GW (${cfPct}% load)`;
           intEl.style.color = "#cbd5e1";
+        }
+        if (demEl) {
+          const gbTot = Number(latestRegionalState && latestRegionalState.gbTotalGw) || 34.0;
+          const hubSharePct = gbTot > 0 ? Math.round((liveGw / gbTot) * 100) : 0;
+          demEl.textContent = `⚡ GB Demand: ${gbTot.toFixed(1)} GW (hub ~${hubSharePct}%)`;
         }
         if (barEl) {
           barEl.innerHTML = `<div style="width:${Math.min(100, cfPct)}%;background:${hub.color};"></div>`;
@@ -2863,6 +2954,12 @@
 
         const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
         const setHtml = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
+        const cleanGw = totalRenGw + nucGw;
+        const cleanPct = gbTot > 0 ? Math.min(100, Math.round((cleanGw / gbTot) * 100)) : Math.round(totalRenPct + nucPct);
+        setTxt("regHeaderDemandBadge", `⚡ GB Demand: ${gbTot.toFixed(1)} GW`);
+        setTxt("renStripDemand", `${gbTot.toFixed(1)} GW`);
+        setTxt("renStripDemandTag", isLive ? "Live Metered Load" : state.label);
+        setTxt("renStripDemandSub", `Clean (Ren + Nuc): ${cleanGw.toFixed(1)} GW (~${cleanPct}%)`);
         setHtml("renStripTotal", `${Math.round(totalRenPct)}% (${totalRenGw.toFixed(1)} <span class="ren-cap-denom">/ ${capTotalRen.toFixed(1)} GW</span>)`);
         setTxt("renStripTotalSub", isLive ? "Wind + Solar + Biomass + Hydro · Live GB" : `Wind + Solar + Biomass + Hydro · ${state.label}`);
         setHtml("renStripWind", `${windGw.toFixed(1)} <span class="ren-cap-denom">/ ${capWind.toFixed(0)} GW</span> (${Math.round(windPct)}%)`);
@@ -2895,6 +2992,7 @@
         const dnoEl = document.getElementById("regInspDno");
         const renEl = document.getElementById("regInspRenewables");
         const intEl = document.getElementById("regInspIntensity");
+        const demEl = document.getElementById("regInspDemand");
         const barEl = document.getElementById("regInspBar");
         const pillsEl = document.getElementById("regInspPills");
         const ciColor = r.intensity < 50 ? "#34d399" : (r.intensity < 160 ? "#fbbf24" : "#fda4af");
@@ -2908,6 +3006,8 @@
         const imp = r.imports || 0;
         const gas = r.gas || 0;
         const other = Math.max(0, 100 - totalRen - nuc - imp - gas);
+        const regDemGw = getRegionDemandGw(r.regionid, latestRegionalState);
+        const regSharePct = Math.round((REGION_DEMAND_SHARE[Number(r.regionid)] || (1 / 14)) * 1000) / 10;
 
         if (nameEl) nameEl.textContent = r.shortname;
         if (dnoEl) dnoEl.textContent = r.dnoregion ? `DNO Operator: ${r.dnoregion}` : "GB DNO Region";
@@ -2918,6 +3018,9 @@
         if (intEl) {
           intEl.textContent = `${Math.round(r.intensity)} g CO₂/kWh`;
           intEl.style.color = ciColor;
+        }
+        if (demEl) {
+          demEl.textContent = `⚡ Est. Demand: ~${regDemGw.toFixed(1)} GW (${regSharePct}% of GB)`;
         }
 
         if (barEl) {
@@ -2961,10 +3064,13 @@
             el.setAttribute("fill", col);
           });
           const renPct = getRegionRenewablesPct(r);
+          const regDemGw = getRegionDemandGw(r.regionid, latestRegionalState);
           const valEl = shape.querySelector(`[data-val-id="${r.regionid}"]`);
           if (valEl) {
             if (activeRegionalMetric === "renewables") {
               valEl.textContent = `${Math.round(renPct)}%`;
+            } else if (activeRegionalMetric === "demand") {
+              valEl.textContent = `${regDemGw.toFixed(1)}GW`;
             } else if (activeRegionalMetric === "wind") {
               valEl.textContent = `${Math.round(r.wind || 0)}%`;
             } else if (activeRegionalMetric === "nuclear") {
@@ -2977,7 +3083,7 @@
               valEl.textContent = `${Math.round(r.intensity || 0)}g`;
             }
           }
-          shape.setAttribute("aria-label", `${r.shortname}: ${Math.round(renPct)}% renewables, ${Math.round(r.nuclear || 0)}% nuclear, ${Math.round(r.gas || 0)}% gas, ${Math.round(r.intensity || 0)} g CO2 per kWh`);
+          shape.setAttribute("aria-label", `${r.shortname}: ~${regDemGw.toFixed(1)} GW demand, ${Math.round(renPct)}% renewables, ${Math.round(r.nuclear || 0)}% nuclear, ${Math.round(r.gas || 0)}% gas, ${Math.round(r.intensity || 0)} g CO2 per kWh`);
         });
         updateCleanSourceHubs(latestRegionalState);
 
@@ -2994,6 +3100,7 @@
             const other = Math.max(0, 100 - totalRen - nuc - gas);
             const ciColor = r.intensity < 50 ? "#34d399" : (r.intensity < 160 ? "#fbbf24" : "#fda4af");
             const renIcons = getRegionActiveRenIcons(r);
+            const regDemGw = getRegionDemandGw(r.regionid, latestRegionalState);
             return `
               <div class="region-chip${r.regionid === activeRegionId ? " active" : ""}" data-region-id="${r.regionid}" tabindex="0" role="button">
                 <div class="region-chip-name">
@@ -3011,7 +3118,8 @@
                 </div>
                 <div style="display: flex; justify-content: space-between; font-size: 0.69rem; color: var(--text-muted); gap: 6px;">
                   <span style="color: #6ee7b7;">🌱 ${Math.round(totalRen)}% ${renIcons}</span>
-                  <span>🔥 ${Math.round(gas)}% Gas</span>
+                  <span style="color: #7dd3fc; font-family: var(--font-mono); font-weight: 700;">⚡ ~${regDemGw.toFixed(1)} GW</span>
+                  <span>🔥 ${Math.round(gas)}%</span>
                 </div>
               </div>
             `;
@@ -3504,6 +3612,6 @@
       });
     }
   </script>
-  <script src="site-search.js?v=7.11.11" defer></script>
+  <script src="site-search.js?v=7.11.12" defer></script>
 </body>
 </html>
