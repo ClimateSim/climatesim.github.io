@@ -487,17 +487,6 @@
       border-radius: 999px;
       white-space: nowrap;
     }
-    .fossil-hdr-pill {
-      font-size: 0.74rem;
-      font-family: var(--font-mono);
-      font-weight: 800;
-      color: #ffe4e6;
-      background: rgba(244, 63, 94, 0.14);
-      border: 1px solid rgba(244, 63, 94, 0.42);
-      padding: 3px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
     .ren-group-box {
       grid-column: 1 / -1;
       background: rgba(16, 185, 129, 0.06);
@@ -1487,8 +1476,6 @@
       <div class="card-header" role="button" tabindex="0" aria-expanded="false">
         <div class="card-title"><span>🗺️</span> Live Great Britain Regional Mix Map (14 DNO Regions · North → South)</div>
         <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-          <span class="demand-hdr-pill" id="regHeaderDemandBadge" title="Current Great Britain total electricity demand">⚡ GB Demand: -- GW</span>
-          <span class="fossil-hdr-pill" id="regHeaderFossilBadge" title="Current Great Britain fossil fuel electricity generation (Gas CCGT/OCGT + Coal/Oil)">🔥 Fossil: -- GW</span>
           <span class="collapse-hide-when-closed" style="font-size: 0.76rem; color: var(--text-muted);" id="regionalTimestamp">
             <a href="https://www.neso.energy/data-portal/regional-carbon-intensity-forecast" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">Source: NESO Carbon Intensity API ↗</a>
           </span>
@@ -3075,8 +3062,6 @@
         const setHtml = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
         const cleanGw = totalRenGw + nucGw;
         const cleanPct = gbTot > 0 ? Math.min(100, Math.round((cleanGw / gbTot) * 100)) : Math.round(totalRenPct + nucPct);
-        setTxt("regHeaderDemandBadge", `⚡ GB Demand: ${gbTot.toFixed(1)} GW`);
-        setTxt("regHeaderFossilBadge", isH2 ? "🔥 Fossil: 0.0 GW (0%)" : `🔥 Fossil: ${fossilGw.toFixed(1)} GW (${fossilPct}%)`);
         setTxt("renStripDemand", `${gbTot.toFixed(1)} GW`);
         setTxt("renStripDemandTag", isLive ? "Live Metered Load" : state.label);
         setTxt("renStripDemandSub", `Clean: ${cleanGw.toFixed(1)} GW (${cleanPct}%) · Fossil: ${fossilGw.toFixed(1)} GW (${fossilPct}%)`);
