@@ -3403,7 +3403,7 @@
           <div style="min-width: 0; flex: 1;">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.11.15</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v7.11.16</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.38; margin-top: 2px; overflow-wrap: anywhere;" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -5179,8 +5179,25 @@
         </div>
         </div>
       </div>
+
+      <!-- Compact Expand / Collapse All Control Bar for Remaining Dunkel Panels -->
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; padding: 6px 12px; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 8px;">
+        <span style="font-size: 0.74rem; color: #94a3b8;">Tap any heading below to expand or collapse · Long-click any heading to copy its <code style="color: #7dd3fc;">#</code> direct link</span>
+        <button type="button" id="btnToggleAllDunkelCards" class="btn btn-secondary" onclick="toggleAllDunkelSectionCards()" style="font-size: 0.71rem; padding: 3px 10px; color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35);">
+          ▸ Expand All Sections
+        </button>
+      </div>
       
-      <!-- Top Real-Time Metrics Strip -->
+      <!-- Collapsible Summary Metrics Panel (Collapsed by Default) -->
+      <div class="card dunkel-collapsible-card" id="dunkelSummaryCard" style="margin-bottom: 14px;">
+        <div class="card-title-row sol-collapsible-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleDunkelSectionCard('dunkelSummaryCard', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDunkelSectionCard('dunkelSummaryCard', undefined, event);}">
+          <div id="dunkel-summary-metrics" tabindex="0" class="card-title dunkel-hash-anchor" title="Hover or long-click to copy #dunkel-summary-metrics direct link" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span>📊</span> Dünkelflaute Summary Metrics
+            <span class="dunkel-hash-label">#dunkel-summary-metrics</span>
+          </div>
+          <span class="sol-toggle-pill" data-dunkel-toggle-pill="dunkelSummaryCard">▸ Expand</span>
+        </div>
+        <div class="sol-collapsible-body dunkel-collapsible-body" style="display: none;">
       <div class="top-stats-strip" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 0;">
         <div class="stat-card">
           <div class="stat-header"><span>Dünkelflaute Energy Deficit</span><span class="badge badge-amber" id="dunkelBadgeDeficit">Deficit to Bridge</span></div>
@@ -5203,20 +5220,26 @@
           <div class="stat-sub" id="dunkelStatFiscalSub">£73/yr per taxpayer · £7.02/mo per household</div>
         </div>
       </div>
+        </div>
+      </div>
 
       <!-- Main Dünkelflaute Layout Grid -->
       <div class="dunkel-grid">
 
         <!-- Left Column: Interactive Dials & Allocation Sliders -->
-        <div class="card" style="margin-bottom: 0;">
-          <div class="card-title-row">
-            <div id="uk-grid-demand-controls" tabindex="0" class="card-title dunkel-hash-anchor" title="Hover or long-click for #uk-grid-demand-controls direct link" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <div class="card dunkel-collapsible-card" id="dunkelControlsCard" style="margin-bottom: 0;">
+          <div class="card-title-row sol-collapsible-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleDunkelSectionCard('dunkelControlsCard', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDunkelSectionCard('dunkelControlsCard', undefined, event);}">
+            <div id="uk-grid-demand-controls" tabindex="0" class="card-title dunkel-hash-anchor" title="Hover or long-click to copy #uk-grid-demand-controls direct link" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <span>🇬🇧</span> UK Grid Demand &amp; Dünkelflaute Controls
               <span class="dunkel-hash-label">#uk-grid-demand-controls</span>
             </div>
-            <a href="#dunkel-hydrogen-storage-paper" class="badge badge-cyan" style="text-decoration: none; cursor: pointer;" onclick="event.preventDefault(); const el = document.getElementById('dunkel-hydrogen-storage-paper'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });" title="Jump to the Royal Society (2023) hydrogen seasonal storage paper reference below">Oxford &amp; Royal Society Model ↓</a>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <a href="#dunkel-hydrogen-storage-paper" class="badge badge-cyan" style="text-decoration: none; cursor: pointer;" onclick="event.preventDefault(); event.stopPropagation(); if (typeof toggleDunkelSectionCard === 'function') toggleDunkelSectionCard('dunkel-hydrogen-storage-paper', true); const el = document.getElementById('dunkel-hydrogen-storage-paper'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });" title="Jump to the Royal Society (2023) hydrogen seasonal storage paper reference below">Oxford &amp; Royal Society Model ↓</a>
+              <span class="sol-toggle-pill" data-dunkel-toggle-pill="dunkelControlsCard">▸ Expand</span>
+            </div>
           </div>
 
+          <div class="sol-collapsible-body dunkel-collapsible-body" style="display: none;">
           <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0; margin-bottom: 12px; line-height: 1.45;">
             Configure Great Britain's annual electricity demand and select a winter wind-drought (<em>Dünkelflaute</em>) duration to calculate the required energy storage volume and test your technology allocation. <span style="font-size: 0.74rem; color: #94a3b8;">(German: <em>Dunkelflaute</em>; conventionally written <em>Dünkelflaute</em> in English energy literature)</span>
           </p>
@@ -5350,6 +5373,7 @@
             </div>
 
           </div>
+          </div>
 
         </div>
 
@@ -5357,15 +5381,19 @@
         <div style="display: flex; flex-direction: column; gap: 14px;">
 
           <!-- Card 1: Deliverability & Capacity Balance -->
-          <div class="card" style="margin-bottom: 0;">
-            <div class="card-title-row">
-              <div id="target-storage-fleet" tabindex="0" class="card-title dunkel-hash-anchor" title="Hover or long-click for #target-storage-fleet direct link" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <div class="card dunkel-collapsible-card" id="dunkelBalanceCard" style="margin-bottom: 0;">
+            <div class="card-title-row sol-collapsible-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleDunkelSectionCard('dunkelBalanceCard', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDunkelSectionCard('dunkelBalanceCard', undefined, event);}">
+              <div id="target-storage-fleet" tabindex="0" class="card-title dunkel-hash-anchor" title="Hover or long-click to copy #target-storage-fleet direct link" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                 <span>⚖️</span> Target Storage Fleet vs. Deficit
                 <span class="dunkel-hash-label">#target-storage-fleet</span>
               </div>
-              <span id="dunkelBadgeBalance" class="badge badge-emerald">Balanced</span>
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <span id="dunkelBadgeBalance" class="badge badge-emerald">Balanced</span>
+                <span class="sol-toggle-pill" data-dunkel-toggle-pill="dunkelBalanceCard">▸ Expand</span>
+              </div>
             </div>
 
+            <div class="sol-collapsible-body dunkel-collapsible-body" style="display: none;">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
               <div style="background: rgba(244, 63, 94, 0.08); border: 1px solid rgba(244, 63, 94, 0.25); border-radius: 6px; padding: 10px 12px;">
                 <span style="font-size: 0.7rem; color: #f43f5e; text-transform: uppercase; font-weight: 700;">Required Dünkelflaute Energy:</span>
@@ -5432,33 +5460,44 @@
             <div id="dunkelFleetRealityNotice" style="margin-top: 8px; padding: 8px 12px; border-radius: 6px; font-size: 0.74rem; line-height: 1.45; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25); color: #cbd5e1;">
               <!-- Populated dynamically by JS -->
             </div>
+            </div>
           </div>
 
           <!-- Card 2: The "What if We Used Batteries Alone?" Annotated Chart -->
-          <div style="background: rgba(244, 63, 94, 0.05); border: 1.5px solid rgba(244, 63, 94, 0.35); border-radius: 8px; padding: 12px 16px;">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
-              <strong style="color: #f43f5e; font-size: 0.85rem; display: flex; align-items: center; gap: 6px;">
+          <div class="dunkel-collapsible-card" id="dunkelBatteryCompareCard" style="background: rgba(244, 63, 94, 0.05); border: 1.5px solid rgba(244, 63, 94, 0.35); border-radius: 8px; padding: 12px 16px;">
+            <div class="sol-collapsible-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleDunkelSectionCard('dunkelBatteryCompareCard', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDunkelSectionCard('dunkelBatteryCompareCard', undefined, event);}" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+              <strong id="all-battery-vs-hydrogen" tabindex="0" class="dunkel-hash-anchor" title="Hover or long-click to copy #all-battery-vs-hydrogen direct link" style="color: #f43f5e; font-size: 0.85rem; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
                 <span>⚠️</span> All-Battery vs. Hydrogen Caverns (<span id="dunkelTxtBatDeficit">12.5 TWh</span>)
+                <span class="dunkel-hash-label">#all-battery-vs-hydrogen</span>
               </strong>
-              <span id="dunkelBadgeBatDiff" style="font-size: 0.68rem; font-family: ui-monospace, monospace; color: #f43f5e; background: rgba(244,63,94,0.15); padding: 1px 6px; border-radius: 4px;">71× More Expensive</span>
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <span id="dunkelBadgeBatDiff" style="font-size: 0.68rem; font-family: ui-monospace, monospace; color: #f43f5e; background: rgba(244,63,94,0.15); padding: 1px 6px; border-radius: 4px;">71× More Expensive</span>
+                <span class="sol-toggle-pill" data-dunkel-toggle-pill="dunkelBatteryCompareCard">▸ Expand</span>
+              </div>
             </div>
-            <svg id="dunkelChartCapexSvg" viewBox="0 0 540 112" style="width: 100%; height: auto; display: block; margin-bottom: 6px;" aria-label="Annotated Capex Comparison: Batteries Alone vs Hydrogen Caverns"></svg>
-            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; font-size: 0.74rem; color: #94a3b8;">
-              <span>Batteries alone: <strong id="dunkelValAllBat" style="color: #fda4af;">£1,890 Billion</strong> <span id="dunkelValAllBatNote"></span></span>
-              <span>H₂ caverns: <strong id="dunkelValH2Compare" style="color: #34d399;">~£26 Billion</strong></span>
+            <div class="sol-collapsible-body dunkel-collapsible-body" style="display: none;">
+              <svg id="dunkelChartCapexSvg" viewBox="0 0 540 112" style="width: 100%; height: auto; display: block; margin-bottom: 6px;" aria-label="Annotated Capex Comparison: Batteries Alone vs Hydrogen Caverns"></svg>
+              <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; font-size: 0.74rem; color: #94a3b8;">
+                <span>Batteries alone: <strong id="dunkelValAllBat" style="color: #fda4af;">£1,890 Billion</strong> <span id="dunkelValAllBatNote"></span></span>
+                <span>H₂ caverns: <strong id="dunkelValH2Compare" style="color: #34d399;">~£26 Billion</strong></span>
+              </div>
             </div>
           </div>
 
           <!-- Card 3: Fiscal Cost, Tax Impact & Household Bills -->
-          <div class="card" style="margin-bottom: 0;">
-            <div class="card-title-row">
-              <div id="dunkel-fiscal-accounting" tabindex="0" class="card-title dunkel-hash-anchor" title="Hover or long-click for #dunkel-fiscal-accounting direct link" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <div class="card dunkel-collapsible-card" id="dunkelFiscalCard" style="margin-bottom: 0;">
+            <div class="card-title-row sol-collapsible-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleDunkelSectionCard('dunkelFiscalCard', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDunkelSectionCard('dunkelFiscalCard', undefined, event);}">
+              <div id="dunkel-fiscal-accounting" tabindex="0" class="card-title dunkel-hash-anchor" title="Hover or long-click to copy #dunkel-fiscal-accounting direct link" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                 <span>🏛️</span> Fiscal Accounting &amp; Cost to Taxpayers / Energy Bills
                 <span class="dunkel-hash-label">#dunkel-fiscal-accounting</span>
               </div>
-              <span class="badge badge-purple">HMRC Tax Factor</span>
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <span class="badge badge-purple">HMRC Tax Factor</span>
+                <span class="sol-toggle-pill" data-dunkel-toggle-pill="dunkelFiscalCard">▸ Expand</span>
+              </div>
             </div>
 
+            <div class="sol-collapsible-body dunkel-collapsible-body" style="display: none;">
             <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0; margin-bottom: 10px; line-height: 1.4;">
               Annualised over a 25-year infrastructure life at 5% WACC (7.1% capital recovery) plus 2.0% operational maintenance:
             </p>
@@ -5486,6 +5525,7 @@
             </div>
 
             <svg id="dunkelChartFiscalSvg" viewBox="0 0 540 84" style="width: 100%; height: auto; display: block; margin-top: 4px;" aria-label="Annotated Household Cost vs Typical UK Energy Bill"></svg>
+            </div>
           </div>
 
         </div>
@@ -5493,13 +5533,18 @@
       </div>
 
       <!-- Hydrogen Seasonal Storage Reference Paper Card (Oxford & Royal Society, 2023) -->
-      <div id="dunkel-hydrogen-storage-paper" style="margin-top: 14px; background: rgba(0, 229, 255, 0.04); border: 1px solid rgba(0, 229, 255, 0.28); border-radius: 10px; padding: 14px 18px;">
-        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
-          <strong style="color: var(--cyan); font-size: 0.9rem; display: flex; align-items: center; gap: 6px;">
+      <div id="dunkel-hydrogen-storage-paper" class="dunkel-collapsible-card" style="margin-top: 14px; background: rgba(0, 229, 255, 0.04); border: 1px solid rgba(0, 229, 255, 0.28); border-radius: 10px; padding: 14px 18px;">
+        <div class="sol-collapsible-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleDunkelSectionCard('dunkel-hydrogen-storage-paper', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDunkelSectionCard('dunkel-hydrogen-storage-paper', undefined, event);}" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+          <strong tabindex="0" class="dunkel-hash-anchor" data-cs-anchor-id="dunkel-hydrogen-storage-paper" title="Hover or long-click to copy #dunkel-hydrogen-storage-paper direct link" style="color: var(--cyan); font-size: 0.9rem; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
             <span>🔬</span> Hydrogen Seasonal Storage Paper: <em>Large-Scale Electricity Storage</em> (Sir Chris Llewellyn Smith FRS &amp; The Royal Society, 2023)
+            <span class="dunkel-hash-label">#dunkel-hydrogen-storage-paper</span>
           </strong>
-          <span class="badge badge-purple">Primary Scientific Reference</span>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span class="badge badge-purple">Primary Scientific Reference</span>
+            <span class="sol-toggle-pill" data-dunkel-toggle-pill="dunkel-hydrogen-storage-paper">▸ Expand</span>
+          </div>
         </div>
+        <div class="sol-collapsible-body dunkel-collapsible-body" style="display: none;">
         <p style="font-size: 0.8rem; color: #cbd5e1; margin: 0 0 8px 0; line-height: 1.5;">
           <strong>Sir Chris Llewellyn Smith FRS (University of Oxford, Department of Physics)</strong> &amp; The Royal Society: <em>"Large-scale electricity storage"</em> (September 2023). Modelling <strong>37 years of hourly UK weather data (1980–2016)</strong>, the report demonstrates that short-duration batteries and pumped hydro cannot bridge multi-week winter wind droughts (<em>Dünkelflaute</em>) alone, concluding that Great Britain needs <strong>60 to 100 TWh of seasonal green hydrogen storage in solution-mined underground salt caverns</strong> (East Yorkshire, Cheshire, and Wessex) to guarantee a 100% clean, secure electricity supply at the lowest whole-system cost.
         </p>
@@ -5515,6 +5560,7 @@
           <a class="toc-link" data-target="page-uk-grid" style="color: var(--amber); font-weight: 700; text-decoration: underline; cursor: pointer;" onclick="document.getElementById('modalOverlay').style.display='flex'; setDocPage('page-uk-grid');">
             📖 Read Full Analysis in Guide Page 10 →
           </a>
+        </div>
         </div>
       </div>
 
@@ -5596,7 +5642,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.11.15</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v7.11.16</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -6133,7 +6179,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.11.15</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v7.11.16</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -16192,6 +16238,10 @@
         btn.textContent = allOpen ? "▾ Collapse All Sections" : "▸ Expand All Sections";
       }
       function toggleSolSectionCard(cardId, forceOpen, ev) {
+        if (window.__csSuppressPanelClick) {
+          window.__csSuppressPanelClick = false;
+          return;
+        }
         if (ev && ev.target && ev.target.closest && ev.target.closest("a, button, .cs-heading-link, .dunkel-hash-label")) {
           return;
         }
@@ -19567,6 +19617,15 @@
       }
 
       function toggleAgileHeatmapPanel(ev, forceOpen) {
+        if (typeof forceOpen !== "boolean") {
+          if (window.__csSuppressPanelClick) {
+            window.__csSuppressPanelClick = false;
+            return;
+          }
+          if (ev && ev.target && ev.target.closest && ev.target.closest("a, button, select, input, .cs-heading-link, .dunkel-hash-label")) {
+            return;
+          }
+        }
         const body = document.getElementById("agileHeatmapBody");
         const hint = document.getElementById("agileHeatmapToggleHint");
         if (!body) return;
@@ -19582,6 +19641,60 @@
         }
       }
       window.toggleAgileHeatmapPanel = toggleAgileHeatmapPanel;
+
+      function updateDunkelToggleAllBtn() {
+        const btn = document.getElementById("btnToggleAllDunkelCards");
+        if (!btn) return;
+        const bodies = document.querySelectorAll("#dunkelView .dunkel-collapsible-card > .dunkel-collapsible-body");
+        const allOpen = bodies.length > 0 && Array.from(bodies).every(b => b.style.display !== "none");
+        btn.textContent = allOpen ? "▾ Collapse All Sections" : "▸ Expand All Sections";
+      }
+      function toggleDunkelSectionCard(cardId, forceOpen, ev) {
+        if (typeof forceOpen !== "boolean") {
+          if (window.__csSuppressPanelClick) {
+            window.__csSuppressPanelClick = false;
+            return;
+          }
+          if (ev && ev.target && ev.target.closest && ev.target.closest("a, button, .cs-heading-link, .dunkel-hash-label")) {
+            return;
+          }
+        }
+        const card = document.getElementById(cardId);
+        if (!card) return;
+        const body = card.querySelector(":scope > .dunkel-collapsible-body");
+        const header = card.querySelector(":scope > .sol-collapsible-header");
+        const pill = card.querySelector(`[data-dunkel-toggle-pill="${cardId}"]`);
+        if (!body) return;
+        const willOpen = (typeof forceOpen === "boolean") ? forceOpen : (body.style.display === "none");
+        body.style.display = willOpen ? "block" : "none";
+        if (header) header.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        if (pill) pill.textContent = willOpen ? "▾ Collapse" : "▸ Expand";
+        updateDunkelToggleAllBtn();
+        if (willOpen && typeof updateDunkelCalculations === "function") {
+          requestAnimationFrame(() => updateDunkelCalculations());
+        }
+      }
+      function toggleAllDunkelSectionCards(forceOpen) {
+        const cards = document.querySelectorAll("#dunkelView .dunkel-collapsible-card");
+        const allCurrentlyOpen = Array.from(cards).every(c => {
+          const b = c.querySelector(":scope > .dunkel-collapsible-body");
+          return b && b.style.display !== "none";
+        });
+        const willOpen = (typeof forceOpen === "boolean") ? forceOpen : !allCurrentlyOpen;
+        cards.forEach(c => {
+          if (c.id) toggleDunkelSectionCard(c.id, willOpen);
+        });
+      }
+      function expandDunkelCardForElement(el) {
+        if (!el || !el.closest) return;
+        const card = el.closest(".dunkel-collapsible-card");
+        if (card && card.id) {
+          toggleDunkelSectionCard(card.id, true);
+        }
+      }
+      window.toggleDunkelSectionCard = toggleDunkelSectionCard;
+      window.toggleAllDunkelSectionCards = toggleAllDunkelSectionCards;
+      window.expandDunkelCardForElement = expandDunkelCardForElement;
 
       const AGILE_HEATMAP_DATA = [["2018.01", [12, 14, 13, 13, 15, 14, 14, 13, 14, 15, 15, 14, 14, 13, 13, 13, 13, 13, 13, 14, 13, 13, 12, 12, 13, 14, 13, 12, 12, 12, 12]], ["2018.02", [13, 13, 13, 13, 14, 13, 13, 14, 13, 13, 13, 13, 13, 13, 13, 13, 13, 14, 13, 14, 14, 14, 15, 15, 14, 15, 16, 17]], ["2018.03", [21, 28, 19, 17, 15, 14, 14, 14, 14, 14, 14, 14, 18, 14, 14, 14, 14, 14, 15, 14, 13, 14, 14, 15, 13, 13, 12, 13, 13, 13, 13]], ["2018.04", [13, 13, 13, 12, 13, 12, 14, 13, 13, 13, 13, 14, 15, 14, 13, 13, 13, 13, 13, 13, 12, 13, 12, 14, 12, 13, 15, 13, 13, 14]], ["2018.05", [13, 14, 13, 13, 13, 12, 13, 13, 13, 14, 13, 13, 13, 13, 13, 14, 13, 14, 14, 14, 13, 14, 14, 14, 14, 14, 12, 14, 14, 14, 15]], ["2018.06", [15, 15, 14, 14, 14, 15, 14, 14, 15, 14, 14, 14, 13, 12, 14, 14, 13, 13, 14, 13, 13, 13, 13, 13, 14, 14, 14, 14, 13, 13]], ["2018.07", [14, 14, 14, 15, 14, 14, 14, 15, 14, 14, 14, 14, 15, 15, 14, 15, 15, 15, 15, 15, 16, 14, 15, 15, 15, 15, 15, 13, 13, 14, 14]], ["2018.08", [15, 15, 15, 15, 15, 14, 14, 15, 15, 15, 15, 15, 15, 16, 15, 15, 15, 15, 16, 18, 16, 16, 16, 16, 16, 15, 14, 16, 16, 17, 16]], ["2018.09", [16, 15, 16, 17, 17, 17, 17, 17, 17, 16, 17, 18, 17, 17, 17, 15, 15, 15, 14, 16, 16, 18, 18, 18, 17, 17, 17, 17, 17, 17]], ["2018.10", [16, 15, 17, 17, 17, 17, 16, 16, 16, 16, 16, 15, 16, 18, 17, 16, 17, 16, 16, 16, 16, 15, 15, 15, 16, 16, 16, 17, 17, 17, 16]], ["2018.11", [16, 16, 15, 16, 16, 15, 15, 15, 15, 16, 15, 15, 15, 15, 16, 16, 16, 16, 16, 16, 17, 20, 18, 17, 17, 19, 16, 15, 15, 15]], ["2018.12", [16, 16, 17, 19, 16, 16, 15, 14, 15, 16, 16, 16, 16, 17, 16, 17, 17, 16, 16, 17, 17, 16, 17, 17, 14, 16, 17, 17, 16, 16, 15]], ["2019.01", [15, 16, 18, 18, 16, 17, 15, 15, 15, 16, 15, 15, 14, 16, 15, 15, 15, 15, 17, 15, 16, 16, 18, 23, 15, 14, 14, 15, 15, 17, 15]], ["2019.02", [15, 15, 14, 15, 14, 14, 14, 13, 13, 14, 15, 13, 13, 13, 13, 13, 13, 13, 13, 12, 13, 13, 12, 13, 12, 13, 13, 13]], ["2019.03", [13, 12, 13, 13, 13, 13, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 13, 12, 12, 12, 11, 12, 11, 12, 11, 11, 11, 12, 11, 10]], ["2019.04", [11, 12, 11, 10, 10, 12, 12, 12, 12, 12, 13, 12, 12, 12, 11, 12, 12, 11, 11, 12, 11, 10, 10, 10, 12, 10, 11, 12, 11, 11]], ["2019.05", [12, 11, 11, 11, 12, 11, 12, 11, 11, 12, 12, 12, 11, 11, 10, 10, 11, 11, 11, 11, 11, 11, 11, 10, 11, 10, 10, 11, 10, 10, 10]], ["2019.06", [10, 8, 9, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 11, 10, 10, 10, 11, 11, 11, 10, 10, 10, 13, 13, 10, 10, 10, 10, 9]], ["2019.07", [9, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 12, 12, 13, 12, 11, 11, 11, 10, 10, 11, 11, 12, 13, 11, 11, 11, 11, 11, 11]], ["2019.08", [11, 11, 12, 11, 11, 11, 10, 10, 9, 10, 10, 11, 11, 11, 10, 10, 9, 9, 10, 10, 10, 10, 11, 10, 11, 10, 12, 12, 10, 10, 9]], ["2019.09", [10, 10, 9, 8, 9, 8, 9, 10, 11, 10, 9, 10, 11, 10, 11, 11, 11, 11, 11, 10, 8, 10, 10, 10, 11, 9, 9, 9, 10, 10]], ["2019.10", [10, 10, 10, 11, 11, 10, 11, 9, 9, 9, 8, 10, 10, 10, 11, 11, 11, 10, 10, 10, 11, 10, 10, 10, 10, 10, 9, 12, 12, 11, 10]], ["2019.11", [10, 10, 11, 10, 11, 13, 11, 13, 13, 13, 11, 12, 15, 12, 13, 13, 12, 13, 14, 12, 13, 12, 13, 13, 13, 13, 13, 12, 13, 13]], ["2019.12", [13, 13, 13, 12, 11, 11, 10, 8, 11, 11, 11, 11, 11, 11, 11, 12, 13, 10, 10, 11, 12, 12, 11, 11, 10, 10, 10, 10, 10, 10, 11]], ["2020.01", [10, 10, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 9, 10, 10, 10, 10, 10, 11, 11, 12, 12, 12, 10, 10, 10, 10, 10, 10, 9]], ["2020.02", [8, 10, 9, 9, 10, 10, 9, 9, 9, 8, 9, 9, 9, 9, 9, 7, 8, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 9, 9]], ["2020.03", [8, 10, 10, 13, 12, 11, 9, 8, 9, 9, 9, 9, 11, 10, 9, 10, 9, 10, 12, 9, 8, 9, 9, 8, 9, 9, 9, 6, 6, 8, 8]], ["2020.04", [8, 7, 8, 8, 4, 7, 8, 9, 8, 8, 9, 8, 6, 8, 8, 7, 6, 7, 7, 4, 3, 6, 8, 7, 7, 7, 7, 7, 8, 7]], ["2020.05", [7, 7, 8, 7, 7, 7, 7, 8, 8, 5, 7, 8, 7, 8, 8, 7, 7, 6, 7, 7, 7, 3, 0, 4, 7, 8, 8, 7, 7, 7, 6]], ["2020.06", [8, 8, 7, 7, 6, 6, 8, 8, 8, 8, 7, 7, 8, 9, 8, 8, 8, 8, 8, 9, 7, 8, 8, 9, 8, 9, 8, 5, 7, 8]], ["2020.07", [9, 9, 8, 8, 4, 8, 9, 9, 9, 9, 8, 8, 8, 8, 9, 9, 8, 8, 8, 8, 9, 8, 8, 8, 9, 8, 8, 7, 9, 9, 9]], ["2020.08", [9, 8, 9, 8, 9, 9, 9, 9, 9, 10, 10, 12, 10, 10, 9, 10, 11, 11, 10, 10, 9, 9, 10, 14, 9, 11, 14, 10, 10, 11, 13]], ["2020.09", [12, 11, 11, 10, 11, 12, 11, 11, 11, 12, 11, 10, 9, 13, 16, 12, 12, 11, 11, 11, 15, 11, 13, 12, 11, 10, 10, 12, 14, 12]], ["2020.10", [14, 11, 11, 10, 11, 11, 11, 12, 11, 12, 12, 12, 12, 11, 13, 14, 12, 13, 11, 11, 12, 12, 12, 11, 9, 12, 12, 11, 11, 12, 11]], ["2020.11", [10, 10, 11, 12, 13, 12, 12, 12, 13, 12, 11, 11, 12, 11, 10, 11, 11, 11, 11, 12, 11, 11, 12, 11, 13, 15, 15, 13, 14, 12]], ["2020.12", [13, 15, 15, 13, 15, 14, 17, 17, 18, 15, 14, 14, 13, 13, 14, 14, 13, 13, 12, 12, 14, 15, 14, 13, 14, 11, 11, 15, 16, 17, 16]], ["2021.01", [16, 16, 16, 15, 17, 20, 19, 20, 17, 17, 16, 20, 25, 21, 23, 15, 16, 16, 15, 16, 15, 17, 17, 18, 16, 17, 17, 15, 15, 16, 15]], ["2021.02", [19, 15, 15, 15, 15, 15, 14, 14, 17, 19, 19, 15, 14, 13, 14, 14, 13, 13, 13, 13, 13, 14, 12, 12, 13, 14, 15, 14]], ["2021.03", [15, 17, 20, 15, 16, 17, 17, 17, 14, 14, 13, 14, 14, 14, 17, 15, 15, 15, 17, 15, 15, 15, 14, 14, 14, 14, 12, 8, 11, 14, 14]], ["2021.04", [14, 14, 15, 12, 11, 14, 17, 15, 17, 16, 16, 18, 24, 21, 17, 18, 17, 18, 18, 17, 16, 16, 17, 16, 15, 17, 16, 16, 17, 20]], ["2021.05", [18, 18, 17, 15, 19, 19, 20, 17, 17, 18, 18, 20, 21, 21, 20, 20, 20, 20, 20, 16, 15, 18, 17, 18, 18, 19, 20, 21, 18, 17, 17]], ["2021.06", [17, 18, 18, 18, 17, 19, 17, 18, 18, 18, 18, 19, 18, 18, 19, 19, 20, 19, 19, 20, 19, 20, 21, 20, 20, 21, 20, 21, 21, 21]], ["2021.07", [22, 23, 22, 23, 21, 23, 22, 23, 22, 23, 22, 24, 22, 20, 21, 21, 21, 21, 22, 23, 25, 24, 23, 24, 24, 26, 25, 23, 22, 24, 24]], ["2021.08", [24, 27, 25, 24, 24, 23, 22, 22, 25, 25, 25, 24, 25, 25, 25, 24, 26, 26, 28, 26, 25, 25, 25, 26, 26, 25, 26, 26, 26, 25, 28]], ["2021.09", [28, 31, 31, 29, 29, 32, 31, 30, 32, 32, 29, 31, 31, 31, 32, 33, 31, 31, 30, 31, 33, 33, 31, 32, 32, 31, 30, 32, 32, 33]], ["2021.10", [32, 34, 30, 33, 34, 33, 34, 34, 34, 33, 34, 34, 34, 34, 34, 34, 34, 34, 33, 29, 31, 32, 33, 31, 33, 33, 30, 34, 33, 26, 21]], ["2021.11", [24, 33, 32, 33, 34, 31, 28, 33, 34, 33, 32, 32, 33, 32, 33, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34]], ["2021.12", [34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 32, 32, 34, 34, 33, 28, 28]], ["2022.01", [18, 11, 19, 32, 33, 34, 34, 33, 33, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 31, 34, 33]], ["2022.02", [34, 34, 33, 33, 33, 29, 34, 32, 32, 33, 33, 33, 34, 33, 33, 30, 28, 32, 32, 27, 31, 33, 32, 33, 34, 33, 33, 34]], ["2022.03", [34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 32, 34, 34, 34, 34, 34, 33, 33, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34]], ["2022.04", [34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 33, 29, 22, 28, 33, 33, 32, 32, 31, 30, 34, 33, 33, 34, 34, 30]], ["2022.05", [28, 31, 32, 32, 32, 29, 29, 29, 23, 20, 16, 19, 21, 24, 24, 26, 28, 27, 26, 27, 27, 28, 32, 31, 28, 27, 24, 29, 31, 34, 33]], ["2022.06", [33, 30, 28, 28, 29, 32, 33, 29, 26, 17, 14, 26, 32, 33, 34, 34, 34, 32, 30, 34, 34, 34, 34, 34, 31, 30, 33, 32, 34, 34]], ["2022.07", [34, 32, 33, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 33, 34, 34, 34, 34, 52, 53, 48, 50, 52, 54, 54, 54, 52, 51]], ["2022.08", [53, 48, 48, 52, 52, 49, 48, 52, 53, 52, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 73]], ["2022.09", [74, 65, 55, 55, 62, 63, 59, 62, 65, 71, 69, 68, 69, 71, 68, 61, 46, 50, 54, 66, 53, 56, 62, 56, 45, 41, 45, 51, 60, 40]], ["2022.10", [23, 38, 38, 34, 27, 21, 27, 34, 26, 31, 37, 36, 37, 35, 28, 25, 24, 26, 3, 8, 10, 9, 3, 3, 3, 2, 3, 3, 4, 6, 11]], ["2022.11", [4, 4, 10, 19, 10, 8, 6, 8, 9, 6, 7, 9, 10, 18, 11, 16, 15, 12, 14, 12, 18, 33, 12, 11, 33, 31, 31, 49, 57, 58]], ["2022.12", [60, 54, 47, 43, 52, 53, 56, 63, 66, 53, 57, 68, 69, 66, 62, 63, 43, 39, 34, 36, 35, 38, 33, 28, 29, 23, 30, 24, 18, 22, 27]], ["2023.01", [25, 32, 29, 26, 27, 27, 24, 20, 28, 26, 24, 24, 26, 25, 24, 32, 32, 32, 32, 33, 32, 33, 34, 33, 32, 31, 32, 31, 29, 28, 29]], ["2023.02", [28, 30, 29, 31, 31, 32, 32, 31, 31, 30, 30, 30, 30, 30, 30, 30, 27, 26, 28, 26, 29, 30, 30, 30, 30, 29, 31, 31]], ["2023.03", [30, 31, 30, 29, 30, 30, 30, 29, 28, 28, 29, 24, 24, 28, 28, 26, 27, 27, 27, 26, 24, 22, 22, 23, 21, 25, 27, 26, 25, 25, 26]], ["2023.04", [25, 26, 26, 27, 28, 26, 26, 24, 21, 16, 20, 22, 24, 27, 24, 24, 25, 24, 24, 24, 24, 24, 24, 24, 24, 26, 22, 24, 24, 21]], ["2023.05", [22, 24, 21, 20, 21, 22, 22, 21, 22, 22, 23, 22, 20, 21, 20, 20, 20, 21, 20, 18, 18, 18, 18, 18, 19, 17, 15, 17, 16, 18, 17]], ["2023.06", [18, 17, 15, 16, 18, 19, 19, 18, 19, 16, 21, 23, 21, 22, 24, 26, 23, 22, 23, 25, 25, 24, 22, 21, 16, 21, 22, 23, 23, 21]], ["2023.07", [10, 3, 19, 23, 21, 22, 19, 19, 22, 24, 21, 19, 20, 17, 8, 6, 18, 24, 20, 19, 20, 19, 15, 19, 21, 21, 20, 19, 15, 11, 17]], ["2023.08", [19, 17, 16, 20, 19, 17, 19, 19, 21, 21, 20, 16, 18, 21, 20, 23, 20, 20, 15, 21, 23, 25, 32, 29, 23, 21, 21, 21, 22, 22, 22]], ["2023.09", [21, 20, 20, 21, 20, 22, 21, 23, 22, 23, 26, 24, 21, 23, 22, 21, 22, 18, 16, 16, 21, 22, 23, 12, 19, 23, 20, 19, 19, 21]], ["2023.10", [21, 23, 16, 16, 19, 14, 15, 21, 24, 20, 20, 28, 14, 13, 22, 31, 24, 17, 21, 20, 22, 24, 26, 26, 27, 26, 25, 19, 17, 24, 27]], ["2023.11", [20, 18, 19, 23, 24, 24, 23, 23, 24, 24, 24, 23, 20, 22, 22, 29, 26, 21, 19, 23, 26, 24, 20, 24, 27, 27, 26, 28, 32, 33]], ["2023.12", [35, 27, 26, 24, 25, 28, 21, 22, 19, 19, 21, 21, 20, 21, 20, 16, 14, 18, 18, 15, 11, 11, 7, 3, 8, 16, 13, 9, 15, 17, 17]], ["2024.01", [14, 16, 19, 21, 21, 22, 21, 22, 22, 23, 22, 22, 20, 19, 20, 21, 21, 19, 18, 17, 16, 15, 15, 15, 17, 15, 16, 13, 17, 18, 16]], ["2024.02", [17, 15, 13, 10, 14, 16, 19, 17, 16, 18, 17, 16, 17, 16, 16, 16, 16, 15, 14, 15, 14, 14, 16, 16, 15, 15, 16, 15, 16]], ["2024.03", [17, 17, 17, 17, 17, 18, 17, 15, 12, 16, 18, 16, 16, 15, 16, 17, 17, 17, 18, 20, 16, 14, 6, 13, 18, 17, 16, 16, 16, 18, 16]], ["2024.04", [16, 17, 15, 15, 12, 3, 5, 16, 11, 12, 12, 8, 4, 7, 9, 12, 18, 18, 13, 17, 18, 18, 18, 18, 18, 19, 19, 18, 16, 16]], ["2024.05", [17, 16, 18, 18, 19, 19, 19, 18, 18, 18, 17, 11, 16, 17, 18, 18, 19, 18, 18, 19, 20, 18, 17, 21, 19, 18, 19, 20, 18, 17, 19]], ["2024.06", [18, 17, 21, 17, 16, 20, 17, 9, 11, 17, 19, 22, 19, 19, 19, 16, 21, 21, 20, 21, 19, 19, 20, 20, 20, 21, 14, 10, 20, 19]], ["2024.07", [19, 19, 16, 4, 17, 10, 17, 20, 18, 17, 18, 18, 18, 16, 19, 18, 19, 19, 18, 18, 18, 18, 19, 18, 19, 18, 19, 18, 18, 19, 20]], ["2024.08", [20, 19, 20, 17, 16, 18, 13, 17, 7, 10, 19, 14, 19, 19, 14, 17, 17, 14, 19, 14, 9, 9, 10, 14, 7, 15, 14, 21, 21, 21, 19]], ["2024.09", [15, 23, 22, 21, 19, 20, 22, 20, 19, 11, 15, 20, 20, 14, 20, 20, 20, 19, 20, 19, 19, 21, 22, 19, 21, 18, 16, 20, 19, 18]], ["2024.10", [19, 20, 22, 20, 17, 20, 22, 21, 19, 19, 22, 18, 19, 28, 20, 18, 22, 20, 21, 8, 17, 22, 22, 20, 25, 23, 22, 24, 26, 25, 22]], ["2024.11", [23, 23, 23, 27, 32, 30, 23, 24, 26, 24, 23, 27, 27, 26, 24, 23, 23, 26, 25, 25, 25, 26, 21, 9, 19, 27, 26, 26, 25, 23]], ["2024.12", [23, 23, 30, 30, 22, 21, 18, 20, 24, 28, 45, 57, 35, 22, 14, 18, 20, 17, 18, 19, 8, 9, 20, 22, 22, 25, 27, 25, 23, 22, 14]], ["2025.01", [17, 26, 27, 27, 24, 22, 25, 44, 25, 57, 26, 26, 25, 27, 29, 26, 27, 27, 28, 44, 38, 52, 26, 23, 24, 24, 24, 25, 25, 28, 30]], ["2025.02", [28, 29, 28, 27, 29, 29, 27, 29, 29, 29, 30, 32, 31, 31, 28, 28, 28, 26, 25, 21, 16, 21, 14, 20, 24, 24, 23, 25]], ["2025.03", [24, 23, 25, 23, 20, 21, 23, 21, 23, 21, 23, 24, 26, 25, 24, 23, 25, 23, 25, 24, 18, 21, 24, 24, 24, 23, 22, 18, 16, 10, 24]], ["2025.04", [21, 18, 18, 19, 14, 18, 22, 21, 21, 20, 20, 19, 19, 20, 20, 17, 21, 19, 19, 21, 21, 21, 21, 20, 20, 19, 12, 19, 19, 19]], ["2025.05", [20, 19, 12, 12, 19, 20, 21, 21, 21, 17, 15, 20, 20, 19, 20, 18, 17, 19, 21, 21, 22, 21, 21, 15, 2, 10, 18, 21, 10, 17, 14]], ["2025.06", [9, 15, 9, 15, 19, 20, 21, 15, 21, 20, 19, 15, 20, 17, 17, 21, 19, 22, 22, 23, 21, 11, 8, 14, 22, 19, 17, 11, 19, 20]], ["2025.07", [26, 20, 18, 14, 9, 20, 17, 19, 20, 20, 21, 20, 20, 19, 19, 21, 21, 22, 20, 20, 21, 20, 20, 20, 20, 20, 20, 19, 21, 20, 20]], ["2025.08", [19, 19, 16, 11, 6, 18, 14, 15, 11, 19, 21, 22, 23, 21, 20, 19, 19, 21, 19, 20, 20, 21, 21, 21, 18, 21, 20, 19, 19, 14, 6]], ["2025.09", [15, 20, 19, 19, 20, 12, 9, 22, 22, 18, 12, 10, 13, 16, 5, 11, 18, 14, 19, 19, 10, 20, 22, 21, 20, 20, 20, 22, 23, 20]], ["2025.10", [20, 18, 12, 2, 6, 18, 22, 22, 21, 21, 22, 22, 26, 26, 26, 22, 22, 20, 16, 20, 19, 23, 19, 13, 7, 11, 17, 16, 20, 18, 15]], ["2025.11", [13, 17, 15, 17, 20, 22, 21, 20, 20, 20, 19, 17, 17, 17, 19, 20, 20, 22, 21, 24, 29, 21, 19, 21, 28, 24, 18, 18, 20, 18]], ["2025.12", [19, 20, 21, 21, 19, 19, 18, 17, 17, 16, 18, 20, 18, 15, 19, 22, 19, 16, 17, 20, 20, 20, 20, 19, 19, 20, 20, 21, 21, 21, 20]], ["2026.01", [13, 18, 21, 21, 28, 25, 22, 36, 21, 22, 20, 20, 22, 24, 24, 25, 26, 25, 29, 23, 22, 23, 23, 23, 24, 26, 24, 27, 25, 24, 25]], ["2026.02", [25, 23, 21, 21, 21, 22, 22, 22, 23, 22, 21, 20, 21, 20, 20, 20, 20, 19, 20, 19, 19, 13, 18, 20, 19, 18, 19, 20]], ["2026.03", [16, 21, 26, 29, 26, 28, 28, 29, 32, 28, 20, 16, 19, 27, 19, 21, 22, 26, 28, 32, 30, 29, 29, 18, 14, 26, 27, 16, 11, 16, 27]], ["2026.04", [24, 22, 15, 7, 3, 21, 17, 23, 17, 19, -1, 9, 24, 22, 16, 18, 17, 15, 18, 21, 15, 15, 19, 21, 19, 21, 22, 21, 13, 12]], ["2026.05", [21, 22, 21, 23, 23, 23, 23, 22, 20, 18, 21, 19, 21, 22, 21, 23, 24, 25, 20, 21, 24, 21, 21, 23, 22, 24, 22, 21, 21, 22, 22]], ["2026.06", [24, 23, 20, 13, 23, 18, 10, 23, 21, 24, 22, 16, 6, 17, 22, 23, 22, 23, 20, 21, 22, 25, 30, 38, 24, 26, 15, 13, 23, 26]], ["2026.07", [22, 9, 20, 10, 18, 18, 21, 24, 27, 25, 23, 14, 23, 24, 26, 29, 26, 19, 19, 28, 26, 27, 29, 25, 15, 15, 26, 26, 28, 26, 27]], ["2026.08", [23, 27, 28, 27, 16, 23, 23, 17, 19, 27, 27, 30, 34, 31, 26, 30, 35, 30, 31, 29, 30, 26, 29, 30, 30, 30, 30, 29, 30, 30, 22]], ["2026.09", [28, 32, 27, 17, 16, 20, 31, 26, 36, 34, 38, 23, 39, 40, 35, 36, 22, 20, 6, 14, 37, 44, 32, 32, 35, 26, 20, 38, 30, 26]], ["2026.10", [33, 32, 32, 28, 28, 36, 32, 27, 11, 11, 33, 32, 25, 30, 33, 37, 33, 34, 38, 36, 33, 32, 31, 7, 5, 29, 26, 40, 45, 43, 44]], ["2026.11", [44, 43, 43, 41, 43, 51, 46, 42, 56, 54, 46, 37, 40, 39, 39, 41, 36, 39, 39, 43, 37, 36, 43, 41, 42, 44, 49]]];
       function agileRateColor(p) {
@@ -22442,9 +22555,13 @@
             "why-wind-droughts-spike-bills": "dunkel",
             "octopus-agile-heatmap": "dunkel",
             "uk-electricity-bill-breakdown": "dunkel",
+            "dunkel-summary-metrics": "dunkel",
             "uk-grid-demand-controls": "dunkel",
             "target-storage-fleet": "dunkel",
+            "all-battery-vs-hydrogen": "dunkel",
             "dunkel-fiscal-accounting": "dunkel",
+            "dunkel-hydrogen-storage-paper": "dunkel",
+            "hydrogen-seasonal-storage-paper": "dunkel",
             "gbsupplydemandprice": "dunkel",
             "modalwholesalegas": "dunkel",
             "why-it-is-difficult-to-disconnect-gas-from-whole": "dunkel",
@@ -22623,14 +22740,22 @@
                 }
               }, 180);
             }
-            if (raw === "uk-grid-demand-controls" || raw === "target-storage-fleet" || raw === "dunkel-fiscal-accounting") {
+            if (
+              raw === "dunkel-summary-metrics" || raw === "uk-grid-demand-controls" ||
+              raw === "target-storage-fleet" || raw === "all-battery-vs-hydrogen" ||
+              raw === "dunkel-fiscal-accounting" || raw === "dunkel-hydrogen-storage-paper" ||
+              raw === "hydrogen-seasonal-storage-paper"
+            ) {
               setTimeout(() => {
-                const el = document.getElementById(raw);
+                const targetId = raw === "hydrogen-seasonal-storage-paper" ? "dunkel-hydrogen-storage-paper" : raw;
+                const el = document.getElementById(targetId);
                 if (el) {
+                  if (typeof window.expandDunkelCardForElement === "function") window.expandDunkelCardForElement(el);
                   el.scrollIntoView({ behavior: "smooth", block: "center" });
                   el.classList.add("hash-revealed");
-                  el.style.boxShadow = "0 0 0 2px #38bdf8, 0 0 24px rgba(56, 189, 248, 0.35)";
-                  setTimeout(() => { el.style.boxShadow = ""; }, 2600);
+                  const flashEl = el.closest(".dunkel-collapsible-card") || el;
+                  flashEl.style.boxShadow = "0 0 0 2px #38bdf8, 0 0 24px rgba(56, 189, 248, 0.35)";
+                  setTimeout(() => { flashEl.style.boxShadow = ""; }, 2600);
                 }
               }, 180);
             }
@@ -23156,17 +23281,20 @@
             return { hash: "", label: "ClimateSim — Earth's Energy Imbalance" };
           }
         }
-        if (el.closest("canvas, button, input, select, textarea, [role='button']")) {
+        if (el.closest("canvas, input, select, textarea")) {
           return null;
         }
-        const anchored = el.closest("[id='sector-emissions'], [id='country-emissions'], [id='fossil-breakdown'], [id='llewellyn-smith'], [id='mackay-hot-air'], [id='project-drawdown'], [id='cbi-net-gains-2025'], [id='moray-climate-plan'], [id='en-roads'], [id='live-british-grid'], [id='global-temperature-record'], [id='uk-electricity-bill-breakdown'], #gbSupplyDemandHeading, .dunkel-hash-anchor[id], .card-title[id], [data-cs-anchor-id], h1[id], h2[id], h3[id]");
+        const anchored = el.closest("[id='sector-emissions'], [id='country-emissions'], [id='fossil-breakdown'], [id='llewellyn-smith'], [id='mackay-hot-air'], [id='project-drawdown'], [id='cbi-net-gains-2025'], [id='moray-climate-plan'], [id='en-roads'], [id='live-british-grid'], [id='global-temperature-record'], [id='uk-electricity-bill-breakdown'], [id='dunkel-summary-metrics'], [id='all-battery-vs-hydrogen'], #gbSupplyDemandHeading, .dunkel-hash-anchor[id], .dunkel-hash-anchor[data-cs-anchor-id], .card-title[id], [data-cs-anchor-id], h1[id], h2[id], h3[id]");
+        if (el.closest("button, [role='button']") && !anchored) {
+          return null;
+        }
         if (anchored) {
           const rawId = anchored.dataset && anchored.dataset.csAnchorId ? anchored.dataset.csAnchorId : anchored.id;
           const id = rawId === "gbSupplyDemandHeading"
             ? "gb-supply-demand-price"
             : (rawId === "lblTreemapCardTitle" ? "country-emissions" : rawId);
           if (id) {
-            const text = anchored.textContent.replace(/\s+/g, " ").trim().slice(0, 70);
+            const text = anchored.textContent.replace(/#[a-z0-9-]+/gi, "").replace(/\s+/g, " ").trim().slice(0, 70);
             return { hash: "#" + id, label: text || ("#" + id) };
           }
         }
@@ -23190,7 +23318,31 @@
         "#WarmingSim": "share/warming-simulator.html"
       };
 
-      function showPwaAnchorPopover(info) {
+      function copyUrlTextWithFallback(url, onDone) {
+        if (!url) return;
+        const doFallback = () => {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = url;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            if (onDone) onDone();
+          } catch (_) {}
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => {
+            if (onDone) onDone();
+          }).catch(doFallback);
+        } else {
+          doFallback();
+        }
+      }
+
+      function showPwaAnchorPopover(info, autoCopy) {
         if (!pwaPop || !info) return;
         const pubOrigin = (typeof window.csGetPublicOrigin === "function") ? window.csGetPublicOrigin() : "https://climatesim.org";
         const baseDir = pubOrigin === "https://climatesim.org"
@@ -23214,6 +23366,14 @@
         if (btnCopyPwa) btnCopyPwa.textContent = "📋 Copy URL";
         if (btnSharePwa) btnSharePwa.style.display = navigator.share ? "inline-flex" : "none";
         pwaPop.style.display = "block";
+        if (autoCopy) {
+          if (info.hash) {
+            try { history.replaceState(null, "", info.hash); } catch (_) {}
+          }
+          copyUrlTextWithFallback(currentPwaUrl, () => {
+            if (btnCopyPwa) btnCopyPwa.textContent = "✓ Copied!";
+          });
+        }
         if (navigator.vibrate) {
           try { navigator.vibrate(20); } catch (_) {}
         }
@@ -23225,11 +23385,9 @@
 
       function copyPwaAnchorUrl() {
         if (!currentPwaUrl) return;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(currentPwaUrl).then(() => {
-            if (btnCopyPwa) btnCopyPwa.textContent = "✓ Copied!";
-          }).catch(() => {});
-        }
+        copyUrlTextWithFallback(currentPwaUrl, () => {
+          if (btnCopyPwa) btnCopyPwa.textContent = "✓ Copied!";
+        });
       }
 
       function sharePwaAnchorUrl() {
@@ -23249,10 +23407,11 @@
         clearTimeout(longPressTimer);
         longPressTimer = setTimeout(() => {
           suppressNextClick = true;
+          window.__csSuppressPanelClick = true;
           const ha = e.target.closest && e.target.closest(".dunkel-hash-anchor");
           if (ha) ha.classList.add("hash-revealed");
-          showPwaAnchorPopover(info);
-        }, 550);
+          showPwaAnchorPopover(info, true);
+        }, 450);
       });
       ["pointerup", "pointercancel", "pointermove"].forEach(evt => {
         document.addEventListener(evt, () => clearTimeout(longPressTimer), { passive: true });
@@ -23260,6 +23419,7 @@
       document.addEventListener("click", (e) => {
         if (suppressNextClick) {
           suppressNextClick = false;
+          window.__csSuppressPanelClick = false;
           e.preventDefault();
           e.stopPropagation();
           return;
@@ -23270,9 +23430,9 @@
       }, true);
       document.addEventListener("contextmenu", (e) => {
         const info = resolveAnchorTarget(e.target);
-        if (info && (window.matchMedia("(display-mode: standalone)").matches || e.target.closest(".card-title[id], [id='country-emissions'], [id='fossil-breakdown'], [id='llewellyn-smith'], #gbSupplyDemandHeading"))) {
+        if (info && (window.matchMedia("(display-mode: standalone)").matches || e.target.closest(".card-title[id], .dunkel-hash-anchor, [data-cs-anchor-id], [id='country-emissions'], [id='fossil-breakdown'], [id='llewellyn-smith'], [id='dunkel-hydrogen-storage-paper'], #gbSupplyDemandHeading"))) {
           e.preventDefault();
-          showPwaAnchorPopover(info);
+          showPwaAnchorPopover(info, true);
         }
       });
 
@@ -23285,7 +23445,7 @@
           e.stopPropagation();
           const ha = lbl.closest(".dunkel-hash-anchor");
           if (ha) ha.classList.add("hash-revealed");
-          showPwaAnchorPopover(info);
+          showPwaAnchorPopover(info, true);
         }
       }, true);
       window.closePwaAnchorPopover = closePwaAnchorPopover;
@@ -23526,6 +23686,6 @@
       }
     })();
   </script>
-  <script src="site-search.js?v=7.11.15" defer></script>
+  <script src="site-search.js?v=7.11.16" defer></script>
 </body>
 </html>

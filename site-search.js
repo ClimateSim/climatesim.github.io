@@ -1110,7 +1110,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = ROOT_PREFIX + "site-search-index.js?v=7.11.15";
+    s.src = ROOT_PREFIX + "site-search-index.js?v=7.11.16";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {
@@ -2220,20 +2220,29 @@
       el.addEventListener("focusin", () => showAnchorPopup(el));
       el.addEventListener("focusout", () => scheduleHidePopup(220));
 
+      const triggerLongPressCopy = () => {
+        window.__csSuppressPanelClick = true;
+        const anchorId = el.dataset.csAnchorId || el.id;
+        showAnchorPopup(el, 2600);
+        if (anchorId) {
+          const url = buildDirectUrlForAnchor(anchorId);
+          try { history.replaceState(null, "", `#${anchorId}`); } catch (_) {}
+          copyTextWithFallback(url, () => {
+            popup.querySelector(".cs-anchor-copy").textContent = "✓ Copied!";
+          });
+          if (navigator.vibrate) {
+            try { navigator.vibrate(20); } catch (_) {}
+          }
+        }
+      };
       el.addEventListener("mousedown", (e) => {
         if (e.button !== 0) return;
         clearTimeout(longPressTimer);
-        longPressTimer = setTimeout(() => {
-          window.__csSuppressPanelClick = true;
-          showAnchorPopup(el, 3800);
-        }, 380);
+        longPressTimer = setTimeout(triggerLongPressCopy, 380);
       });
       el.addEventListener("touchstart", () => {
         clearTimeout(longPressTimer);
-        longPressTimer = setTimeout(() => {
-          window.__csSuppressPanelClick = true;
-          showAnchorPopup(el, 3800);
-        }, 380);
+        longPressTimer = setTimeout(triggerLongPressCopy, 380);
       }, { passive: true });
       ["mouseup", "mouseleave", "touchend", "touchcancel"].forEach(ev => {
         el.addEventListener(ev, () => clearTimeout(longPressTimer));
