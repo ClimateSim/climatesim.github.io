@@ -5182,7 +5182,7 @@
 
       <!-- Compact Expand / Collapse All Control Bar for Remaining Dunkel Panels -->
       <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; padding: 6px 12px; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 8px;">
-        <span style="font-size: 0.74rem; color: #94a3b8;">Tap any heading below to expand or collapse · Long-click any heading to copy its <code style="color: #7dd3fc;">#</code> direct link</span>
+        <span style="font-size: 0.74rem; color: #94a3b8;">Tap any heading below to expand or collapse · Long-click any heading to copy its preview-ready share URL</span>
         <button type="button" id="btnToggleAllDunkelCards" class="btn btn-secondary" onclick="toggleAllDunkelSectionCards()" style="font-size: 0.71rem; padding: 3px 10px; color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35);">
           ▸ Expand All Sections
         </button>
@@ -5191,9 +5191,9 @@
       <!-- Collapsible Summary Metrics Panel (Collapsed by Default) -->
       <div class="card dunkel-collapsible-card" id="dunkelSummaryCard" style="margin-bottom: 14px;">
         <div class="card-title-row sol-collapsible-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleDunkelSectionCard('dunkelSummaryCard', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDunkelSectionCard('dunkelSummaryCard', undefined, event);}">
-          <div id="dunkel-summary-metrics" tabindex="0" class="card-title dunkel-hash-anchor" title="Hover or long-click to copy #dunkel-summary-metrics direct link" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <div id="dunkel-summary-metrics" tabindex="0" class="card-title dunkel-hash-anchor" title="Hover or long-click to copy preview-ready share URL (#dunkel-summary-metrics)" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
             <span>📊</span> Dünkelflaute Summary Metrics
-            <span class="dunkel-hash-label">#dunkel-summary-metrics</span>
+            <span class="dunkel-hash-label">🔗 #dunkel-summary-metrics</span>
           </div>
           <span class="sol-toggle-pill" data-dunkel-toggle-pill="dunkelSummaryCard">▸ Expand</span>
         </div>
@@ -5229,9 +5229,9 @@
         <!-- Left Column: Interactive Dials & Allocation Sliders -->
         <div class="card dunkel-collapsible-card" id="dunkelControlsCard" style="margin-bottom: 0;">
           <div class="card-title-row sol-collapsible-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleDunkelSectionCard('dunkelControlsCard', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDunkelSectionCard('dunkelControlsCard', undefined, event);}">
-            <div id="uk-grid-demand-controls" tabindex="0" class="card-title dunkel-hash-anchor" title="Hover or long-click to copy #uk-grid-demand-controls direct link" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <div id="uk-grid-demand-controls" tabindex="0" class="card-title dunkel-hash-anchor" title="Hover or long-click to copy preview-ready share URL (#uk-grid-demand-controls)" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <span>🇬🇧</span> UK Grid Demand &amp; Dünkelflaute Controls
-              <span class="dunkel-hash-label">#uk-grid-demand-controls</span>
+              <span class="dunkel-hash-label">🔗 #uk-grid-demand-controls</span>
             </div>
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <a href="#dunkel-hydrogen-storage-paper" class="badge badge-cyan" style="text-decoration: none; cursor: pointer;" onclick="event.preventDefault(); event.stopPropagation(); if (typeof toggleDunkelSectionCard === 'function') toggleDunkelSectionCard('dunkel-hydrogen-storage-paper', true); const el = document.getElementById('dunkel-hydrogen-storage-paper'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });" title="Jump to the Royal Society (2023) hydrogen seasonal storage paper reference below">Oxford &amp; Royal Society Model ↓</a>
@@ -5383,9 +5383,9 @@
           <!-- Card 1: Deliverability & Capacity Balance -->
           <div class="card dunkel-collapsible-card" id="dunkelBalanceCard" style="margin-bottom: 0;">
             <div class="card-title-row sol-collapsible-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleDunkelSectionCard('dunkelBalanceCard', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDunkelSectionCard('dunkelBalanceCard', undefined, event);}">
-              <div id="target-storage-fleet" tabindex="0" class="card-title dunkel-hash-anchor" title="Hover or long-click to copy #target-storage-fleet direct link" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <div id="target-storage-fleet" tabindex="0" class="card-title dunkel-hash-anchor" title="Hover or long-click to copy preview-ready share URL (#target-storage-fleet)" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                 <span>⚖️</span> Target Storage Fleet vs. Deficit
-                <span class="dunkel-hash-label">#target-storage-fleet</span>
+                <span class="dunkel-hash-label">🔗 #target-storage-fleet</span>
               </div>
               <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                 <span id="dunkelBadgeBalance" class="badge badge-emerald">Balanced</span>
@@ -5466,9 +5466,9 @@
           <!-- Card 2: The "What if We Used Batteries Alone?" Annotated Chart -->
           <div class="dunkel-collapsible-card" id="dunkelBatteryCompareCard" style="background: rgba(244, 63, 94, 0.05); border: 1.5px solid rgba(244, 63, 94, 0.35); border-radius: 8px; padding: 12px 16px;">
             <div class="sol-collapsible-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleDunkelSectionCard('dunkelBatteryCompareCard', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDunkelSectionCard('dunkelBatteryCompareCard', undefined, event);}" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-              <strong id="all-battery-vs-hydrogen" tabindex="0" class="dunkel-hash-anchor" title="Hover or long-click to copy #all-battery-vs-hydrogen direct link" style="color: #f43f5e; font-size: 0.85rem; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+              <strong id="all-battery-vs-hydrogen" tabindex="0" class="dunkel-hash-anchor" title="Hover or long-click to copy preview-ready share URL (#all-battery-vs-hydrogen)" style="color: #f43f5e; font-size: 0.85rem; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
                 <span>⚠️</span> All-Battery vs. Hydrogen Caverns (<span id="dunkelTxtBatDeficit">12.5 TWh</span>)
-                <span class="dunkel-hash-label">#all-battery-vs-hydrogen</span>
+                <span class="dunkel-hash-label">🔗 #all-battery-vs-hydrogen</span>
               </strong>
               <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                 <span id="dunkelBadgeBatDiff" style="font-size: 0.68rem; font-family: ui-monospace, monospace; color: #f43f5e; background: rgba(244,63,94,0.15); padding: 1px 6px; border-radius: 4px;">71× More Expensive</span>
@@ -5487,9 +5487,9 @@
           <!-- Card 3: Fiscal Cost, Tax Impact & Household Bills -->
           <div class="card dunkel-collapsible-card" id="dunkelFiscalCard" style="margin-bottom: 0;">
             <div class="card-title-row sol-collapsible-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleDunkelSectionCard('dunkelFiscalCard', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDunkelSectionCard('dunkelFiscalCard', undefined, event);}">
-              <div id="dunkel-fiscal-accounting" tabindex="0" class="card-title dunkel-hash-anchor" title="Hover or long-click to copy #dunkel-fiscal-accounting direct link" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <div id="dunkel-fiscal-accounting" tabindex="0" class="card-title dunkel-hash-anchor" title="Hover or long-click to copy preview-ready share URL (#dunkel-fiscal-accounting)" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                 <span>🏛️</span> Fiscal Accounting &amp; Cost to Taxpayers / Energy Bills
-                <span class="dunkel-hash-label">#dunkel-fiscal-accounting</span>
+                <span class="dunkel-hash-label">🔗 #dunkel-fiscal-accounting</span>
               </div>
               <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                 <span class="badge badge-purple">HMRC Tax Factor</span>
@@ -5535,9 +5535,9 @@
       <!-- Hydrogen Seasonal Storage Reference Paper Card (Oxford & Royal Society, 2023) -->
       <div id="dunkel-hydrogen-storage-paper" class="dunkel-collapsible-card" style="margin-top: 14px; background: rgba(0, 229, 255, 0.04); border: 1px solid rgba(0, 229, 255, 0.28); border-radius: 10px; padding: 14px 18px;">
         <div class="sol-collapsible-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleDunkelSectionCard('dunkel-hydrogen-storage-paper', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDunkelSectionCard('dunkel-hydrogen-storage-paper', undefined, event);}" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-          <strong tabindex="0" class="dunkel-hash-anchor" data-cs-anchor-id="dunkel-hydrogen-storage-paper" title="Hover or long-click to copy #dunkel-hydrogen-storage-paper direct link" style="color: var(--cyan); font-size: 0.9rem; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+          <strong tabindex="0" class="dunkel-hash-anchor" data-cs-anchor-id="dunkel-hydrogen-storage-paper" title="Hover or long-click to copy preview-ready share URL (#dunkel-hydrogen-storage-paper)" style="color: var(--cyan); font-size: 0.9rem; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
             <span>🔬</span> Hydrogen Seasonal Storage Paper: <em>Large-Scale Electricity Storage</em> (Sir Chris Llewellyn Smith FRS &amp; The Royal Society, 2023)
-            <span class="dunkel-hash-label">#dunkel-hydrogen-storage-paper</span>
+            <span class="dunkel-hash-label">🔗 #dunkel-hydrogen-storage-paper</span>
           </strong>
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
             <span class="badge badge-purple">Primary Scientific Reference</span>
@@ -23305,7 +23305,14 @@
         "#global-temperature-record": "share/global-temperature-record.html",
         "#why-wind-droughts-spike-bills": "share/octopus-agile-heatmap.html",
         "#octopus-agile-heatmap": "share/octopus-agile-heatmap.html",
+        "#uk-electricity-bill-breakdown": "share/uk-electricity-bill-breakdown.html",
         "#gb-supply-demand-price": "share/gb-supply-demand-price.html",
+        "#dunkel-summary-metrics": "share/dunkel-summary-metrics.html",
+        "#uk-grid-demand-controls": "share/uk-grid-demand-controls.html",
+        "#target-storage-fleet": "share/target-storage-fleet.html",
+        "#all-battery-vs-hydrogen": "share/all-battery-vs-hydrogen.html",
+        "#dunkel-fiscal-accounting": "share/dunkel-fiscal-accounting.html",
+        "#dunkel-hydrogen-storage-paper": "share/dunkel-hydrogen-storage-paper.html",
         "#Dunkelflaute": "share/uk-dunkelflaute.html",
         "#CarbonBudgets": "share/carbon-budgets.html",
         "#GHGSources": "share/ghg-sources.html",
