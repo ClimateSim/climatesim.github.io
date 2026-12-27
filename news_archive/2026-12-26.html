@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Climate News Archive: 26 December 2026 — ClimateSim</title>
+  <meta name="description" content="Archived ClimateSim News &amp; Briefings edition from 26 December 2026: Burning Britain summer 2026 wildfire crisis (19 homes destroyed in Stourbridge), UK mildest Christmas morning on record &amp; Scotland Boxing Day heavy rain warning, Hurricane Melissa Caribbean mangrove recovery, and UNEP endocrine-disrupting chemicals warning." />
+  <link rel="icon" type="image/png" href="../icon-192.png" />
+  <style>
+    :root {
+      --bg: #030712;
+      --card-bg: rgba(15, 23, 42, 0.92);
+      --border: rgba(56, 189, 248, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, #0f172a 0%, #030712 65%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .header-bar {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.88));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .badge-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+    }
+    .nav-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .nav-btn:hover { background: rgba(56, 189, 248, 0.24); }
+    h1 { font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 800; }
+    h1 span { color: var(--cyan); }
+    .subtitle { font-size: 0.88rem; color: var(--text-muted); }
+    .news-feed { display: flex; flex-direction: column; gap: 18px; }
+    .news-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .news-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag-chip {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+    }
+    .tag-chip.scotland { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.38); color: #a7f3d0; }
+    .tag-chip.warning { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.4); color: #fda4af; }
+    .news-headline { font-size: 1.15rem; font-weight: 800; line-height: 1.35; }
+    .news-headline a { color: #f8fafc; text-decoration: none; }
+    .news-headline a:hover { color: var(--cyan); text-decoration: underline; }
+    .news-summary { font-size: 0.9rem; color: #cbd5e1; }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .stat-pill {
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-left: 3px solid var(--cyan);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+    .stat-pill-val { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 800; }
+    .stat-pill-lbl { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .news-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.2);
+    }
+    .btn-primary-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .btn-primary-link:hover { background: rgba(56, 189, 248, 0.25); }
+    .related-links a { font-size: 0.78rem; color: #7dd3fc; text-decoration: none; font-weight: 600; }
+    .related-links a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    footer a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-bar">
+      <div class="header-top">
+        <span class="badge-pill">📚 Archived Edition · 26 December 2026</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="../news.html" class="nav-btn">← Back to Latest Climate News</a>
+          <a href="../index.html" class="nav-btn">🔬 Warming Simulator</a>
+        </div>
+      </div>
+      <h1>Climate News Archive: <span>26 December 2026</span></h1>
+      <p class="subtitle">
+        Archived edition preserving 4 dispatches from 24–26 December 2026: Burning Britain's August 2026 wildfire crisis (19 homes destroyed in Stourbridge), the UK's mildest Christmas morning on record &amp; Scotland Boxing Day heavy rain warning, Caribbean mangrove recovery after Hurricane Melissa, and UNEP's call to curb endocrine-disrupting petrochemicals.
+      </p>
+    </header>
+
+    <main class="news-feed">
+
+      <!-- ARCHIVED STORY 1: BURNING BRITAIN WILDFIRES -->
+      <article class="news-card" id="uk-wildfires-burning-britain-new-normal-2026" style="border-top: 3px solid var(--rose);">
+        <div class="news-meta">
+          <span>📅 26 December 2026 · The Guardian (Long Read) · UK Adaptation</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">🔥 19 Homes Lost in Stourbridge</span>
+            <span class="tag-chip scotland">🇬🇧 UK Wildfire Crisis</span>
+            <span class="tag-chip">🛡️ Emergency Service Strain</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/world/2026/dec/26/wildfires-britain-new-normal" target="_blank" rel="noopener noreferrer">
+            One day in burning Britain: inside the UK wildfire crisis that pushed fire services to the brink this summer ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          <em>The Guardian</em> reconstructs 13 August 2026—the hottest day of Britain’s hottest summer on record—when prolonged drought and tinder-dry fields sparked simultaneous wildfires across the UK. As West Midlands Fire Service fielded hundreds of calls, only a single engine was initially available for an inferno on the outskirts of Stourbridge that destroyed <strong>19 homes</strong> and damaged nearly 20 more—highlighting the urgent gap in UK wildfire readiness as extreme heat becomes a new normal.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #f43f5e;">
+            <div class="stat-pill-val" style="color: #fda4af;">19 Homes Destroyed</div>
+            <div class="stat-pill-lbl">Stourbridge wildfire during Britain's hottest summer day on record</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #f59e0b;">
+            <div class="stat-pill-val" style="color: #fbbf24;">1 Engine Available</div>
+            <div class="stat-pill-lbl">Multiple simultaneous blazes stretched UK fire brigades to breaking point</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/world/2026/dec/26/wildfires-britain-new-normal" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(244, 63, 94, 0.5); background: rgba(244, 63, 94, 0.14); color: #fecdd3;">
+            🔥 Read Long Read (The Guardian) ↗
+          </a>
+          <div class="related-links">
+            <a href="../uk_climate_impacts_500_years.html">📊 UK Wildfire, Drought &amp; Heatwave Projections →</a>
+            <span style="color: var(--text-muted); margin: 0 6px;">·</span>
+            <a href="../national_emergency_briefing.html">🚨 National Emergency Briefing →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 2: UK MILDEST CHRISTMAS MORNING & SCOTLAND BOXING DAY RAIN -->
+      <article class="news-card" id="uk-mildest-christmas-morning-record-scotland-rain-2026" style="border-top: 3px solid var(--cyan);">
+        <div class="news-meta">
+          <span>📅 25–26 December 2026 · BBC Weather · UK Met Office</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland Heavy Rain Warning</span>
+            <span class="tag-chip warning">🌡️ 15.5 °C (0.1 °C Off Record)</span>
+            <span class="tag-chip">🌧️ 20–40 mm Central Belt</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.bbc.co.uk/weather/articles/cq74482xkpgzo" target="_blank" rel="noopener noreferrer">
+            UK logs mildest Christmas morning on record and 15.5 °C high — followed by Boxing Day heavy rain warning for Central &amp; Southern Scotland ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Britain recorded its <strong>mildest Christmas morning on record</strong> (12.8 °C overnight minimum in North Wales) before daytime highs reached <strong>15.5 °C</strong> in Topcliffe, North Yorkshire—just 0.1 °C shy of the 1920 UK Christmas Day record—and <strong>12.9 °C</strong> in Dumfries &amp; Galloway. On Boxing Day (26 Dec), the Met Office issued a <strong>yellow warning for heavy rain</strong> across Central &amp; Southern Scotland (Edinburgh, Glasgow, Fife, Strathclyde &amp; Borders), bringing <strong>20–40 mm</strong> of rain and localized flooding risk.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #f59e0b;">
+            <div class="stat-pill-val" style="color: #fbbf24;">15.5 °C / 12.8 °C Min</div>
+            <div class="stat-pill-lbl">Record mild UK Christmas morning; 0.1 °C shy of 1920 daytime high</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #38bdf8;">
+            <div class="stat-pill-val" style="color: #38bdf8;">20–40 mm Rain</div>
+            <div class="stat-pill-lbl">Boxing Day Met Office warning across Edinburgh, Glasgow &amp; Southern Scotland</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.bbc.co.uk/weather/articles/cq74482xkpgzo" target="_blank" rel="noopener noreferrer" class="btn-primary-link">
+            🌡️ Read Weather Report (BBC Weather) ↗
+          </a>
+          <div class="related-links">
+            <a href="../uk_climate_impacts_500_years.html">❄️ UK White Christmases &amp; Warming Stripes →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 3: HURRICANE MELISSA RECOVERY -->
+      <article class="news-card" id="hurricane-melissa-caribbean-recovery-mangroves-2026" style="border-top: 3px solid var(--emerald);">
+        <div class="news-meta">
+          <span>📅 26 December 2026 · The Guardian · Caribbean Climate Adaptation</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">🌀 Hurricane Melissa Recovery</span>
+            <span class="tag-chip">🌿 Mangrove Storm Buffers</span>
+            <span class="tag-chip">🌊 Superheated Oceans</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/society/2026/dec/26/hurricane-melissa-guardian-charity-appeal-caribbean" target="_blank" rel="noopener noreferrer">
+            ‘My house blew into the mangrove’: rebuilding Caribbean communities torn apart by Hurricane Melissa ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          <em>The Guardian</em> reports from coastal communities recovering after <strong>Hurricane Melissa</strong>—the deadliest storm to strike the Caribbean—highlighting how grassroots organisations such as Sea the Change Foundation are pairing emergency home reconstruction with natural mangrove restoration to defend frontline island nations against increasingly destructive storms fuelled by record ocean heat.
+        </p>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/society/2026/dec/26/hurricane-melissa-guardian-charity-appeal-caribbean" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.14); color: #a7f3d0;">
+            🌀 Read Dispatch (The Guardian) ↗
+          </a>
+          <div class="related-links">
+            <a href="../index.html#WarmingChart">🔬 Ocean Heat &amp; Climate Extremes →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 4: UNEP ENDOCRINE-DISRUPTING CHEMICALS -->
+      <article class="news-card" id="unep-endocrine-disrupting-chemicals-health-warning-2026" style="border-top: 3px solid var(--amber);">
+        <div class="news-meta">
+          <span>📅 24 December 2026 · The Guardian · UN Environment Programme (UNEP)</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">🧪 UNEP Health Warning</span>
+            <span class="tag-chip">🛢️ Petrochemicals &amp; Plastics</span>
+            <span class="tag-chip">🏛️ Global Regulation Call</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/business/2026/dec/24/endocrine-disrupting-chemicals-infertility-cancer-brain-damage-children-un-report" target="_blank" rel="noopener noreferrer">
+            Curb chemicals linked to infertility, cancer and brain damage, UN environment chief urges ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          The head of the <strong>UN Environment Programme (UNEP)</strong> has called for urgent international limits on endocrine-disrupting chemicals—widely embedded across fossil-derived plastics, packaging, and industrial products—warning in a new UN report that unchecked chemical production is having a "disastrous" global impact on human fertility, cancer rates, and children’s neurological development alongside the fossil-fuel climate crisis.
+        </p>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/business/2026/dec/24/endocrine-disrupting-chemicals-infertility-cancer-brain-damage-children-un-report" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.14); color: #fde68a;">
+            🧪 Read Report (The Guardian) ↗
+          </a>
+          <div class="related-links">
+            <a href="../doughnut_economics.html">🍩 Planetary Boundaries &amp; Novel Entities →</a>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <footer>
+      Archived from <a href="../news.html">ClimateSim Climate News &amp; Briefings</a> · <a href="../index.html">climatesim.org</a>
+    </footer>
+  </div>
+  <script src="../site-search.js?v=7.11.15" defer></script>
+</body>
+</html>
