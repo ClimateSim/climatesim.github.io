@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Climate News Archive: 27 December 2026 — ClimateSim</title>
+  <meta name="description" content="Archived ClimateSim News &amp; Briefings edition from 27 December 2026: Environment Agency warning of summer 2027 England water restrictions (reservoirs 15% below normal), Scotland &amp; UK Boxing Day 40 mph gales &amp; Peebles flood warnings ahead of a freeze, peaking 'Godzilla' El Niño (30-ft California waves), deadly Ecuador &amp; Peru landslides, and 2027 global macroeconomic climate &amp; energy risks." />
+  <link rel="icon" type="image/png" href="../icon-192.png" />
+  <style>
+    :root {
+      --bg: #030712;
+      --card-bg: rgba(15, 23, 42, 0.92);
+      --border: rgba(56, 189, 248, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, #0f172a 0%, #030712 65%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .header-bar {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.88));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .badge-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+    }
+    .nav-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .nav-btn:hover { background: rgba(56, 189, 248, 0.24); }
+    h1 { font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 800; }
+    h1 span { color: var(--cyan); }
+    .subtitle { font-size: 0.88rem; color: var(--text-muted); }
+    .news-feed { display: flex; flex-direction: column; gap: 18px; }
+    .news-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .news-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag-chip {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+    }
+    .tag-chip.scotland { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.38); color: #a7f3d0; }
+    .tag-chip.warning { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.4); color: #fda4af; }
+    .news-headline { font-size: 1.15rem; font-weight: 800; line-height: 1.35; }
+    .news-headline a { color: #f8fafc; text-decoration: none; }
+    .news-headline a:hover { color: var(--cyan); text-decoration: underline; }
+    .news-summary { font-size: 0.9rem; color: #cbd5e1; }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .stat-pill {
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-left: 3px solid var(--cyan);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+    .stat-pill-val { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 800; }
+    .stat-pill-lbl { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .news-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.2);
+    }
+    .btn-primary-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .btn-primary-link:hover { background: rgba(56, 189, 248, 0.25); }
+    .related-links a { font-size: 0.78rem; color: #7dd3fc; text-decoration: none; font-weight: 600; }
+    .related-links a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    footer a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-bar">
+      <div class="header-top">
+        <span class="badge-pill">📚 Archived Edition · 27 December 2026</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="../news.html" class="nav-btn">← Back to Latest Climate News</a>
+          <a href="../index.html" class="nav-btn">🔬 Warming Simulator</a>
+        </div>
+      </div>
+      <h1>Climate News Archive: <span>27 December 2026</span></h1>
+      <p class="subtitle">
+        Archived edition preserving 5 dispatches from 26–27 December 2026: Environment Agency warning of summer 2027 England water restrictions (reservoirs 15% below normal), Scotland &amp; UK Boxing Day 40 mph gales &amp; Peebles flood warnings ahead of a freeze, peaking ‘Godzilla’ El Niño (30-ft California waves), deadly Andean landslides in Ecuador &amp; Peru, and 2027 global macroeconomic climate &amp; fossil-fuel risks.
+      </p>
+    </header>
+
+    <main class="news-feed">
+
+      <!-- ARCHIVED STORY 1: ENGLAND WATER RESTRICTIONS & DROUGHT -->
+      <article class="news-card" id="uk-england-water-restrictions-drought-reservoirs-2027" style="border-top: 3px solid var(--rose);">
+        <div class="news-meta">
+          <span>📅 27 December 2026 · BBC News · Environment Agency (EA)</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">💧 Reservoirs 15% Below Normal</span>
+            <span class="tag-chip scotland">🇬🇧 Second Consecutive Drought</span>
+            <span class="tag-chip">🌧️ 130% Rainfall Needed</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.bbc.co.uk/news/articles/cmwyy8yg24pxo" target="_blank" rel="noopener noreferrer">
+            England faces more water restrictions this summer unless heavy winter &amp; spring rain falls, Environment Agency warns ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          The <strong>Environment Agency</strong> has warned that further hosepipe bans and potential business water curbs are likely across England in summer 2027 unless winter and spring deliver roughly <strong>130% of average rainfall</strong>. Most of England remains in drought for a second consecutive year following Britain’s hottest summer on record, the <strong>driest July in 190 years</strong> (just 10% of normal rain in England &amp; Wales), and drier-than-average November and December conditions—leaving key reservoirs such as Bewl Water (~40% vs 66% normal) and Roadford Lake (&lt;50%) critically depleted while <strong>20% of England’s supply</strong> still leaks from pipes.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #f43f5e;">
+            <div class="stat-pill-val" style="color: #fda4af;">−15% Storage / 130% Rain</div>
+            <div class="stat-pill-lbl">Reservoirs 15% below late-Dec norms; 130% average rain needed to recover</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #f59e0b;">
+            <div class="stat-pill-val" style="color: #fbbf24;">10% July Rain · 20% Leaks</div>
+            <div class="stat-pill-lbl">Driest July in 190 years compounded by 20% drinking-water pipe leakage</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.bbc.co.uk/news/articles/cmwyy8yg24pxo" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(244, 63, 94, 0.5); background: rgba(244, 63, 94, 0.14); color: #fecdd3;">
+            💧 Read EA Warning (BBC News) ↗
+          </a>
+          <div class="related-links">
+            <a href="../uk_climate_impacts_500_years.html">📊 UK Drought, Rainfall &amp; Summer Heat Projections →</a>
+            <span style="color: var(--text-muted); margin: 0 6px;">·</span>
+            <a href="../national_emergency_briefing.html">🚨 National Emergency Briefing →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 2: SCOTLAND & UK BOXING DAY GALES & PEEBLES FLOODS -->
+      <article class="news-card" id="scotland-uk-boxing-day-rain-gales-peebles-floods-cold-snap-2026" style="border-top: 3px solid var(--cyan);">
+        <div class="news-meta">
+          <span>📅 26 December 2026 · BBC Weather · SEPA &amp; UK Met Office</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Peebles &amp; Ayrshire Floods</span>
+            <span class="tag-chip warning">💨 40 mph Coastal Gales</span>
+            <span class="tag-chip">❄️ Sub-Zero Arctic Whiplash</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.bbc.co.uk/weather/articles/cq1kkelz982mo" target="_blank" rel="noopener noreferrer">
+            Heavy rain and 40 mph winds trigger Boxing Day flood warnings in Peebles, Ayrshire &amp; northern England before sharp freeze ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Barely 24 hours after Britain’s mildest Christmas Day in more than a century, a fast-moving Boxing Day squall line and <strong>40 mph (60 km/h)</strong> coastal gusts battered Scotland and the UK. <strong>SEPA</strong> maintained a river flood warning in <strong>Peebles (Eddleston Water, Scottish Borders)</strong> alongside half a dozen Scottish flood alerts following earlier warnings for Loch Ryan (Dumfries &amp; Galloway) and Ayr to Troon, while Merseyside, Cumbria, and Warrington also faced flood warnings. Colder northern air is now driving Scottish temperatures <strong>below 0 °C</strong> with frosts and New Year snow risk on higher ground.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #10b981;">
+            <div class="stat-pill-val" style="color: #34d399;">Peebles &amp; 6+ Alerts</div>
+            <div class="stat-pill-lbl">SEPA Eddleston Water warning plus earlier Loch Ryan &amp; Ayr–Troon alerts</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #38bdf8;">
+            <div class="stat-pill-val" style="color: #38bdf8;">40 mph Gales → &lt;0 °C</div>
+            <div class="stat-pill-lbl">Sharp winter whiplash from record-mild Christmas to frost &amp; hill snow</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.bbc.co.uk/weather/articles/cq1kkelz982mo" target="_blank" rel="noopener noreferrer" class="btn-primary-link">
+            🌧️ Read Weather &amp; Flood Report (BBC Weather) ↗
+          </a>
+          <div class="related-links">
+            <a href="../uk_climate_impacts_500_years.html">❄️ UK Winter Rainfall &amp; Frost-Day Stripes →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 3: GODZILLA EL NINO -->
+      <article class="news-card" id="godzilla-el-nino-california-waves-climate-crisis-2026" style="border-top: 3px solid var(--amber);">
+        <div class="news-meta">
+          <span>📅 26 December 2026 · The Guardian · WMO / Climate Attribution</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">🌊 30-ft California Waves</span>
+            <span class="tag-chip">🌡️ Strongest El Niño Since 1950</span>
+            <span class="tag-chip">🔥 2027 Record Heat Risk</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/environment/2026/dec/26/el-nino-climate-crisis" target="_blank" rel="noopener noreferrer">
+            Effects of ‘Godzilla’ El Niño could revive US interest in climate crisis, experts say ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          As one of the strongest El Niño events ever recorded reaches its peak between December 2026 and January 2027, <em>The Guardian</em> reports on towering <strong>30-foot waves</strong>, king tides, and coastal flooding battering California alongside the temporary re-emergence of an ancient lake in Death Valley. With recent attribution analyses showing human-caused fossil heating made this super El Niño significantly stronger and far more likely, researchers note its visible impacts across North America heading into a likely record-hot 2027 could jolt US political urgency on climate action.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #f59e0b;">
+            <div class="stat-pill-val" style="color: #fbbf24;">30-ft Waves &amp; King Tides</div>
+            <div class="stat-pill-lbl">Super El Niño batters California piers, cliffs &amp; coastal infrastructure</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #38bdf8;">
+            <div class="stat-pill-val" style="color: #38bdf8;">Dec 2026 – Jan 2027 Peak</div>
+            <div class="stat-pill-lbl">Strongest El Niño since 1950 compounding fossil-fuel heating into 2027</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/environment/2026/dec/26/el-nino-climate-crisis" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.14); color: #fde68a;">
+            🌊 Read Report (The Guardian) ↗
+          </a>
+          <div class="related-links">
+            <a href="../index.html#WarmingChart">🔬 Global Warming &amp; Ocean Heat Trajectory →</a>
+            <span style="color: var(--text-muted); margin: 0 6px;">·</span>
+            <a href="../denialism.html">📰 Media Coverage &amp; Climate Silence →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 4: ECUADOR & PERU LANDSLIDES -->
+      <article class="news-card" id="ecuador-peru-deadly-el-nino-landslides-2026" style="border-top: 3px solid var(--rose);">
+        <div class="news-meta">
+          <span>📅 26 December 2026 · The Guardian · Andean El Niño Disasters</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">⛰️ 17+ Killed in Ecuador</span>
+            <span class="tag-chip warning">🚨 Peru Toll Reaches 73</span>
+            <span class="tag-chip">🌧️ 90-Day Emergency</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/environment/2026/dec/26/ecuador-landslides-deadly-mudslide-deaths-peru" target="_blank" rel="noopener noreferrer">
+            Ecuador landslides kill at least 17 as mudslide death toll in Peru climbs over 70 ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Intensifying El Niño downpours across western South America have triggered lethal landslides in northwestern Ecuador—killing <strong>at least 17 people</strong> across the cantons of Esmeraldas and Atacames and compounding an existing 90-day national emergency. In neighbouring Peru, the death toll from the catastrophic mudslide near San Gabán (Puno region) climbed to <strong>73</strong> with roughly 60 people still missing, underscoring the lethal human cost of superheated Pacific moisture colliding with steep Andean terrain.
+        </p>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/environment/2026/dec/26/ecuador-landslides-deadly-mudslide-deaths-peru" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(244, 63, 94, 0.5); background: rgba(244, 63, 94, 0.14); color: #fecdd3;">
+            ⛰️ Read Dispatch (The Guardian) ↗
+          </a>
+          <div class="related-links">
+            <a href="../index.html#WarmingChart">🔬 Warming &amp; Extreme Rainfall Physics →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 5: GLOBAL ECONOMY 2027 THREATS -->
+      <article class="news-card" id="global-economy-2027-threats-el-nino-energy-shocks-2026" style="border-top: 3px solid var(--emerald);">
+        <div class="news-meta">
+          <span>📅 26 December 2026 · The Guardian · Macroeconomic &amp; Energy Risk</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">🌾 El Niño Food Inflation</span>
+            <span class="tag-chip">⛽ Middle East Energy Shocks</span>
+            <span class="tag-chip">🏛️ 2027 Global Outlook</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/business/2026/dec/26/ai-crash-el-nino-threats-global-economy-2027" target="_blank" rel="noopener noreferrer">
+            From AI crash to El Niño: five threats to the global economy in 2027 highlight climate-driven food &amp; fossil-fuel volatility ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          <em>The Guardian</em> economics editor Heather Stewart highlights how physical climate disruption and fossil-fuel geopolitics sit squarely alongside financial fragility among the top threats to the global economy in 2027. Economists warn that the peaking super El Niño risks severe droughts, heatwaves, and floods across major food-producing regions—including <strong>Brazil, India, and South Africa</strong>—threatening fresh commodity food inflation, while Middle East conflict continues to destabilise global oil and gas shipping lanes and household energy bills.
+        </p>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/business/2026/dec/26/ai-crash-el-nino-threats-global-economy-2027" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.14); color: #a7f3d0;">
+            📊 Read Economic Analysis (The Guardian) ↗
+          </a>
+          <div class="related-links">
+            <a href="../uk_electricity_costs.html">💷 Fossil Gas Volatility &amp; UK Electricity Bills →</a>
+            <span style="color: var(--text-muted); margin: 0 6px;">·</span>
+            <a href="../doughnut_economics.html">🍩 Doughnut Economics &amp; Ecological Resilience →</a>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <footer>
+      Archived from <a href="../news.html">ClimateSim Climate News &amp; Briefings</a> · <a href="../index.html">climatesim.org</a>
+    </footer>
+  </div>
+  <script src="../site-search.js?v=7.11.17" defer></script>
+</body>
+</html>
