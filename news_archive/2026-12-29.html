@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Climate News Archive: 29 December 2026 — ClimateSim</title>
+  <meta name="description" content="Archived ClimateSim News &amp; Briefings edition from 29 December 2026: Scotland's 1.1 GW Inch Cape offshore wind first power via East Lothian, Scottish energy minister warning ahead of Ofgem's 26% price cap hike (£2,166/yr), World Weather Attribution 2026 annual report (19/24 extremes climate-driven; Nov 2026 >2 °C), Ukraine connecting ~2 million homes of new wind &amp; solar, and Britain hitting a record 300,000 rooftop solar installs alongside 62,000 flood-protected properties." />
+  <link rel="icon" type="image/png" href="../icon-192.png" />
+  <style>
+    :root {
+      --bg: #030712;
+      --card-bg: rgba(15, 23, 42, 0.92);
+      --border: rgba(56, 189, 248, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, #0f172a 0%, #030712 65%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .header-bar {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.88));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .badge-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+    }
+    .nav-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .nav-btn:hover { background: rgba(56, 189, 248, 0.24); }
+    h1 { font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 800; }
+    h1 span { color: var(--cyan); }
+    .subtitle { font-size: 0.88rem; color: var(--text-muted); }
+    .news-feed { display: flex; flex-direction: column; gap: 18px; }
+    .news-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .news-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag-chip {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+    }
+    .tag-chip.scotland { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.38); color: #a7f3d0; }
+    .tag-chip.warning { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.4); color: #fda4af; }
+    .news-headline { font-size: 1.15rem; font-weight: 800; line-height: 1.35; }
+    .news-headline a { color: #f8fafc; text-decoration: none; }
+    .news-headline a:hover { color: var(--cyan); text-decoration: underline; }
+    .news-summary { font-size: 0.9rem; color: #cbd5e1; }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .stat-pill {
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-left: 3px solid var(--cyan);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+    .stat-pill-val { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 800; }
+    .stat-pill-lbl { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .news-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.2);
+    }
+    .btn-primary-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .btn-primary-link:hover { background: rgba(56, 189, 248, 0.25); }
+    .related-links a { font-size: 0.78rem; color: #7dd3fc; text-decoration: none; font-weight: 600; }
+    .related-links a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    footer a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-bar">
+      <div class="header-top">
+        <span class="badge-pill">📚 Archived Edition · 29 December 2026</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="../news.html" class="nav-btn">← Back to Latest Climate News</a>
+          <a href="../index.html" class="nav-btn">🔬 Warming Simulator</a>
+        </div>
+      </div>
+      <h1>Climate News Archive: <span>29 December 2026</span></h1>
+      <p class="subtitle">
+        Archived edition preserving 5 dispatches from 28–29 December 2026: Scotland’s 1.1 GW Inch Cape offshore wind farm delivering first power via Cockenzie in East Lothian, Scottish Energy Minister Stephen Gethins warning of winter fuel poverty ahead of Ofgem’s 26% price cap hike to £2,166/yr on 1 January, World Weather Attribution’s 2026 annual report finding a human climate signal in 19 of 24 major extremes (with November 2026 averaging &gt;2 °C above pre-industrial), Ukraine connecting its highest volume of wind &amp; solar in almost five years (~2 million homes), and Defra’s 2026 review reporting a record 300,000 UK rooftop solar installs alongside ~62,000 flood-protected properties.
+      </p>
+    </header>
+
+    <main class="news-feed">
+
+      <!-- ARCHIVED STORY 1: SCOTLAND INCH CAPE 1.1 GW OFFSHORE WIND FIRST POWER VIA EAST LOTHIAN -->
+      <article class="news-card" id="scotland-inch-cape-offshore-wind-first-power-east-lothian-2026" style="border-top: 3px solid var(--emerald);">
+        <div class="news-meta">
+          <span>📅 28 December 2026 · Inch Cape Offshore Wind · East Lothian &amp; Angus</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 East Lothian / Cockenzie Grid</span>
+            <span class="tag-chip">⚡ 1.1 GW · 15 MW Turbines</span>
+            <span class="tag-chip">🏡 &gt;50% of Scottish Homes</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.inchcapewind.com/inch-cape-delivers-first-power-to-uk-grid/" target="_blank" rel="noopener noreferrer">
+            Scotland’s 1.1 GW Inch Cape offshore wind farm delivers first power to UK grid via East Lothian substation ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          One of Scotland’s largest offshore wind farms, the <strong>1.1 GW Inch Cape</strong> project (a joint venture between ESB and Red Rock Renewables sited 15 km off the Angus coast), has generated and exported its <strong>first clean electricity</strong> to the GB national transmission grid—just 24 months after financial close. Power travels 85 km via subsea export cables into the project’s newly energised onshore substation at the former <strong>Cockenzie Power Station</strong> site in <strong>East Lothian</strong>; the first of <strong>72 Vestas 15 MW turbines</strong> (the largest offshore turbines operating in the UK, marshalled from the Port of Dundee) are now live ahead of full commercial operation in late 2027, when Inch Cape will generate enough clean power for the equivalent of <strong>more than half of Scotland’s homes</strong>.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #10b981;">
+            <div class="stat-pill-val" style="color: #34d399;">1.1 GW · 72 × 15 MW</div>
+            <div class="stat-pill-lbl">Largest offshore turbines operating in the UK, exporting via Cockenzie, East Lothian</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #38bdf8;">
+            <div class="stat-pill-val" style="color: #38bdf8;">24 Months to First Power</div>
+            <div class="stat-pill-lbl">On track for late 2027 full operation, powering the equivalent of &gt;50% of Scottish homes</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.inchcapewind.com/inch-cape-delivers-first-power-to-uk-grid/" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.14); color: #a7f3d0;">
+            💨 Read Official Announcement (Inch Cape) ↗
+          </a>
+          <div class="related-links">
+            <a href="../uk_electricity_costs.html">💷 UK Electricity Prices &amp; Clean Wind Supply →</a>
+            <span style="color: var(--text-muted); margin: 0 6px;">·</span>
+            <a href="../uk_climate_impacts_500_years.html">📊 Scotland &amp; UK Climate Impacts →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 2: SCOTLAND & UK 26% OFGEM ENERGY PRICE CAP HIKE TO £2,166 -->
+      <article class="news-card" id="scotland-uk-ofgem-26-percent-price-cap-rise-2027-gethins" style="border-top: 3px solid var(--amber);">
+        <div class="news-meta">
+          <span>📅 29 December 2026 · STV News · Ofgem &amp; Scottish Government</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">💷 +26% Cap → £2,166/yr</span>
+            <span class="tag-chip scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Fuel Poverty Warning</span>
+            <span class="tag-chip">⛽ Gas-Set Electricity Bills</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://news.stv.tv/world/not-enough-action-on-energy-bills-says-scottish-minister" target="_blank" rel="noopener noreferrer">
+            ‘Not enough action’: Scottish energy minister sounds alarm ahead of 26% Ofgem price cap surge to £2,166 on 1 January ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          With regulator <strong>Ofgem’s 26% energy price cap increase</strong> taking force on <strong>1 January 2027</strong>—raising a typical direct-debit dual-fuel bill by £443 from <strong>£1,723 to £2,166/year</strong> following Middle East fossil-gas market volatility—Scottish Energy Minister <strong>Stephen Gethins</strong> urged Whitehall to take urgent further action to prevent worsening winter fuel poverty. While the UK Government’s £100 credit for council-tax bands A–D is being passed on and extended by Holyrood to council-tax reduction households, Gethins warned it falls far short—highlighting Britain’s fossil-gas marginal pricing trap, where international gas shocks still drive up household bills even as Scotland exports surging low-cost renewable electricity.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #f43f5e;">
+            <div class="stat-pill-val" style="color: #fda4af;">£1,723 → £2,166 (+26%)</div>
+            <div class="stat-pill-lbl">Typical GB direct-debit annualised cap from 1 Jan 2027 (+£443/yr)</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #f59e0b;">
+            <div class="stat-pill-val" style="color: #fbbf24;">£100 Credit “Not Enough”</div>
+            <div class="stat-pill-lbl">Scottish ministers press Whitehall for a targeted social tariff &amp; grid reform</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://news.stv.tv/world/not-enough-action-on-energy-bills-says-scottish-minister" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.14); color: #fde68a;">
+            💷 Read Report (STV News) ↗
+          </a>
+          <div class="related-links">
+            <a href="../uk_electricity_costs.html">💷 Why Gas Still Sets UK Electricity Prices →</a>
+            <span style="color: var(--text-muted); margin: 0 6px;">·</span>
+            <a href="../what_can_i_do.html">🌱 Clean Heat &amp; Home Bill-Cutting Actions →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 3: WORLD WEATHER ATTRIBUTION 2026 ANNUAL REPORT -->
+      <article class="news-card" id="wwa-2026-annual-report-living-on-a-shifting-baseline" style="border-top: 3px solid var(--rose);">
+        <div class="news-meta">
+          <span>📅 29 December 2026 · World Weather Attribution (WWA) · 2026 Annual Report</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">🔥 19 of 24 Extremes Climate-Driven</span>
+            <span class="tag-chip warning">🌡️ Nov 2026 &gt;2 °C First Month</span>
+            <span class="tag-chip">⚠️ Adaptation Limits Hit</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.worldweatherattribution.org/living-on-a-shifting-baseline-extremes-el-nino-and-the-humanitarian-cost-of-severe-weather-in-2026/" target="_blank" rel="noopener noreferrer">
+            Living on a shifting baseline: World Weather Attribution finds human climate signal in 19 of 24 major 2026 extremes ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          In its landmark 2026 annual synthesis, <strong>World Weather Attribution (WWA)</strong> analysed <strong>24 devastating extreme weather events across six continents</strong> and identified a clear human-caused climate change fingerprint in <strong>19 of the 24</strong>. Confirming 2026 ranks among the four warmest years on record—with <strong>November 2026</strong> becoming the first calendar month to average more than <strong>2 °C above pre-industrial levels</strong>—scientists warn that today’s strong El Niño is playing out atop an already fossil-heated planet, that avoiding <strong>1.5 °C overshoot</strong> is now gone, and that escalating extremes are already overwhelming local adaptation limits worldwide.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #f43f5e;">
+            <div class="stat-pill-val" style="color: #fda4af;">19 / 24 Events (6 Continents)</div>
+            <div class="stat-pill-lbl">Major 2026 disasters with a clear human-caused fossil-warming signal</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #f59e0b;">
+            <div class="stat-pill-val" style="color: #fbbf24;">Nov 2026 &gt; +2.0 °C</div>
+            <div class="stat-pill-lbl">First calendar month averaging above 2 °C pre-industrial; 1.5 °C without overshoot gone</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.worldweatherattribution.org/living-on-a-shifting-baseline-extremes-el-nino-and-the-humanitarian-cost-of-severe-weather-in-2026/" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(244, 63, 94, 0.5); background: rgba(244, 63, 94, 0.14); color: #fecdd3;">
+            🌍 Read 2026 Annual Report (WWA) ↗
+          </a>
+          <div class="related-links">
+            <a href="../index.html#WarmingChart">🔬 Global Warming Trajectory &amp; Tipping Points →</a>
+            <span style="color: var(--text-muted); margin: 0 6px;">·</span>
+            <a href="../national_emergency_briefing.html">🚨 National Emergency Briefing →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 4: UKRAINE RECORD WARTIME RENEWABLE ENERGY SURGE -->
+      <article class="news-card" id="ukraine-record-wartime-renewable-energy-surge-2026" style="border-top: 3px solid var(--cyan);">
+        <div class="news-meta">
+          <span>📅 29 December 2026 · The Guardian · Rystad Energy Data</span>
+          <div class="news-tags">
+            <span class="tag-chip">☀️ ~2 GW Solar + 600 MW Wind</span>
+            <span class="tag-chip scotland">🏡 Nearly 2 Million Homes</span>
+            <span class="tag-chip">🛡️ Decentralised Resilience</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/environment/2026/dec/29/ukraine-renewable-energy-wind-solar-power" target="_blank" rel="noopener noreferrer">
+            Ukraine on track to connect its most renewable energy in almost five years—enough for nearly 2 million homes ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Despite sustained Russian missile and drone strikes targeting centralised power plants, <em>The Guardian</em> reports (using preliminary Rystad Energy data) that <strong>Ukraine</strong> is on course to connect more clean electricity capacity in 2026 than in any year since the 2022 full-scale invasion—enough new wind and solar to power the equivalent of <strong>nearly 2 million homes</strong>. Wind installations are projected to hit <strong>~600 MW</strong> (nearly double 394 MW in 2025, and potentially exceeding the previous four years combined), alongside roughly <strong>2 GW of solar</strong> (up from 1.5 GW in 2025) as households and businesses rapidly deploy rooftop panels and batteries to harden decentralised energy security against blackouts.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #38bdf8;">
+            <div class="stat-pill-val" style="color: #38bdf8;">~600 MW Wind · ~2 GW Solar</div>
+            <div class="stat-pill-lbl">Wind additions nearly double 2025 (394 MW); rooftop solar &amp; batteries surge</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #10b981;">
+            <div class="stat-pill-val" style="color: #34d399;">~2 Million Homes Powered</div>
+            <div class="stat-pill-lbl">Distributed renewables prove vital national energy security under attack</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/environment/2026/dec/29/ukraine-renewable-energy-wind-solar-power" target="_blank" rel="noopener noreferrer" class="btn-primary-link">
+            ⚡ Read Dispatch (The Guardian) ↗
+          </a>
+          <div class="related-links">
+            <a href="../uk_electricity_costs.html">💷 Clean Power, Batteries &amp; Grid Resilience →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 5: UK GOVERNMENT 2026 ENVIRONMENTAL REVIEW -->
+      <article class="news-card" id="uk-gov-2026-record-rooftop-solar-flood-defences-review" style="border-top: 3px solid var(--emerald);">
+        <div class="news-meta">
+          <span>📅 28 December 2026 · GOV.UK · Defra &amp; Environment Agency</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">☀️ 300,000 Rooftop Solar</span>
+            <span class="tag-chip">🛡️ 62,000 Properties Protected</span>
+            <span class="tag-chip">🌳 6,386 ha Trees Planted</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.gov.uk/government/news/a-greener-and-more-resilient-britain-in-2026-new-bathing-waters-record-rooftop-solar-and-flood-defences" target="_blank" rel="noopener noreferrer">
+            Britain hits record 300,000 rooftop solar installs in 2026 as nearly 62,000 properties gain upgraded flood defences ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          In its year-end environmental review, <strong>Defra</strong> reported that Britain’s rooftop solar rollout is expected to reach a record <strong>300,000 installations</strong> in 2026 across homes, supermarkets, stadiums, and community halls, while the Environment Agency exceeded its two-year resilience target by better protecting almost <strong>62,000 homes and businesses</strong> across England from flooding (nearly 10,000 above target). The update also highlighted a new <strong>£4.2 billion</strong> flood-protection programme targeting 200,000 properties between April 2026 and March 2029 (projected £27.9 bn in avoided damage), <strong>6,386 hectares</strong> of tree planting in England (second highest since 2004), and 13 new designated bathing waters including the first on London’s River Thames.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #10b981;">
+            <div class="stat-pill-val" style="color: #34d399;">300,000 Rooftop Solar</div>
+            <div class="stat-pill-lbl">Record annual UK rooftop installations cutting bills &amp; fossil dependence</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #38bdf8;">
+            <div class="stat-pill-val" style="color: #38bdf8;">62k Protected · £4.2bn Next</div>
+            <div class="stat-pill-lbl">200,000-property 2026–29 flood target (£27.9bn avoided damage) &amp; 6,386 ha woodland</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.gov.uk/government/news/a-greener-and-more-resilient-britain-in-2026-new-bathing-waters-record-rooftop-solar-and-flood-defences" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.14); color: #a7f3d0;">
+            🏛️ Read Official Review (GOV.UK) ↗
+          </a>
+          <div class="related-links">
+            <a href="../uk_climate_impacts_500_years.html">📊 UK Flood Risk &amp; Climate Resilience →</a>
+            <span style="color: var(--text-muted); margin: 0 6px;">·</span>
+            <a href="../what_can_i_do.html">🌱 Solar, Nature &amp; Household Actions →</a>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <footer>
+      Archived from <a href="../news.html">ClimateSim Climate News &amp; Briefings</a> · <a href="../index.html">climatesim.org</a>
+    </footer>
+  </div>
+  <script src="../site-search.js?v=7.11.19" defer></script>
+</body>
+</html>
