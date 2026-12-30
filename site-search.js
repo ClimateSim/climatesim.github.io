@@ -47,6 +47,13 @@
       desc: "Interactive 1979–2025 NSIDC September sea ice extent & PIOMAS volume tracker, ice-albedo feedback lab, 4× Arctic amplification, and ice-free projections."
     },
     {
+      title: "Atmospheric Dust & Earth's Climate (Cooling Brake, Infrared Trap & Global Fertiliser)",
+      page: "Atmospheric Dust",
+      url: "atmospheric_dust.html",
+      tags: "atmospheric mineral dust sahara bodele kok 2023 nasa emit radiative forcing cooling warming masking 8 percent amazon phosphorus fertilization southern ocean iron snow albedo darkening hurricanes saharan air layer cirrus ice nucleation ipcc ar6",
+      desc: "Interactive radiative tug-of-war lab & global dust plume map: how 2–5 Gt/yr of mineral dust rose ~55% since 1850, masks ~8% of greenhouse warming, fertilises the Amazon, darkens snow, and modulates Atlantic storms."
+    },
+    {
       title: "Climate Denialism, Delay & The Unreported Emergency",
       page: "Denialism & Delay",
       url: "denialism.html",
@@ -1110,7 +1117,7 @@
     if (window.CLIMATESIM_FULLTEXT_INDEX || fullTextRequested) return;
     fullTextRequested = true;
     const s = document.createElement("script");
-    s.src = ROOT_PREFIX + "site-search-index.js?v=7.11.19";
+    s.src = ROOT_PREFIX + "site-search-index.js?v=7.11.20";
     s.onload = () => {
       const input = document.getElementById("csSearchInput");
       if (backdrop.classList.contains("open") && input && input.value.trim()) {
@@ -1587,6 +1594,7 @@
           { label: "💷 UK Electricity Prices", href: "uk_electricity_costs.html", color: "#fbbf24" },
           { label: "💡 Energy Solutions", href: "index.html#EnergySolutions", btnId: "btnModeSolutions", color: "#34d399" },
           { label: "📊 Impacts", href: "uk_climate_impacts_500_years.html", color: "#fbbf24" },
+          { label: "🏜️ Atmospheric Dust", href: "atmospheric_dust.html", color: "#fbbf24" },
           { label: "🌍 Pale Blue Dot", href: "we_only_have_one_pale_blue_dot.html", color: "#34d399" },
           { label: "🎙️ Podcasts", href: "climate_podcasts.html", color: "#c084fc" },
           { label: "🍩 Doughnut Economics", href: "doughnut_economics.html", color: "#fbbf24" },

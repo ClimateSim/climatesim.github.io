@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atmospheric Dust &amp; Earth's Climate — ClimateSim</title>
+  <meta name="description" content="Explore how 2–5 billion tonnes of atmospheric mineral dust each year cool and warm Earth's climate, mask ~8% of greenhouse warming, fertilise the Amazon &amp; oceans, darken snow, and modulate Atlantic hurricanes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://climatesim.org/atmospheric_dust.html">
+  <meta property="og:title" content="Atmospheric Dust &amp; Earth's Climate — ClimateSim">
+  <meta property="og:description" content="Interactive radiative lab &amp; global dust plume explorer: why mineral dust rose ~55% since 1850, masks ~8% of warming, fertilises the Amazon, darkens snow, and poses a major climate-model wildcard.">
+  <meta property="og:image" content="https://climatesim.org/og-climatesim.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Atmospheric Dust &amp; Earth's Climate — ClimateSim">
+  <meta name="twitter:description" content="Interactive radiative lab &amp; global dust plume explorer: cooling sunshade, infrared heat trap, snow darkening, Amazon fertilisation, and aerosol unmasking risk.">
+  <meta name="twitter:image" content="https://climatesim.org/og-climatesim.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0b1120">
+  <style>
+    :root {
+      --bg-dark: #060b16;
+      --card-bg: rgba(15, 23, 42, 0.9);
+      --card-border: rgba(251, 191, 36, 0.26);
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --sand: #fbbf24;
+      --sand-light: #fde68a;
+      --ochre: #f59e0b;
+      --terracotta: #fb923c;
+      --rose: #f43f5e;
+      --rose-light: #fda4af;
+      --emerald: #10b981;
+      --emerald-light: #6ee7b7;
+      --purple: #c084fc;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text);
+      font-family: var(--font-main);
+      line-height: 1.65;
+      padding: 20px 16px 64px;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 18% 8%, rgba(251, 191, 36, 0.13) 0%, transparent 45%),
+        radial-gradient(circle at 84% 20%, rgba(56, 189, 248, 0.09) 0%, transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(251, 146, 60, 0.08) 0%, transparent 50%);
+    }
+
+    .container { max-width: 1120px; width: 100%; margin: 0 auto; }
+
+    .header-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 22px;
+    }
+
+    .header-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge-wrap { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .badge-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--sand-light);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+    }
+
+    .version-tag {
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .nav-links-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .nav-btn {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 5px 11px;
+      border-radius: 7px;
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      transition: all 0.16s ease;
+    }
+    .nav-btn:hover { color: #fff; border-color: var(--sand); background: rgba(251, 191, 36, 0.14); }
+
+    h1 {
+      font-size: clamp(1.6rem, 3.6vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+      line-height: 1.2;
+    }
+
+    .subtitle { font-size: 0.96rem; color: #cbd5e1; max-width: 900px; line-height: 1.58; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 860px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 500px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 11px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.38rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .kpi-sub { font-size: 0.75rem; color: #cbd5e1; line-height: 1.4; }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 13px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      margin-bottom: 14px;
+    }
+
+    .collapsible-card .card-header {
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .collapsible-card:not(.is-collapsed) .card-header {
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      margin-bottom: 14px;
+    }
+    .collapsible-card.is-collapsed .collapsible-body { display: none; }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      border-radius: 6px;
+      padding: 2px 9px;
+      white-space: nowrap;
+    }
+
+    .expand-all-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 7px 13px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 9px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 6px;
+      padding: 4px 11px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-ghost:hover { background: rgba(56, 189, 248, 0.24); color: #fff; }
+
+    /* RADIATIVE TUG-OF-WAR LAB */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .preset-btn {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 7px;
+      padding: 6px 11px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover { border-color: var(--sand); color: #fff; }
+    .preset-btn.active {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: var(--sand);
+      color: var(--sand-light);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35);
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .lab-grid { grid-template-columns: 1fr; } }
+
+    .lab-panel {
+      background: rgba(8, 14, 28, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .control-group { margin-bottom: 13px; }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+    .control-val {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--sand-light);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--sand);
+      cursor: pointer;
+    }
+    .range-hints {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .surface-btn-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .surface-btn {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 6px;
+      padding: 6px 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .surface-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--cyan);
+      color: #e0f2fe;
+    }
+
+    .forcing-bars { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
+    .fbar-row { display: flex; flex-direction: column; gap: 3px; }
+    .fbar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #cbd5e1;
+    }
+    .fbar-num { font-family: var(--font-mono); font-weight: 800; }
+    .fbar-track {
+      position: relative;
+      height: 10px;
+      background: rgba(30, 41, 59, 0.95);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .fbar-zero {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.35);
+      z-index: 2;
+    }
+    .fbar-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 999px;
+      transition: left 0.2s ease, width 0.2s ease, background 0.2s ease;
+    }
+
+    .net-summary-box {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 9px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .net-summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .net-summary-val {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+    .net-summary-note { font-size: 0.77rem; color: #cbd5e1; line-height: 1.48; }
+
+    /* GLOBAL DUST MAP */
+    .map-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .map-layout { grid-template-columns: 1fr; } }
+
+    .dust-map-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      background: #07101f;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .dust-basin {
+      cursor: pointer;
+      transition: opacity 0.16s ease, filter 0.16s ease;
+    }
+    .dust-basin:hover, .dust-basin.active {
+      filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.85));
+    }
+    @keyframes dustPlumeFlow {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+    .plume-line {
+      stroke-dasharray: 6 6;
+      animation: dustPlumeFlow 1.6s linear infinite;
+    }
+
+    .basin-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .basin-chip {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    .basin-chip.active {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: var(--sand);
+      color: var(--sand-light);
+    }
+
+    .inspector-box {
+      background: rgba(8, 14, 28, 0.82);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      border-radius: 10px;
+      padding: 14px 15px;
+    }
+    .inspector-title { font-size: 0.98rem; font-weight: 800; color: var(--sand-light); margin-bottom: 4px; }
+    .inspector-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #7dd3fc;
+      margin-bottom: 8px;
+    }
+    .inspector-body { font-size: 0.82rem; color: #cbd5e1; line-height: 1.55; margin-bottom: 9px; }
+    .inspector-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--emerald-light);
+    }
+
+    /* MECHANISMS GRID */
+    .mech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .mech-card {
+      background: rgba(8, 14, 28, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mech-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mech-title { font-size: 0.92rem; font-weight: 800; color: #f8fafc; }
+    .mech-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .tag-cool { color: #7dd3fc; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .tag-warm { color: #fda4af; background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.35); }
+    .tag-mix { color: #fde68a; background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.35); }
+    .tag-bio { color: #6ee7b7; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .mech-text { font-size: 0.81rem; color: #cbd5e1; line-height: 1.54; }
+
+    /* WILDCARD PATHWAYS */
+    .pathway-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    @media (max-width: 720px) { .pathway-grid { grid-template-columns: 1fr; } }
+    .pathway-box {
+      background: rgba(8, 14, 28, 0.82);
+      border-radius: 10px;
+      padding: 14px 15px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .pathway-box h3 { font-size: 0.92rem; margin-bottom: 6px; }
+    .pathway-box p, .pathway-box li { font-size: 0.81rem; color: #cbd5e1; line-height: 1.52; }
+    .pathway-box ul { padding-left: 18px; margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
+
+    /* REFERENCES */
+    .ref-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 760px) { .ref-columns { grid-template-columns: 1fr; } }
+    .ref-group {
+      background: rgba(8, 14, 28, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 14px 15px;
+    }
+    .ref-group h3 {
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--sand-light);
+      margin-bottom: 10px;
+    }
+    .ref-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .ref-list li { font-size: 0.8rem; color: #cbd5e1; line-height: 1.48; }
+    .ref-list a { color: #7dd3fc; text-decoration: underline; font-weight: 700; }
+    .ref-list a:hover { color: #fff; }
+
+    footer {
+      margin-top: 30px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center; }
+    .footer-links a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+    .footer-links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-bar">
+      <div class="header-top-row">
+        <div class="badge-wrap">
+          <span class="badge-pill">🏜️ Short-Lived Climate Forcer</span>
+          <span class="version-tag">v7.11.20</span>
+        </div>
+        <nav class="nav-links-row" aria-label="Site navigation">
+          <a href="index.html" class="nav-btn">🔬 Warming Simulator</a>
+          <a href="arctic_sea_ice.html" class="nav-btn">🧊 Arctic Sea Ice</a>
+          <a href="uk_climate_impacts_500_years.html" class="nav-btn">📊 UK Impacts</a>
+          <a href="news.html" class="nav-btn">📰 Climate News</a>
+        </nav>
+      </div>
+      <h1 id="atmospheric-dust-climate">Atmospheric Dust &amp; Earth's Climate</h1>
+      <p class="subtitle">
+        Every year, winds loft <strong>2 to 5 billion tonnes</strong> of mineral dust into Earth's atmosphere. Far from being inert dirt, dust simultaneously acts as a <strong>solar sunshade</strong>, an <strong>infrared heat trap</strong>, a <strong>cloud-seeding trigger</strong>, a <strong>snow darkener</strong>, and a <strong>transcontinental fertiliser</strong> — and a <strong>~55% rise in dust since 1850</strong> has inadvertently masked roughly <strong>8% of human greenhouse warming</strong>.
+      </p>
+    </header>
+
+    <!-- KEY METRICS STRIP -->
+    <div class="kpi-grid" aria-label="Key atmospheric dust climate statistics">
+      <div class="kpi-card" style="border-top: 3px solid var(--sand);">
+        <span class="kpi-label">Dust Rise Since 1850</span>
+        <span class="kpi-val" style="color: var(--sand-light);">+55% <span style="font-size:0.78rem;color:var(--text-muted);">(±30%)</span></span>
+        <span class="kpi-sub">Sediment &amp; ice-core synthesis driven by land use &amp; aridity (Kok et al., 2023)</span>
+      </div>
+      <div class="kpi-card" style="border-top: 3px solid var(--cyan);">
+        <span class="kpi-label">Net Radiative Effect</span>
+        <span class="kpi-val" style="color: #7dd3fc;">−0.20 W/m²</span>
+        <span class="kpi-sub">Total dust ERF (±0.5 W/m² range); historical rise adds −0.07 W/m² cooling</span>
+      </div>
+      <div class="kpi-card" style="border-top: 3px solid var(--emerald);">
+        <span class="kpi-label">Warming Currently Masked</span>
+        <span class="kpi-val" style="color: var(--emerald-light);">~8%</span>
+        <span class="kpi-sub">Inadvertent "brake" on GHG heating — if dust drops, hidden warming unmasks</span>
+      </div>
+      <div class="kpi-card" style="border-top: 3px solid var(--terracotta);">
+        <span class="kpi-label">Annual Global Dust Lofted</span>
+        <span class="kpi-val" style="color: var(--terracotta);">2–5 Gt/yr</span>
+        <span class="kpi-sub">~55% from Sahara/North Africa; ~27 Mt/yr reaches the Amazon basin</span>
+      </div>
+    </div>
+
+    <!-- PANEL 1 (EXPANDED BY DEFAULT): INTERACTIVE RADIATIVE TUG-OF-WAR LAB -->
+    <section class="card collapsible-card" id="dust-radiative-lab" aria-label="Interactive Dust Radiative Tug-of-War Lab">
+      <div class="card-header" role="button" tabindex="0" aria-expanded="true" onclick="toggleDustCard('dust-radiative-lab', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDustCard('dust-radiative-lab', undefined, event);}">
+        <h2 class="card-title" id="radiative-tug-of-war"><span>⚖️</span> Interactive Dust Radiative Tug-of-War Lab</h2>
+        <span class="toggle-pill" data-dust-pill="dust-radiative-lab">▾ Collapse</span>
+      </div>
+
+      <div class="collapsible-body">
+        <p style="font-size: 0.84rem; color: #cbd5e1; margin-bottom: 12px;">
+          Unlike CO₂ (which only traps heat), mineral dust pulls Earth's energy budget in <strong>opposite directions at once</strong>. Fine clay particles scatter sunlight back to space (<strong>cooling</strong>), while coarse silt particles absorb outgoing infrared radiation (<strong>warming</strong>) — and landing on bright snow flips dust into a potent local heater. Test scenarios or drag the sliders below:
+        </p>
+
+        <div class="preset-row" role="group" aria-label="Dust climate presets">
+          <button type="button" class="preset-btn" data-dust-preset="preind">1850 Pre-Industrial (100%)</button>
+          <button type="button" class="preset-btn active" data-dust-preset="today">Today ~2026 (+55%, Kok 2023)</button>
+          <button type="button" class="preset-btn" data-dust-preset="desert">Drier Desertification (+90%)</button>
+          <button type="button" class="preset-btn" data-dust-preset="greening">Sahel Greening / Dust Drop (−30%)</button>
+          <button type="button" class="preset-btn" data-dust-preset="snow">Dust on Alpine / Polar Snow</button>
+        </div>
+
+        <div class="lab-grid">
+          <!-- Left: Live Animated Atmospheric Column SVG -->
+          <div class="lab-panel">
+            <svg id="dustColumnSvg" viewBox="0 0 500 340" style="width: 100%; height: auto; display: block; border-radius: 8px;" role="img" aria-label="Interactive atmospheric column showing solar reflection, infrared trapping, cloud ice nucleation, and surface albedo with mineral dust">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#050b18" />
+                  <stop offset="55%" stop-color="#0d1e38" />
+                  <stop offset="100%" stop-color="#172c4a" />
+                </linearGradient>
+                <linearGradient id="dustBandGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f59e0b" stop-opacity="0" />
+                  <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+
+              <!-- Sky -->
+              <rect width="500" height="340" rx="8" fill="url(#skyGrad)" />
+
+              <!-- Top of Atmosphere Line -->
+              <line x1="12" y1="30" x2="488" y2="30" stroke="rgba(125,211,252,0.35)" stroke-dasharray="5 4" />
+              <text x="18" y="22" fill="#7dd3fc" font-size="10" font-weight="700" font-family="monospace">TOP OF ATMOSPHERE (SPACE)</text>
+              <text x="482" y="22" fill="#94a3b8" font-size="9.5" font-family="monospace" text-anchor="end" id="svgToaReadout">Net: −0.20 W/m²</text>
+
+              <!-- High Cirrus / Mixed-Phase Cloud Layer -->
+              <g id="svgCloudLayer" opacity="0.72">
+                <ellipse cx="145" cy="72" rx="56" ry="13" fill="#cbd5e1" fill-opacity="0.16" />
+                <ellipse cx="355" cy="68" rx="64" ry="14" fill="#cbd5e1" fill-opacity="0.15" />
+                <text x="355" y="71" fill="#cbd5e1" font-size="9" font-family="monospace" text-anchor="middle">☁️ Cirrus &amp; Ice Nucleation (INP)</text>
+              </g>
+
+              <!-- Mineral Dust Plume Layer (Mid-Troposphere 2-5 km) -->
+              <rect id="svgDustBand" x="0" y="128" width="500" height="96" fill="url(#dustBandGrad)" opacity="0.7" />
+              <g id="svgDustParticles"></g>
+              <text x="250" y="180" fill="#fde68a" font-size="10.5" font-weight="800" font-family="monospace" text-anchor="middle" id="svgDustLabel">MINERAL DUST LAYER (155% · 4.5 μm)</text>
+
+              <!-- Incoming Sunlight Arrow (Shortwave) -->
+              <g id="svgSolarIn">
+                <line x1="108" y1="34" x2="108" y2="150" stroke="#fde047" stroke-width="5" stroke-linecap="round" />
+                <polygon points="108,158 100,144 116,144" fill="#fde047" />
+                <text x="58" y="96" fill="#fde047" font-size="10" font-weight="800" font-family="monospace" text-anchor="middle">☀️ Solar In</text>
+              </g>
+
+              <!-- Reflected Shortwave (Cooling) -->
+              <g id="svgSolarRefl">
+                <path id="svgSwArrow" d="M 116,152 Q 168,108 186,42" fill="none" stroke="#38bdf8" stroke-width="4.2" stroke-linecap="round" />
+                <polygon id="svgSwHead" points="188,34 178,46 192,48" fill="#38bdf8" />
+                <text x="196" y="106" fill="#7dd3fc" font-size="10" font-weight="800" font-family="monospace" id="svgSwLbl">SW Cool: −0.42</text>
+              </g>
+
+              <!-- Outgoing Terrestrial IR Trapped by Coarse Dust (Warming) -->
+              <g id="svgLwTrap">
+                <line x1="365" y1="268" x2="365" y2="196" stroke="#fb7185" stroke-width="4.2" stroke-linecap="round" />
+                <polygon points="365,188 357,201 373,201" fill="#fb7185" />
+                <path id="svgLwBack" d="M 380,192 Q 412,226 392,262" fill="none" stroke="#f43f5e" stroke-width="3.6" stroke-dasharray="5 3" stroke-linecap="round" />
+                <polygon points="389,268 386,255 399,260" fill="#f43f5e" />
+                <text x="412" y="236" fill="#fda4af" font-size="10" font-weight="800" font-family="monospace" text-anchor="middle" id="svgLwLbl">LW Warm: +0.26</text>
+              </g>
+
+              <!-- Surface Layer -->
+              <rect id="svgSurfaceRect" x="0" y="272" width="500" height="68" fill="#0e3a5c" />
+              <rect id="svgSurfaceDustCoat" x="0" y="272" width="500" height="8" fill="#d97706" opacity="0.2" />
+              <text x="250" y="302" fill="#f8fafc" font-size="11" font-weight="800" font-family="monospace" text-anchor="middle" id="svgSurfaceLabel">SURFACE: GLOBAL MIX (Avg Albedo α ≈ 0.15)</text>
+              <text x="250" y="321" fill="#cbd5e1" font-size="9.5" font-family="system-ui" text-anchor="middle" id="svgSurfaceSub">Fine dust cools dark oceans; coarse dust &amp; snow-darkening warm.</text>
+            </svg>
+
+            <div class="net-summary-box" id="dustNetBox">
+              <div class="net-summary-top">
+                <span style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; color: #cbd5e1;">Estimated Net Dust Forcing</span>
+                <span class="net-summary-val" id="valNetErF" style="color: #7dd3fc;">−0.20 W/m²</span>
+              </div>
+              <div class="net-summary-note" id="txtNetSummary">
+                At today's ~155% dust loading, solar scattering &amp; cloud/ocean effects slightly outweigh infrared trapping — masking roughly <strong>~8%</strong> of human greenhouse warming since 1850.
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Sliders + Component Forcing Breakdown -->
+          <div class="lab-panel">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="sliderDustLoad">1. Atmospheric Dust Loading (% of 1850)</label>
+                <span class="control-val" id="lblDustLoad">155% (+55% vs 1850)</span>
+              </div>
+              <input type="range" id="sliderDustLoad" min="50" max="220" step="5" value="155">
+              <div class="range-hints">
+                <span>50% (Greener Sahara)</span>
+                <span>100% (1850)</span>
+                <span>155% (Today)</span>
+                <span>220% (Severe Aridity)</span>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="sliderDustSize">2. Mean Particle Diameter (Fine vs. Coarse)</label>
+                <span class="control-val" id="lblDustSize">4.5 μm (Mixed Clay &amp; Silt)</span>
+              </div>
+              <input type="range" id="sliderDustSize" min="1.5" max="12.0" step="0.5" value="4.5">
+              <div class="range-hints">
+                <span>1.5 μm (Fine · Strong Cooling)</span>
+                <span>5 μm</span>
+                <span>12 μm (Coarse · Traps IR Heat)</span>
+              </div>
+            </div>
+
+            <div class="control-group" style="margin-bottom: 10px;">
+              <div class="control-label-row">
+                <span>3. Underlying Surface &amp; Mineral Colour</span>
+                <span class="control-val" id="lblDustSurface">Global Average</span>
+              </div>
+              <div class="surface-btn-row" role="group" aria-label="Underlying surface type">
+                <button type="button" class="surface-btn active" data-surface="global">🌍 Global Avg (α=0.15)</button>
+                <button type="button" class="surface-btn" data-surface="ocean">🌊 Dark Ocean (α=0.06)</button>
+                <button type="button" class="surface-btn" data-surface="desert">🏜️ Bright Desert (α=0.35)</button>
+                <button type="button" class="surface-btn" data-surface="snow">❄️ Snow &amp; Ice (α=0.75)</button>
+              </div>
+            </div>
+
+            <div class="forcing-bars" aria-label="Radiative forcing components">
+              <div class="fbar-row">
+                <div class="fbar-head"><span>☀️ Shortwave Sunlight Scattering (Direct)</span><span class="fbar-num" id="numSw" style="color:#7dd3fc;">−0.42 W/m²</span></div>
+                <div class="fbar-track"><div class="fbar-zero"></div><div class="fbar-fill" id="barSw"></div></div>
+              </div>
+              <div class="fbar-row">
+                <div class="fbar-head"><span>🔥 Longwave Infrared Trapping (Direct)</span><span class="fbar-num" id="numLw" style="color:#fda4af;">+0.26 W/m²</span></div>
+                <div class="fbar-track"><div class="fbar-zero"></div><div class="fbar-fill" id="barLw"></div></div>
+              </div>
+              <div class="fbar-row">
+                <div class="fbar-head"><span>☁️ Cloud &amp; Cirrus Ice-Nucleation Interactions</span><span class="fbar-num" id="numCloud" style="color:#7dd3fc;">−0.09 W/m²</span></div>
+                <div class="fbar-track"><div class="fbar-zero"></div><div class="fbar-fill" id="barCloud"></div></div>
+              </div>
+              <div class="fbar-row">
+                <div class="fbar-head"><span>❄️ Snow Darkening vs. 🌿 Ocean Carbon Drawdown</span><span class="fbar-num" id="numBioSnow" style="color:#fde68a;">+0.05 W/m²</span></div>
+                <div class="fbar-track"><div class="fbar-zero"></div><div class="fbar-fill" id="barBioSnow"></div></div>
+              </div>
+            </div>
+            <div style="font-size: 0.71rem; color: var(--text-muted); margin-top: 9px; line-height: 1.4;">
+              <em>Illustrative physics model calibrated to Kok et al. (2023, Nature Reviews Earth &amp; Environment) global estimates (−0.20 ± 0.5 W/m² total; −0.07 W/m² Δ since 1850). Left of centre = cooling; right = warming.</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPACT EXPAND / COLLAPSE ALL BAR -->
+    <div class="expand-all-bar">
+      <span>Tap any panel heading below to expand · Long-click any heading to copy its direct <code style="color:#7dd3fc;">#</code> link</span>
+      <button type="button" id="btnToggleAllDust" class="btn-ghost" onclick="toggleAllDustCards()">▸ Expand All Sections</button>
+    </div>
+
+    <!-- PANEL 2 (COLLAPSED BY DEFAULT): GLOBAL DUST HIGHWAYS & SOURCE BASINS -->
+    <section class="card collapsible-card is-collapsed" id="global-dust-highways" aria-label="Global Dust Highways and Source Basins">
+      <div class="card-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleDustCard('global-dust-highways', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDustCard('global-dust-highways', undefined, event);}">
+        <h2 class="card-title" id="dust-highways-heading"><span>🌍</span> Global Dust Highways &amp; Major Source Basins</h2>
+        <span class="toggle-pill" data-dust-pill="global-dust-highways">▸ Expand</span>
+      </div>
+
+      <div class="collapsible-body">
+        <div class="basin-chip-row" role="group" aria-label="Select dust source basin">
+          <button type="button" class="basin-chip active" data-basin="sahara">🏜️ Sahara &amp; Bodélé (~55%)</button>
+          <button type="button" class="basin-chip" data-basin="arabia">☀️ Arabia &amp; Middle East (~15%)</button>
+          <button type="button" class="basin-chip" data-basin="asia">🏔️ Taklamakan &amp; Gobi (~15%)</button>
+          <button type="button" class="basin-chip" data-basin="south">🌊 Patagonia &amp; Australia (~7%)</button>
+          <button type="button" class="basin-chip" data-basin="arctic">🧊 Glacial Arctic / Iceland (~5%)</button>
+        </div>
+
+        <div class="map-layout">
+          <svg class="dust-map-svg" viewBox="0 0 640 310" role="img" aria-label="Schematic world map of major atmospheric mineral dust source basins and wind transport plumes">
+            <rect width="640" height="310" fill="#071121" />
+            <!-- Subtle lat/lon graticule -->
+            <g stroke="rgba(148,163,184,0.09)" stroke-width="1">
+              <line x1="0" y1="78" x2="640" y2="78" />
+              <line x1="0" y1="155" x2="640" y2="155" stroke-dasharray="4 4" stroke="rgba(148,163,184,0.16)" />
+              <line x1="0" y1="232" x2="640" y2="232" />
+              <line x1="160" y1="0" x2="160" y2="310" />
+              <line x1="320" y1="0" x2="320" y2="310" />
+              <line x1="480" y1="0" x2="480" y2="310" />
+            </g>
+
+            <!-- Simplified Continents -->
+            <g fill="#16253b" stroke="#2c4364" stroke-width="1">
+              <!-- North America -->
+              <path d="M 48,42 L 152,32 L 188,68 L 166,118 L 136,138 L 116,138 L 96,114 L 74,98 L 46,66 Z" />
+              <!-- Greenland & Iceland -->
+              <path d="M 204,20 L 248,18 L 244,54 L 214,62 L 200,40 Z" />
+              <ellipse cx="268" cy="50" rx="8" ry="4" />
+              <!-- South America -->
+              <path d="M 142,148 L 188,158 L 214,194 L 190,256 L 166,288 L 152,260 L 146,204 L 132,172 Z" />
+              <!-- Europe + UK -->
+              <path d="M 284,48 L 352,38 L 380,68 L 364,92 L 320,96 L 292,88 L 284,72 Z" />
+              <ellipse cx="288" cy="68" rx="6" ry="9" />
+              <!-- Africa -->
+              <path d="M 282,102 L 356,104 L 386,142 L 372,196 L 344,248 L 318,244 L 306,192 L 274,154 L 270,122 Z" />
+              <!-- Asia -->
+              <path d="M 366,42 L 516,38 L 570,68 L 550,122 L 502,148 L 456,144 L 424,152 L 398,128 L 366,104 Z" />
+              <!-- Australia -->
+              <path d="M 502,198 L 566,196 L 580,236 L 548,256 L 504,244 Z" />
+            </g>
+
+            <!-- Animated Plume Trajectories -->
+            <g fill="none" stroke-width="2.6" stroke-linecap="round">
+              <!-- Sahara -> Amazon / Caribbean -->
+              <path class="plume-line" d="M 314,128 Q 238,136 178,168" stroke="#fbbf24" />
+              <path class="plume-line" d="M 304,118 Q 234,118 166,126" stroke="#f59e0b" opacity="0.8" />
+              <!-- Sahara -> Europe / Alps / UK -->
+              <path class="plume-line" d="M 308,112 Q 294,86 289,70" stroke="#fb923c" />
+              <path class="plume-line" d="M 326,112 Q 332,94 334,82" stroke="#fb923c" opacity="0.85" />
+              <!-- Arabia -> Indian Ocean -->
+              <path class="plume-line" d="M 392,126 Q 422,148 446,166" stroke="#f59e0b" />
+              <!-- Taklamakan/Gobi -> Pacific / North America -->
+              <path class="plume-line" d="M 464,86 Q 536,80 618,74" stroke="#fcd34d" />
+              <!-- Patagonia & Australia -> Southern Ocean -->
+              <path class="plume-line" d="M 168,266 Q 234,276 296,268" stroke="#34d399" />
+              <path class="plume-line" d="M 538,236 Q 584,254 624,252" stroke="#34d399" />
+              <!-- Iceland / Glacial -> Greenland / Arctic -->
+              <path class="plume-line" d="M 268,50 Q 246,40 228,36" stroke="#7dd3fc" />
+            </g>
+
+            <!-- Clickable Source Basin Markers -->
+            <g class="dust-basin active" data-basin="sahara" tabindex="0" role="button" aria-label="Sahara and Bodélé Depression">
+              <ellipse cx="318" cy="124" rx="34" ry="16" fill="#f59e0b" fill-opacity="0.45" stroke="#fde68a" stroke-width="2" />
+              <text x="318" y="127" fill="#fff" font-size="8.5" font-weight="800" font-family="monospace" text-anchor="middle">SAHARA 55%</text>
+            </g>
+            <g class="dust-basin" data-basin="arabia" tabindex="0" role="button" aria-label="Arabian Peninsula and Middle East">
+              <ellipse cx="390" cy="122" rx="22" ry="12" fill="#f97316" fill-opacity="0.42" stroke="#fdba74" stroke-width="1.8" />
+              <text x="390" y="125" fill="#fff" font-size="7.8" font-weight="800" font-family="monospace" text-anchor="middle">ARABIA</text>
+            </g>
+            <g class="dust-basin" data-basin="asia" tabindex="0" role="button" aria-label="Taklamakan and Gobi Deserts">
+              <ellipse cx="466" cy="88" rx="30" ry="12" fill="#eab308" fill-opacity="0.42" stroke="#fef08a" stroke-width="1.8" />
+              <text x="466" y="91" fill="#fff" font-size="7.8" font-weight="800" font-family="monospace" text-anchor="middle">GOBI/TAKLA</text>
+            </g>
+            <g class="dust-basin" data-basin="south" tabindex="0" role="button" aria-label="Patagonia and Australia Southern Hemisphere Dust">
+              <circle cx="166" cy="264" r="11" fill="#10b981" fill-opacity="0.45" stroke="#6ee7b7" stroke-width="1.8" />
+              <circle cx="536" cy="228" r="14" fill="#10b981" fill-opacity="0.42" stroke="#6ee7b7" stroke-width="1.8" />
+              <text x="536" y="231" fill="#fff" font-size="7.5" font-weight="800" font-family="monospace" text-anchor="middle">AUS</text>
+            </g>
+            <g class="dust-basin" data-basin="arctic" tabindex="0" role="button" aria-label="High-Latitude Glacial Dust (Iceland and Greenland)">
+              <circle cx="268" cy="50" r="10" fill="#38bdf8" fill-opacity="0.45" stroke="#bae6fd" stroke-width="1.8" />
+              <text x="268" y="34" fill="#bae6fd" font-size="7.5" font-weight="800" font-family="monospace" text-anchor="middle">GLACIAL</text>
+            </g>
+
+            <!-- Destination Callouts -->
+            <text x="174" y="184" fill="#6ee7b7" font-size="8.2" font-weight="700" font-family="monospace" text-anchor="middle">🌿 Amazon (+P)</text>
+            <text x="288" y="60" fill="#fdba74" font-size="7.8" font-weight="700" font-family="monospace" text-anchor="middle">UK/Alps</text>
+            <text x="345" y="294" fill="#6ee7b7" font-size="8.2" font-weight="700" font-family="monospace" text-anchor="middle">🌊 Southern Ocean Phytoplankton (+Fe)</text>
+          </svg>
+
+          <div class="inspector-box" id="basinInspector">
+            <div class="inspector-title" id="inspBasinTitle">🏜️ Sahara &amp; Bodélé Depression (North Africa)</div>
+            <div class="inspector-meta" id="inspBasinMeta">~55% of Global Dust · ~1,000–2,000 Mt/yr Lofted</div>
+            <div class="inspector-body" id="inspBasinBody">
+              Earth's single largest dust engine. Trade winds carry ~182 million tonnes/yr westward across the Atlantic — suppressing hurricanes via the dry Saharan Air Layer and dropping ~27 million tonnes/yr onto the Amazon rainforest (replenishing ~22,000 tonnes of phosphorus each year). Southerly winds also loft Saharan dust north into Europe and Britain, causing orange skies, "blood rain", and Alpine snow darkening.
+            </div>
+            <span class="inspector-pill" id="inspBasinEffect">Key Impacts: Amazon Fertiliser · Hurricane Brake · UK/Alpine Plumes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3 (COLLAPSED BY DEFAULT): FIVE KEY CLIMATE & ECOSYSTEM MECHANISMS -->
+    <section class="card collapsible-card is-collapsed" id="dust-climate-mechanisms" aria-label="Five Key Climate and Ecosystem Mechanisms of Atmospheric Dust">
+      <div class="card-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleDustCard('dust-climate-mechanisms', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDustCard('dust-climate-mechanisms', undefined, event);}">
+        <h2 class="card-title" id="five-dust-mechanisms"><span>🔬</span> Five Ways Mineral Dust Reshapes Climate &amp; Ecosystems</h2>
+        <span class="toggle-pill" data-dust-pill="dust-climate-mechanisms">▸ Expand</span>
+      </div>
+
+      <div class="collapsible-body">
+        <div class="mech-grid">
+          <article class="mech-card">
+            <div class="mech-head">
+              <span class="mech-title">☀️ 1. Mineral Colour &amp; NASA EMIT</span>
+              <span class="mech-tag tag-mix">Cool ↔ Warm</span>
+            </div>
+            <p class="mech-text">
+              Not all dust behaves alike. Pale clay &amp; calcite reflect sunlight and <strong>cool</strong> the air; dark, iron-oxide-rich dust (hematite/goethite) absorbs sunlight and <strong>warms</strong> the atmosphere. Since 2022, NASA's <strong>EMIT</strong> imaging spectrometer on the International Space Station has mapped surface mineral composition across Earth's arid zones to fix this major gap in climate models.
+            </p>
+          </article>
+
+          <article class="mech-card">
+            <div class="mech-head">
+              <span class="mech-title">☁️ 2. Cloud Seeding &amp; Ice Nucleation</span>
+              <span class="mech-tag tag-cool">High Uncertainty</span>
+            </div>
+            <p class="mech-text">
+              Mineral dust is Earth's most abundant natural <strong>ice-nucleating particle (INP)</strong>. In mixed-phase clouds, dust triggers supercooled droplets to freeze earlier — altering cloud brightness, lifetime, and rainfall. In the upper troposphere, dust can also thin high-altitude <strong>cirrus clouds</strong>, letting more terrestrial infrared heat escape to space.
+            </p>
+          </article>
+
+          <article class="mech-card">
+            <div class="mech-head">
+              <span class="mech-title">❄️ 3. Snow &amp; Glacier Darkening</span>
+              <span class="mech-tag tag-warm">Strong Local Warming</span>
+            </div>
+            <p class="mech-text">
+              When Saharan plumes settle on the <strong>European Alps</strong> or Central Asian dust blankets the <strong>Himalayas &amp; Tibetan Plateau</strong>, snow albedo drops from ~0.80 to ~0.45–0.55. Darker snow absorbs far more spring sunlight, accelerating melt by <strong>2–4 weeks</strong> and amplifying regional warming (Skiles et al., 2018) — the same albedo feedback seen on <a href="arctic_sea_ice.html" style="color:#7dd3fc;">Arctic sea ice</a>.
+            </p>
+          </article>
+
+          <article class="mech-card">
+            <div class="mech-head">
+              <span class="mech-title">🌿 4. Amazon &amp; Ocean Fertilisation</span>
+              <span class="mech-tag tag-bio">Carbon Sink Support</span>
+            </div>
+            <p class="mech-text">
+              Ancient diatom beds in Chad's <strong>Bodélé Depression</strong> supply ~22,000 tonnes/yr of phosphorus to leached Amazon soils (Yu et al., 2015, CALIPSO satellite). Over the remote Southern &amp; North Pacific Oceans, iron-rich dust sparks phytoplankton blooms that draw CO₂ down into the deep ocean via the biological carbon pump.
+            </p>
+          </article>
+
+          <article class="mech-card">
+            <div class="mech-head">
+              <span class="mech-title">🌀 5. Hurricanes, UK Plumes &amp; Heatwaves</span>
+              <span class="mech-tag tag-mix">Weather Modulation</span>
+            </div>
+            <p class="mech-text">
+              Hot, bone-dry, wind-sheared outbreaks of the <strong>Saharan Air Layer (SAL)</strong> choke developing Atlantic tropical cyclones and shade the sea surface. Conversely, when Saharan dust drops sharply — as seen in summer 2023 alongside reduced shipping sulphur emissions — extra sunlight reaches the North Atlantic, amplifying marine heatwaves.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 4 (COLLAPSED BY DEFAULT): THE FUTURE WILDCARD & MODEL BLIND SPOT -->
+    <section class="card collapsible-card is-collapsed" id="dust-future-wildcard" aria-label="The Future Wildcard and Climate-Model Blind Spot">
+      <div class="card-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleDustCard('dust-future-wildcard', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDustCard('dust-future-wildcard', undefined, event);}">
+        <h2 class="card-title" id="dust-model-blindspot"><span>⚠️</span> The Future Wildcard: Will Dust Mask or Unmask Warming?</h2>
+        <span class="toggle-pill" data-dust-pill="dust-future-wildcard">▸ Expand</span>
+      </div>
+
+      <div class="collapsible-body">
+        <p style="font-size: 0.84rem; color: #cbd5e1; line-height: 1.58;">
+          Both <strong>IPCC AR6 (WG1 Ch. 6–7)</strong> and <strong>Kok et al. (2023, <em>Nature Reviews Earth &amp; Environment</em>)</strong> warn that climate models have two big blind spots on dust: (1) most CMIP6 models fail to capture the <strong>+55% historical rise in dust loading since 1850</strong>, and (2) models systematically underestimate <strong>coarse dust particles (&gt;5 μm)</strong>, which trap more infrared heat than fine clay. Because future dust could go either way, it creates a major climate feedback wildcard:
+        </p>
+
+        <div class="pathway-grid">
+          <div class="pathway-box" style="border-left: 3px solid var(--sand);">
+            <h3 style="color: var(--sand-light);">🏜️ Pathway A: More Dust (Aridity &amp; Desertification)</h3>
+            <p>Hotter soils, prolonged droughts, and degraded drylands loft even more dust across North Africa, the Middle East, Central Asia, and retreating Arctic glacier margins.</p>
+            <ul>
+              <li><strong>Slightly stronger global cooling brake</strong> (unless coarse dark dust dominates)</li>
+              <li><strong>Faster glacier &amp; snowpack melt</strong> in the Alps, Rockies, and Himalayas</li>
+              <li><strong>Severe respiratory health &amp; solar-panel soiling</strong> losses across Europe, MENA &amp; Asia</li>
+            </ul>
+          </div>
+          <div class="pathway-box" style="border-left: 3px solid var(--rose);">
+            <h3 style="color: var(--rose-light);">🌱 Pathway B: Less Dust (Wetter Sahel / Weaker Winds)</h3>
+            <p>If warming shifts the West African monsoon north ("Sahel greening") or slows trade winds, global dust mass falls back toward or below 1850 levels.</p>
+            <ul>
+              <li><strong>Unmasks hidden warming</strong> — lifting up to ~8% of masked greenhouse heat, similar to the 2020 IMO shipping-sulphur unmasking</li>
+              <li><strong>Warmer tropical Atlantic SSTs</strong> &amp; less wind-shear suppression of hurricanes</li>
+              <li><strong>Cleaner air</strong> for populations, but reduced phosphorus delivery to the Amazon</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 5 (COLLAPSED BY DEFAULT): EXPLAINERS & PEER-REVIEWED PAPERS -->
+    <section class="card collapsible-card is-collapsed" id="dust-references" aria-label="Explainers and Peer-Reviewed Scientific Papers on Atmospheric Dust">
+      <div class="card-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleDustCard('dust-references', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDustCard('dust-references', undefined, event);}">
+        <h2 class="card-title" id="dust-papers-heading"><span>📚</span> Explainers &amp; Peer-Reviewed Scientific Papers</h2>
+        <span class="toggle-pill" data-dust-pill="dust-references">▸ Expand</span>
+      </div>
+
+      <div class="collapsible-body">
+        <div class="ref-columns">
+          <div class="ref-group">
+            <h3>Explainers &amp; Further Reading</h3>
+            <ul class="ref-list">
+              <li><a href="https://earth.jpl.nasa.gov/emit/" target="_blank" rel="noopener noreferrer">NASA JPL — EMIT Mission (Earth Surface Mineral Dust Source Investigation) ↗</a> — ISS spectrometer mapping dust-source mineralogy globally.</li>
+              <li><a href="https://earthobservatory.nasa.gov/features/Aerosols" target="_blank" rel="noopener noreferrer">NASA Earth Observatory — Aerosols: Tiny Particles, Big Impact ↗</a> — Clear visual primer on dust, sulphates, clouds, and Earth's energy balance.</li>
+              <li><a href="https://www.metoffice.gov.uk/weather/learn-about/weather/types-of-weather/wind/saharan-dust" target="_blank" rel="noopener noreferrer">UK Met Office — Saharan Dust &amp; "Blood Rain" ↗</a> — How North African dust plumes travel thousands of miles to reach Britain.</li>
+              <li><a href="https://community.wmo.int/en/activity-areas/gaw/science-for-services/sand-and-dust-storms" target="_blank" rel="noopener noreferrer">WMO — Sand and Dust Storm Warning Advisory System ↗</a> — Global tracking of dust emissions, climate impacts, and health risks.</li>
+            </ul>
+          </div>
+
+          <div class="ref-group">
+            <h3>Peer-Reviewed Scientific Papers</h3>
+            <ul class="ref-list">
+              <li><a href="https://www.nature.com/articles/s43017-022-00387-x" target="_blank" rel="noopener noreferrer">Kok, J. F. et al. (2023), <em>Nature Reviews Earth &amp; Environment</em> ↗</a> — <em>"Mineral dust aerosol impacts on global climate and climate change"</em> (+55% rise since 1850; −0.2 ± 0.5 W/m² net effect; ~8% warming masked).</li>
+              <li><a href="https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-6/" target="_blank" rel="noopener noreferrer">IPCC AR6 WG1 — Chapter 6 (Short-Lived Climate Forcers) &amp; Chapter 7 ↗</a> — Comprehensive assessment of aerosol radiative forcing and dust-cloud feedbacks.</li>
+              <li><a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2015GL063040" target="_blank" rel="noopener noreferrer">Yu, H. et al. (2015), <em>Geophysical Research Letters</em> ↗</a> — <em>"The fertilizing role of African dust in the Amazon rainforest"</em> (CALIPSO satellite measurement: ~27.7 Mt/yr dust, ~22,000 t/yr phosphorus).</li>
+              <li><a href="https://www.nature.com/articles/s41558-018-0296-5" target="_blank" rel="noopener noreferrer">Skiles, S. M. et al. (2018), <em>Nature Climate Change</em> ↗</a> — <em>"Radiative forcing by light-absorbing particles in snow"</em> (how dust &amp; black carbon accelerate mountain snowmelt).</li>
+              <li><a href="https://www.nature.com/articles/nature17149" target="_blank" rel="noopener noreferrer">Evan, A. T. et al. (2016), <em>Nature</em> ↗</a> — <em>"The past, present and future of African dust"</em> (wind dynamics, North Atlantic cooling, and hurricane modulation).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div><strong>ClimateSim · Atmospheric Dust &amp; Earth's Climate · v7.11.20</strong></div>
+      <div class="footer-links">
+        <a href="index.html">🔬 Warming Simulator</a>
+        <a href="earth_heat_trap.html">⚡ Heat Trap Guide</a>
+        <a href="arctic_sea_ice.html">🧊 Arctic Sea Ice</a>
+        <a href="uk_electricity_costs.html">💷 UK Electricity Prices</a>
+        <a href="news.html">📰 Climate News</a>
+        <a href="whats_new.html">✨ What's New</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Collapsible card helpers
+      function updateToggleAllBtn() {
+        const btn = document.getElementById("btnToggleAllDust");
+        if (!btn) return;
+        const cards = Array.from(document.querySelectorAll(".collapsible-card")).filter(c => c.id !== "dust-radiative-lab");
+        const allOpen = cards.length > 0 && cards.every(c => !c.classList.contains("is-collapsed"));
+        btn.textContent = allOpen ? "▾ Collapse All Sections" : "▸ Expand All Sections";
+      }
+
+      window.toggleDustCard = function toggleDustCard(id, forceOpen, ev) {
+        if (typeof forceOpen !== "boolean") {
+          if (window.__csSuppressPanelClick) {
+            window.__csSuppressPanelClick = false;
+            return;
+          }
+          if (ev && ev.target && ev.target.closest && ev.target.closest("a, button, input, select, .cs-heading-link")) {
+            return;
+          }
+        }
+        const card = document.getElementById(id);
+        if (!card) return;
+        const header = card.querySelector(":scope > .card-header");
+        const pill = card.querySelector(`[data-dust-pill="${id}"]`);
+        const willOpen = (typeof forceOpen === "boolean") ? forceOpen : card.classList.contains("is-collapsed");
+        card.classList.toggle("is-collapsed", !willOpen);
+        if (header) header.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        if (pill) pill.textContent = willOpen ? "▾ Collapse" : "▸ Expand";
+        updateToggleAllBtn();
+      };
+
+      window.toggleAllDustCards = function toggleAllDustCards() {
+        const cards = Array.from(document.querySelectorAll(".collapsible-card")).filter(c => c.id !== "dust-radiative-lab");
+        const allOpen = cards.every(c => !c.classList.contains("is-collapsed"));
+        cards.forEach(c => window.toggleDustCard(c.id, !allOpen));
+      };
+
+      // Auto-expand card if navigated via #hash
+      function expandForHash() {
+        const raw = (window.location.hash || "").replace(/^#/, "").trim();
+        if (!raw) return;
+        const target = document.getElementById(raw);
+        if (!target) return;
+        const card = target.closest(".collapsible-card");
+        if (card && card.id) {
+          window.toggleDustCard(card.id, true);
+        }
+        setTimeout(() => { target.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+      }
+      window.addEventListener("hashchange", expandForHash);
+      if (window.location.hash) expandForHash();
+
+      // Radiative Tug-of-War Lab
+      const sliderLoad = document.getElementById("sliderDustLoad");
+      const sliderSize = document.getElementById("sliderDustSize");
+      let activeSurface = "global";
+
+      const SURFACES = {
+        global: { label: "Global Average", albedo: 0.15, fill: "#0e3a5c", swMult: 1.0, snowWarm: 0.09, bioCool: -0.04, sub: "Fine dust cools dark oceans; coarse dust & snow-darkening warm." },
+        ocean:  { label: "Dark Ocean",     albedo: 0.06, fill: "#08294a", swMult: 1.38, snowWarm: 0.0,  bioCool: -0.09, sub: "Over dark ocean (α=0.06), bright dust reflects sunlight strongly & fertilises phytoplankton." },
+        desert: { label: "Bright Desert",  albedo: 0.35, fill: "#6b4f2a", swMult: 0.25, snowWarm: 0.0,  bioCool: 0.0,   sub: "Over bright sand (α=0.35), dust cannot reflect much extra sunlight — infrared trapping dominates." },
+        snow:   { label: "Snow & Ice",     albedo: 0.75, fill: "#cbd5e1", swMult: -0.35, snowWarm: 0.62, bioCool: 0.0,   sub: "Dust settling on snow/ice slashes albedo (0.75 → ~0.50), creating strong warming & rapid melt!" }
+      };
+
+      const PRESETS = {
+        preind:   { load: 100, size: 4.5, surface: "global" },
+        today:    { load: 155, size: 4.5, surface: "global" },
+        desert:   { load: 190, size: 6.0, surface: "global" },
+        greening: { load: 70,  size: 4.0, surface: "global" },
+        snow:     { load: 155, size: 5.5, surface: "snow" }
+      };
+
+      function fmtWm2(v) {
+        const sign = v > 0.004 ? "+" : (v < -0.004 ? "−" : "");
+        return `${sign}${Math.abs(v).toFixed(2)} W/m²`;
+      }
+
+      function setCenteredBar(id, val, maxAbs) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const frac = Math.min(1, Math.abs(val) / maxAbs) * 50;
+        if (val < 0) {
+          el.style.left = `${50 - frac}%`;
+          el.style.width = `${frac}%`;
+          el.style.background = "#38bdf8";
+        } else {
+          el.style.left = "50%";
+          el.style.width = `${frac}%`;
+          el.style.background = "#f43f5e";
+        }
+      }
+
+      function renderParticles(loadPct, sizeUm) {
+        const g = document.getElementById("svgDustParticles");
+        if (!g) return;
+        const count = Math.round(14 + (loadPct / 220) * 54);
+        const rBase = 1.4 + ((sizeUm - 1.5) / 10.5) * 3.2;
+        let out = "";
+        for (let i = 0; i < count; i++) {
+          const x = 18 + ((i * 73 + 29) % 464);
+          const y = 134 + ((i * 41 + 17) % 82);
+          const r = (rBase * (0.75 + ((i * 19) % 5) * 0.12)).toFixed(1);
+          const col = sizeUm > 6.5 ? "#fb923c" : (sizeUm < 3.0 ? "#fde68a" : "#fbbf24");
+          out += `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" fill-opacity="0.78" />`;
+        }
+        g.innerHTML = out;
+      }
+
+      function updateDustLab() {
+        const loadPct = Number(sliderLoad.value);
+        const sizeUm = Number(sliderSize.value);
+        const surf = SURFACES[activeSurface] || SURFACES.global;
+        const loadRatio = loadPct / 155.0; // 1.0 at today's 155% loading
+
+        // Calibrated at today (155%, 4.5 um, global): SW = -0.42, LW = +0.26, Cloud = -0.09, Snow+Bio = +0.05 -> Net = -0.20 W/m2
+        const fineFactor = Math.max(0.25, 1.38 - (sizeUm - 1.5) * 0.11);   // fine scatters SW strongly
+        const coarseFactor = Math.max(0.30, 0.45 + (sizeUm - 1.5) * 0.183); // coarse traps LW strongly
+
+        const sw = -0.42 * loadRatio * fineFactor * surf.swMult;
+        const lw = 0.26 * loadRatio * coarseFactor;
+        const cloud = -0.09 * loadRatio * (0.85 + 0.15 * fineFactor);
+        const bioSnow = (surf.snowWarm + surf.bioCool) * loadRatio;
+        const net = sw + lw + cloud + bioSnow;
+
+        // Baseline 1850 global net ~ -0.13 W/m2 -> delta vs 1850 at today = -0.07 W/m2
+        const deltaSince1850 = activeSurface === "global" ? (net - (-0.13)) : null;
+
+        const diff1850 = loadPct - 100;
+        const diffStr = diff1850 > 0 ? `+${diff1850}% vs 1850` : (diff1850 < 0 ? `${diff1850}% vs 1850` : "1850 Baseline");
+        document.getElementById("lblDustLoad").textContent = `${loadPct}% (${diffStr})`;
+        const sizeTag = sizeUm < 3.0 ? "Fine Clay" : (sizeUm > 7.0 ? "Coarse Silt" : "Mixed Clay & Silt");
+        document.getElementById("lblDustSize").textContent = `${sizeUm.toFixed(1)} μm (${sizeTag})`;
+        document.getElementById("lblDustSurface").textContent = surf.label;
+
+        // Update bars & numbers
+        document.getElementById("numSw").textContent = fmtWm2(sw);
+        document.getElementById("numSw").style.color = sw <= 0 ? "#7dd3fc" : "#fda4af";
+        document.getElementById("numLw").textContent = fmtWm2(lw);
+        document.getElementById("numCloud").textContent = fmtWm2(cloud);
+        document.getElementById("numBioSnow").textContent = fmtWm2(bioSnow);
+        document.getElementById("numBioSnow").style.color = bioSnow <= 0 ? "#6ee7b7" : "#fda4af";
+
+        setCenteredBar("barSw", sw, 1.0);
+        setCenteredBar("barLw", lw, 1.0);
+        setCenteredBar("barCloud", cloud, 1.0);
+        setCenteredBar("barBioSnow", bioSnow, 1.0);
+
+        const netEl = document.getElementById("valNetErF");
+        netEl.textContent = fmtWm2(net);
+        netEl.style.color = net < -0.02 ? "#7dd3fc" : (net > 0.02 ? "#fda4af" : "#fde68a");
+
+        const netBox = document.getElementById("dustNetBox");
+        netBox.style.borderColor = net < -0.02 ? "rgba(56, 189, 248, 0.45)" : (net > 0.02 ? "rgba(244, 63, 94, 0.48)" : "rgba(251, 191, 36, 0.45)");
+
+        let summaryHtml = "";
+        if (activeSurface === "snow") {
+          summaryHtml = `Over snow and ice, darkened snowpack albedo dominates: dust switches to a <strong>strong local warming amplifier (${fmtWm2(net)})</strong>, accelerating spring glacier &amp; snowmelt by weeks.`;
+        } else if (activeSurface === "desert") {
+          summaryHtml = `Over bright desert sand (α=0.35), dust reflects little additional sunlight while trapping infrared heat — producing a <strong>net warming effect (${fmtWm2(net)})</strong>.`;
+        } else if (deltaSince1850 !== null && loadPct < 100) {
+          summaryHtml = `Falling below 1850 dust levels weakens the cooling brake by <strong>${fmtWm2(deltaSince1850)}</strong> (and ${fmtWm2(net - (-0.20))} vs today), <strong>unmasking extra greenhouse warming</strong> — similar to the 2020 shipping-sulphur effect.`;
+        } else if (net > 0.02) {
+          summaryHtml = `Coarse dust (&gt;6 μm) traps more outgoing infrared heat than it reflects in sunlight — flipping dust from a cooling sunshade into a <strong>net warmer (${fmtWm2(net)})</strong>.`;
+        } else {
+          const maskPct = Math.max(0, Math.round((Math.abs(Math.min(0, deltaSince1850 || -0.07)) / 0.88) * 100));
+          summaryHtml = `Net <strong>cooling effect (${fmtWm2(net)})</strong>. Compared to 1850, this dust level adds <strong>${fmtWm2(deltaSince1850 || 0)}</strong> of radiative cooling — masking roughly <strong>~${Math.min(18, Math.max(1, Math.round(maskPct)))}%</strong> of anthropogenic greenhouse heating (Kok et al. 2023 central estimate: ~8% today).`;
+        }
+        document.getElementById("txtNetSummary").innerHTML = summaryHtml;
+
+        // Update SVG diagram
+        document.getElementById("svgToaReadout").textContent = `Net: ${fmtWm2(net)}`;
+        document.getElementById("svgDustBand").setAttribute("opacity", Math.min(0.95, 0.25 + (loadPct / 220) * 0.65).toFixed(2));
+        document.getElementById("svgDustLabel").textContent = `MINERAL DUST LAYER (${loadPct}% · ${sizeUm.toFixed(1)} μm)`;
+        document.getElementById("svgSwLbl").textContent = sw <= 0 ? `SW Cool: ${fmtWm2(sw).replace(" W/m²", "")}` : `SW Abs: ${fmtWm2(sw).replace(" W/m²", "")}`;
+        document.getElementById("svgSwArrow").setAttribute("stroke-width", Math.max(1.8, Math.min(6.5, 2 + Math.abs(sw) * 6)).toFixed(1));
+        document.getElementById("svgSwArrow").setAttribute("stroke", sw <= 0 ? "#38bdf8" : "#fb923c");
+        document.getElementById("svgSwHead").setAttribute("fill", sw <= 0 ? "#38bdf8" : "#fb923c");
+        document.getElementById("svgLwLbl").textContent = `LW Warm: ${fmtWm2(lw).replace(" W/m²", "")}`;
+        document.getElementById("svgLwBack").setAttribute("stroke-width", Math.max(1.8, Math.min(6.5, 1.8 + Math.abs(lw) * 6.5)).toFixed(1));
+        document.getElementById("svgSurfaceRect").setAttribute("fill", surf.fill);
+        document.getElementById("svgSurfaceDustCoat").setAttribute("opacity", activeSurface === "snow" ? Math.min(0.88, 0.2 + loadRatio * 0.55).toFixed(2) : "0.14");
+        document.getElementById("svgSurfaceLabel").textContent = `SURFACE: ${surf.label.toUpperCase()} (Albedo α ≈ ${surf.albedo.toFixed(2)})`;
+        document.getElementById("svgSurfaceLabel").setAttribute("fill", activeSurface === "snow" ? "#0f172a" : "#f8fafc");
+        document.getElementById("svgSurfaceSub").textContent = surf.sub;
+        document.getElementById("svgSurfaceSub").setAttribute("fill", activeSurface === "snow" ? "#1e293b" : "#cbd5e1");
+        renderParticles(loadPct, sizeUm);
+      }
+
+      document.querySelectorAll(".preset-btn[data-dust-preset]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const p = PRESETS[btn.dataset.dustPreset];
+          if (!p) return;
+          document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          sliderLoad.value = String(p.load);
+          sliderSize.value = String(p.size);
+          activeSurface = p.surface;
+          document.querySelectorAll(".surface-btn").forEach(b => b.classList.toggle("active", b.dataset.surface === activeSurface));
+          updateDustLab();
+        });
+      });
+
+      document.querySelectorAll(".surface-btn[data-surface]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeSurface = btn.dataset.surface;
+          document.querySelectorAll(".surface-btn").forEach(b => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+          updateDustLab();
+        });
+      });
+
+      [sliderLoad, sliderSize].forEach(sl => {
+        sl.addEventListener("input", () => {
+          document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+          updateDustLab();
+        });
+      });
+      updateDustLab();
+
+      // Global Dust Basins Interactive Map
+      const BASINS = {
+        sahara: {
+          title: "🏜️ Sahara & Bodélé Depression (North Africa)",
+          meta: "~55% of Global Dust · ~1,000–2,000 Mt/yr Lofted",
+          body: "Earth's single largest dust engine. Trade winds carry ~182 million tonnes/yr westward across the Atlantic — suppressing hurricanes via the dry Saharan Air Layer and dropping ~27 million tonnes/yr onto the Amazon rainforest (replenishing ~22,000 tonnes of phosphorus each year). Southerly winds also loft Saharan dust north into Europe and Britain, causing orange skies, 'blood rain', and Alpine snow darkening.",
+          effect: "Key Impacts: Amazon Fertiliser · Hurricane Brake · UK/Alpine Plumes"
+        },
+        arabia: {
+          title: "☀️ Arabian Peninsula, Levant & Middle East",
+          meta: "~15% of Global Dust · Shamal & Haboob Storms",
+          body: "Intense Shamal winds sweep mineral dust across Iraq, Kuwait, Saudi Arabia, and Oman into the Arabian Sea and Indian Ocean. Regional dust alters monsoon heat gradients, shades solar farms (soiling losses of 10–30% if uncleaned), and adds soluble iron to northern Indian Ocean waters.",
+          effect: "Key Impacts: Monsoon Modulation · Regional Warming/Cooling · Solar Soiling"
+        },
+        asia: {
+          title: "🏔️ Central & East Asia (Taklamakan & Gobi)",
+          meta: "~15% of Global Dust · Trans-Pacific Plumes",
+          body: "Spring cold fronts lift fine dust 5–10 km high from the Taklamakan and Gobi basins, carrying plumes across eastern China, Korea, and Japan — and all the way across the North Pacific to Alaska, the Rocky Mountains, and Greenland. Deposition onto Himalayan & Tibetan glaciers measurably accelerates spring snowmelt.",
+          effect: "Key Impacts: Himalayan Snow Melt · North Pacific Iron · Asian Air Quality"
+        },
+        south: {
+          title: "🌊 Patagonia & Central Australia (Southern Hemisphere)",
+          meta: "~7% of Global Dust · Crucial Southern Ocean Iron Belt",
+          body: "Although far smaller in total mass than the Sahara, Patagonian and Australian dust blows directly over the iron-starved Southern Ocean — Earth's largest oceanic CO₂ sink. Ice cores show dust surges during past Ice Ages boosted Southern Ocean phytoplankton drawdown of atmospheric CO₂.",
+          effect: "Key Impacts: Southern Ocean Carbon Pump · Ice-Age CO₂ Feedback"
+        },
+        arctic: {
+          title: "🧊 High-Latitude Glacial Dust (Iceland, Alaska & Greenland)",
+          meta: "~3–5% of Global Dust · Rapidly Growing Source",
+          body: "As Arctic glaciers retreat, they expose vast outwash plains of fine glacial 'rock flour'. Strong katabatic winds loft this dark basaltic dust directly onto nearby snowpacks, glaciers, and sea ice — lowering albedo and creating a potent local warming feedback inside the rapidly heating Arctic.",
+          effect: "Key Impacts: Dark Basaltic Snow Albedo Drop · Arctic Amplification"
+        }
+      };
+
+      function selectBasin(key) {
+        const b = BASINS[key];
+        if (!b) return;
+        document.querySelectorAll(".basin-chip, .dust-basin").forEach(el => {
+          el.classList.toggle("active", el.dataset.basin === key);
+        });
+        document.getElementById("inspBasinTitle").textContent = b.title;
+        document.getElementById("inspBasinMeta").textContent = b.meta;
+        document.getElementById("inspBasinBody").textContent = b.body;
+        document.getElementById("inspBasinEffect").textContent = b.effect;
+      }
+
+      document.querySelectorAll(".basin-chip, .dust-basin").forEach(el => {
+        el.addEventListener("click", () => selectBasin(el.dataset.basin));
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectBasin(el.dataset.basin);
+          }
+        });
+      });
+    })();
+  </script>
+
+  <!-- PWA Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => {
+          console.warn('PWA ServiceWorker registration failed:', err);
+        });
+      });
+    }
+  </script>
+  <script src="site-search.js?v=7.11.20" defer></script>
+</body>
+</html>
