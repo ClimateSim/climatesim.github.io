@@ -3403,7 +3403,7 @@
           <div style="min-width: 0; flex: 1;">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v8.0.1</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v8.0.2</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.38; margin-top: 2px; overflow-wrap: anywhere;" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4546,6 +4546,14 @@
 
           <div class="budget-slider-row">
             <div class="budget-slider-header">
+              <strong class="sol-method-trigger" tabindex="0" role="button" onclick="toggleSolMethodPopover('ironair', this, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSolMethodPopover('ironair', this, event);}" title="Click for Iron-Air 24–100 hr multi-day storage LCOS, RTE &amp; 2026 1 GWh European deal">🧱 Iron-Air Multi-Day Batteries (24–100 hr) <span class="sol-method-info-icon">ⓘ</span></strong>
+              <span id="lblSolIronAir">0.01 TWh</span>
+            </div>
+            <input type="range" id="sliderSolIronAir" min="0" max="30" step="0.25" value="0.01">
+          </div>
+
+          <div class="budget-slider-row">
+            <div class="budget-slider-header">
               <strong class="sol-method-trigger" tabindex="0" role="button" onclick="toggleSolMethodPopover('pumped', this, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSolMethodPopover('pumped', this, event);}" title="Click for LCOS, RTE &amp; valley-limited max capacity">🏔️ Pumped Hydroelectric Storage (PHS) <span class="sol-method-info-icon">ⓘ</span></strong>
               <span id="lblSolPumped">9.0 TWh</span>
             </div>
@@ -4784,7 +4792,7 @@
             <text x="172" y="38" fill="#94a3b8" font-size="9.2" text-anchor="middle" font-family="ui-monospace, monospace">Batteries &amp; Pumped Hydro (~300/yr)</text>
 
             <text x="374" y="25" fill="#fbbf24" font-size="10.5" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">Mid-Duration</text>
-            <text x="374" y="38" fill="#94a3b8" font-size="9.2" text-anchor="middle" font-family="ui-monospace, monospace">CAES / Multi-day (~20–50/yr)</text>
+            <text x="374" y="38" fill="#94a3b8" font-size="9.2" text-anchor="middle" font-family="ui-monospace, monospace">Iron-Air (100h) / CAES (~20–50/yr)</text>
 
             <text x="581" y="25" fill="#fda4af" font-size="10.5" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">The "Last TWh": Seasonal H₂</text>
             <text x="581" y="38" fill="#fca5a5" font-size="9.2" text-anchor="middle" font-family="ui-monospace, monospace">Salt Caverns (&lt;1 cycle/yr)</text>
@@ -4863,6 +4871,12 @@
                 <div>Current: <strong>~0.8 TWh (800 GWh)</strong> · LCOS: <strong>$0.10–$0.18/kWh</strong></div>
                 <div>RTE: <strong>85–92%</strong> (Flow <strong>65–75%</strong>) · <strong>2–12+ hrs</strong></div>
                 <div style="font-size: 0.72rem; color: var(--text-muted);">Li/LFP (&lt;20 ms, 2–8 hr); Sodium-ion (abundant salt, zero Li/Co); Flow batteries (8–12+ hr, &gt;20k cycles, non-flammable).</div>
+              </div>
+              <div class="storage-tech-card">
+                <div><strong style="color: #fb7185;">🧱 Iron-Air Multi-Day Batteries</strong></div>
+                <div>Current: <strong>~0.01 TWh (1 GWh+ 2026 deals)</strong> · LCOS: <strong>$0.05–$0.10/kWh</strong></div>
+                <div>RTE: <strong>40–50%</strong> · Duration: <strong>24–100 hrs (1–4 days)</strong></div>
+                <div style="font-size: 0.72rem; color: var(--text-muted);">Reversible rusting (iron + water + air) at ~1/10th Li-ion energy capex (~$20–35/kWh), zero scarce minerals. 2026 breakthrough: Ore Energy &amp; Budget Thuis 1 GWh Dutch deal &amp; Form Energy 1 GWh Ireland project (<a href="https://www.pv-magazine.com/2026/12/31/energy-shifts-2026-iron-air-storage-lands-a-1-gwh-european-deal/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">pv magazine ↗</a>).</div>
               </div>
               <div class="storage-tech-card">
                 <div><strong style="color: var(--emerald);">🏔️ Pumped Hydro (PHS)</strong></div>
@@ -5642,7 +5656,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v8.0.1</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v8.0.2</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -6179,7 +6193,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v8.0.1</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v8.0.2</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -7929,7 +7943,7 @@
             <li><strong>Geothermal, Biomass & Marine:</strong> Current global capacity ~175 GW (Biomass ~145 GW, Geothermal ~16 GW, Marine ~0.5 GW; output ~800 TWh/yr). LCOE is <strong>$0.05 to $0.08 / kWh for geothermal</strong> and <strong>$0.07 to $0.12 / kWh for biomass</strong>. Operates at ~70% to 85% capacity factor, delivering continuous high-temperature industrial steam and dispatchable firm power.</li>
           </ul>
 
-          <h4>6. Physics, Costs & Mechanics of the Six Grid Storage Technologies</h4>
+          <h4>6. Physics, Costs &amp; Mechanics of the Seven Grid Storage Technologies</h4>
           <p>
             Because solar and wind generation vary with weather and daylight, energy storage and grid firming are required to prevent outages (such as during multi-day winter wind/solar lulls, or <em>Dünkelflaute</em>):
           </p>
@@ -7954,7 +7968,15 @@
                 <td>Sub-second frequency regulation; evening solar peak shaving; distribution substation firming. Moderate degradation over 3,000–8,000 cycles. (Δ<i>G</i> = -<i>nFE</i>)</td>
               </tr>
               <tr>
-                <td><strong>2. Pumped Hydro Storage (PHS)</strong></td>
+                <td><strong>2. Iron-Air Multi-Day Batteries</strong><br>(Reversible Rusting)</td>
+                <td>~0.01 TWh<br>(1 GWh+ European deals in 2026)</td>
+                <td><strong>$0.05 – $0.10 / kWh-cycle</strong></td>
+                <td><strong>40% – 50%</strong></td>
+                <td>24 – 100 hours<br>(1 – 4 days)</td>
+                <td>Multi-day wind/solar lull firming using abundant iron, water, and air (~$20–35/kWh energy capex; zero scarce metals). Commercial inflection in 2026: Ore Energy 1 GWh Dutch deal &amp; Form Energy 1 GWh Ireland project (<a href="https://www.pv-magazine.com/2026/12/31/energy-shifts-2026-iron-air-storage-lands-a-1-gwh-european-deal/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">pv magazine ↗</a>). (4Fe + 3O₂ ⇌ 2Fe₂O₃)</td>
+              </tr>
+              <tr>
+                <td><strong>3. Pumped Hydro Storage (PHS)</strong></td>
                 <td>~9.0 TWh<br>(>90% of global storage)</td>
                 <td><strong>$0.05 – $0.12 / kWh-cycle</strong></td>
                 <td><strong>75% – 82%</strong></td>
@@ -7962,7 +7984,7 @@
                 <td>Bulk daily and multi-day dispatch. Lowest levelized storage cost for massive volume. Zero capacity degradation over 50–100 years. (<i>E</i> = ρ<i>Vgh</i>)</td>
               </tr>
               <tr>
-                <td><strong>3. Compressed Air (CAES)</strong></td>
+                <td><strong>4. Compressed Air (CAES)</strong></td>
                 <td>~0.2 TWh<br>(~200 GWh / ~2 GW)</td>
                 <td><strong>$0.07 – $0.14 / kWh-cycle</strong></td>
                 <td><strong>55% – 70%</strong><br>(adiabatic thermal recovery)</td>
@@ -7970,7 +7992,7 @@
                 <td>Large-scale intraday bulk storage in salt caverns without rare battery metals. High cycling endurance with deep depth of discharge. (<i>W</i> = ∫<i>P</i> · <i>dV</i>)</td>
               </tr>
               <tr>
-                <td><strong>4. Gravity Energy Storage</strong></td>
+                <td><strong>5. Gravity Energy Storage</strong></td>
                 <td>~0.05 TWh<br>(~50 GWh commercial)</td>
                 <td><strong>$0.08 – $0.15 / kWh-cycle</strong></td>
                 <td><strong>75% – 85%</strong></td>
@@ -7978,7 +8000,7 @@
                 <td>Medium-duration storage utilizing abandoned mine shafts or vertical towers. Zero standby self-discharge; 40+ year mechanical design life. (<i>E</i> = <i>mgh</i>)</td>
               </tr>
               <tr>
-                <td><strong>5. Flywheels</strong></td>
+                <td><strong>6. Flywheels</strong></td>
                 <td>~0.02 TWh<br>(~20 GWh / ~1.5 GW)</td>
                 <td><strong>$0.15 – $0.25 / kWh-cycle</strong></td>
                 <td><strong>85% – 90%</strong></td>
@@ -7986,7 +8008,7 @@
                 <td>Instantaneous sub-cycle grid frequency regulation (<10 ms); synchronous inertia to stabilize transmission grids lacking spinning steam turbines; >100,000 cycle lifespan. (<i>E</i> = ½<i>I</i>ω²)</td>
               </tr>
               <tr>
-                <td><strong>6. Hydrogen & Power-to-Gas</strong></td>
+                <td><strong>7. Hydrogen & Power-to-Gas</strong></td>
                 <td>~0.5 TWh<br>(~500 GWh in salt caverns)</td>
                 <td><strong>$0.18 – $0.35 / kWh-cycle</strong></td>
                 <td><strong>35% – 48%</strong><br>(power-to-gas-to-power)</td>
@@ -14812,6 +14834,7 @@
       const sliderSolBioGeo = document.getElementById("sliderSolBioGeo");
 
       const sliderSolBattery = document.getElementById("sliderSolBattery");
+      const sliderSolIronAir = document.getElementById("sliderSolIronAir");
       const sliderSolPumped = document.getElementById("sliderSolPumped");
       const sliderSolCaes = document.getElementById("sliderSolCaes");
       const sliderSolGravity = document.getElementById("sliderSolGravity");
@@ -14831,6 +14854,7 @@
         const genBioGeo = parseFloat(sliderSolBioGeo.value);
 
         const storBattery = parseFloat(sliderSolBattery.value);
+        const storIronAir = sliderSolIronAir ? (parseFloat(sliderSolIronAir.value) || 0) : 0;
         const storPumped = parseFloat(sliderSolPumped.value);
         const storCaes = parseFloat(sliderSolCaes.value);
         const storGravity = parseFloat(sliderSolGravity.value);
@@ -14839,21 +14863,25 @@
 
         // Update Slider Numerical Badges with Dynamic Build Multipliers
         function formatBuildBadge(val, base, unit) {
-          const mult = (val / base).toFixed(1);
           const diff = val - base;
           if (Math.abs(diff) < 0.001) {
             return `${val.toLocaleString()} ${unit} <span class="badge" style="background: rgba(255,255,255,0.06); color: var(--text-muted); font-size: 0.7rem; margin-left: 6px;">Current 1.0×</span>`;
           } else if (diff > 0) {
             const diffStr = diff >= 10 ? `+${Math.round(diff).toLocaleString()}` : `+${diff.toFixed(2)}`;
+            if (base <= 0.0001) {
+              return `${val.toLocaleString()} ${unit} <span class="badge" style="background: rgba(0,229,255,0.15); color: var(--cyan); font-size: 0.7rem; margin-left: 6px;">New build (${diffStr} ${unit})</span>`;
+            }
+            const mult = (val / base).toFixed(1);
             return `${val.toLocaleString()} ${unit} <span class="badge" style="background: rgba(0,229,255,0.15); color: var(--cyan); font-size: 0.7rem; margin-left: 6px;">Build ${mult}× (${diffStr} ${unit})</span>`;
           } else {
+            const mult = base > 0 ? (val / base).toFixed(1) : "0.0";
             return `${val.toLocaleString()} ${unit} <span class="badge" style="background: rgba(244,63,94,0.15); color: var(--rose); font-size: 0.7rem; margin-left: 6px;">${mult}× fleet</span>`;
           }
         }
 
         const cfg = (typeof getSolutionsRegionConfig === "function")
           ? getSolutionsRegionConfig()
-          : { goalTwh: 75000.0, fossilGt: 41.0, baseGen: 11650, baseStor: 10.57, storReq: 30.0, baseMap: { solar: 1600, wind: 2300, nuclear: 2650, hydro: 4300, biogeo: 800, batt: 0.8, pumped: 9.0, caes: 0.2, grav: 0.05, fly: 0.02, h2: 0.5 } };
+          : { goalTwh: 75000.0, fossilGt: 41.0, baseGen: 11650, baseStor: 10.58, storReq: 30.0, baseMap: { solar: 1600, wind: 2300, nuclear: 2650, hydro: 4300, biogeo: 800, batt: 0.8, ironair: 0.01, pumped: 9.0, caes: 0.2, grav: 0.05, fly: 0.02, h2: 0.5 } };
         const bm = cfg.baseMap;
         document.getElementById("lblSolSolar").innerHTML = formatBuildBadge(genSolar, bm.solar, "TWh/yr");
         document.getElementById("lblSolWind").innerHTML = formatBuildBadge(genWind, bm.wind, "TWh/yr");
@@ -14862,6 +14890,8 @@
         document.getElementById("lblSolBioGeo").innerHTML = formatBuildBadge(genBioGeo, bm.biogeo, "TWh/yr");
 
         document.getElementById("lblSolBattery").innerHTML = formatBuildBadge(storBattery, bm.batt, "TWh");
+        const lblIronAir = document.getElementById("lblSolIronAir");
+        if (lblIronAir) lblIronAir.innerHTML = formatBuildBadge(storIronAir, bm.ironair || 0, "TWh");
         document.getElementById("lblSolPumped").innerHTML = formatBuildBadge(storPumped, bm.pumped, "TWh");
         document.getElementById("lblSolCaes").innerHTML = formatBuildBadge(storCaes, bm.caes, "TWh");
         document.getElementById("lblSolGravity").innerHTML = formatBuildBadge(storGravity, bm.grav, "TWh");
@@ -14870,7 +14900,7 @@
 
         const totalCleanGen = genSolar + genWind + genNuclear + genHydro + genBioGeo;
         const usefulGoalTwh = cfg.goalTwh;
-        const totalStorageTwh = storBattery + storPumped + storCaes + storGravity + storFlywheel + storH2;
+        const totalStorageTwh = storBattery + storIronAir + storPumped + storCaes + storGravity + storFlywheel + storH2;
 
         const variableGen = genSolar + genWind;
         const firmGen = genNuclear + genHydro + genBioGeo;
@@ -14929,12 +14959,13 @@
         const totalGen = genSolar + genWind + genNuclear + genHydro + genBioGeo;
 
         const storBattery = parseFloat(sliderSolBattery.value) || 0;
+        const storIronAir = sliderSolIronAir ? (parseFloat(sliderSolIronAir.value) || 0) : 0;
         const storPumped = parseFloat(sliderSolPumped.value) || 0;
         const storCaes = parseFloat(sliderSolCaes.value) || 0;
         const storGravity = parseFloat(sliderSolGravity.value) || 0;
         const storFlywheel = parseFloat(sliderSolFlywheel.value) || 0;
         const storH2 = parseFloat(sliderSolH2.value) || 0;
-        const totalStor = storBattery + storPumped + storCaes + storGravity + storFlywheel + storH2;
+        const totalStor = storBattery + storIronAir + storPumped + storCaes + storGravity + storFlywheel + storH2;
 
         const badge = document.getElementById("solMixBarBadge");
         if (badge) {
@@ -14953,8 +14984,8 @@
 
         const cfg = (typeof getSolutionsRegionConfig === "function")
           ? getSolutionsRegionConfig()
-          : { goalTwh: 75000, baseStor: 10.57, baseMap: { solar: 1600, wind: 2300, nuclear: 2650, hydro: 4300, biogeo: 800, batt: 0.8, pumped: 9.0, caes: 0.2, grav: 0.05, fly: 0.02, h2: 0.5 } };
-        const bm = cfg.baseMap || { solar: 1600, wind: 2300, nuclear: 2650, hydro: 4300, biogeo: 800, batt: 0.8, pumped: 9.0, caes: 0.2, grav: 0.05, fly: 0.02, h2: 0.5 };
+          : { goalTwh: 75000, baseStor: 10.58, baseMap: { solar: 1600, wind: 2300, nuclear: 2650, hydro: 4300, biogeo: 800, batt: 0.8, ironair: 0.01, pumped: 9.0, caes: 0.2, grav: 0.05, fly: 0.02, h2: 0.5 } };
+        const bm = cfg.baseMap || { solar: 1600, wind: 2300, nuclear: 2650, hydro: 4300, biogeo: 800, batt: 0.8, ironair: 0.01, pumped: 9.0, caes: 0.2, grav: 0.05, fly: 0.02, h2: 0.5 };
         const totalNowGen = (bm.solar || 0) + (bm.wind || 0) + (bm.nuclear || 0) + (bm.hydro || 0) + (bm.biogeo || 0);
 
         const toGw = (twh, cf) => Math.round((twh * 1000) / (8760 * cf));
@@ -15248,6 +15279,7 @@
 
         const storItems = [
           { label: "Battery", val: storBattery, now: bm.batt || 0, color: "#38bdf8" },
+          { label: "Iron-Air", val: storIronAir, now: bm.ironair || 0, color: "#fb7185" },
           { label: "Pumped", val: storPumped, now: bm.pumped || 0, color: "#10b981" },
           { label: "CAES", val: storCaes, now: bm.caes || 0, color: "#f59e0b" },
           { label: "Gravity", val: storGravity, now: bm.grav || 0, color: "#a78bfa" },
@@ -15339,7 +15371,7 @@
           const col = idx % 2;
           const row = Math.floor(idx / 2);
           const lx = legStartX + col * colGap;
-          const ly = 208 + row * 20;
+          const ly = 204 + row * 17;
           const pct = totalStor > 0 ? Math.round((st.val / totalStor) * 100) : 0;
           const txt = `${st.label} ${pct}% (${fmtStor(st.val)})`;
           ctx.fillStyle = st.color;
@@ -15348,8 +15380,8 @@
           ctx.textAlign = "left";
           ctx.fillText(txt, lx + 12, ly);
         });
-        // Now (2026) grey legend row below the 6 technologies
-        const nowLegY = 208 + 3 * 20 + 4;
+        // Now (2026) grey legend row below the 7 technologies
+        const nowLegY = 204 + 4 * 17 + 4;
         ctx.fillStyle = "rgba(148, 163, 184, 0.65)";
         ctx.fillRect(legStartX, nowLegY - 8, 8, 8);
         ctx.strokeStyle = "#e2e8f0";
@@ -16327,6 +16359,7 @@
         const genBioGeo = parseFloat(sliderSolBioGeo.value);
 
         const storBattery = parseFloat(sliderSolBattery.value);
+        const storIronAir = sliderSolIronAir ? (parseFloat(sliderSolIronAir.value) || 0) : 0;
         const storPumped = parseFloat(sliderSolPumped.value);
         const storCaes = parseFloat(sliderSolCaes.value);
         const storGravity = parseFloat(sliderSolGravity.value);
@@ -16338,7 +16371,7 @@
           : { goalTwh: 75000.0, fossilGt: 41.0, storReq: 30.0 };
         const totalCleanGen = genSolar + genWind + genNuclear + genHydro + genBioGeo;
         const usefulGoalTwh = cfgD.goalTwh;
-        const totalStorageTwh = storBattery + storPumped + storCaes + storGravity + storFlywheel + storH2;
+        const totalStorageTwh = storBattery + storIronAir + storPumped + storCaes + storGravity + storFlywheel + storH2;
         const variableGen = genSolar + genWind;
         const varFrac = totalCleanGen > 0 ? (variableGen / totalCleanGen) : 0;
         const reqStorageBuffer = varFrac * cfgD.storReq;
@@ -16716,10 +16749,10 @@
             baseGen: 175,
             baseStor: 0.04,
             storReq: 15.0,
-            baseMap: { solar: 16, wind: 95, nuclear: 42, hydro: 6, biogeo: 16, batt: 0.01, pumped: 0.03, caes: 0.0, grav: 0.0, fly: 0.0, h2: 0.0 },
+            baseMap: { solar: 16, wind: 95, nuclear: 42, hydro: 6, biogeo: 16, batt: 0.01, ironair: 0.0, pumped: 0.03, caes: 0.0, grav: 0.0, fly: 0.0, h2: 0.0 },
             bounds: {
               solar: [0, 250, 5], wind: [0, 450, 5], nuclear: [0, 200, 5], hydro: [0, 40, 2], biogeo: [0, 80, 2],
-              batt: [0, 5, 0.05], pumped: [0, 5, 0.05], caes: [0, 5, 0.05], grav: [0, 2, 0.05], fly: [0, 1, 0.02], h2: [0, 15, 0.25]
+              batt: [0, 5, 0.05], ironair: [0, 5, 0.05], pumped: [0, 5, 0.05], caes: [0, 5, 0.05], grav: [0, 2, 0.05], fly: [0, 1, 0.02], h2: [0, 15, 0.25]
             }
           };
         }
@@ -16730,12 +16763,12 @@
             goalTwh: 74350,
             fossilGt: 40.62,
             baseGen: 11475,
-            baseStor: 10.53,
+            baseStor: 10.54,
             storReq: 30.0,
-            baseMap: { solar: 1584, wind: 2205, nuclear: 2608, hydro: 4294, biogeo: 784, batt: 0.79, pumped: 8.97, caes: 0.2, grav: 0.05, fly: 0.02, h2: 0.5 },
+            baseMap: { solar: 1584, wind: 2205, nuclear: 2608, hydro: 4294, biogeo: 784, batt: 0.79, ironair: 0.01, pumped: 8.97, caes: 0.2, grav: 0.05, fly: 0.02, h2: 0.5 },
             bounds: {
               solar: [0, 50000, 500], wind: [0, 40000, 500], nuclear: [0, 20000, 250], hydro: [0, 10000, 200], biogeo: [0, 10000, 100],
-              batt: [0, 50, 0.5], pumped: [0, 40, 0.5], caes: [0, 20, 0.2], grav: [0, 15, 0.2], fly: [0, 5, 0.1], h2: [0, 50, 0.5]
+              batt: [0, 50, 0.5], ironair: [0, 30, 0.25], pumped: [0, 40, 0.5], caes: [0, 20, 0.2], grav: [0, 15, 0.2], fly: [0, 5, 0.1], h2: [0, 50, 0.5]
             }
           };
         }
@@ -16745,12 +16778,12 @@
           goalTwh: 75000,
           fossilGt: 41.0,
           baseGen: 11650,
-          baseStor: 10.57,
+          baseStor: 10.58,
           storReq: 30.0,
-          baseMap: { solar: 1600, wind: 2300, nuclear: 2650, hydro: 4300, biogeo: 800, batt: 0.8, pumped: 9.0, caes: 0.2, grav: 0.05, fly: 0.02, h2: 0.5 },
+          baseMap: { solar: 1600, wind: 2300, nuclear: 2650, hydro: 4300, biogeo: 800, batt: 0.8, ironair: 0.01, pumped: 9.0, caes: 0.2, grav: 0.05, fly: 0.02, h2: 0.5 },
           bounds: {
             solar: [0, 50000, 500], wind: [0, 40000, 500], nuclear: [0, 20000, 250], hydro: [0, 10000, 200], biogeo: [0, 10000, 100],
-            batt: [0, 50, 0.5], pumped: [0, 40, 0.5], caes: [0, 20, 0.2], grav: [0, 15, 0.2], fly: [0, 5, 0.1], h2: [0, 50, 0.5]
+            batt: [0, 50, 0.5], ironair: [0, 30, 0.25], pumped: [0, 40, 0.5], caes: [0, 20, 0.2], grav: [0, 15, 0.2], fly: [0, 5, 0.1], h2: [0, 50, 0.5]
           }
         };
       }
@@ -16761,7 +16794,7 @@
 
         const allSliders = [
           sliderSolSolar, sliderSolWind, sliderSolNuclear, sliderSolHydro, sliderSolBioGeo,
-          sliderSolBattery, sliderSolPumped, sliderSolCaes, sliderSolGravity, sliderSolFlywheel, sliderSolH2
+          sliderSolBattery, sliderSolIronAir, sliderSolPumped, sliderSolCaes, sliderSolGravity, sliderSolFlywheel, sliderSolH2
         ];
 
         allSliders.forEach(s => {
@@ -16775,18 +16808,18 @@
 
         // Presets (Global, UK-only, and Rest-of-World scaled)
         const globalPresets = {
-          presetSolBaseline: { solar: 1600, wind: 2300, nuclear: 2650, hydro: 4300, biogeo: 800, batt: 0.8, pumped: 9.0, caes: 0.2, grav: 0.05, fly: 0.02, h2: 0.5 },
-          presetSolNZE: { solar: 24000, wind: 18000, nuclear: 5500, hydro: 7000, biogeo: 3500, batt: 16.0, pumped: 18.0, caes: 4.0, grav: 2.0, fly: 0.5, h2: 12.0 },
-          presetSol100Ren: { solar: 38000, wind: 26000, nuclear: 1500, hydro: 6500, biogeo: 3000, batt: 28.0, pumped: 24.0, caes: 8.0, grav: 5.0, fly: 1.0, h2: 25.0 },
-          presetSolNuclear: { solar: 14000, wind: 10000, nuclear: 20000, hydro: 6000, biogeo: 2500, batt: 8.0, pumped: 12.0, caes: 2.0, grav: 1.5, fly: 0.8, h2: 6.0 },
-          presetSolBalanced: { solar: 22000, wind: 16000, nuclear: 10000, hydro: 6000, biogeo: 3000, batt: 14.0, pumped: 16.0, caes: 4.0, grav: 3.0, fly: 0.6, h2: 10.0 }
+          presetSolBaseline: { solar: 1600, wind: 2300, nuclear: 2650, hydro: 4300, biogeo: 800, batt: 0.8, ironair: 0.01, pumped: 9.0, caes: 0.2, grav: 0.05, fly: 0.02, h2: 0.5 },
+          presetSolNZE: { solar: 24000, wind: 18000, nuclear: 5500, hydro: 7000, biogeo: 3500, batt: 16.0, ironair: 6.0, pumped: 18.0, caes: 4.0, grav: 2.0, fly: 0.5, h2: 12.0 },
+          presetSol100Ren: { solar: 38000, wind: 26000, nuclear: 1500, hydro: 6500, biogeo: 3000, batt: 28.0, ironair: 12.0, pumped: 24.0, caes: 8.0, grav: 5.0, fly: 1.0, h2: 25.0 },
+          presetSolNuclear: { solar: 14000, wind: 10000, nuclear: 20000, hydro: 6000, biogeo: 2500, batt: 8.0, ironair: 2.0, pumped: 12.0, caes: 2.0, grav: 1.5, fly: 0.8, h2: 6.0 },
+          presetSolBalanced: { solar: 22000, wind: 16000, nuclear: 10000, hydro: 6000, biogeo: 3000, batt: 14.0, ironair: 5.0, pumped: 16.0, caes: 4.0, grav: 3.0, fly: 0.6, h2: 10.0 }
         };
         const ukPresets = {
-          presetSolBaseline: { solar: 16, wind: 95, nuclear: 42, hydro: 6, biogeo: 16, batt: 0.01, pumped: 0.03, caes: 0.0, grav: 0.0, fly: 0.0, h2: 0.0 },
-          presetSolNZE: { solar: 120, wind: 340, nuclear: 120, hydro: 10, biogeo: 45, batt: 0.2, pumped: 0.1, caes: 0.5, grav: 0.0, fly: 0.02, h2: 10.0 },
-          presetSol100Ren: { solar: 160, wind: 440, nuclear: 0, hydro: 12, biogeo: 38, batt: 0.35, pumped: 0.15, caes: 1.0, grav: 0.1, fly: 0.05, h2: 14.0 },
-          presetSolNuclear: { solar: 80, wind: 240, nuclear: 200, hydro: 10, biogeo: 35, batt: 0.1, pumped: 0.08, caes: 0.2, grav: 0.0, fly: 0.02, h2: 4.0 },
-          presetSolBalanced: { solar: 110, wind: 320, nuclear: 150, hydro: 10, biogeo: 40, batt: 0.2, pumped: 0.1, caes: 0.4, grav: 0.0, fly: 0.02, h2: 8.0 }
+          presetSolBaseline: { solar: 16, wind: 95, nuclear: 42, hydro: 6, biogeo: 16, batt: 0.01, ironair: 0.0, pumped: 0.03, caes: 0.0, grav: 0.0, fly: 0.0, h2: 0.0 },
+          presetSolNZE: { solar: 120, wind: 340, nuclear: 120, hydro: 10, biogeo: 45, batt: 0.2, ironair: 0.6, pumped: 0.1, caes: 0.5, grav: 0.0, fly: 0.02, h2: 10.0 },
+          presetSol100Ren: { solar: 160, wind: 440, nuclear: 0, hydro: 12, biogeo: 38, batt: 0.35, ironair: 1.2, pumped: 0.15, caes: 1.0, grav: 0.1, fly: 0.05, h2: 14.0 },
+          presetSolNuclear: { solar: 80, wind: 240, nuclear: 200, hydro: 10, biogeo: 35, batt: 0.1, ironair: 0.2, pumped: 0.08, caes: 0.2, grav: 0.0, fly: 0.02, h2: 4.0 },
+          presetSolBalanced: { solar: 110, wind: 320, nuclear: 150, hydro: 10, biogeo: 40, batt: 0.2, ironair: 0.5, pumped: 0.1, caes: 0.4, grav: 0.0, fly: 0.02, h2: 8.0 }
         };
 
         function applyPresetValues(presetId) {
@@ -16795,7 +16828,7 @@
           const setBounds = (el, arr) => { if (el) { el.min = arr[0]; el.max = arr[1]; el.step = arr[2]; } };
           setBounds(sliderSolSolar, b.solar); setBounds(sliderSolWind, b.wind); setBounds(sliderSolNuclear, b.nuclear);
           setBounds(sliderSolHydro, b.hydro); setBounds(sliderSolBioGeo, b.biogeo);
-          setBounds(sliderSolBattery, b.batt); setBounds(sliderSolPumped, b.pumped); setBounds(sliderSolCaes, b.caes);
+          setBounds(sliderSolBattery, b.batt); setBounds(sliderSolIronAir, b.ironair); setBounds(sliderSolPumped, b.pumped); setBounds(sliderSolCaes, b.caes);
           setBounds(sliderSolGravity, b.grav); setBounds(sliderSolFlywheel, b.fly); setBounds(sliderSolH2, b.h2);
 
           let p;
@@ -16815,6 +16848,7 @@
           sliderSolHydro.value = p.hydro;
           sliderSolBioGeo.value = p.biogeo;
           sliderSolBattery.value = p.batt;
+          if (sliderSolIronAir) sliderSolIronAir.value = p.ironair;
           sliderSolPumped.value = p.pumped;
           sliderSolCaes.value = p.caes;
           sliderSolGravity.value = p.grav;
@@ -23178,6 +23212,10 @@
               "<div class=\"sol-batt-tech-item\"><strong style=\"color:#c084fc;\">4. Flow Batteries (Vanadium / Iron-Flow):</strong> LCOS $0.11–$0.20/kWh-cycle &middot; RTE ~65–75% &middot; 8–12+ hr duration &middot; &gt;20,000 cycles (20–30 yr life). Non-flammable liquid tanks; power (kW) &amp; energy (kWh) scale independently.</div>" +
             "</div>"
         },
+        ironair: {
+          title: "🧱 Iron-Air Multi-Day Batteries (24–100 hr · Reversible Rusting)",
+          html: "<div><strong>Current capacity:</strong> ~0.01 TWh (commercial inflection in 2026: Ore Energy &amp; Budget Thuis <strong>1 GWh</strong> Netherlands deal + Form Energy <strong>10 MW / 1 GWh</strong> Ireland project) &middot; <strong>LCOS:</strong> $0.05–$0.10/kWh-cycle &middot; <strong>RTE:</strong> ~40–50% &middot; <strong>24–100 hr duration</strong>.</div><div style=\"margin-top:6px; color:#cbd5e1;\"><strong>How it works &amp; grid role:</strong> Uses abundant iron, water, and air (reversible oxidation/rusting) at ~1/10th lithium-ion energy capex (~$20–35/kWh) with zero critical minerals. Bridges 1–4 day wind/solar lulls alongside short-duration Li-ion and seasonal multi-week H₂ caverns. <a href=\"https://www.pv-magazine.com/2026/12/31/energy-shifts-2026-iron-air-storage-lands-a-1-gwh-european-deal/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:#38bdf8; text-decoration:underline;\">pv magazine (31 Dec 2026) ↗</a></div>"
+        },
         pumped: {
           title: "🏔️ Pumped Hydroelectric Storage (PHS)",
           html: "<div><strong>Current capacity:</strong> ~9.0 TWh (9,000 GWh / ~165 GW, &gt;90% global) &middot; <strong>LCOS:</strong> $0.05–$0.12/kWh-cycle &middot; <strong>RTE:</strong> ~80% &middot; 8–24+ hr duration &middot; 50–100 yr life.</div><div style=\"margin-top:6px; color:#cbd5e1;\"><strong>Feasible max:</strong> UK ~0.5 TWh linking existing reservoirs (~5.3 TWh max flooding new valleys — Royal Society 2023); Global off-river closed-loop ~23,000 TWh (ANU Atlas).</div>"
@@ -23706,6 +23744,6 @@
       }
     })();
   </script>
-  <script src="site-search.js?v=8.0.1" defer></script>
+  <script src="site-search.js?v=8.0.2" defer></script>
 </body>
 </html>
