@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Climate News Archive: 30 December 2026 — ClimateSim</title>
+  <meta name="description" content="Archived ClimateSim News &amp; Briefings edition from 30 December 2026: NESO's record £4.7bn 2026 grid-balancing bill, Scotland's 21-hour Central Belt &amp; West Lothian Met Office snow and ice warning, UK Energy Minister Michael Shanks on breaking the fossil-fuel link ahead of the Rosebank oilfield decision, former EPA experts warning US methane rollbacks would cause ~8,350 deaths and $159bn in damages, and Copenhagen, Stockholm &amp; Helsinki meeting 2030 EU clean-air limits early." />
+  <link rel="icon" type="image/png" href="../icon-192.png" />
+  <style>
+    :root {
+      --bg: #030712;
+      --card-bg: rgba(15, 23, 42, 0.92);
+      --border: rgba(56, 189, 248, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, #0f172a 0%, #030712 65%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .header-bar {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.88));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .badge-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+    }
+    .nav-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .nav-btn:hover { background: rgba(56, 189, 248, 0.24); }
+    h1 { font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 800; }
+    h1 span { color: var(--cyan); }
+    .subtitle { font-size: 0.88rem; color: var(--text-muted); }
+    .news-feed { display: flex; flex-direction: column; gap: 18px; }
+    .news-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .news-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag-chip {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+    }
+    .tag-chip.scotland { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.38); color: #a7f3d0; }
+    .tag-chip.warning { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.4); color: #fda4af; }
+    .news-headline { font-size: 1.15rem; font-weight: 800; line-height: 1.35; }
+    .news-headline a { color: #f8fafc; text-decoration: none; }
+    .news-headline a:hover { color: var(--cyan); text-decoration: underline; }
+    .news-summary { font-size: 0.9rem; color: #cbd5e1; }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .stat-pill {
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-left: 3px solid var(--cyan);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+    .stat-pill-val { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 800; }
+    .stat-pill-lbl { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .news-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.2);
+    }
+    .btn-primary-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .btn-primary-link:hover { background: rgba(56, 189, 248, 0.25); }
+    .related-links a { font-size: 0.78rem; color: #7dd3fc; text-decoration: none; font-weight: 600; }
+    .related-links a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    footer a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-bar">
+      <div class="header-top">
+        <span class="badge-pill">📚 Archived Edition · 30 December 2026</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="../news.html" class="nav-btn">← Back to Latest Climate News</a>
+          <a href="../index.html" class="nav-btn">🔬 Warming Simulator</a>
+        </div>
+      </div>
+      <h1>Climate News Archive: <span>30 December 2026</span></h1>
+      <p class="subtitle">
+        Archived edition preserving 5 dispatches from 29–30 December 2026: Great Britain’s grid operator NESO poised to spend a record £4.7bn in 2026 paying gas plants to replace curtailed wind, a 21-hour Met Office yellow warning for heavy snow and ice across Scotland’s Central Belt and West Lothian, UK Energy Minister Michael Shanks on breaking the fossil-fuel link ahead of the Rosebank oilfield ruling, former EPA experts warning US methane rollbacks would cause ~8,350 deaths and $159bn in damages, and Copenhagen, Stockholm &amp; Helsinki meeting 2030 EU clean-air limits early.
+      </p>
+    </header>
+
+    <main class="news-feed">
+
+      <!-- ARCHIVED STORY 1: GB GRID OPERATOR NESO RECORD £4.7BN BALANCING BILL IN 2026 -->
+      <article class="news-card" id="gb-neso-grid-balancing-costs-record-4-7bn-2026" style="border-top: 3px solid var(--amber);">
+        <div class="news-meta">
+          <span>📅 29 December 2026 · The Guardian · NESO Official Figures</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">💷 £4.7bn Record Balancing Bill</span>
+            <span class="tag-chip scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Wind Curtailment Bottleneck</span>
+            <span class="tag-chip">🔥 £745m Oct Peak</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/business/2026/dec/29/great-britain-energy-operator-neso-spend-5bn-rebalance-grid" target="_blank" rel="noopener noreferrer">
+            Great Britain’s grid operator NESO poised to spend record £4.7bn in 2026 paying gas plants to replace curtailed wind ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Official figures from Britain’s <strong>National Energy System Operator (NESO)</strong> reveal household electricity bills are set to absorb a record <strong>£4.7 billion</strong> in grid-balancing costs for 2026—roughly two-thirds higher than 2025’s £2.9bn total—driven by North–South transmission bottlenecks and soaring fossil-gas prices. When grid corridors lack capacity to carry cheap electricity from Scottish and northern wind farms to southern demand centres, NESO must pay wind farms to switch off and fire up expensive idle gas plants; monthly costs shattered records this autumn, hitting <strong>£505m in September</strong>, an all-time high of <strong>£745m in October</strong>, <strong>£535m in November</strong>, and a forecast <strong>&gt;£500m in December</strong>.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #f43f5e;">
+            <div class="stat-pill-val" style="color: #fda4af;">£4.7bn in 2026 (+62%)</div>
+            <div class="stat-pill-lbl">Up from £2.9bn in 2025 as constrained wind is replaced by costly gas plants</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #f59e0b;">
+            <div class="stat-pill-val" style="color: #fbbf24;">£745m Oct · £535m Nov</div>
+            <div class="stat-pill-lbl">Record autumn monthly balancing spikes (over 2× the 2026 monthly average)</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/business/2026/dec/29/great-britain-energy-operator-neso-spend-5bn-rebalance-grid" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.14); color: #fde68a;">
+            ⚡ Read Report (The Guardian) ↗
+          </a>
+          <div class="related-links">
+            <a href="../uk_electricity_costs.html#live-gb-northsouth-wind-gas-pipe">💷 Live GB North–South Wind &amp; Gas Pipe →</a>
+            <span style="color: var(--text-muted); margin: 0 6px;">·</span>
+            <a href="../index.html#Dunkelflaute">🔋 UK Grid Storage &amp; Dünkelflaute →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 2: SCOTLAND CENTRAL BELT, WEST LOTHIAN & HIGHLANDS 21-HOUR SNOW & ICE WARNING -->
+      <article class="news-card" id="scotland-central-belt-heavy-snow-ice-21-hour-met-office-warning-2026" style="border-top: 3px solid var(--cyan);">
+        <div class="news-meta">
+          <span>📅 29–30 December 2026 · STV News · UK Met Office Yellow Warning</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Central Belt / West Lothian / Highlands</span>
+            <span class="tag-chip">❄️ 21-Hour Warning (03:00–23:59)</span>
+            <span class="tag-chip warning">🌬️ Up to 20 cm Snow</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://news.stv.tv/scotland/heavy-snow-and-ice-to-blanket-parts-of-scotland-for-21-hours-amid-yellow-weather-warning" target="_blank" rel="noopener noreferrer">
+            21-hour Met Office yellow warning for heavy snow and ice blankets Scotland’s Central Belt and north into Hogmanay ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          A <strong>21-hour UK Met Office yellow weather warning</strong> for frequent heavy snow showers and ice is in force from <strong>03:00 to 23:59 (Wednesday 30 December)</strong> across much of Scotland’s <strong>Central Belt</strong>—including Glasgow and parts of <strong>West Lothian</strong>—and northward into Tayside, Grampian, and the Highlands. Driven by high pressure building over Canada and Greenland pushing a polar air mass southward just days after Britain’s mildest Christmas on record, forecasters warn of icy pavements, road and rail delays, and accumulations of <strong>2–5 cm above 200 m</strong>, <strong>5–10 cm above 300 m</strong>, and <strong>up to 20 cm above 400 m</strong> persisting into Hogmanay—while a deep New Year’s Day low (potentially Storm Eric) threatens heavy rain and sleet in southern Britain.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #38bdf8;">
+            <div class="stat-pill-val" style="color: #38bdf8;">03:00–23:59 Wed 30 Dec</div>
+            <div class="stat-pill-lbl">21-hour yellow snow &amp; ice warning across Central Belt, Glasgow, West Lothian &amp; north</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #10b981;">
+            <div class="stat-pill-val" style="color: #34d399;">5–10 cm (&gt;300 m) · 20 cm (&gt;400 m)</div>
+            <div class="stat-pill-lbl">Sharp winter whiplash following Britain’s mildest Christmas morning on record</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://news.stv.tv/scotland/heavy-snow-and-ice-to-blanket-parts-of-scotland-for-21-hours-amid-yellow-weather-warning" target="_blank" rel="noopener noreferrer" class="btn-primary-link">
+            ❄️ Read Weather Warning (STV News) ↗
+          </a>
+          <div class="related-links">
+            <a href="../uk_climate_impacts_500_years.html#frost-days-stripes">❄️ UK Air Frost Days Stripes (1931–2025) →</a>
+            <span style="color: var(--text-muted); margin: 0 6px;">·</span>
+            <a href="../uk_climate_impacts_500_years.html">📊 Scotland &amp; UK Climate Impacts →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 3: UK ENERGY MINISTER MICHAEL SHANKS ON BREAKING FOSSIL-FUEL LINK AHEAD OF ROSEBANK DECISION -->
+      <article class="news-card" id="uk-energy-minister-break-link-fossil-fuels-rosebank-decision-2026" style="border-top: 3px solid var(--emerald);">
+        <div class="news-meta">
+          <span>📅 29 December 2026 · The Guardian · North Sea &amp; UK Energy Policy</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">🛢️ Rosebank Decision Looms</span>
+            <span class="tag-chip">🏛️ “Line in the Sand” Moment</span>
+            <span class="tag-chip warning">⛽ +26% Jan Gas Bill Shock</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/uk-news/2026/dec/29/uk-must-break-rosebank-oilfield-reliance-on-fossil-fuels-says-energy-minister" target="_blank" rel="noopener noreferrer">
+            UK determined to ‘break link’ with volatile fossil fuels, energy minister says as Rosebank oilfield decision looms ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Ahead of an early-2027 ministerial ruling on <strong>Rosebank</strong>—the UK’s largest undeveloped North Sea oilfield, west of Shetland—Energy Minister <strong>Michael Shanks</strong> told <em>The Guardian</em> that Britain faces a <strong>“line in the sand”</strong> policy moment and can only escape persistently high household energy bills by breaking its link with volatile international fossil-fuel markets “once and for all.” Pointing to January’s <strong>26% energy bill hike</strong> driven by geopolitical gas shocks, Shanks rejected calls for a renewed “dash for gas”—even as October’s Jackdaw gasfield approval and Rosebank’s pending verdict before Energy Secretary Miatta Fahnbulleh expose sharp divisions across Scottish and UK Labour MPs.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #10b981;">
+            <div class="stat-pill-val" style="color: #34d399;">Rosebank Verdict Early 2027</div>
+            <div class="stat-pill-lbl">UK’s biggest undeveloped North Sea oilfield tests Labour’s climate red lines</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #f59e0b;">
+            <div class="stat-pill-val" style="color: #fbbf24;">“Break Link Once &amp; For All”</div>
+            <div class="stat-pill-lbl">Minister warns doubling down on gas cannot fix fossil-driven bill volatility</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/uk-news/2026/dec/29/uk-must-break-rosebank-oilfield-reliance-on-fossil-fuels-says-energy-minister" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.14); color: #a7f3d0;">
+            🏛️ Read Interview (The Guardian) ↗
+          </a>
+          <div class="related-links">
+            <a href="../uk_electricity_costs.html">💷 Why Fossil Gas Drives UK Bills →</a>
+            <span style="color: var(--text-muted); margin: 0 6px;">·</span>
+            <a href="../denialism.html">🧭 Fossil Delay Narratives vs Physics →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 4: US EPA METHANE ROLLBACK — ~8,350 DEATHS & $159BN DAMAGES -->
+      <article class="news-card" id="us-epa-methane-rollback-8350-deaths-159bn-damages-epn-2026" style="border-top: 3px solid var(--rose);">
+        <div class="news-meta">
+          <span>📅 29 December 2026 · The Guardian · Environmental Protection Network (EPN)</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">☠️ ~8,350 US Deaths</span>
+            <span class="tag-chip warning">💸 $159bn Health &amp; Climate Toll</span>
+            <span class="tag-chip">🔥 +60–88 Mt Methane</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/us-news/2026/dec/29/trump-methane-epa-deaths" target="_blank" rel="noopener noreferrer">
+            Former EPA experts warn repealing US oil &amp; gas methane limits would cause ~8,350 deaths and $159bn in damages ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Using the US Environmental Protection Agency’s own emissions projections and federal modelling tools, an analysis by the <strong>Environmental Protection Network (EPN)</strong>—representing 800+ former EPA career staff—warns that dismantling the 2024 federal oil-and-gas methane rule would release an extra <strong>60–88 million tons of methane</strong> (responsible for ~30% of global warming) and <strong>17–25 million tons of smog-forming VOCs</strong> from 2027 to 2050. EPN calculates the rollback would cause roughly <strong>8,350 premature US deaths</strong> through 2100 and <strong>$159 billion</strong> in combined health, climate, and agricultural damages—about <strong>3.5×</strong> the agency’s claimed $45bn in industry savings—right as AI data centres expand gas demand.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #f43f5e;">
+            <div class="stat-pill-val" style="color: #fda4af;">~8,350 Deaths · $159bn Cost</div>
+            <div class="stat-pill-lbl">Damages ~3.5× EPA’s claimed $45bn industry savings through 2050/2100</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #f59e0b;">
+            <div class="stat-pill-val" style="color: #fbbf24;">+60–88 Mt CH₄ · +17–25 Mt VOCs</div>
+            <div class="stat-pill-lbl">Methane drives ~30% of human-induced warming &amp; fuels toxic ground-level ozone</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/us-news/2026/dec/29/trump-methane-epa-deaths" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(244, 63, 94, 0.5); background: rgba(244, 63, 94, 0.14); color: #fecdd3;">
+            🌍 Read Report (The Guardian) ↗
+          </a>
+          <div class="related-links">
+            <a href="../index.html#WarmingChart">🔬 Greenhouse Gas Warming &amp; Radiative Forcing →</a>
+            <span style="color: var(--text-muted); margin: 0 6px;">·</span>
+            <a href="../earth_heat_trap.html">🌡️ How Methane &amp; CO₂ Trap Heat →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 5: THREE NORDIC CAPITALS MEET 2030 EU CLEAN AIR LIMITS EARLY -->
+      <article class="news-card" id="nordic-capitals-copenhagen-stockholm-helsinki-eu-2030-clean-air-2026" style="border-top: 3px solid var(--emerald);">
+        <div class="news-meta">
+          <span>📅 29 December 2026 · The Guardian · European Urban Clean Air Analysis</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">🌿 2030 EU Limits Met Early</span>
+            <span class="tag-chip">🔥 Clean District Heat (No Coal)</span>
+            <span class="tag-chip">🚐 All-Electric City Fleets</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.theguardian.com/environment/2026/dec/29/nordic-capitals-clean-air-copenhagen-stockholm-helsinki" target="_blank" rel="noopener noreferrer">
+            Copenhagen, Stockholm &amp; Helsinki become only major European capitals already meeting 2030 EU clean-air limits ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          While toxic particulate and gas air pollution still kills roughly <strong>300,000 EU residents every year</strong>—more than ten times the toll of road crashes—a 40-city European assessment reveals that <strong>Copenhagen, Greater Stockholm, and Greater Helsinki</strong> are the only major cities already complying with stricter <strong>2030 EU pollution limits</strong>. Researchers credit Helsinki’s rapid replacement of home fuel-burning boilers with fossil-free <strong>district heating</strong> (closing its final two coal plants in 2023 and 2025), stricter vehicle and industrial rules, and expanding its municipal electric-fleet mandate from cars to delivery vans and minibuses—offering a practical clean-heat and transport blueprint for UK and Scottish cities.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #10b981;">
+            <div class="stat-pill-val" style="color: #34d399;">3 of 40 Major Cities</div>
+            <div class="stat-pill-lbl">Copenhagen, Stockholm &amp; Helsinki already meet 2030 EU air-quality rules</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #38bdf8;">
+            <div class="stat-pill-val" style="color: #38bdf8;">300,000 EU Deaths/yr Cut</div>
+            <div class="stat-pill-lbl">Decarbonising heating &amp; urban transport delivers immediate public-health wins</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.theguardian.com/environment/2026/dec/29/nordic-capitals-clean-air-copenhagen-stockholm-helsinki" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.14); color: #a7f3d0;">
+            🌿 Read Feature (The Guardian) ↗
+          </a>
+          <div class="related-links">
+            <a href="../what_can_i_do.html">🌱 Clean Heat, Transport &amp; Local Action →</a>
+            <span style="color: var(--text-muted); margin: 0 6px;">·</span>
+            <a href="../doughnut_economics.html">🍩 Doughnut Economics &amp; Healthy Cities →</a>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <footer>
+      Archived from <a href="../news.html">ClimateSim Climate News &amp; Briefings</a> · <a href="../index.html">climatesim.org</a>
+    </footer>
+  </div>
+  <script src="../site-search.js?v=8.0.1" defer></script>
+</body>
+</html>
