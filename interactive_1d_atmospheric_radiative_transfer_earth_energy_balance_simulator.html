@@ -3403,7 +3403,7 @@
           <div style="min-width: 0; flex: 1;">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <div class="brand-title" id="headerTitle">Earth's Energy Imbalance</div>
-              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v8.0.3</span>
+              <span class="version-badge" style="font-size: 0.68rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.04em;">v8.0.4</span>
             </div>
             <div style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.38; margin-top: 2px; overflow-wrap: anywhere;" id="headerSubtitle">How greenhouse gases trap heat and warm the planet</div>
           </div>
@@ -4476,6 +4476,30 @@
               🔋 Storage Technology Physical Reality &amp; Costs ▸
             </button>
           </div>
+
+          <!-- Merged Clean Energy & Storage Mix (Expanded by Default Inside Top Scenarios Panel) -->
+          <div id="solMixBarCard" style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08);">
+            <div class="card-title-row" style="margin-bottom: 8px;">
+              <div class="card-title" id="clean-energy-storage-mix" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <span>📊</span> Clean Energy &amp; Storage Mix
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;" id="solMixBarBadge">
+                <span title="Annualised LCOE: upfront build cost + financing + O&amp;M amortized over plant life (~25–30 yr renewables, ~40–60 yr nuclear)" style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc; padding: 3px 9px; border-radius: 6px; font-weight: 700; cursor: help;">Solution Cost: $624 Billion/yr (LCOE)</span>
+                <span title="2026 fleet valued at new-build annualised LCOE for an apples-to-apples replacement-cost comparison" style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; padding: 3px 9px; border-radius: 6px; font-weight: 700; cursor: help;">Now (2026) Cost: $624 Billion/yr (LCOE)</span>
+                <span onclick="openGuideToFossilSavingsSection()" title="Extra annualised clean-generation LCOE above the 2026 clean fleet (excludes avoided fossil fuel spending). Click to read why total &amp; wholesale bills fall." style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: #fbbf24; padding: 3px 9px; border-radius: 6px; font-weight: 700; cursor: pointer;">Extra Clean Gen: $0 Billion/yr ⓘ</span>
+                <span onclick="openGuideToFossilSavingsSection()" title="Estimated annual fossil fuel spend avoided (gas, petrol, diesel, thermal coal displaced at ~$170/t CO₂). Click for full Guide breakdown." style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; padding: 3px 9px; border-radius: 6px; font-weight: 700; cursor: pointer;">Est. Fossil Fuel Saved: $0 Billion/yr ⓘ</span>
+                <span style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(56, 189, 248, 0.10); border: 1px solid rgba(56, 189, 248, 0.28); color: #7dd3fc; padding: 3px 9px; border-radius: 6px; font-weight: 700;">Storage: 10.6 TWh</span>
+              </div>
+            </div>
+            <div style="position: relative; background: #070c16; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;">
+              <canvas id="solMixBarCanvas" style="position: relative; inset: auto; width: 100%; height: 295px; display: block; cursor: pointer;"></canvas>
+              <div id="solMixBarTooltip" style="display: none; position: absolute; z-index: 15; pointer-events: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(56, 189, 248, 0.6); border-radius: 6px; padding: 6px 10px; font-size: 0.71rem; font-family: ui-monospace, monospace; color: #f8fafc; max-width: 250px; white-space: normal; line-height: 1.38; box-shadow: 0 6px 18px rgba(0,0,0,0.6);"></div>
+            </div>
+            <div style="font-size: 0.69rem; color: #94a3b8; margin-top: 6px; line-height: 1.4;">
+              <strong>Costs:</strong> Annualised LCOE (capital build + financing + O&amp;M amortized over ~25–30 yr wind/solar/hydro or ~40–60 yr nuclear life; Now 2026 shown on a new-build replacement-cost basis). <a href="javascript:void(0)" onclick="openGuideToEndUseCapexSection()" style="color: #7dd3fc; text-decoration: underline; font-weight: 700;">Excludes end-use &amp; industrial CapEx (e.g. blast furnaces) [Guide ⓘ]</a><br>
+              <strong>Sources:</strong> Generation &amp; GW (<a href="https://ember-climate.org/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">Ember</a>, <a href="https://www.iea.org/energy-system/electricity" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IEA</a>, <a href="https://www.gov.uk/government/collections/energy-trends" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">DESNZ UK Energy Trends</a>) · LCOE (<a href="https://www.irena.org/Publications/2024/Sep/Renewable-Power-Generation-Costs-in-2023" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IRENA</a> / Lazard) · Storage (<a href="https://royalsociety.org/news-resources/projects/low-carbon-energy-programme/large-scale-electricity-storage/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">Royal Society 2023</a>, <a href="https://www.hydropower.org/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IHA</a>, <a href="https://www.neso.energy/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">NESO</a>).
+            </div>
+          </div>
       </div>
 
       <!-- Collapsible Panel: Individual Generation & Storage Sliders (Hidden by Default) -->
@@ -4592,33 +4616,6 @@
             <input type="range" id="sliderSolH2" min="0" max="50" step="0.5" value="0.5">
           </div>
       </div>
-
-      <!-- Bar Chart Panel (Collapsed by Default) -->
-      <div class="card sol-collapsible-card" id="solMixBarCard" style="margin-bottom: 0;">
-            <div class="card-title-row sol-collapsible-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleSolSectionCard('solMixBarCard', undefined, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSolSectionCard('solMixBarCard', undefined, event);}">
-              <div class="card-title" id="clean-energy-storage-mix" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                <span>📊</span> Clean Energy &amp; Storage Mix
-                <span class="sol-toggle-pill" data-sol-toggle-pill="solMixBarCard">▸ Expand</span>
-              </div>
-              <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;" id="solMixBarBadge" onclick="event.stopPropagation();">
-              <span title="Annualised LCOE: upfront build cost + financing + O&amp;M amortized over plant life (~25–30 yr renewables, ~40–60 yr nuclear)" style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc; padding: 3px 9px; border-radius: 6px; font-weight: 700; cursor: help;">Solution Cost: $624 Billion/yr (LCOE)</span>
-              <span title="2026 fleet valued at new-build annualised LCOE for an apples-to-apples replacement-cost comparison" style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; padding: 3px 9px; border-radius: 6px; font-weight: 700; cursor: help;">Now (2026) Cost: $624 Billion/yr (LCOE)</span>
-              <span onclick="openGuideToFossilSavingsSection()" title="Extra annualised clean-generation LCOE above the 2026 clean fleet (excludes avoided fossil fuel spending). Click to read why total &amp; wholesale bills fall." style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: #fbbf24; padding: 3px 9px; border-radius: 6px; font-weight: 700; cursor: pointer;">Extra Clean Gen: $0 Billion/yr ⓘ</span>
-              <span onclick="openGuideToFossilSavingsSection()" title="Estimated annual fossil fuel spend avoided (gas, petrol, diesel, thermal coal displaced at ~$170/t CO₂). Click for full Guide breakdown." style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; padding: 3px 9px; border-radius: 6px; font-weight: 700; cursor: pointer;">Est. Fossil Fuel Saved: $0 Billion/yr ⓘ</span>
-              <span style="font-size: 0.74rem; font-family: ui-monospace, monospace; background: rgba(56, 189, 248, 0.10); border: 1px solid rgba(56, 189, 248, 0.28); color: #7dd3fc; padding: 3px 9px; border-radius: 6px; font-weight: 700;">Storage: 10.6 TWh</span>
-            </div>
-            </div>
-            <div class="sol-collapsible-body" id="solMixBarBody" style="display: none;">
-            <div style="position: relative; background: #070c16; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;">
-              <canvas id="solMixBarCanvas" style="position: relative; inset: auto; width: 100%; height: 295px; display: block; cursor: pointer;"></canvas>
-              <div id="solMixBarTooltip" style="display: none; position: absolute; z-index: 15; pointer-events: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(56, 189, 248, 0.6); border-radius: 6px; padding: 6px 10px; font-size: 0.71rem; font-family: ui-monospace, monospace; color: #f8fafc; max-width: 250px; white-space: normal; line-height: 1.38; box-shadow: 0 6px 18px rgba(0,0,0,0.6);"></div>
-            </div>
-            <div style="font-size: 0.69rem; color: #94a3b8; margin-top: 6px; line-height: 1.4;">
-              <strong>Costs:</strong> Annualised LCOE (capital build + financing + O&amp;M amortized over ~25–30 yr wind/solar/hydro or ~40–60 yr nuclear life; Now 2026 shown on a new-build replacement-cost basis). <a href="javascript:void(0)" onclick="openGuideToEndUseCapexSection()" style="color: #7dd3fc; text-decoration: underline; font-weight: 700;">Excludes end-use &amp; industrial CapEx (e.g. blast furnaces) [Guide ⓘ]</a><br>
-              <strong>Sources:</strong> Generation &amp; GW (<a href="https://ember-climate.org/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">Ember</a>, <a href="https://www.iea.org/energy-system/electricity" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IEA</a>, <a href="https://www.gov.uk/government/collections/energy-trends" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">DESNZ UK Energy Trends</a>) · LCOE (<a href="https://www.irena.org/Publications/2024/Sep/Renewable-Power-Generation-Costs-in-2023" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IRENA</a> / Lazard) · Storage (<a href="https://royalsociety.org/news-resources/projects/low-carbon-energy-programme/large-scale-electricity-storage/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">Royal Society 2023</a>, <a href="https://www.hydropower.org/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">IHA</a>, <a href="https://www.neso.energy/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;">NESO</a>).
-            </div>
-            </div>
-          </div>
 
       <!-- Generator Capacity: 30-Year History (1996-2026) & 2050 Projection (Collapsed by Default) -->
       <div class="card sol-collapsible-card" id="solCapHistoryCard" style="margin-bottom: 0;">
@@ -5656,7 +5653,7 @@
         <span>·</span>
         <button type="button" id="btnFeedbackFooter" onclick="openFeedbackModal()" style="background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">💬 Send Feedback</button>
         <span>·</span>
-        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v8.0.3</span>
+        <span style="font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan);">v8.0.4</span>
       </div>
       <div style="font-size: 0.76rem; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <span>&copy; 2026 Earth Energy Balance Simulator Project</span>
@@ -6193,7 +6190,7 @@
           <div class="toc-card">
             <h3 style="margin-top: 0; border: none; color: #fff; display: flex; align-items: center; justify-content: space-between;">
               <span>Documentation Overview</span>
-              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v8.0.3</span>
+              <span style="font-size: 0.72rem; font-family: ui-monospace, monospace; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 4px;">v8.0.4</span>
             </h3>
             
             <!-- User Commentary & Context Note -->
@@ -23744,6 +23741,6 @@
       }
     })();
   </script>
-  <script src="site-search.js?v=8.0.3" defer></script>
+  <script src="site-search.js?v=8.0.4" defer></script>
 </body>
 </html>
