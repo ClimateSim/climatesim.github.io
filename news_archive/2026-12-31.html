@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Climate News Archive: 31 December 2026 — ClimateSim</title>
+  <meta name="description" content="Archived ClimateSim News &amp; Briefings edition from 31 December 2026: BBC News investigation into Britain's June heatwave grid scare and £5,750/MWh gas spikes, UK Met Office extending Scotland's snow and ice warning into Hogmanay ahead of Storm Eric, NBER Working Paper 36180 on an 11x surge in US AI data-centre moratoria stalling 23% of proposed capacity, England's newly completed 2,689-mile coastal path facing inland 'roll back' at 44 sites, and California's Rose Parade postponed for the first time in 137 years." />
+  <link rel="icon" type="image/png" href="../icon-192.png" />
+  <style>
+    :root {
+      --bg: #030712;
+      --card-bg: rgba(15, 23, 42, 0.92);
+      --border: rgba(56, 189, 248, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --purple: #a855f7;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, #0f172a 0%, #030712 65%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .header-bar {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.88));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .badge-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+    }
+    .nav-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .nav-btn:hover { background: rgba(56, 189, 248, 0.24); }
+    h1 { font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 800; }
+    h1 span { color: var(--cyan); }
+    .subtitle { font-size: 0.88rem; color: var(--text-muted); }
+    .news-feed { display: flex; flex-direction: column; gap: 18px; }
+    .news-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .news-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag-chip {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+    }
+    .tag-chip.scotland { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.38); color: #a7f3d0; }
+    .tag-chip.warning { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.4); color: #fda4af; }
+    .news-headline { font-size: 1.15rem; font-weight: 800; line-height: 1.35; }
+    .news-headline a { color: #f8fafc; text-decoration: none; }
+    .news-headline a:hover { color: var(--cyan); text-decoration: underline; }
+    .news-summary { font-size: 0.9rem; color: #cbd5e1; }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .stat-pill {
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-left: 3px solid var(--cyan);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+    .stat-pill-val { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 800; }
+    .stat-pill-lbl { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .news-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.2);
+    }
+    .btn-primary-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+    .btn-primary-link:hover { background: rgba(56, 189, 248, 0.25); }
+    .related-links a { font-size: 0.78rem; color: #7dd3fc; text-decoration: none; font-weight: 600; }
+    .related-links a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    footer a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-bar">
+      <div class="header-top">
+        <span class="badge-pill">📚 Archived Edition · 31 December 2026</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="../news.html" class="nav-btn">← Back to Latest Climate News</a>
+          <a href="../index.html" class="nav-btn">🔬 Warming Simulator</a>
+        </div>
+      </div>
+      <h1>Climate News Archive: <span>31 December 2026</span></h1>
+      <p class="subtitle">
+        Archived edition preserving 5 dispatches from 30–31 December 2026: BBC News’s investigation into Britain’s 23 June heatwave grid scare and £5,750/MWh gas spikes, the UK Met Office extending Scotland’s snow and ice warning into Hogmanay across the Central Belt and Lothian &amp; Borders ahead of Storm Eric, NBER Working Paper 36180 quantifying an 11× surge in US AI data-centre moratoria stalling 23% of proposed capacity, England’s newly completed 2,689-mile coastal path already facing inland ‘roll back’ across 44 erosion sites, and California’s Rose Parade postponed for the first time in 137 years.
+      </p>
+    </header>
+
+    <main class="news-feed">
+
+      <!-- ARCHIVED STORY 1: INSIDE THE BATTLE TO KEEP BRITAIN'S LIGHTS ON -->
+      <article class="news-card" id="bbc-britain-lights-on-neso-heatwave-grid-scare-gas-spikes-2026" style="border-top: 3px solid var(--amber);">
+        <div class="news-meta">
+          <span>📅 31 December 2026 · BBC News (Justin Rowlatt) · GB Electricity Grid Investigation</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">⚡ 1/6 GB Demand Swing</span>
+            <span class="tag-chip scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scottish Wind Bottleneck</span>
+            <span class="tag-chip">💷 Up to £5,750/MWh Gas</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.bbc.co.uk/news/articles/cwz0kze7zxjmo" target="_blank" rel="noopener noreferrer">
+            Inside the battle to keep Britain’s lights on: June heatwave grid scare, £5,750/MWh gas spikes &amp; Scottish wind bottlenecks ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          A BBC News investigation reveals how a severe <strong>23 June 2026 heatwave</strong> (34 °C in Britain; 44 °C in France, curbing nuclear output along overheated rivers) triggered an abrupt interconnector swing from importing to exporting power equal to nearly <strong>one-sixth of national demand</strong>—pushing grid frequency below normal operating limits and contributing to NESO CEO Fintan Slye’s December resignation. Balancing volumes have surged from <strong>2–3%</strong> of demand in 2003 to <strong>~15%</strong> today (&gt;200,000 balancing actions in June alone), while single-price market rules ignore <strong>Scotland-to-England transmission bottlenecks</strong>—forcing NESO to pay Scottish wind farms to switch off and gas plants up to <strong>£5,750/MWh</strong> (&gt;70× average wholesale prices) as Ofgem launches a generation-market study.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #f43f5e;">
+            <div class="stat-pill-val" style="color: #fda4af;">~15% Demand Balanced</div>
+            <div class="stat-pill-lbl">Up from 2–3% in 2003 (&gt;200,000 NESO actions in June; balancing costs £1.2bn → £3.1bn+)</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #f59e0b;">
+            <div class="stat-pill-val" style="color: #fbbf24;">£5,750/MWh Gas Peak</div>
+            <div class="stat-pill-lbl">&gt;70× average wholesale price paid when constrained Scottish wind cannot flow south</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.bbc.co.uk/news/articles/cwz0kze7zxjmo" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.14); color: #fde68a;">
+            ⚡ Read Investigation (BBC News) ↗
+          </a>
+          <div class="related-links">
+            <a href="../uk_electricity_costs.html#live-gb-northsouth-wind-gas-pipe">💷 Live GB North–South Wind &amp; Gas Pipe →</a>
+            <span style="color: var(--text-muted); margin: 0 6px;">·</span>
+            <a href="../index.html#Dunkelflaute">🔋 UK Grid Storage &amp; Dünkelflaute →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 2: MET OFFICE EXTENDS SCOTLAND SNOW & ICE WARNING INTO HOGMANAY -->
+      <article class="news-card" id="scotland-snow-ice-warning-extended-hogmanay-lothian-borders-storm-eric-2026" style="border-top: 3px solid var(--cyan);">
+        <div class="news-meta">
+          <span>📅 30–31 December 2026 · BBC Scotland · UK Met Office Yellow Warning</span>
+          <div class="news-tags">
+            <span class="tag-chip scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Central Belt / Lothian &amp; Borders</span>
+            <span class="tag-chip">❄️ Extended +12 hrs to 12:00 Thu 31 Dec</span>
+            <span class="tag-chip warning">🌀 Storm Eric New Year’s Day</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.bbc.co.uk/news/articles/c5399vd1znp3o" target="_blank" rel="noopener noreferrer">
+            Met Office extends Scotland snow and ice warning by 12 hours into Hogmanay across Central Belt, Lothian &amp; Borders ahead of Storm Eric ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          The <strong>UK Met Office</strong> extended its yellow warning for snow and ice across most of Scotland by a further <strong>12 hours until 12:00 on Thursday 31 December (Hogmanay)</strong>—now spanning <strong>Central, Tayside, Fife, Grampian, Highlands, Strathclyde, SW Scotland, and Lothian &amp; Borders</strong>. Arriving days after one of Britain’s mildest Christmases on record, frequent wintry showers and strong westerly winds bring blizzard conditions over higher ground with <strong>2–5 cm above 200 m</strong>, <strong>5–10 cm above 300 m</strong>, and up to <strong>20 cm above 400 m</strong>, alongside icy pavements, rail/road delays, and possible power interruptions—while Météo-France-named <strong>Storm Eric</strong> approaches southern England and Wales for New Year’s Day.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #38bdf8;">
+            <div class="stat-pill-val" style="color: #38bdf8;">Extended to 12:00 Hogmanay</div>
+            <div class="stat-pill-lbl">Covers Central Belt, Fife, Lothian &amp; Borders, Strathclyde, SW &amp; Highlands</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #10b981;">
+            <div class="stat-pill-val" style="color: #34d399;">Up to 20 cm · Storm Eric Next</div>
+            <div class="stat-pill-lbl">Blizzard gusts on hills &amp; power-interruption risk after record-mild Christmas</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.bbc.co.uk/news/articles/c5399vd1znp3o" target="_blank" rel="noopener noreferrer" class="btn-primary-link">
+            ❄️ Read Update (BBC Scotland) ↗
+          </a>
+          <div class="related-links">
+            <a href="../uk_climate_impacts_500_years.html#frost-days-stripes">❄️ UK Air Frost Days Stripes (1931–2025) →</a>
+            <span style="color: var(--text-muted); margin: 0 6px;">·</span>
+            <a href="../uk_climate_impacts_500_years.html">📊 Scotland &amp; UK Climate Impacts →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 3: NBER WORKING PAPER 36180 — 11X AI DATA-CENTRE MORATORIA -->
+      <article class="news-card" id="nber-ai-data-center-backlash-11x-moratoria-23-percent-capacity-2026" style="border-top: 3px solid var(--purple);">
+        <div class="news-meta">
+          <span>📅 Late December 2026 · NBER Working Paper 36180 (Choi &amp; Hong) · AI Data Centres</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">🖥️ 11× Data-Centre Moratoria</span>
+            <span class="tag-chip">🗳️ −24 to −38 pp Re-Election</span>
+            <span class="tag-chip scotland">⚡ 23% Proposed Capacity Stalled</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.nber.org/papers/w36180" target="_blank" rel="noopener noreferrer">
+            NBER study finds local voter backlash drives 11× surge in US AI data-centre moratoria, stalling 23% of proposed build-out ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          A new <strong>National Bureau of Economic Research (NBER)</strong> study by Junho Choi and Harrison Hong quantifies how community opposition over grid load, electricity bills, land, and water is becoming a binding constraint on hyperscale AI expansion. Analysing US county land-use boards across two election cycles, the authors find officials entertaining 2024–2025 data-centre proposals were <strong>24–38 percentage points</strong> less likely to seek re-election or lost primary votes in 2026; in response, boards facing voters adopted local moratoria <strong>11× as often</strong> as boards without elections—putting roughly <strong>23% of proposed unbuilt US capacity</strong> under moratorium and weighing on developer shares, echoing Scotland’s own December move to call in major hyperscale applications under a draft green data-centre framework.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #a855f7;">
+            <div class="stat-pill-val" style="color: #d8b4fe;">11× Moratorium Rate</div>
+            <div class="stat-pill-lbl">County boards facing 2026 elections froze hyperscale proposals at 11× the non-election rate</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #f43f5e;">
+            <div class="stat-pill-val" style="color: #fda4af;">23% Capacity · −24–38 pp Votes</div>
+            <div class="stat-pill-lbl">Nearly a quarter of proposed US capacity &amp; prime grid sites sit in moratorium counties</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.nber.org/papers/w36180" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(168, 85, 247, 0.5); background: rgba(168, 85, 247, 0.14); color: #e9d5ff;">
+            🖥️ Read Working Paper (NBER w36180) ↗
+          </a>
+          <div class="related-links">
+            <a href="../index.html#DataCentres">🖥️ AI Data Centres, Power &amp; District Heat →</a>
+            <span style="color: var(--text-muted); margin: 0 6px;">·</span>
+            <a href="../uk_electricity_costs.html">💷 UK Grid Demand &amp; Energy Bills →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 4: ENGLAND'S NEWLY COMPLETED 2,689-MILE COASTAL PATH FACING INLAND ROLL BACK -->
+      <article class="news-card" id="bbc-england-coastal-path-2689-miles-rerouting-erosion-rising-seas-2026" style="border-top: 3px solid var(--emerald);">
+        <div class="news-meta">
+          <span>📅 31 December 2026 · BBC News (Climate Editor) · UK Coastal Adaptation</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">🌊 44 Erosion / Repair Sites</span>
+            <span class="tag-chip">🥾 2,689-Mile Trail</span>
+            <span class="tag-chip scotland">🛡️ Built-In Inland ‘Roll Back’</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.bbc.co.uk/news/articles/cmkggw51egl3o" target="_blank" rel="noopener noreferrer">
+            England’s newly completed 2,689-mile coastal path already facing inland ‘roll back’ in battle with erosion and rising seas ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Just weeks after the final stretches opened on the <strong>2,689-mile King Charles III England Coast Path</strong>—the world’s longest managed coastal trail, 18 years in the making—BBC research has identified <strong>44 coastal locations</strong> requiring repairs and <strong>at least eight sections</strong> already facing inland rerouting due to cliff erosion, heavy-rain landslips, and storm damage. Natural England project lead Neil Constable warns that climate-driven sea-level rise, heavier rainfall, and intense storms coinciding with high tides make the trail’s statutory <strong>“roll back”</strong> mechanism—which shifted a landslip-hit Dorset stretch 15 metres inland within weeks—essential to keep Britain’s coastal infrastructure adapting as shorelines retreat.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #f43f5e;">
+            <div class="stat-pill-val" style="color: #fda4af;">44 Sites · 8+ Rerouted</div>
+            <div class="stat-pill-lbl">Erosion, landslips &amp; storm surges force inland moves weeks after completion</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #10b981;">
+            <div class="stat-pill-val" style="color: #34d399;">Statutory ‘Roll Back’</div>
+            <div class="stat-pill-lbl">Legal right-of-way moves inland automatically (e.g. 15 m at Charmouth, Dorset)</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.bbc.co.uk/news/articles/cmkggw51egl3o" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.14); color: #a7f3d0;">
+            🌊 Read Report (BBC News) ↗
+          </a>
+          <div class="related-links">
+            <a href="../uk_climate_impacts_500_years.html">📊 UK Sea-Level Rise &amp; Coastal Impacts →</a>
+            <span style="color: var(--text-muted); margin: 0 6px;">·</span>
+            <a href="../index.html#WarmingChart">🔬 500-Year Warming &amp; Ice-Sheet Commit →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHIVED STORY 5: CALIFORNIA'S ROSE PARADE POSTPONED FOR FIRST TIME IN 137 YEARS -->
+      <article class="news-card" id="bbc-california-rose-parade-postponed-first-time-137-years-storm-2026" style="border-top: 3px solid var(--rose);">
+        <div class="news-meta">
+          <span>📅 31 December 2026 · BBC News · US National Weather Service</span>
+          <div class="news-tags">
+            <span class="tag-chip warning">🌧️ 137-Year First Postponement</span>
+            <span class="tag-chip warning">💨 184 mph Sierra Gust</span>
+            <span class="tag-chip">⚡ 70,000+ Power Outages</span>
+          </div>
+        </div>
+        <h2 class="news-headline">
+          <a href="https://www.bbc.co.uk/news/articles/cm2kkvd35dldo" target="_blank" rel="noopener noreferrer">
+            California’s Rose Parade postponed for first time in 137-year history as relentless storm brings 184 mph Sierra gusts and flash floods ↗
+          </a>
+        </h2>
+        <p class="news-summary">
+          Organisers in Pasadena have postponed New Year’s Day’s <strong>Rose Parade</strong> due to severe weather for the <strong>first time in its 137-year history</strong>—just one month after adverse weather caused the first-ever weather postponement of New York’s 100th Macy’s Thanksgiving Day Parade. Driven by a relentless multi-day Pacific storm system during this winter’s exceptionally strong El Niño, the National Weather Service warns of flash flooding, coastal inundation, and 60+ mph gusts across Southern California; a <strong>184 mph wind gust</strong> struck Ward Peak near Lake Tahoe, <strong>70,000+ customers</strong> lost power, a 30-ft section of Avila Beach pier collapsed into the Pacific, and Los Angeles issued mudslide evacuation warnings for ~200 properties in wildfire-scarred Palisades zones.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill" style="border-left-color: #f43f5e;">
+            <div class="stat-pill-val" style="color: #fda4af;">137-Year First · 184 mph Gust</div>
+            <div class="stat-pill-lbl">First weather halt since 1890; 1,100+ state responders &amp; 30 rescue teams deployed</div>
+          </div>
+          <div class="stat-pill" style="border-left-color: #f59e0b;">
+            <div class="stat-pill-val" style="color: #fbbf24;">70k+ Outages · Fire-Scar Slides</div>
+            <div class="stat-pill-lbl">Avila Beach pier partial collapse &amp; ~200 Palisades burn-scar homes at mudslide risk</div>
+          </div>
+        </div>
+        <div class="news-actions">
+          <a href="https://www.bbc.co.uk/news/articles/cm2kkvd35dldo" target="_blank" rel="noopener noreferrer" class="btn-primary-link" style="border-color: rgba(244, 63, 94, 0.5); background: rgba(244, 63, 94, 0.14); color: #fecdd3;">
+            🌍 Read Report (BBC News) ↗
+          </a>
+          <div class="related-links">
+            <a href="../earth_heat_trap.html">🌡️ Warmer Oceans &amp; Atmospheric Rivers →</a>
+            <span style="color: var(--text-muted); margin: 0 6px;">·</span>
+            <a href="../index.html#WarmingChart">🔬 Super El Niño &amp; 2027 Heat Trajectory →</a>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <footer>
+      Archived from <a href="../news.html">ClimateSim Climate News &amp; Briefings</a> · <a href="../index.html">climatesim.org</a>
+    </footer>
+  </div>
+  <script src="../site-search.js?v=8.0.3" defer></script>
+</body>
+</html>
